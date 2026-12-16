@@ -1062,4 +1062,38 @@ class GetOrganizationSettings implements AdditionalDataHolder, Parsable
         $this->walletPassBackgroundS3Key = $value;
     }
 
+    /**
+     * Gets the accessPointLocation property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getAccessPointLocation(): mixed {
+        return $this->additionalData['accessPointLocation'] ?? null;
+    }
+
+    /**
+     * Sets the accessPointLocation property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the accessPointLocation property.
+    */
+    public function setAccessPointLocation(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['accessPointLocation'] = $value;
+    }
+
+    /**
+     * Gets the mapCenter property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getMapCenter(): mixed {
+        return $this->additionalData['mapCenter'] ?? null;
+    }
+
+    /**
+     * Sets the mapCenter property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the mapCenter property.
+    */
+    public function setMapCenter(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['mapCenter'] = $value;
+    }
+
 }

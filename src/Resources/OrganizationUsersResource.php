@@ -30,6 +30,6 @@ final class OrganizationUsersResource extends Resource
      */
     public function assignTo(string $organizationId, string $userId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('organizationUsers.assignTo', 'POST', false, false, ['%2Did', 'userId'], null), [$organizationId, $userId], static fn ($a, array $p) => new \Tillor\Generated\Organizations\Item\Users\Item\WithUserItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Organizations\\Item\\Users\\Item\\WithUserItemRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizationUsers.assignTo', 'POST', false, false, ['%2Did', 'userId'], null, []), [$organizationId, $userId], static fn ($a, array $p) => new \Tillor\Generated\Organizations\Item\Users\Item\WithUserItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Organizations\\Item\\Users\\Item\\WithUserItemRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

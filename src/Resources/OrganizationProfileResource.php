@@ -28,7 +28,7 @@ final class OrganizationProfileResource extends Resource
      */
     public function get(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('organizationProfile.get', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WithOrganizationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WithOrganizationItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizationProfile.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WithOrganizationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WithOrganizationItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -41,7 +41,7 @@ final class OrganizationProfileResource extends Resource
      */
     public function getProfile(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('organizationProfile.getProfile', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Profile\ProfileRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Profile\\ProfileRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizationProfile.getProfile', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Profile\ProfileRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Profile\\ProfileRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -56,7 +56,7 @@ final class OrganizationProfileResource extends Resource
     public function update(\Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody::class);
-        return $this->ctx->send(new Operation('organizationProfile.update', 'PATCH', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\OrganizationRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\OrganizationRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizationProfile.update', 'PATCH', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\OrganizationRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\OrganizationRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class OrganizationProfileResource extends Resource
     public function uploadAsset(string $kind, array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('organizationProfile.uploadAsset', 'POST', true, false, ['kind'], 'organizationId'), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizationProfile.uploadAsset', 'POST', true, false, ['kind'], 'organizationId', []), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -86,6 +86,6 @@ final class OrganizationProfileResource extends Resource
      */
     public function removeAsset(string $kind, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('organizationProfile.removeAsset', 'DELETE', true, true, ['kind'], 'organizationId'), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizationProfile.removeAsset', 'DELETE', true, true, ['kind'], 'organizationId', []), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

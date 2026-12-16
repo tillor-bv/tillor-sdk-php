@@ -23,13 +23,13 @@ final class OccupationsResource extends Resource
      *
      * Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
      *
-     * @param array{auditLogId?: string, createdAt?: string, customerId?: string, customFields?: string, description?: string, include?: list<string>|string, eventLogId?: string, extendProductId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasExtendProduct?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoExtendProduct?: bool, hasNoReservation?: bool, hasReservation?: bool, invoicedUntil?: string, limit?: int, occupationType?: string, page?: int, paidUntil?: string, price?: int|float, rentPeriod?: string, reservationId?: string, search?: string, sortBy?: string, sortDir?: string, terrainId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'occupationType'|'rentPeriod'|'price'|'description'|'paidUntil'|'invoicedUntil'|'customFields'|'createdAt'|'updatedAt'|'customerId'|'reservationId'|'terrainId'|'extendProductId', sortDir?: 'asc'|'desc', include?: list<'customer'|'reservation'|'terrain'|'extendProduct'|'eventLogs'|'auditLogs'>, reservationId?: string|list<string>|null, extendProductId?: string|list<string>|null, occupationType?: 'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'|list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>|array{in?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>, notIn?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>}, price?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paidUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, invoicedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, terrainId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, rentPeriod?: array<string, mixed>, customFields?: array<string, mixed>, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReservation?: bool, hasNoReservation?: bool, hasExtendProduct?: bool, hasNoExtendProduct?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Occupations\OccupationsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('occupations.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\OccupationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('occupations.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'reservationId' => false, 'extendProductId' => false, 'occupationType' => false, 'price' => false, 'paidUntil' => true, 'invoicedUntil' => true, 'createdAt' => true, 'updatedAt' => true, 'description' => false, 'customerId' => false, 'terrainId' => false, 'rentPeriod' => true, 'customFields' => true, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasReservation' => false, 'hasNoReservation' => false, 'hasExtendProduct' => false, 'hasNoExtendProduct' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\OccupationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class OccupationsResource extends Resource
      *
      * Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
      *
-     * @param array{auditLogId?: string, createdAt?: string, customerId?: string, customFields?: string, description?: string, include?: list<string>|string, eventLogId?: string, extendProductId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasExtendProduct?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoExtendProduct?: bool, hasNoReservation?: bool, hasReservation?: bool, invoicedUntil?: string, limit?: int, occupationType?: string, page?: int, paidUntil?: string, price?: int|float, rentPeriod?: string, reservationId?: string, search?: string, sortBy?: string, sortDir?: string, terrainId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'occupationType'|'rentPeriod'|'price'|'description'|'paidUntil'|'invoicedUntil'|'customFields'|'createdAt'|'updatedAt'|'customerId'|'reservationId'|'terrainId'|'extendProductId', sortDir?: 'asc'|'desc', include?: list<'customer'|'reservation'|'terrain'|'extendProduct'|'eventLogs'|'auditLogs'>, reservationId?: string|list<string>|null, extendProductId?: string|list<string>|null, occupationType?: 'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'|list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>|array{in?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>, notIn?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>}, price?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paidUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, invoicedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, terrainId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, rentPeriod?: array<string, mixed>, customFields?: array<string, mixed>, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReservation?: bool, hasNoReservation?: bool, hasExtendProduct?: bool, hasNoExtendProduct?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Occupations\OccupationsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('occupations.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\OccupationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('occupations.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'reservationId' => false, 'extendProductId' => false, 'occupationType' => false, 'price' => false, 'paidUntil' => true, 'invoicedUntil' => true, 'createdAt' => true, 'updatedAt' => true, 'description' => false, 'customerId' => false, 'terrainId' => false, 'rentPeriod' => true, 'customFields' => true, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasReservation' => false, 'hasNoReservation' => false, 'hasExtendProduct' => false, 'hasNoExtendProduct' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\OccupationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class OccupationsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\Occupations\OccupationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\OccupationsPostRequestBody::class);
-        return $this->ctx->send(new Operation('occupations.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\OccupationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('occupations.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\OccupationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -67,13 +67,13 @@ final class OccupationsResource extends Resource
      * Gets a single occupation by ID with optional includes.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'customer'|'reservation'|'terrain'|'extendProduct'|'eventLogs'|'auditLogs'|'meters'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsGetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('occupations.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('occupations.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -89,7 +89,7 @@ final class OccupationsResource extends Resource
     public function delete(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsDeleteRequestBody::class);
-        return $this->ctx->send(new Operation('occupations.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('occupations.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -105,7 +105,7 @@ final class OccupationsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('occupations.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('occupations.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -119,7 +119,7 @@ final class OccupationsResource extends Resource
      */
     public function getByTerrainId(string $terrainId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('occupations.getByTerrainId', 'GET', true, true, ['terrainId'], 'organizationId'), [$terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Terrains\\Item\\WithTerrainItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('occupations.getByTerrainId', 'GET', true, true, ['terrainId'], 'organizationId', []), [$terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Terrains\\Item\\WithTerrainItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -134,6 +134,6 @@ final class OccupationsResource extends Resource
     public function createExtendDraftInvoices(\Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostRequestBody::class);
-        return $this->ctx->send(new Operation('occupations.createExtendDraftInvoices', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\ExtendDraftInvoices\\ExtendDraftInvoicesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('occupations.createExtendDraftInvoices', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\ExtendDraftInvoices\\ExtendDraftInvoicesRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

@@ -226,4 +226,21 @@ class InvoiceItemAction implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the actionDetails property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getActionDetails(): mixed {
+        return $this->additionalData['actionDetails'] ?? null;
+    }
+
+    /**
+     * Sets the actionDetails property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the actionDetails property.
+    */
+    public function setActionDetails(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['actionDetails'] = $value;
+    }
+
 }

@@ -133,4 +133,21 @@ class CustomFieldListConfig implements AdditionalDataHolder, Parsable
         $this->minItems = $value;
     }
 
+    /**
+     * Gets the fields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getFields(): mixed {
+        return $this->additionalData['fields'] ?? null;
+    }
+
+    /**
+     * Sets the fields property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the fields property.
+    */
+    public function setFields(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['fields'] = $value;
+    }
+
 }

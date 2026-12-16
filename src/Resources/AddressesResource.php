@@ -23,12 +23,12 @@ final class AddressesResource extends Resource
      *
      * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
      *
-     * @param array{city?: string, countryCode?: string, limit?: int, mode?: string, query?: string, zipCode?: string} $query
+     * @param array{query: string, zipCode?: string, city?: string, countryCode?: string, limit?: int, mode?: 'complete'|'verify'} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Addresses\Suggestions\SuggestionsGetResponse|null
      */
     public function listSuggestions(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('addresses.listSuggestions', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Addresses\Suggestions\SuggestionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Addresses\\Suggestions\\SuggestionsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Addresses\\Suggestions\\SuggestionsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('addresses.listSuggestions', 'GET', true, true, [], 'organizationId', ['query' => false, 'zipCode' => false, 'city' => false, 'countryCode' => false, 'limit' => false, 'mode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Addresses\Suggestions\SuggestionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Addresses\\Suggestions\\SuggestionsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

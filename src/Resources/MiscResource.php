@@ -28,7 +28,7 @@ final class MiscResource extends Resource
     public function sendImage(\Tillor\Generated\Orgs\Item\Misc\Display\SendImage\SendImagePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Misc\Display\SendImage\SendImagePostRequestBody::class);
-        return $this->ctx->send(new Operation('misc.sendImage', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Misc\Display\SendImage\SendImageRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Misc\\Display\\SendImage\\SendImageRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('misc.sendImage', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Misc\Display\SendImage\SendImageRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Misc\\Display\\SendImage\\SendImageRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -41,7 +41,7 @@ final class MiscResource extends Resource
     public function sendPdf(\Tillor\Generated\Orgs\Item\Misc\Display\SendPdf\SendPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Misc\Display\SendPdf\SendPdfPostRequestBody::class);
-        return $this->ctx->send(new Operation('misc.sendPdf', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Misc\Display\SendPdf\SendPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Misc\\Display\\SendPdf\\SendPdfRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('misc.sendPdf', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Misc\Display\SendPdf\SendPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Misc\\Display\\SendPdf\\SendPdfRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -54,6 +54,6 @@ final class MiscResource extends Resource
      */
     public function getCurrentDisplay(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('misc.getCurrentDisplay', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Misc\Display\Current\CurrentRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Misc\\Display\\Current\\CurrentRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('misc.getCurrentDisplay', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Misc\Display\Current\CurrentRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Misc\\Display\\Current\\CurrentRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

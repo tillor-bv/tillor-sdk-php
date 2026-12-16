@@ -778,4 +778,21 @@ class BankAccountTransactionWithPaymentAndPaymentReportAndTasks implements Addit
         $this->valueDate = $value;
     }
 
+    /**
+     * Gets the rawData property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getRawData(): mixed {
+        return $this->additionalData['rawData'] ?? null;
+    }
+
+    /**
+     * Sets the rawData property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the rawData property.
+    */
+    public function setRawData(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['rawData'] = $value;
+    }
+
 }

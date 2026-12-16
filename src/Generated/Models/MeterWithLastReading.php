@@ -318,4 +318,38 @@ class MeterWithLastReading implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the customFields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getCustomFields(): mixed {
+        return $this->additionalData['customFields'] ?? null;
+    }
+
+    /**
+     * Sets the customFields property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the customFields property.
+    */
+    public function setCustomFields(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['customFields'] = $value;
+    }
+
+    /**
+     * Gets the manualMetadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getManualMetadata(): mixed {
+        return $this->additionalData['manualMetadata'] ?? null;
+    }
+
+    /**
+     * Sets the manualMetadata property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the manualMetadata property.
+    */
+    public function setManualMetadata(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['manualMetadata'] = $value;
+    }
+
 }

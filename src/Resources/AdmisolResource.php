@@ -28,6 +28,6 @@ final class AdmisolResource extends Resource
      */
     public function custOpenDocs(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('admisol.custOpenDocs', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Admisol\CustOpenDocs\CustOpenDocsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Admisol\\CustOpenDocs\\CustOpenDocsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('admisol.custOpenDocs', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Admisol\CustOpenDocs\CustOpenDocsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Admisol\\CustOpenDocs\\CustOpenDocsRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

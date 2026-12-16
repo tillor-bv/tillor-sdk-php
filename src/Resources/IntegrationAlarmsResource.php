@@ -23,13 +23,13 @@ final class IntegrationAlarmsResource extends Resource
      *
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      *
-     * @param array{createdAt?: string, include?: list<string>|string, externalId?: string, hasIcyController?: bool, hasMeter?: bool, hasNoIcyController?: bool, hasNoMeter?: bool, icyControllerId?: string, limit?: int, message?: string, metadata?: string, meterId?: string, page?: int, resolvedAt?: string, search?: string, sortBy?: string, sortDir?: string, startedAt?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'message'|'startedAt'|'resolvedAt'|'metadata'|'meterId'|'icyControllerId'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'meter'|'icyController'>, externalId?: string|list<string>|null, meterId?: string|list<string>|null, icyControllerId?: string|list<string>|null, startedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, resolvedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, message?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasMeter?: bool, hasNoMeter?: bool, hasIcyController?: bool, hasNoIcyController?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\IntegrationAlarmWithIcyControllerAndMeter>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('integrationAlarms.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IntegrationAlarms\IntegrationAlarmsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\IntegrationAlarmsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\IntegrationAlarmsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('integrationAlarms.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalId' => false, 'meterId' => false, 'icyControllerId' => false, 'startedAt' => true, 'resolvedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'message' => false, 'metadata' => true, 'hasMeter' => false, 'hasNoMeter' => false, 'hasIcyController' => false, 'hasNoIcyController' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IntegrationAlarms\IntegrationAlarmsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\IntegrationAlarmsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class IntegrationAlarmsResource extends Resource
      *
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      *
-     * @param array{createdAt?: string, include?: list<string>|string, externalId?: string, hasIcyController?: bool, hasMeter?: bool, hasNoIcyController?: bool, hasNoMeter?: bool, icyControllerId?: string, limit?: int, message?: string, metadata?: string, meterId?: string, page?: int, resolvedAt?: string, search?: string, sortBy?: string, sortDir?: string, startedAt?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'message'|'startedAt'|'resolvedAt'|'metadata'|'meterId'|'icyControllerId'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'meter'|'icyController'>, externalId?: string|list<string>|null, meterId?: string|list<string>|null, icyControllerId?: string|list<string>|null, startedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, resolvedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, message?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasMeter?: bool, hasNoMeter?: bool, hasIcyController?: bool, hasNoIcyController?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\IntegrationAlarmWithIcyControllerAndMeter>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('integrationAlarms.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IntegrationAlarms\IntegrationAlarmsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\IntegrationAlarmsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\IntegrationAlarmsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('integrationAlarms.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalId' => false, 'meterId' => false, 'icyControllerId' => false, 'startedAt' => true, 'resolvedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'message' => false, 'metadata' => true, 'hasMeter' => false, 'hasNoMeter' => false, 'hasIcyController' => false, 'hasNoIcyController' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IntegrationAlarms\IntegrationAlarmsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\IntegrationAlarmsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -52,12 +52,12 @@ final class IntegrationAlarmsResource extends Resource
      * Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'meter'|'icyController'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\IntegrationAlarmWithIcyControllerAndMeter|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('integrationAlarms.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IntegrationAlarms\Item\IntegrationAlarmsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\Item\\IntegrationAlarmsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\Item\\IntegrationAlarmsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('integrationAlarms.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IntegrationAlarms\Item\IntegrationAlarmsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IntegrationAlarms\\Item\\IntegrationAlarmsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

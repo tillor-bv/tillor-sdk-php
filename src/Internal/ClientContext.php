@@ -23,9 +23,6 @@ use Tillor\TillorException;
 /** @internal What a client instance shares with its resources: transport, organization, credentials. */
 final class ClientContext
 {
-    /** @var array<class-string, array<string, array{0: string, 1: ?string, 2: bool}>> */
-    private static array $queryMaps = [];
-
     public function __construct(
         public readonly RequestAdapter $adapter,
         public readonly ?string $organizationId,
@@ -54,9 +51,9 @@ final class ClientContext
      * @param array<string, mixed> $query
      * @param RequestOptions|array<string, mixed>|null $request
      */
-    public function send(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, ?string $queryClass, array $query, RequestOptions|array|null $request): mixed
+    public function send(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions|array|null $request): mixed
     {
-        return $this->execute($op, $values, $build, $run, $configClass, $queryClass, $query, RequestOptions::from($request), null);
+        return $this->execute($op, $values, $build, $run, $configClass, $query, RequestOptions::from($request), null);
     }
 
     /**
@@ -64,11 +61,11 @@ final class ClientContext
      * @param array<string, mixed> $query
      * @param RequestOptions|array<string, mixed>|null $request
      */
-    public function page(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, ?string $queryClass, array $query, RequestOptions|array|null $request): Page
+    public function page(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions|array|null $request): Page
     {
         $options = RequestOptions::from($request);
-        $load = function (?int $page) use (&$load, $op, $values, $build, $run, $configClass, $queryClass, $query, $options): Page {
-            $result = $this->execute($op, $values, $build, $run, $configClass, $queryClass, $query, $options, $page);
+        $load = function (?int $page) use (&$load, $op, $values, $build, $run, $configClass, $query, $options): Page {
+            $result = $this->execute($op, $values, $build, $run, $configClass, $query, $options, $page);
             $meta = $result !== null && method_exists($result, 'getMeta') ? $result->getMeta() : null;
             $int = static fn (string $getter): ?int => $meta !== null && method_exists($meta, $getter) && $meta->$getter() !== null ? (int) $meta->$getter() : null;
             $bool = static fn (string $getter): ?bool => $meta !== null && method_exists($meta, $getter) ? $meta->$getter() : null;
@@ -93,9 +90,9 @@ final class ClientContext
      * @param array<string, mixed> $query
      * @param RequestOptions|array<string, mixed>|null $request
      */
-    public function iterate(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, ?string $queryClass, array $query, RequestOptions|array|null $request): PageIterator
+    public function iterate(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions|array|null $request): PageIterator
     {
-        return new PageIterator(fn () => $this->page($op, $values, $build, $run, $configClass, $queryClass, $query, $request));
+        return new PageIterator(fn () => $this->page($op, $values, $build, $run, $configClass, $query, $request));
     }
 
     /**
@@ -150,7 +147,7 @@ final class ClientContext
      * @param list<string> $values
      * @param array<string, mixed> $query
      */
-    private function execute(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, ?string $queryClass, array $query, RequestOptions $options, ?int $page): mixed
+    private function execute(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions $options, ?int $page): mixed
     {
         $organizationId = $this->organizationFor($op, $options);
         $path = [];
@@ -167,6 +164,9 @@ final class ClientContext
         if ($options->idempotencyKey !== null) {
             $headers['Idempotency-Key'] = $options->idempotencyKey;
         }
+        if ($page !== null) {
+            $query['page'] = $page;
+        }
         $context = new RequestContext(
             $organizationId,
             $op->idempotent || $options->idempotencyKey !== null,
@@ -174,10 +174,9 @@ final class ClientContext
             $options->timeout,
             $options->maxRetries,
             $headers,
+            self::queryString($op, $query),
         );
-        $config = $queryClass !== null
-            ? new $configClass(null, [$context], $this->query($op, $queryClass, $query, $page))
-            : new $configClass(null, [$context]);
+        $config = new $configClass(null, [$context]);
         try {
             return $run($build($this->adapter, $path), $config)->wait();
         } catch (TillorException $e) {
@@ -204,64 +203,72 @@ final class ClientContext
     }
 
     /**
-     * Fills the generated query-parameter object from an array keyed by the API's parameter names.
+     * Writes the query string the way the API reads it (bracket notation): `metadata[externalShiftId]=s1`,
+     * `status[in][0]=A&status[in][1]=B`, `include=a&include=b`. A value that cannot be written fails;
+     * nothing is dropped.
      *
-     * @param class-string $class
-     * @param array<string, mixed> $query
+     * @param array<array-key, mixed> $query
      */
-    private function query(Operation $op, string $class, array $query, ?int $page): object
+    public static function queryString(Operation $op, array $query): string
     {
-        $map = self::$queryMaps[$class] ??= self::queryMap($class);
-        $qp = new $class();
-        if ($page !== null) {
-            $query['page'] = $page;
-        }
-        foreach ($query as $key => $value) {
-            if ($value === null) {
+        $pairs = [];
+        foreach ($query as $name => $value) {
+            $name = (string) $name;
+            if (!array_key_exists($name, $op->queryParameters)) {
+                $known = $op->queryParameters === [] ? 'none' : implode(', ', array_keys($op->queryParameters));
+                throw new TillorConfigurationException("{$op->key}: unknown query parameter '{$name}' (known: {$known})");
+            }
+            if ($value === [] && $op->queryParameters[$name]) {
                 continue;
             }
-            if (!isset($map[$key])) {
-                throw new TillorConfigurationException("{$op->key}: unknown query parameter '{$key}'");
-            }
-            [$property, $type, $nullable] = $map[$key];
-            if ($type === 'array') {
-                $value = is_array($value) ? array_values($value) : [$value];
-            } elseif ($type !== null && is_subclass_of($type, Enum::class)) {
-                $value = $value instanceof Enum ? $value : new $type((string) $value);
-            } elseif ($type === \DateTime::class) {
-                $value = match (true) {
-                    $value instanceof \DateTime => $value,
-                    $value instanceof \DateTimeInterface => \DateTime::createFromInterface($value),
-                    default => new \DateTime((string) $value),
-                };
-            } elseif ($type === 'float' && is_int($value)) {
-                $value = (float) $value;
-            } elseif ($type === 'int' && is_float($value) && floor($value) === $value) {
-                $value = (int) $value;
-            }
-            try {
-                $qp->$property = $value;
-            } catch (\TypeError $e) {
-                throw new TillorConfigurationException("{$op->key}: query parameter '{$key}' must be {$type}", 0, $e);
-            }
-            unset($nullable);
+            self::queryPairs($op, $name, $name, $value, true, $pairs);
         }
-        return $qp;
+        return implode('&', $pairs);
     }
 
-    /**
-     * @param class-string $class
-     * @return array<string, array{0: string, 1: ?string, 2: bool}>
-     */
-    private static function queryMap(string $class): array
+    /** @param list<string> $pairs */
+    private static function queryPairs(Operation $op, string $param, string $key, mixed $value, bool $top, array &$pairs): void
     {
-        $map = [];
-        foreach ((new \ReflectionClass($class))->getProperties() as $property) {
-            $doc = $property->getDocComment() ?: '';
-            $key = preg_match('/@QueryParameter\("([^"]+)"\)/', $doc, $m) ? $m[1] : $property->getName();
-            $type = $property->getType();
-            $map[$key] = [$property->getName(), $type instanceof \ReflectionNamedType ? $type->getName() : null, $type?->allowsNull() ?? true];
+        if (is_array($value)) {
+            if ($value === []) {
+                throw new TillorConfigurationException("{$op->key}: query parameter '{$key}' is an empty list, which a query string cannot express");
+            }
+            if (array_is_list($value)) {
+                $scalars = $top && !array_filter($value, static fn ($v) => is_array($v));
+                foreach ($value as $i => $item) {
+                    self::queryPairs($op, $param, $scalars ? $key : "{$key}[{$i}]", $item, false, $pairs);
+                }
+                return;
+            }
+            foreach ($value as $k => $item) {
+                $k = (string) $k;
+                if ($k === '' || strpbrk($k, '[]') !== false) {
+                    throw new TillorConfigurationException("{$op->key}: query parameter '{$key}' has a key '{$k}' that cannot be written in brackets");
+                }
+                self::queryPairs($op, $param, "{$key}[{$k}]", $item, false, $pairs);
+            }
+            return;
         }
-        return $map;
+        $text = match (true) {
+            $value === null => 'null',
+            is_bool($value) => $value ? 'true' : 'false',
+            is_int($value), is_string($value) => (string) $value,
+            is_float($value) => is_finite($value) ? self::number($value) : null,
+            $value instanceof \DateTimeInterface => \DateTimeImmutable::createFromInterface($value)->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.v\Z'),
+            $value instanceof \BackedEnum => (string) $value->value,
+            $value instanceof Enum => (string) $value->value(),
+            $value instanceof \Stringable => (string) $value,
+            default => null,
+        };
+        if ($text === null) {
+            $type = get_debug_type($value);
+            throw new TillorConfigurationException("{$op->key}: query parameter '{$key}' cannot be written in a query string ({$type})");
+        }
+        $pairs[] = str_replace(['%5B', '%5D'], ['[', ']'], rawurlencode($key)) . '=' . rawurlencode($text);
+    }
+
+    private static function number(float $value): string
+    {
+        return json_encode($value, JSON_THROW_ON_ERROR);
     }
 }

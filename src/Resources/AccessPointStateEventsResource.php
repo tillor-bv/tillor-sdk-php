@@ -23,13 +23,13 @@ final class AccessPointStateEventsResource extends Resource
      *
      * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
      *
-     * @param array{accessPointId?: string, createdAt?: string, include?: list<string>|string, limit?: int, metadata?: string, page?: int, sortBy?: string, sortDir?: string, source?: string, state?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'accessPointId'|'state'|'source'|'metadata'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'accessPoint'>, state?: 'OPEN'|'CLOSED'|'MOVING'|'UNKNOWN'|list<'OPEN'|'UNKNOWN'>|array{in?: list<'OPEN'|'UNKNOWN'>, notIn?: list<'OPEN'|'UNKNOWN'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, accessPointId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, source?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'state' => false, 'createdAt' => true, 'accessPointId' => false, 'source' => false, 'metadata' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,12 +37,12 @@ final class AccessPointStateEventsResource extends Resource
      *
      * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
      *
-     * @param array{accessPointId?: string, createdAt?: string, include?: list<string>|string, limit?: int, metadata?: string, page?: int, sortBy?: string, sortDir?: string, source?: string, state?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'accessPointId'|'state'|'source'|'metadata'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'accessPoint'>, state?: 'OPEN'|'CLOSED'|'MOVING'|'UNKNOWN'|list<'OPEN'|'UNKNOWN'>|array{in?: list<'OPEN'|'UNKNOWN'>, notIn?: list<'OPEN'|'UNKNOWN'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, accessPointId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, source?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'state' => false, 'createdAt' => true, 'accessPointId' => false, 'source' => false, 'metadata' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

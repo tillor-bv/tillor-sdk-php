@@ -30,6 +30,6 @@ final class IdentityDocumentScanRasterResource extends Resource
      */
     public function download(string $id, string $kind, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScanRaster.download', 'GET', true, true, ['id', 'kind'], 'organizationId'), [$id, $kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Raster\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Raster\\Item\\WithKindItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScanRaster.download', 'GET', true, true, ['id', 'kind'], 'organizationId', []), [$id, $kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Raster\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Raster\\Item\\WithKindItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

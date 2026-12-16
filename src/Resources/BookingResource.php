@@ -28,7 +28,7 @@ final class BookingResource extends Resource
      */
     public function getEmbed(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.getEmbed', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Embed\EmbedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Embed\\EmbedRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.getEmbed', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Embed\EmbedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Embed\\EmbedRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -41,7 +41,7 @@ final class BookingResource extends Resource
      */
     public function getCatalog(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.getCatalog', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Catalog\CatalogRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Catalog\\CatalogRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.getCatalog', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Catalog\CatalogRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Catalog\\CatalogRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -57,7 +57,7 @@ final class BookingResource extends Resource
     public function updateTerrainTypeSettings(string $id, \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsPutRequestBody::class);
-        return $this->ctx->send(new Operation('booking.updateTerrainTypeSettings', 'PUT', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Accommodations\\Item\\AccommodationsItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.updateTerrainTypeSettings', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Accommodations\\Item\\AccommodationsItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class BookingResource extends Resource
     public function createRate(\Tillor\Generated\Orgs\Item\Booking\Rates\RatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Rates\RatesPostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.createRate', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\RatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\RatesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.createRate', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\RatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\RatesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -88,7 +88,7 @@ final class BookingResource extends Resource
     public function updateRate(string $id, \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesPutRequestBody::class);
-        return $this->ctx->send(new Operation('booking.updateRate', 'PUT', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\Item\\RatesItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.updateRate', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\Item\\RatesItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -102,7 +102,7 @@ final class BookingResource extends Resource
      */
     public function deleteRate(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.deleteRate', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\Item\\RatesItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.deleteRate', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\Item\\RatesItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -117,7 +117,7 @@ final class BookingResource extends Resource
     public function createExtra(\Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasPostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.createExtra', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\ExtrasRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.createExtra', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\ExtrasRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -133,7 +133,7 @@ final class BookingResource extends Resource
     public function updateExtra(string $id, \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasPutRequestBody::class);
-        return $this->ctx->send(new Operation('booking.updateExtra', 'PUT', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\Item\\ExtrasItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.updateExtra', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\Item\\ExtrasItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -147,7 +147,7 @@ final class BookingResource extends Resource
      */
     public function deleteExtra(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.deleteExtra', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\Item\\ExtrasItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.deleteExtra', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\Item\\ExtrasItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -162,7 +162,7 @@ final class BookingResource extends Resource
     public function createPromoCode(\Tillor\Generated\Orgs\Item\Booking\PromoCodes\PromoCodesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\PromoCodes\PromoCodesPostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.createPromoCode', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\PromoCodesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\PromoCodesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.createPromoCode', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\PromoCodesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\PromoCodesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -178,7 +178,7 @@ final class BookingResource extends Resource
     public function updatePromoCode(string $id, \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesPutRequestBody::class);
-        return $this->ctx->send(new Operation('booking.updatePromoCode', 'PUT', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\Item\\PromoCodesItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.updatePromoCode', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\Item\\PromoCodesItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -192,7 +192,7 @@ final class BookingResource extends Resource
      */
     public function deletePromoCode(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.deletePromoCode', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\Item\\PromoCodesItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.deletePromoCode', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\Item\\PromoCodesItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -207,7 +207,7 @@ final class BookingResource extends Resource
     public function createClosure(\Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.createClosure', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\ClosuresRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.createClosure', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\ClosuresRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -223,7 +223,7 @@ final class BookingResource extends Resource
     public function updateClosure(string $id, \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutRequestBody::class);
-        return $this->ctx->send(new Operation('booking.updateClosure', 'PUT', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\Item\\ClosuresItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.updateClosure', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\Item\\ClosuresItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -237,7 +237,7 @@ final class BookingResource extends Resource
      */
     public function deleteClosure(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.deleteClosure', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\Item\\ClosuresItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.deleteClosure', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\Item\\ClosuresItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -245,13 +245,13 @@ final class BookingResource extends Resource
      *
      * Reservations that came in through the website, newest first; filter by status to see open requests.
      *
-     * @param array{limit?: int, status?: string} $query
+     * @param array{status?: 'REQUESTED'|'PENDING_PAYMENT'|'BOOKED'|'CHECKED_IN'|'CHECKED_OUT'|'CANCELED', limit?: int} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Requests\RequestsGetResponse|null
      */
     public function listRequests(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.listRequests', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\RequestsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\RequestsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\RequestsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('booking.listRequests', 'GET', true, true, [], 'organizationId', ['status' => false, 'limit' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\RequestsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\RequestsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -265,7 +265,7 @@ final class BookingResource extends Resource
      */
     public function getReservationQuote(string $reservationId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.getReservationQuote', 'GET', true, true, ['reservationId'], 'organizationId'), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote\QuoteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\Quote\\QuoteRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.getReservationQuote', 'GET', true, true, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote\QuoteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\Quote\\QuoteRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -281,7 +281,7 @@ final class BookingResource extends Resource
     public function applyReservationPromoCode(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.applyReservationPromoCode', 'POST', true, false, ['reservationId'], 'organizationId'), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\PromoCode\\PromoCodeRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.applyReservationPromoCode', 'POST', true, false, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\PromoCode\\PromoCodeRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -295,7 +295,7 @@ final class BookingResource extends Resource
      */
     public function removeReservationPromoCode(string $reservationId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.removeReservationPromoCode', 'DELETE', true, true, ['reservationId'], 'organizationId'), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\PromoCode\\PromoCodeRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.removeReservationPromoCode', 'DELETE', true, true, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\PromoCode\\PromoCodeRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -309,7 +309,7 @@ final class BookingResource extends Resource
      */
     public function listPromoCodeRedemptions(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.listPromoCodeRedemptions', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\Redemptions\RedemptionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\Item\\Redemptions\\RedemptionsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.listPromoCodeRedemptions', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\Redemptions\RedemptionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\Item\\Redemptions\\RedemptionsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -325,7 +325,7 @@ final class BookingResource extends Resource
     public function createReservationInvoice(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.createReservationInvoice', 'POST', true, false, ['reservationId'], 'organizationId'), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\Invoice\\InvoiceRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.createReservationInvoice', 'POST', true, false, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\Invoice\\InvoiceRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -339,7 +339,7 @@ final class BookingResource extends Resource
      */
     public function createReservationInvoiceAdjustment(string $reservationId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.createReservationInvoiceAdjustment', 'POST', true, false, ['reservationId'], 'organizationId'), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\InvoiceAdjustment\InvoiceAdjustmentRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\InvoiceAdjustment\\InvoiceAdjustmentRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.createReservationInvoiceAdjustment', 'POST', true, false, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\InvoiceAdjustment\InvoiceAdjustmentRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\InvoiceAdjustment\\InvoiceAdjustmentRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -353,7 +353,7 @@ final class BookingResource extends Resource
      */
     public function confirmRequest(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('booking.confirmRequest', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Confirm\ConfirmRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\Confirm\\ConfirmRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.confirmRequest', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Confirm\ConfirmRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\Confirm\\ConfirmRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -369,7 +369,7 @@ final class BookingResource extends Resource
     public function declineRequest(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclinePostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.declineRequest', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclineRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\Decline\\DeclineRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.declineRequest', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclineRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\Decline\\DeclineRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -385,6 +385,6 @@ final class BookingResource extends Resource
     public function declineCancellationRequest(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclinePostRequestBody::class);
-        return $this->ctx->send(new Operation('booking.declineCancellationRequest', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclineRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\CancellationRequest\\Decline\\DeclineRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('booking.declineCancellationRequest', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclineRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\CancellationRequest\\Decline\\DeclineRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

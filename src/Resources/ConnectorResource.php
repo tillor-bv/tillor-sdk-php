@@ -29,7 +29,7 @@ final class ConnectorResource extends Resource
      */
     public function getCredentials(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('connector.getCredentials', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\Credentials\CredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\Credentials\\CredentialsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Connector\\Credentials\\CredentialsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('connector.getCredentials', 'GET', true, true, [], 'organizationId', ['expiresInSeconds' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\Credentials\CredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\Credentials\\CredentialsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -44,7 +44,7 @@ final class ConnectorResource extends Resource
     public function requestPendingPush(\Tillor\Generated\Orgs\Item\Connector\PendingPush\PendingPushPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Connector\PendingPush\PendingPushPostRequestBody::class);
-        return $this->ctx->send(new Operation('connector.requestPendingPush', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\PendingPush\PendingPushRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\PendingPush\\PendingPushRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('connector.requestPendingPush', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\PendingPush\PendingPushRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\PendingPush\\PendingPushRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -59,6 +59,6 @@ final class ConnectorResource extends Resource
     public function requestResetCache(\Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostRequestBody::class);
-        return $this->ctx->send(new Operation('connector.requestResetCache', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCacheRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\ResetCache\\ResetCacheRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('connector.requestResetCache', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCacheRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\ResetCache\\ResetCacheRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

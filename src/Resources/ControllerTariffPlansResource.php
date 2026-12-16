@@ -23,13 +23,13 @@ final class ControllerTariffPlansResource extends Resource
      *
      * Lists the tariff plans that set what a start on a controller costs.
      *
-     * @param array{auditLogId?: string, controllerId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasControllers?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoControllers?: bool, hasNoEventLogs?: bool, limit?: int, name?: string, page?: int, pricePerSecond?: int|float, search?: string, sortBy?: string, sortDir?: string, startPrice?: int|float, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'startPrice'|'pricePerSecond'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'eventLogs'|'auditLogs'>, startPrice?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, pricePerSecond?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('controllerTariffPlans.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('controllerTariffPlans.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'startPrice' => false, 'pricePerSecond' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'hasControllers' => false, 'hasNoControllers' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'controllerId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class ControllerTariffPlansResource extends Resource
      *
      * Lists the tariff plans that set what a start on a controller costs.
      *
-     * @param array{auditLogId?: string, controllerId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasControllers?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoControllers?: bool, hasNoEventLogs?: bool, limit?: int, name?: string, page?: int, pricePerSecond?: int|float, search?: string, sortBy?: string, sortDir?: string, startPrice?: int|float, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'startPrice'|'pricePerSecond'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'eventLogs'|'auditLogs'>, startPrice?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, pricePerSecond?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('controllerTariffPlans.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('controllerTariffPlans.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'startPrice' => false, 'pricePerSecond' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'hasControllers' => false, 'hasNoControllers' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'controllerId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class ControllerTariffPlansResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansPostRequestBody::class);
-        return $this->ctx->send(new Operation('controllerTariffPlans.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerTariffPlans.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -67,13 +67,13 @@ final class ControllerTariffPlansResource extends Resource
      * Gets a controller tariff plan by its ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'controllers'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansGetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('controllerTariffPlans.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('controllerTariffPlans.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -87,7 +87,7 @@ final class ControllerTariffPlansResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('controllerTariffPlans.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerTariffPlans.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -103,6 +103,6 @@ final class ControllerTariffPlansResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansPatchRequestBody::class);
-        return $this->ctx->send(new Operation('controllerTariffPlans.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerTariffPlans.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

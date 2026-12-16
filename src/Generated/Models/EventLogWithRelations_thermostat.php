@@ -827,4 +827,55 @@ class EventLogWithRelations_thermostat implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the relays property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getRelays(): mixed {
+        return $this->additionalData['relays'] ?? null;
+    }
+
+    /**
+     * Sets the relays property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the relays property.
+    */
+    public function setRelays(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['relays'] = $value;
+    }
+
+    /**
+     * Gets the supported property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getSupported(): mixed {
+        return $this->additionalData['supported'] ?? null;
+    }
+
+    /**
+     * Sets the supported property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the supported property.
+    */
+    public function setSupported(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['supported'] = $value;
+    }
+
+    /**
+     * Gets the wiring property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getWiring(): mixed {
+        return $this->additionalData['wiring'] ?? null;
+    }
+
+    /**
+     * Sets the wiring property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the wiring property.
+    */
+    public function setWiring(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['wiring'] = $value;
+    }
+
 }

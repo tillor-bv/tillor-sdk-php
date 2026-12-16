@@ -29,6 +29,6 @@ final class PostNotificationDeliveriesResource extends Resource
      */
     public function getPdfPreview(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('postNotificationDeliveries.getPdfPreview', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PostNotificationDeliveries\Item\PdfPreview\PdfPreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PostNotificationDeliveries\\Item\\PdfPreview\\PdfPreviewRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('postNotificationDeliveries.getPdfPreview', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PostNotificationDeliveries\Item\PdfPreview\PdfPreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PostNotificationDeliveries\\Item\\PdfPreview\\PdfPreviewRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

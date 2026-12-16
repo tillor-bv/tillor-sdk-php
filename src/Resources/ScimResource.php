@@ -28,7 +28,7 @@ final class ScimResource extends Resource
      */
     public function getProvisioning(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('scim.getProvisioning', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\ScimRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\ScimRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('scim.getProvisioning', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\ScimRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\ScimRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -41,7 +41,7 @@ final class ScimResource extends Resource
      */
     public function rotateToken(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('scim.rotateToken', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Token\TokenRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Token\\TokenRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('scim.rotateToken', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Token\TokenRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Token\\TokenRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -57,7 +57,7 @@ final class ScimResource extends Resource
     public function setDirectoryGroupMapping(string $id, \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('scim.setDirectoryGroupMapping', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Groups\\Item\\GroupsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('scim.setDirectoryGroupMapping', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Groups\\Item\\GroupsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class ScimResource extends Resource
     public function setDirectoryGroupDetails(\Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody::class);
-        return $this->ctx->send(new Operation('scim.setDirectoryGroupDetails', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Groups\\Details\\DetailsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('scim.setDirectoryGroupDetails', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Groups\\Details\\DetailsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -85,7 +85,7 @@ final class ScimResource extends Resource
      */
     public function getEntraSetupRun(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('scim.getEntraSetupRun', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('scim.getEntraSetupRun', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -100,6 +100,6 @@ final class ScimResource extends Resource
     public function startEntraSetup(\Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody::class);
-        return $this->ctx->send(new Operation('scim.startEntraSetup', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('scim.startEntraSetup', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

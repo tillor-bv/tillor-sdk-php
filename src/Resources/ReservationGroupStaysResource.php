@@ -31,7 +31,7 @@ final class ReservationGroupStaysResource extends Resource
     public function add(string $reservationGroupId, \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\StaysPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\StaysPostRequestBody::class);
-        return $this->ctx->send(new Operation('reservationGroupStays.add', 'POST', true, false, ['reservationGroupId'], 'organizationId'), [$reservationGroupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\StaysRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\Stays\\StaysRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('reservationGroupStays.add', 'POST', true, false, ['reservationGroupId'], 'organizationId', []), [$reservationGroupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\StaysRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\Stays\\StaysRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -46,7 +46,7 @@ final class ReservationGroupStaysResource extends Resource
      */
     public function link(string $reservationGroupId, string $reservationId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('reservationGroupStays.link', 'POST', true, false, ['reservationGroupId', 'reservationId'], 'organizationId'), [$reservationGroupId, $reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\Item\Link\LinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\Stays\\Item\\Link\\LinkRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('reservationGroupStays.link', 'POST', true, false, ['reservationGroupId', 'reservationId'], 'organizationId', []), [$reservationGroupId, $reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\Item\Link\LinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\Stays\\Item\\Link\\LinkRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -61,6 +61,6 @@ final class ReservationGroupStaysResource extends Resource
      */
     public function remove(string $reservationGroupId, string $reservationId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('reservationGroupStays.remove', 'DELETE', true, true, ['reservationGroupId', 'reservationId'], 'organizationId'), [$reservationGroupId, $reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\Item\WithReservationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\Stays\\Item\\WithReservationItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('reservationGroupStays.remove', 'DELETE', true, true, ['reservationGroupId', 'reservationId'], 'organizationId', []), [$reservationGroupId, $reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\Item\WithReservationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\Stays\\Item\\WithReservationItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

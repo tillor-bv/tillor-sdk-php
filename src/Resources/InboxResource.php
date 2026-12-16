@@ -28,7 +28,7 @@ final class InboxResource extends Resource
      */
     public function getWebsiteEmbed(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getWebsiteEmbed', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Website\Embed\EmbedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Website\\Embed\\EmbedRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.getWebsiteEmbed', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Website\Embed\EmbedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Website\\Embed\\EmbedRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -36,13 +36,13 @@ final class InboxResource extends Resource
      *
      * Lists omnichannel inbox conversation threads for the organization.
      *
-     * @param array{aiAssistantMode?: string, aiAssistantPausedUntil?: string, aiHandoffId?: string, channel?: string, contactId?: string, createdAt?: string, customerId?: string, emailReplyTokenId?: string, include?: list<string>|string, eventId?: string, externalThreadId?: string, hasAiHandoffs?: bool, hasContact?: bool, hasCustomer?: bool, hasEmailReplyTokens?: bool, hasEvents?: bool, hasMessages?: bool, hasNoAiHandoffs?: bool, hasNoContact?: bool, hasNoCustomer?: bool, hasNoEmailReplyTokens?: bool, hasNoEvents?: bool, hasNoMessages?: bool, hasNoTags?: bool, hasNoTasks?: bool, hasTags?: bool, hasTasks?: bool, hasUnread?: bool, lastMessageAt?: string, lastMessageDirection?: string, lastMessagePreview?: string, limit?: int, messageId?: string, page?: int, participantAvatarS3Folder?: string, participantAvatarS3Key?: string, participantCurrentPageUrl?: string, participantCustomFields?: string, participantDisplayName?: string, participantEmail?: string, participantExternalId?: string, participantIpAddress?: string, participantLastSeenAt?: string, participantLocale?: string, participantPhone?: string, participantTracingData?: string, participantTypingExpiresAt?: string, participantUnreadFollowupEmailSentAt?: string, participantUserAgent?: string, pinnedAt?: string, search?: string, sortBy?: string, sortDir?: string, staffTypingExpiresAt?: string, status?: string, tagId?: string, taskId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'channel'|'status'|'participantExternalId'|'participantPhone'|'participantEmail'|'participantDisplayName'|'participantCustomFields'|'participantAvatarS3Folder'|'participantAvatarS3Key'|'participantUserAgent'|'participantIpAddress'|'participantLocale'|'participantTracingData'|'participantLastSeenAt'|'participantCurrentPageUrl'|'externalThreadId'|'customerId'|'contactId'|'lastMessageAt'|'lastMessageDirection'|'lastMessagePreview'|'hasUnread'|'staffTypingExpiresAt'|'participantTypingExpiresAt'|'participantUnreadFollowupEmailSentAt'|'pinnedAt'|'aiAssistantMode'|'aiAssistantPausedUntil'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>, externalThreadId?: string|list<string>|null, customerId?: string|list<string>|null, contactId?: string|list<string>|null, channel?: 'WHATSAPP'|'MESSENGER'|'INSTAGRAM'|'WEBSITE'|list<'WHATSAPP'|'WEBSITE'>|array{in?: list<'WHATSAPP'|'WEBSITE'>, notIn?: list<'WHATSAPP'|'WEBSITE'>}, status?: 'OPEN'|'ARCHIVED'|list<'OPEN'|'ARCHIVED'>|array{in?: list<'OPEN'|'ARCHIVED'>, notIn?: list<'OPEN'|'ARCHIVED'>}, lastMessageDirection?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, aiAssistantMode?: 'AUTO'|'ENABLED'|'DISABLED'|list<'AUTO'|'DISABLED'>|array{in?: list<'AUTO'|'DISABLED'>, notIn?: list<'AUTO'|'DISABLED'>}, hasUnread?: bool, participantLastSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastMessageAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, staffTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantUnreadFollowupEmailSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, pinnedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, aiAssistantPausedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantExternalId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantPhone?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantEmail?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantDisplayName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantUserAgent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantIpAddress?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantLocale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCurrentPageUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastMessagePreview?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCustomFields?: array<string, mixed>, participantTracingData?: array<string, mixed>, hasEmailReplyTokens?: bool, hasNoEmailReplyTokens?: bool, hasMessages?: bool, hasNoMessages?: bool, hasEvents?: bool, hasNoEvents?: bool, hasAiHandoffs?: bool, hasNoAiHandoffs?: bool, hasTags?: bool, hasNoTags?: bool, hasTasks?: bool, hasNoTasks?: bool, emailReplyTokenId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, messageId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, aiHandoffId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, tagId?: list<string>|array{notIn: list<string>}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Inbox\InboxGetResponse_items>
      */
     public function listThreads(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('inbox.listThreads', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\InboxRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\InboxRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\InboxRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('inbox.listThreads', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalThreadId' => false, 'customerId' => false, 'contactId' => false, 'channel' => false, 'status' => false, 'lastMessageDirection' => false, 'aiAssistantMode' => false, 'hasUnread' => false, 'participantLastSeenAt' => true, 'lastMessageAt' => true, 'staffTypingExpiresAt' => true, 'participantTypingExpiresAt' => true, 'participantUnreadFollowupEmailSentAt' => true, 'pinnedAt' => true, 'aiAssistantPausedUntil' => true, 'createdAt' => true, 'updatedAt' => true, 'participantExternalId' => false, 'participantPhone' => false, 'participantEmail' => false, 'participantDisplayName' => false, 'participantAvatarS3Folder' => false, 'participantAvatarS3Key' => false, 'participantUserAgent' => false, 'participantIpAddress' => false, 'participantLocale' => false, 'participantCurrentPageUrl' => false, 'lastMessagePreview' => false, 'participantCustomFields' => true, 'participantTracingData' => true, 'hasEmailReplyTokens' => false, 'hasNoEmailReplyTokens' => false, 'hasMessages' => false, 'hasNoMessages' => false, 'hasEvents' => false, 'hasNoEvents' => false, 'hasAiHandoffs' => false, 'hasNoAiHandoffs' => false, 'hasTags' => false, 'hasNoTags' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'emailReplyTokenId' => false, 'messageId' => false, 'eventId' => false, 'aiHandoffId' => false, 'tagId' => false, 'taskId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\InboxRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\InboxRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -50,13 +50,13 @@ final class InboxResource extends Resource
      *
      * Lists omnichannel inbox conversation threads for the organization.
      *
-     * @param array{aiAssistantMode?: string, aiAssistantPausedUntil?: string, aiHandoffId?: string, channel?: string, contactId?: string, createdAt?: string, customerId?: string, emailReplyTokenId?: string, include?: list<string>|string, eventId?: string, externalThreadId?: string, hasAiHandoffs?: bool, hasContact?: bool, hasCustomer?: bool, hasEmailReplyTokens?: bool, hasEvents?: bool, hasMessages?: bool, hasNoAiHandoffs?: bool, hasNoContact?: bool, hasNoCustomer?: bool, hasNoEmailReplyTokens?: bool, hasNoEvents?: bool, hasNoMessages?: bool, hasNoTags?: bool, hasNoTasks?: bool, hasTags?: bool, hasTasks?: bool, hasUnread?: bool, lastMessageAt?: string, lastMessageDirection?: string, lastMessagePreview?: string, limit?: int, messageId?: string, page?: int, participantAvatarS3Folder?: string, participantAvatarS3Key?: string, participantCurrentPageUrl?: string, participantCustomFields?: string, participantDisplayName?: string, participantEmail?: string, participantExternalId?: string, participantIpAddress?: string, participantLastSeenAt?: string, participantLocale?: string, participantPhone?: string, participantTracingData?: string, participantTypingExpiresAt?: string, participantUnreadFollowupEmailSentAt?: string, participantUserAgent?: string, pinnedAt?: string, search?: string, sortBy?: string, sortDir?: string, staffTypingExpiresAt?: string, status?: string, tagId?: string, taskId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'channel'|'status'|'participantExternalId'|'participantPhone'|'participantEmail'|'participantDisplayName'|'participantCustomFields'|'participantAvatarS3Folder'|'participantAvatarS3Key'|'participantUserAgent'|'participantIpAddress'|'participantLocale'|'participantTracingData'|'participantLastSeenAt'|'participantCurrentPageUrl'|'externalThreadId'|'customerId'|'contactId'|'lastMessageAt'|'lastMessageDirection'|'lastMessagePreview'|'hasUnread'|'staffTypingExpiresAt'|'participantTypingExpiresAt'|'participantUnreadFollowupEmailSentAt'|'pinnedAt'|'aiAssistantMode'|'aiAssistantPausedUntil'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>, externalThreadId?: string|list<string>|null, customerId?: string|list<string>|null, contactId?: string|list<string>|null, channel?: 'WHATSAPP'|'MESSENGER'|'INSTAGRAM'|'WEBSITE'|list<'WHATSAPP'|'WEBSITE'>|array{in?: list<'WHATSAPP'|'WEBSITE'>, notIn?: list<'WHATSAPP'|'WEBSITE'>}, status?: 'OPEN'|'ARCHIVED'|list<'OPEN'|'ARCHIVED'>|array{in?: list<'OPEN'|'ARCHIVED'>, notIn?: list<'OPEN'|'ARCHIVED'>}, lastMessageDirection?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, aiAssistantMode?: 'AUTO'|'ENABLED'|'DISABLED'|list<'AUTO'|'DISABLED'>|array{in?: list<'AUTO'|'DISABLED'>, notIn?: list<'AUTO'|'DISABLED'>}, hasUnread?: bool, participantLastSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastMessageAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, staffTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantUnreadFollowupEmailSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, pinnedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, aiAssistantPausedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantExternalId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantPhone?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantEmail?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantDisplayName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantUserAgent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantIpAddress?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantLocale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCurrentPageUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastMessagePreview?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCustomFields?: array<string, mixed>, participantTracingData?: array<string, mixed>, hasEmailReplyTokens?: bool, hasNoEmailReplyTokens?: bool, hasMessages?: bool, hasNoMessages?: bool, hasEvents?: bool, hasNoEvents?: bool, hasAiHandoffs?: bool, hasNoAiHandoffs?: bool, hasTags?: bool, hasNoTags?: bool, hasTasks?: bool, hasNoTasks?: bool, emailReplyTokenId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, messageId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, aiHandoffId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, tagId?: list<string>|array{notIn: list<string>}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Inbox\InboxGetResponse_items>
      */
     public function iterateThreads(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('inbox.listThreads', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\InboxRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\InboxRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\InboxRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('inbox.listThreads', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalThreadId' => false, 'customerId' => false, 'contactId' => false, 'channel' => false, 'status' => false, 'lastMessageDirection' => false, 'aiAssistantMode' => false, 'hasUnread' => false, 'participantLastSeenAt' => true, 'lastMessageAt' => true, 'staffTypingExpiresAt' => true, 'participantTypingExpiresAt' => true, 'participantUnreadFollowupEmailSentAt' => true, 'pinnedAt' => true, 'aiAssistantPausedUntil' => true, 'createdAt' => true, 'updatedAt' => true, 'participantExternalId' => false, 'participantPhone' => false, 'participantEmail' => false, 'participantDisplayName' => false, 'participantAvatarS3Folder' => false, 'participantAvatarS3Key' => false, 'participantUserAgent' => false, 'participantIpAddress' => false, 'participantLocale' => false, 'participantCurrentPageUrl' => false, 'lastMessagePreview' => false, 'participantCustomFields' => true, 'participantTracingData' => true, 'hasEmailReplyTokens' => false, 'hasNoEmailReplyTokens' => false, 'hasMessages' => false, 'hasNoMessages' => false, 'hasEvents' => false, 'hasNoEvents' => false, 'hasAiHandoffs' => false, 'hasNoAiHandoffs' => false, 'hasTags' => false, 'hasNoTags' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'emailReplyTokenId' => false, 'messageId' => false, 'eventId' => false, 'aiHandoffId' => false, 'tagId' => false, 'taskId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\InboxRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\InboxRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -64,13 +64,13 @@ final class InboxResource extends Resource
      *
      * Lists organization-wide inbox tags used to label conversation threads.
      *
-     * @param array{aiCanApply?: bool, auditLogId?: string, color?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoThreads?: bool, hasThreads?: bool, limit?: int, name?: string, page?: int, sortBy?: string, sortDir?: string, threadId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'color'|'aiCanApply'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'threads'|'eventLogs'|'auditLogs'>, aiCanApply?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasThreads?: bool, hasNoThreads?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, threadId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Inbox\Tags\TagsGetResponse_items>
      */
     public function listTags(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('inbox.listTags', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('inbox.listTags', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'aiCanApply' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'color' => false, 'hasThreads' => false, 'hasNoThreads' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'threadId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -78,13 +78,13 @@ final class InboxResource extends Resource
      *
      * Lists organization-wide inbox tags used to label conversation threads.
      *
-     * @param array{aiCanApply?: bool, auditLogId?: string, color?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoThreads?: bool, hasThreads?: bool, limit?: int, name?: string, page?: int, sortBy?: string, sortDir?: string, threadId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'color'|'aiCanApply'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'threads'|'eventLogs'|'auditLogs'>, aiCanApply?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasThreads?: bool, hasNoThreads?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, threadId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Inbox\Tags\TagsGetResponse_items>
      */
     public function iterateTags(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('inbox.listTags', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('inbox.listTags', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'aiCanApply' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'color' => false, 'hasThreads' => false, 'hasNoThreads' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'threadId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -99,7 +99,7 @@ final class InboxResource extends Resource
     public function createTag(\Tillor\Generated\Orgs\Item\Inbox\Tags\TagsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsPostRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.createTag', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.createTag', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -108,13 +108,13 @@ final class InboxResource extends Resource
      * Returns a single organization-wide inbox tag by id.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'threads'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsGetResponse|null
      */
     public function getTag(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getTag', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('inbox.getTag', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -128,7 +128,7 @@ final class InboxResource extends Resource
      */
     public function deleteTag(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.deleteTag', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.deleteTag', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -144,7 +144,7 @@ final class InboxResource extends Resource
     public function updateTag(string $id, \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.updateTag', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.updateTag', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -153,13 +153,13 @@ final class InboxResource extends Resource
      * Returns a single inbox thread (metadata without messages).
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GetResponse|null
      */
     public function getThread(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getThread', 'GET', true, true, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('inbox.getThread', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -175,7 +175,7 @@ final class InboxResource extends Resource
     public function updateThread(string $id, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PatchRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.updateThread', 'PATCH', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.updateThread', 'PATCH', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -184,13 +184,13 @@ final class InboxResource extends Resource
      * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantProfile\ParticipantProfileGetResponse|null
      */
     public function getThreadParticipantProfile(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getThreadParticipantProfile', 'GET', true, true, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantProfile\ParticipantProfileRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantProfile\\ParticipantProfileRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantProfile\\ParticipantProfileRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('inbox.getThreadParticipantProfile', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantProfile\ParticipantProfileRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantProfile\\ParticipantProfileRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -199,13 +199,13 @@ final class InboxResource extends Resource
      * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
      *
      * @param string $threadId Id
-     * @param array{attachmentId?: string, body?: string, createdAt?: string, deletedAt?: string, deliveredAt?: string, deliveryErrorMessage?: string, direction?: string, editedAt?: string, include?: list<string>|string, externalMessageId?: string, failedAt?: string, hasAttachments?: bool, hasNoAttachments?: bool, hasNoReplies?: bool, hasNoReplyToMessage?: bool, hasNoSentByUser?: bool, hasReplies?: bool, hasReplyToMessage?: bool, hasSentByUser?: bool, limit?: int, metadata?: string, outboundSenderType?: string, page?: int, reactions?: string, readAt?: string, replyId?: string, replyToMessageId?: string, sentAt?: string, sentByUserId?: string, sortBy?: string, sortDir?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'threadId'|'direction'|'body'|'externalMessageId'|'replyToMessageId'|'reactions'|'sentByUserId'|'outboundSenderType'|'sentAt'|'deliveredAt'|'readAt'|'failedAt'|'deliveryErrorMessage'|'editedAt'|'deletedAt'|'metadata'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'thread'|'sentByUser'|'replyToMessage'|'replies'|'attachments'|'aiSources'>, externalMessageId?: string|list<string>|null, replyToMessageId?: string|list<string>|null, sentByUserId?: string|list<string>|null, direction?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, outboundSenderType?: 'USER'|'AI_ASSISTANT'|list<'USER'|'AI_ASSISTANT'>|array{in?: list<'USER'|'AI_ASSISTANT'>, notIn?: list<'USER'|'AI_ASSISTANT'>}, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, deliveredAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, readAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, failedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, editedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, deletedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, body?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, deliveryErrorMessage?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reactions?: array<string, mixed>, metadata?: array<string, mixed>, hasReplies?: bool, hasNoReplies?: bool, hasAttachments?: bool, hasNoAttachments?: bool, replyId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, attachmentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReplyToMessage?: bool, hasNoReplyToMessage?: bool, hasSentByUser?: bool, hasNoSentByUser?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Messages\MessagesGetResponse_items>
      */
     public function listThreadMessages(string $threadId, array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('inbox.listThreadMessages', 'GET', true, true, ['%2Did'], 'organizationId'), [$threadId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Messages\MessagesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Messages\\MessagesRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Messages\\MessagesRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('inbox.listThreadMessages', 'GET', true, true, ['%2Did'], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalMessageId' => false, 'replyToMessageId' => false, 'sentByUserId' => false, 'direction' => false, 'outboundSenderType' => false, 'sentAt' => true, 'deliveredAt' => true, 'readAt' => true, 'failedAt' => true, 'editedAt' => true, 'deletedAt' => true, 'createdAt' => true, 'body' => false, 'deliveryErrorMessage' => false, 'reactions' => true, 'metadata' => true, 'hasReplies' => false, 'hasNoReplies' => false, 'hasAttachments' => false, 'hasNoAttachments' => false, 'replyId' => false, 'attachmentId' => false, 'hasReplyToMessage' => false, 'hasNoReplyToMessage' => false, 'hasSentByUser' => false, 'hasNoSentByUser' => false]), [$threadId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Messages\MessagesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Messages\\MessagesRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -214,13 +214,13 @@ final class InboxResource extends Resource
      * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
      *
      * @param string $threadId Id
-     * @param array{attachmentId?: string, body?: string, createdAt?: string, deletedAt?: string, deliveredAt?: string, deliveryErrorMessage?: string, direction?: string, editedAt?: string, include?: list<string>|string, externalMessageId?: string, failedAt?: string, hasAttachments?: bool, hasNoAttachments?: bool, hasNoReplies?: bool, hasNoReplyToMessage?: bool, hasNoSentByUser?: bool, hasReplies?: bool, hasReplyToMessage?: bool, hasSentByUser?: bool, limit?: int, metadata?: string, outboundSenderType?: string, page?: int, reactions?: string, readAt?: string, replyId?: string, replyToMessageId?: string, sentAt?: string, sentByUserId?: string, sortBy?: string, sortDir?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'threadId'|'direction'|'body'|'externalMessageId'|'replyToMessageId'|'reactions'|'sentByUserId'|'outboundSenderType'|'sentAt'|'deliveredAt'|'readAt'|'failedAt'|'deliveryErrorMessage'|'editedAt'|'deletedAt'|'metadata'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'thread'|'sentByUser'|'replyToMessage'|'replies'|'attachments'|'aiSources'>, externalMessageId?: string|list<string>|null, replyToMessageId?: string|list<string>|null, sentByUserId?: string|list<string>|null, direction?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, outboundSenderType?: 'USER'|'AI_ASSISTANT'|list<'USER'|'AI_ASSISTANT'>|array{in?: list<'USER'|'AI_ASSISTANT'>, notIn?: list<'USER'|'AI_ASSISTANT'>}, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, deliveredAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, readAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, failedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, editedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, deletedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, body?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, deliveryErrorMessage?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reactions?: array<string, mixed>, metadata?: array<string, mixed>, hasReplies?: bool, hasNoReplies?: bool, hasAttachments?: bool, hasNoAttachments?: bool, replyId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, attachmentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReplyToMessage?: bool, hasNoReplyToMessage?: bool, hasSentByUser?: bool, hasNoSentByUser?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Messages\MessagesGetResponse_items>
      */
     public function iterateThreadMessages(string $threadId, array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('inbox.listThreadMessages', 'GET', true, true, ['%2Did'], 'organizationId'), [$threadId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Messages\MessagesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Messages\\MessagesRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Messages\\MessagesRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('inbox.listThreadMessages', 'GET', true, true, ['%2Did'], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalMessageId' => false, 'replyToMessageId' => false, 'sentByUserId' => false, 'direction' => false, 'outboundSenderType' => false, 'sentAt' => true, 'deliveredAt' => true, 'readAt' => true, 'failedAt' => true, 'editedAt' => true, 'deletedAt' => true, 'createdAt' => true, 'body' => false, 'deliveryErrorMessage' => false, 'reactions' => true, 'metadata' => true, 'hasReplies' => false, 'hasNoReplies' => false, 'hasAttachments' => false, 'hasNoAttachments' => false, 'replyId' => false, 'attachmentId' => false, 'hasReplyToMessage' => false, 'hasNoReplyToMessage' => false, 'hasSentByUser' => false, 'hasNoSentByUser' => false]), [$threadId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Messages\MessagesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Messages\\MessagesRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -229,13 +229,13 @@ final class InboxResource extends Resource
      * Returns the stored participant profile image for an inbox thread when one has been saved.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function downloadThreadParticipantAvatar(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.downloadThreadParticipantAvatar', 'GET', true, true, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantAvatar\ParticipantAvatarRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantAvatar\\ParticipantAvatarRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantAvatar\\ParticipantAvatarRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('inbox.downloadThreadParticipantAvatar', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantAvatar\ParticipantAvatarRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantAvatar\\ParticipantAvatarRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -248,7 +248,7 @@ final class InboxResource extends Resource
      */
     public function getChannelAvailability(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getChannelAvailability', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\ChannelAvailability\ChannelAvailabilityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\ChannelAvailability\\ChannelAvailabilityRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.getChannelAvailability', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\ChannelAvailability\ChannelAvailabilityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\ChannelAvailability\\ChannelAvailabilityRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -261,7 +261,7 @@ final class InboxResource extends Resource
      */
     public function getUnreadCount(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getUnreadCount', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\UnreadCount\UnreadCountRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\UnreadCount\\UnreadCountRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.getUnreadCount', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\UnreadCount\UnreadCountRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\UnreadCount\\UnreadCountRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -276,7 +276,7 @@ final class InboxResource extends Resource
     public function markAllThreadsRead(\Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.markAllThreadsRead', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\MarkAllRead\\MarkAllReadRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.markAllThreadsRead', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\MarkAllRead\\MarkAllReadRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -291,7 +291,7 @@ final class InboxResource extends Resource
     public function sendMessage(\Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesPostRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.sendMessage', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\MessagesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.sendMessage', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\MessagesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -306,7 +306,7 @@ final class InboxResource extends Resource
     public function signalTyping(\Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.signalTyping', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Typing\\TypingRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.signalTyping', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Typing\\TypingRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -315,13 +315,13 @@ final class InboxResource extends Resource
      * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Typing\TypingGetResponse|null
      */
     public function getThreadTyping(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getThreadTyping', 'GET', true, true, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Typing\TypingRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Typing\\TypingRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Typing\\TypingRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('inbox.getThreadTyping', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Typing\TypingRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Typing\\TypingRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -334,7 +334,7 @@ final class InboxResource extends Resource
      */
     public function syncMessengerConversations(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.syncMessengerConversations', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\SyncMessengerConversations\SyncMessengerConversationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\SyncMessengerConversations\\SyncMessengerConversationsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.syncMessengerConversations', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\SyncMessengerConversations\SyncMessengerConversationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\SyncMessengerConversations\\SyncMessengerConversationsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -348,7 +348,7 @@ final class InboxResource extends Resource
      */
     public function syncThread(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.syncThread', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.syncThread', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -362,7 +362,7 @@ final class InboxResource extends Resource
      */
     public function exportThread(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.exportThread', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Export\\ExportRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.exportThread', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -376,7 +376,7 @@ final class InboxResource extends Resource
      */
     public function archiveThread(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.archiveThread', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Archive\ArchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Archive\\ArchiveRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.archiveThread', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Archive\ArchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Archive\\ArchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -390,7 +390,7 @@ final class InboxResource extends Resource
      */
     public function unarchiveThread(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.unarchiveThread', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Unarchive\UnarchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Unarchive\\UnarchiveRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.unarchiveThread', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Unarchive\UnarchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Unarchive\\UnarchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -405,7 +405,7 @@ final class InboxResource extends Resource
     public function archiveThreads(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.archiveThreads', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\BulkArchive\\BulkArchiveRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.archiveThreads', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\BulkArchive\\BulkArchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -420,7 +420,7 @@ final class InboxResource extends Resource
     public function unarchiveThreads(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.unarchiveThreads', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\BulkUnarchive\\BulkUnarchiveRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.unarchiveThreads', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\BulkUnarchive\\BulkUnarchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -434,7 +434,7 @@ final class InboxResource extends Resource
      */
     public function generateAiDraftReply(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.generateAiDraftReply', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GenerateAiDraftReply\GenerateAiDraftReplyRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\GenerateAiDraftReply\\GenerateAiDraftReplyRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.generateAiDraftReply', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GenerateAiDraftReply\GenerateAiDraftReplyRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\GenerateAiDraftReply\\GenerateAiDraftReplyRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -450,7 +450,7 @@ final class InboxResource extends Resource
     public function previewOutboundTranslation(string $threadId, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.previewOutboundTranslation', 'POST', true, false, ['%2Did'], 'organizationId'), [$threadId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\PreviewOutboundTranslation\\PreviewOutboundTranslationRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.previewOutboundTranslation', 'POST', true, false, ['%2Did'], 'organizationId', []), [$threadId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\PreviewOutboundTranslation\\PreviewOutboundTranslationRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -464,7 +464,7 @@ final class InboxResource extends Resource
      */
     public function ensureThreadTranslations(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.ensureThreadTranslations', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\EnsureTranslations\EnsureTranslationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\EnsureTranslations\\EnsureTranslationsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.ensureThreadTranslations', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\EnsureTranslations\EnsureTranslationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\EnsureTranslations\\EnsureTranslationsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -477,7 +477,7 @@ final class InboxResource extends Resource
      */
     public function getTranslationSettings(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.getTranslationSettings', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\TranslationSettings\TranslationSettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\TranslationSettings\\TranslationSettingsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.getTranslationSettings', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\TranslationSettings\TranslationSettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\TranslationSettings\\TranslationSettingsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -491,7 +491,7 @@ final class InboxResource extends Resource
      */
     public function redetectThreadLanguage(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.redetectThreadLanguage', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\DetectLanguage\DetectLanguageRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\DetectLanguage\\DetectLanguageRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.redetectThreadLanguage', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\DetectLanguage\DetectLanguageRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\DetectLanguage\\DetectLanguageRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -505,7 +505,7 @@ final class InboxResource extends Resource
      */
     public function markThreadInboundDelivered(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.markThreadInboundDelivered', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\MarkInboundDelivered\MarkInboundDeliveredRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\MarkInboundDelivered\\MarkInboundDeliveredRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.markThreadInboundDelivered', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\MarkInboundDelivered\MarkInboundDeliveredRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\MarkInboundDelivered\\MarkInboundDeliveredRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -519,7 +519,7 @@ final class InboxResource extends Resource
      */
     public function pinThread(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.pinThread', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Pin\PinRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Pin\\PinRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.pinThread', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Pin\PinRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Pin\\PinRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -533,7 +533,7 @@ final class InboxResource extends Resource
      */
     public function unpinThread(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.unpinThread', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Unpin\UnpinRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Unpin\\UnpinRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.unpinThread', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Unpin\UnpinRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Unpin\\UnpinRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -547,7 +547,7 @@ final class InboxResource extends Resource
      */
     public function deleteMessage(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('inbox.deleteMessage', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\Delete\DeleteRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\Item\\Delete\\DeleteRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.deleteMessage', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\Delete\DeleteRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\Item\\Delete\\DeleteRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -563,6 +563,6 @@ final class InboxResource extends Resource
     public function editMessage(string $id, \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesPatchRequestBody::class);
-        return $this->ctx->send(new Operation('inbox.editMessage', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\Item\\MessagesItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('inbox.editMessage', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\Item\\MessagesItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

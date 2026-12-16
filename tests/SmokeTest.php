@@ -341,4 +341,82 @@ final class SmokeTest extends TestCase
         $this->assertArrayNotHasKey('authorization', $seen[1]['headers']);
         $this->assertArrayNotHasKey('x-custom', $seen[1]['headers']);
     }
+
+    #[Test]
+    public function writesDeepObjectFiltersInBracketNotation(): void
+    {
+        $this->scenario('list');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        $tillor->paymentGroups->page(['metadata' => ['externalShiftId' => 'shift 1'], 'limit' => 5, 'sortBy' => 'createdAt']);
+        $this->assertSame('metadata[externalShiftId]=shift%201&limit=5&sortBy=createdAt', urldecode_brackets($this->seen()[0]['query']));
+    }
+
+    #[Test]
+    public function writesEnumInFiltersDateRangesListsAndNull(): void
+    {
+        $this->scenario('list');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        $tillor->invoices->page([
+            'paymentStatus' => ['in' => ['UNPAID', 'PAID']],
+            'createdAt' => ['from' => new \DateTimeImmutable('2026-01-01T01:00:00+01:00'), 'to' => '2026-12-31'],
+            'include' => ['customer', 'items'],
+            'dueDate' => null,
+        ]);
+        $this->assertSame(
+            'paymentStatus[in][0]=UNPAID&paymentStatus[in][1]=PAID&createdAt[from]=2026-01-01T00%3A00%3A00.000Z&createdAt[to]=2026-12-31&include=customer&include=items&dueDate=null',
+            urldecode_brackets($this->seen()[0]['query']),
+        );
+    }
+
+    #[Test]
+    public function refusesQueryValuesItCannotSendInsteadOfDroppingThem(): void
+    {
+        $this->scenario('list');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        foreach ([
+            [['status' => ['in' => []]], "'status[in]' is an empty list"],
+            [['include' => []], "'include' is an empty list"],
+            [['externalShiftId' => 's1'], "unknown query parameter 'externalShiftId'"],
+            [['limit' => INF], "'limit' cannot be written"],
+            [['metadata' => ['a[b]' => 'x']], "key 'a[b]'"],
+        ] as [$query, $message]) {
+            try {
+                $tillor->paymentGroups->page($query);
+                $this->fail('no exception for ' . json_encode($query));
+            } catch (TillorConfigurationException $e) {
+                $this->assertStringContainsString($message, $e->getMessage());
+            }
+        }
+        $this->assertSame([], $this->seen());
+    }
+
+    #[Test]
+    public function returnsFreeJsonAsPlainArraysAndSendsItBack(): void
+    {
+        $this->scenario('metadata');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        $group = $tillor->paymentGroups->page()->items[0];
+        $this->assertSame(['externalShiftId' => 's1', 'n' => 2, 'tags' => ['a', 'b']], $group->getMetadata());
+
+        $this->scenario('echo');
+        $created = $tillor->paymentGroups->create(['name' => 'Shift', 'metadata' => ['externalShiftId' => 's2', 'nested' => ['x' => true]]]);
+        $this->assertSame(['externalShiftId' => 's2', 'nested' => ['x' => true]], json_decode($this->seen()[0]['body'], true)['metadata']);
+        $this->assertSame(['externalShiftId' => 's2', 'nested' => ['x' => true]], $created->getMetadata());
+    }
+
+    #[Test]
+    public function acceptsABaseUrlWithAPath(): void
+    {
+        $this->scenario('get');
+        foreach ([self::$baseUrl . '/api', self::$baseUrl . '/api/'] as $base) {
+            $this->client(['apiKey' => 'k', 'organization' => 'o', 'baseUrl' => $base])->paymentGroups->get('pg_9');
+        }
+        $this->assertSame(['/api/orgs/o/payment-groups/pg_9', '/api/orgs/o/payment-groups/pg_9'], array_column($this->seen(), 'path'));
+    }
+}
+
+/** The query string as sent, with only the bracket escapes undone. */
+function urldecode_brackets(string $query): string
+{
+    return str_ireplace(['%5B', '%5D'], ['[', ']'], $query);
 }

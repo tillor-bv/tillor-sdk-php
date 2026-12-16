@@ -28,7 +28,7 @@ final class WalletPassResource extends Resource
      */
     public function getStatus(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getStatus', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Status\\StatusRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.getStatus', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Status\\StatusRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -42,7 +42,7 @@ final class WalletPassResource extends Resource
      */
     public function downloadAccessMethod(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethod', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.downloadAccessMethod', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -56,7 +56,7 @@ final class WalletPassResource extends Resource
      */
     public function downloadAccessMethodGoogle(string $id, RequestOptions|array|null $request = null): \Psr\Http\Message\StreamInterface
     {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodGoogle', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->file($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodGoogle', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->file($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -70,7 +70,7 @@ final class WalletPassResource extends Resource
      */
     public function forceSyncAccessMethod(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.forceSyncAccessMethod', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.forceSyncAccessMethod', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -84,7 +84,7 @@ final class WalletPassResource extends Resource
      */
     public function generateAccessMethodPersonalUrl(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.generateAccessMethodPersonalUrl', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\PersonalUrl\PersonalUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\PersonalUrl\\PersonalUrlRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.generateAccessMethodPersonalUrl', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\PersonalUrl\PersonalUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\PersonalUrl\\PersonalUrlRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -93,13 +93,13 @@ final class WalletPassResource extends Resource
      * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
      *
      * @param string $id Id
-     * @param array{v?: string} $query
+     * @param array{v: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledGetResponse|null
      */
     public function getPublicAccessMethodInstalled(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getPublicAccessMethodInstalled', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Installed\\InstalledRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Installed\\InstalledRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('walletPass.getPublicAccessMethodInstalled', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Installed\\InstalledRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -112,7 +112,7 @@ final class WalletPassResource extends Resource
      */
     public function getGoogleBrandingLogo(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getGoogleBrandingLogo', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\LogoPng\LogoPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\LogoPng\\LogoPngRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.getGoogleBrandingLogo', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\LogoPng\LogoPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\LogoPng\\LogoPngRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -125,7 +125,7 @@ final class WalletPassResource extends Resource
      */
     public function getGoogleBrandingHero(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getGoogleBrandingHero', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\HeroPng\HeroPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\HeroPng\\HeroPngRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.getGoogleBrandingHero', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\HeroPng\HeroPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\HeroPng\\HeroPngRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -138,7 +138,7 @@ final class WalletPassResource extends Resource
      */
     public function getGoogleWalletNfcTagPassBrandingHero(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getGoogleWalletNfcTagPassBrandingHero', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\NfcTagHeroPng\NfcTagHeroPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\NfcTagHeroPng\\NfcTagHeroPngRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.getGoogleWalletNfcTagPassBrandingHero', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\NfcTagHeroPng\NfcTagHeroPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\NfcTagHeroPng\\NfcTagHeroPngRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -147,13 +147,13 @@ final class WalletPassResource extends Resource
      * Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
      *
      * @param string $id Id
-     * @param array{v?: string} $query
+     * @param array{v: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function downloadAccessMethodPublic(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodPublic', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodPublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -162,13 +162,13 @@ final class WalletPassResource extends Resource
      * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
      *
      * @param string $id Id
-     * @param array{v?: string} $query
+     * @param array{v: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface The file the API redirects to. Credentials are not sent to its host.
      */
     public function downloadAccessMethodGooglePublic(string $id, array $query = [], RequestOptions|array|null $request = null): \Psr\Http\Message\StreamInterface
     {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodGooglePublic', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->file($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodGooglePublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->file($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -181,7 +181,7 @@ final class WalletPassResource extends Resource
      */
     public function getNfcTagStatus(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getNfcTagStatus', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Status\\StatusRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.getNfcTagStatus', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Status\\StatusRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -195,7 +195,7 @@ final class WalletPassResource extends Resource
      */
     public function getNfcTagLinks(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getNfcTagLinks', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Links\\LinksRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.getNfcTagLinks', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Links\\LinksRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -209,7 +209,7 @@ final class WalletPassResource extends Resource
      */
     public function getNfcTagWalletActivity(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.getNfcTagWalletActivity', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Activity\\ActivityRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('walletPass.getNfcTagWalletActivity', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Activity\\ActivityRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -218,13 +218,13 @@ final class WalletPassResource extends Resource
      * Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
      *
      * @param string $id Id
-     * @param array{v?: string} $query
+     * @param array{v: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function downloadNfcTagPublic(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('walletPass.downloadNfcTagPublic', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\NfcTagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\NfcTagsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\NfcTagsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('walletPass.downloadNfcTagPublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\NfcTagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\NfcTagsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -233,12 +233,12 @@ final class WalletPassResource extends Resource
      * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
      *
      * @param string $id Id
-     * @param array{v?: string} $query
+     * @param array{v: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface The file the API redirects to. Credentials are not sent to its host.
      */
     public function saveNfcTagGooglePublic(string $id, array $query = [], RequestOptions|array|null $request = null): \Psr\Http\Message\StreamInterface
     {
-        return $this->ctx->send(new Operation('walletPass.saveNfcTagGooglePublic', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->file($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\Google\\GoogleRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('walletPass.saveNfcTagGooglePublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->file($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

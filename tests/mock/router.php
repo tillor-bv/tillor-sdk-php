@@ -40,6 +40,12 @@ switch ($scenario) {
     case 'list':
         $json(200, ['items' => [['id' => 'pg_1', 'status' => 'OPEN']], 'meta' => $meta(1, 1)]);
         break;
+    case 'metadata':
+        $json(200, ['items' => [['id' => 'pg_1', 'status' => 'OPEN', 'metadata' => ['externalShiftId' => 's1', 'n' => 2, 'tags' => ['a', 'b']]]], 'meta' => $meta(1, 1)]);
+        break;
+    case 'echo':
+        $json(200, json_decode($body, true) ?: []);
+        break;
     case 'get':
         $json(200, ['id' => 'pg_9', 'status' => 'ASSIGNED']);
         break;

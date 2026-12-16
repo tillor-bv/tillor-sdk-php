@@ -28,7 +28,7 @@ final class NativeDeviceSoundsResource extends Resource
      */
     public function get(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nativeDeviceSounds.get', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\NativeDeviceSoundsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDeviceSounds.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\NativeDeviceSoundsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -43,7 +43,7 @@ final class NativeDeviceSoundsResource extends Resource
     public function update(\Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutRequestBody::class);
-        return $this->ctx->send(new Operation('nativeDeviceSounds.update', 'PUT', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\NativeDeviceSoundsRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDeviceSounds.update', 'PUT', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\NativeDeviceSoundsRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class NativeDeviceSoundsResource extends Resource
     public function upload(array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('nativeDeviceSounds.upload', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\Upload\\UploadRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDeviceSounds.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\Upload\\UploadRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,6 +72,6 @@ final class NativeDeviceSoundsResource extends Resource
      */
     public function getFile(string $file, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nativeDeviceSounds.getFile', 'GET', true, true, ['file'], 'organizationId'), [$file], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Item\WithFileItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\Item\\WithFileItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDeviceSounds.getFile', 'GET', true, true, ['file'], 'organizationId', []), [$file], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Item\WithFileItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\Item\\WithFileItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

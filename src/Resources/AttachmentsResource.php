@@ -23,13 +23,13 @@ final class AttachmentsResource extends Resource
      *
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      *
-     * @param array{commentId?: string, createdAt?: string, createdById?: string, customFieldEntity?: string, customFieldPath?: string, include?: list<string>|string, eventLogId?: string, hasComment?: bool, hasCreatedBy?: bool, hasEventLog?: bool, hasInboxMessage?: bool, hasMeterReading?: bool, hasNoComment?: bool, hasNoCreatedBy?: bool, hasNoEventLog?: bool, hasNoInboxMessage?: bool, hasNoMeterReading?: bool, hasNoTask?: bool, hasNoTillieKnowledgeSource?: bool, hasTask?: bool, hasTillieKnowledgeSource?: bool, inboxMessageId?: string, limit?: int, meterReadingId?: string, mimeType?: string, page?: int, previewS3Key?: string, s3Folder?: string, s3Key?: string, size?: int|float, sortBy?: string, sortDir?: string, storageType?: string, taskId?: string, tillieKnowledgeSourceId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'size'|'mimeType'|'storageType'|'s3Folder'|'s3Key'|'previewS3Key'|'commentId'|'taskId'|'inboxMessageId'|'eventLogId'|'meterReadingId'|'tillieKnowledgeSourceId'|'customFieldEntity'|'customFieldPath'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'comment'|'task'|'inboxMessage'|'eventLog'|'meterReading'|'tillieKnowledgeSource'|'createdBy'>, commentId?: string|list<string>|null, taskId?: string|list<string>|null, inboxMessageId?: string|list<string>|null, eventLogId?: string|list<string>|null, meterReadingId?: string|list<string>|null, tillieKnowledgeSourceId?: string|list<string>|null, createdById?: string|list<string>|null, storageType?: 'S3'|'DIRECT'|'LINK'|list<'S3'|'LINK'>|array{in?: list<'S3'|'LINK'>, notIn?: list<'S3'|'LINK'>}, customFieldEntity?: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'PRODUCT'|'DOCUMENT'|'RESERVATION'|'ACCESS_METHOD'|list<'CUSTOMER'|'ACCESS_METHOD'>|array{in?: list<'CUSTOMER'|'ACCESS_METHOD'>, notIn?: list<'CUSTOMER'|'ACCESS_METHOD'>}, size?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, mimeType?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, previewS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFieldPath?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasComment?: bool, hasNoComment?: bool, hasTask?: bool, hasNoTask?: bool, hasInboxMessage?: bool, hasNoInboxMessage?: bool, hasEventLog?: bool, hasNoEventLog?: bool, hasMeterReading?: bool, hasNoMeterReading?: bool, hasTillieKnowledgeSource?: bool, hasNoTillieKnowledgeSource?: bool, hasCreatedBy?: bool, hasNoCreatedBy?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AttachmentWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('attachments.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\AttachmentsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\AttachmentsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Attachments\\AttachmentsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('attachments.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'commentId' => false, 'taskId' => false, 'inboxMessageId' => false, 'eventLogId' => false, 'meterReadingId' => false, 'tillieKnowledgeSourceId' => false, 'createdById' => false, 'storageType' => false, 'customFieldEntity' => false, 'size' => false, 'createdAt' => true, 'updatedAt' => true, 'mimeType' => false, 's3Folder' => false, 's3Key' => false, 'previewS3Key' => false, 'customFieldPath' => false, 'hasComment' => false, 'hasNoComment' => false, 'hasTask' => false, 'hasNoTask' => false, 'hasInboxMessage' => false, 'hasNoInboxMessage' => false, 'hasEventLog' => false, 'hasNoEventLog' => false, 'hasMeterReading' => false, 'hasNoMeterReading' => false, 'hasTillieKnowledgeSource' => false, 'hasNoTillieKnowledgeSource' => false, 'hasCreatedBy' => false, 'hasNoCreatedBy' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\AttachmentsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\AttachmentsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class AttachmentsResource extends Resource
      *
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      *
-     * @param array{commentId?: string, createdAt?: string, createdById?: string, customFieldEntity?: string, customFieldPath?: string, include?: list<string>|string, eventLogId?: string, hasComment?: bool, hasCreatedBy?: bool, hasEventLog?: bool, hasInboxMessage?: bool, hasMeterReading?: bool, hasNoComment?: bool, hasNoCreatedBy?: bool, hasNoEventLog?: bool, hasNoInboxMessage?: bool, hasNoMeterReading?: bool, hasNoTask?: bool, hasNoTillieKnowledgeSource?: bool, hasTask?: bool, hasTillieKnowledgeSource?: bool, inboxMessageId?: string, limit?: int, meterReadingId?: string, mimeType?: string, page?: int, previewS3Key?: string, s3Folder?: string, s3Key?: string, size?: int|float, sortBy?: string, sortDir?: string, storageType?: string, taskId?: string, tillieKnowledgeSourceId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'size'|'mimeType'|'storageType'|'s3Folder'|'s3Key'|'previewS3Key'|'commentId'|'taskId'|'inboxMessageId'|'eventLogId'|'meterReadingId'|'tillieKnowledgeSourceId'|'customFieldEntity'|'customFieldPath'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'comment'|'task'|'inboxMessage'|'eventLog'|'meterReading'|'tillieKnowledgeSource'|'createdBy'>, commentId?: string|list<string>|null, taskId?: string|list<string>|null, inboxMessageId?: string|list<string>|null, eventLogId?: string|list<string>|null, meterReadingId?: string|list<string>|null, tillieKnowledgeSourceId?: string|list<string>|null, createdById?: string|list<string>|null, storageType?: 'S3'|'DIRECT'|'LINK'|list<'S3'|'LINK'>|array{in?: list<'S3'|'LINK'>, notIn?: list<'S3'|'LINK'>}, customFieldEntity?: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'PRODUCT'|'DOCUMENT'|'RESERVATION'|'ACCESS_METHOD'|list<'CUSTOMER'|'ACCESS_METHOD'>|array{in?: list<'CUSTOMER'|'ACCESS_METHOD'>, notIn?: list<'CUSTOMER'|'ACCESS_METHOD'>}, size?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, mimeType?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, previewS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFieldPath?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasComment?: bool, hasNoComment?: bool, hasTask?: bool, hasNoTask?: bool, hasInboxMessage?: bool, hasNoInboxMessage?: bool, hasEventLog?: bool, hasNoEventLog?: bool, hasMeterReading?: bool, hasNoMeterReading?: bool, hasTillieKnowledgeSource?: bool, hasNoTillieKnowledgeSource?: bool, hasCreatedBy?: bool, hasNoCreatedBy?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AttachmentWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('attachments.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\AttachmentsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\AttachmentsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Attachments\\AttachmentsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('attachments.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'commentId' => false, 'taskId' => false, 'inboxMessageId' => false, 'eventLogId' => false, 'meterReadingId' => false, 'tillieKnowledgeSourceId' => false, 'createdById' => false, 'storageType' => false, 'customFieldEntity' => false, 'size' => false, 'createdAt' => true, 'updatedAt' => true, 'mimeType' => false, 's3Folder' => false, 's3Key' => false, 'previewS3Key' => false, 'customFieldPath' => false, 'hasComment' => false, 'hasNoComment' => false, 'hasTask' => false, 'hasNoTask' => false, 'hasInboxMessage' => false, 'hasNoInboxMessage' => false, 'hasEventLog' => false, 'hasNoEventLog' => false, 'hasMeterReading' => false, 'hasNoMeterReading' => false, 'hasTillieKnowledgeSource' => false, 'hasNoTillieKnowledgeSource' => false, 'hasCreatedBy' => false, 'hasNoCreatedBy' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\AttachmentsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\AttachmentsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -52,13 +52,13 @@ final class AttachmentsResource extends Resource
      * Retrieves an attachment by its ID. Needs read access to what it belongs to, as for the list.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'comment'|'task'|'inboxMessage'|'eventLog'|'meterReading'|'tillieKnowledgeSource'|'createdBy'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AttachmentWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('attachments.get', 'GET', true, true, ['attachment%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('attachments.get', 'GET', true, true, ['attachment%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class AttachmentsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('attachments.delete', 'DELETE', true, true, ['attachment%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('attachments.delete', 'DELETE', true, true, ['attachment%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -88,7 +88,7 @@ final class AttachmentsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentPatchRequestBody::class);
-        return $this->ctx->send(new Operation('attachments.update', 'PATCH', true, false, ['attachment%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('attachments.update', 'PATCH', true, false, ['attachment%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -103,7 +103,7 @@ final class AttachmentsResource extends Resource
     public function upload(array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('attachments.upload', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Upload\\UploadRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('attachments.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Upload\\UploadRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -118,7 +118,7 @@ final class AttachmentsResource extends Resource
     public function addLink(\Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody::class);
-        return $this->ctx->send(new Operation('attachments.addLink', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Link\LinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Link\\LinkRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('attachments.addLink', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Link\LinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Link\\LinkRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -132,7 +132,7 @@ final class AttachmentsResource extends Resource
      */
     public function download(string $attachmentId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('attachments.download', 'GET', true, true, ['attachment%2Did'], 'organizationId'), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Download\DownloadRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Download\\DownloadRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('attachments.download', 'GET', true, true, ['attachment%2Did'], 'organizationId', []), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Download\DownloadRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Download\\DownloadRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -146,7 +146,7 @@ final class AttachmentsResource extends Resource
      */
     public function preview(string $attachmentId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('attachments.preview', 'GET', true, true, ['attachment%2Did'], 'organizationId'), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Preview\\PreviewRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('attachments.preview', 'GET', true, true, ['attachment%2Did'], 'organizationId', []), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Preview\\PreviewRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -160,6 +160,6 @@ final class AttachmentsResource extends Resource
      */
     public function ensurePreview(string $attachmentId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('attachments.ensurePreview', 'POST', true, false, ['attachment%2Did'], 'organizationId'), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Preview\\PreviewRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('attachments.ensurePreview', 'POST', true, false, ['attachment%2Did'], 'organizationId', []), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Preview\\PreviewRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

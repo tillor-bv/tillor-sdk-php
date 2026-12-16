@@ -249,4 +249,21 @@ class TaskShare implements AdditionalDataHolder, Parsable
         $this->viewId = $value;
     }
 
+    /**
+     * Gets the filter property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getFilter(): mixed {
+        return $this->additionalData['filter'] ?? null;
+    }
+
+    /**
+     * Sets the filter property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the filter property.
+    */
+    public function setFilter(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['filter'] = $value;
+    }
+
 }

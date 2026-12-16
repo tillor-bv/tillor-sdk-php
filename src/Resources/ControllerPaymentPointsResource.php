@@ -23,13 +23,13 @@ final class ControllerPaymentPointsResource extends Resource
      *
      * Lists the payment points: places where a guest scans one QR code and picks a controller (a laundry room).
      *
-     * @param array{auditLogId?: string, controllerId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasControllers?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoControllers?: bool, hasNoEventLogs?: bool, limit?: int, name?: string, page?: int, search?: string, shortCode?: string, sortBy?: string, sortDir?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'shortCode'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, shortCode?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('controllerPaymentPoints.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('controllerPaymentPoints.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'shortCode' => false, 'hasControllers' => false, 'hasNoControllers' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'controllerId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class ControllerPaymentPointsResource extends Resource
      *
      * Lists the payment points: places where a guest scans one QR code and picks a controller (a laundry room).
      *
-     * @param array{auditLogId?: string, controllerId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasControllers?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoControllers?: bool, hasNoEventLogs?: bool, limit?: int, name?: string, page?: int, search?: string, shortCode?: string, sortBy?: string, sortDir?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'shortCode'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, shortCode?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('controllerPaymentPoints.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('controllerPaymentPoints.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'shortCode' => false, 'hasControllers' => false, 'hasNoControllers' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'controllerId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class ControllerPaymentPointsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsPostRequestBody::class);
-        return $this->ctx->send(new Operation('controllerPaymentPoints.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerPaymentPoints.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -67,13 +67,13 @@ final class ControllerPaymentPointsResource extends Resource
      * Gets a controller payment point by its ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'controllers'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsGetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('controllerPaymentPoints.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('controllerPaymentPoints.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -87,7 +87,7 @@ final class ControllerPaymentPointsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('controllerPaymentPoints.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerPaymentPoints.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -103,6 +103,6 @@ final class ControllerPaymentPointsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('controllerPaymentPoints.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerPaymentPoints.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

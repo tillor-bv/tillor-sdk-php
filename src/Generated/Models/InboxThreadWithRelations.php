@@ -939,4 +939,38 @@ class InboxThreadWithRelations implements AdditionalDataHolder, Parsable
         $this->whatsAppOutOfWindowTemplateStatus = $value;
     }
 
+    /**
+     * Gets the participantCustomFields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getParticipantCustomFields(): mixed {
+        return $this->additionalData['participantCustomFields'] ?? null;
+    }
+
+    /**
+     * Sets the participantCustomFields property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the participantCustomFields property.
+    */
+    public function setParticipantCustomFields(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['participantCustomFields'] = $value;
+    }
+
+    /**
+     * Gets the participantTracingData property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getParticipantTracingData(): mixed {
+        return $this->additionalData['participantTracingData'] ?? null;
+    }
+
+    /**
+     * Sets the participantTracingData property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the participantTracingData property.
+    */
+    public function setParticipantTracingData(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['participantTracingData'] = $value;
+    }
+
 }

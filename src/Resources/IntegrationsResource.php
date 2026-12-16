@@ -28,7 +28,7 @@ final class IntegrationsResource extends Resource
      */
     public function listAccounts(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('integrations.listAccounts', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Integrations\Voys\Accounts\AccountsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Integrations\\Voys\\Accounts\\AccountsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('integrations.listAccounts', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Integrations\Voys\Accounts\AccountsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Integrations\\Voys\\Accounts\\AccountsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -41,6 +41,6 @@ final class IntegrationsResource extends Resource
      */
     public function getPhonebook(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('integrations.getPhonebook', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Integrations\Voys\Phonebook\PhonebookRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Integrations\\Voys\\Phonebook\\PhonebookRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('integrations.getPhonebook', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Integrations\Voys\Phonebook\PhonebookRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Integrations\\Voys\\Phonebook\\PhonebookRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

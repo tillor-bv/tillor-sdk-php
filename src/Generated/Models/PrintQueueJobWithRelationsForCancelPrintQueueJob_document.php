@@ -502,4 +502,38 @@ class PrintQueueJobWithRelationsForCancelPrintQueueJob_document implements Addit
         $this->versionId = $value;
     }
 
+    /**
+     * Gets the customFields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getCustomFields(): mixed {
+        return $this->additionalData['customFields'] ?? null;
+    }
+
+    /**
+     * Sets the customFields property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the customFields property.
+    */
+    public function setCustomFields(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['customFields'] = $value;
+    }
+
+    /**
+     * Gets the metadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getMetadata(): mixed {
+        return $this->additionalData['metadata'] ?? null;
+    }
+
+    /**
+     * Sets the metadata property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the metadata property.
+    */
+    public function setMetadata(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['metadata'] = $value;
+    }
+
 }

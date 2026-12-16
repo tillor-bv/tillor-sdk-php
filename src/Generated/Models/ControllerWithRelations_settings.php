@@ -436,4 +436,21 @@ class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable
         $this->updatePeriodTo = $value;
     }
 
+    /**
+     * Gets the wifiNetworks property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getWifiNetworks(): mixed {
+        return $this->additionalData['wifiNetworks'] ?? null;
+    }
+
+    /**
+     * Sets the wifiNetworks property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the wifiNetworks property.
+    */
+    public function setWifiNetworks(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['wifiNetworks'] = $value;
+    }
+
 }

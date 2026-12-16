@@ -364,4 +364,21 @@ class Mandate implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the providerInfo property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getProviderInfo(): mixed {
+        return $this->additionalData['providerInfo'] ?? null;
+    }
+
+    /**
+     * Sets the providerInfo property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the providerInfo property.
+    */
+    public function setProviderInfo(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['providerInfo'] = $value;
+    }
+
 }

@@ -23,13 +23,13 @@ final class BankTransactionsResource extends Resource
      *
      * Lists bank account transactions with filtering, sorting, and pagination
      *
-     * @param array{accountId?: string, amount?: int|float, createdAt?: string, creditorId?: string, currency?: string, endToEndId?: string, include?: list<string>|string, executionDate?: string, externalId?: string, fee?: int|float, hasNoPayment?: bool, hasNoPaymentReport?: bool, hasNoTasks?: bool, hasPayment?: bool, hasPaymentReport?: bool, hasTasks?: bool, limit?: int, mandateId?: string, page?: int, paymentId?: string, paymentReportId?: string, sortBy?: string, sortDir?: string, taskId?: string, updatedAt?: string, valueDate?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'accountId'|'currency'|'amount'|'fee'|'executionDate'|'createdAt'|'updatedAt'|'valueDate'|'paymentReportId'|'paymentId', sortDir?: 'asc'|'desc', include?: list<'paymentReport'|'payment'|'tasks'>, externalId?: string|list<string>|null, creditorId?: string|list<string>|null, endToEndId?: string|list<string>|null, mandateId?: string|list<string>|null, paymentReportId?: string|list<string>|null, paymentId?: string|list<string>|null, amount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, fee?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, executionDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, valueDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, accountId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTasks?: bool, hasNoTasks?: bool, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasPayment?: bool, hasNoPayment?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks>
      */
     public function listBankAccountTransactions(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('bankTransactions.listBankAccountTransactions', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\BankTransactionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\BankTransactionsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\BankTransactionsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('bankTransactions.listBankAccountTransactions', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalId' => false, 'creditorId' => false, 'endToEndId' => false, 'mandateId' => false, 'paymentReportId' => false, 'paymentId' => false, 'amount' => false, 'fee' => false, 'executionDate' => true, 'createdAt' => true, 'updatedAt' => true, 'valueDate' => true, 'accountId' => false, 'currency' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'taskId' => false, 'hasPaymentReport' => false, 'hasNoPaymentReport' => false, 'hasPayment' => false, 'hasNoPayment' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\BankTransactionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\BankTransactionsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class BankTransactionsResource extends Resource
      *
      * Lists bank account transactions with filtering, sorting, and pagination
      *
-     * @param array{accountId?: string, amount?: int|float, createdAt?: string, creditorId?: string, currency?: string, endToEndId?: string, include?: list<string>|string, executionDate?: string, externalId?: string, fee?: int|float, hasNoPayment?: bool, hasNoPaymentReport?: bool, hasNoTasks?: bool, hasPayment?: bool, hasPaymentReport?: bool, hasTasks?: bool, limit?: int, mandateId?: string, page?: int, paymentId?: string, paymentReportId?: string, sortBy?: string, sortDir?: string, taskId?: string, updatedAt?: string, valueDate?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'accountId'|'currency'|'amount'|'fee'|'executionDate'|'createdAt'|'updatedAt'|'valueDate'|'paymentReportId'|'paymentId', sortDir?: 'asc'|'desc', include?: list<'paymentReport'|'payment'|'tasks'>, externalId?: string|list<string>|null, creditorId?: string|list<string>|null, endToEndId?: string|list<string>|null, mandateId?: string|list<string>|null, paymentReportId?: string|list<string>|null, paymentId?: string|list<string>|null, amount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, fee?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, executionDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, valueDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, accountId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTasks?: bool, hasNoTasks?: bool, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasPayment?: bool, hasNoPayment?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks>
      */
     public function iterateBankAccountTransactions(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('bankTransactions.listBankAccountTransactions', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\BankTransactionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\BankTransactionsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\BankTransactionsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('bankTransactions.listBankAccountTransactions', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalId' => false, 'creditorId' => false, 'endToEndId' => false, 'mandateId' => false, 'paymentReportId' => false, 'paymentId' => false, 'amount' => false, 'fee' => false, 'executionDate' => true, 'createdAt' => true, 'updatedAt' => true, 'valueDate' => true, 'accountId' => false, 'currency' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'taskId' => false, 'hasPaymentReport' => false, 'hasNoPaymentReport' => false, 'hasPayment' => false, 'hasNoPayment' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\BankTransactionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\BankTransactionsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -52,13 +52,13 @@ final class BankTransactionsResource extends Resource
      * Get a bank account transaction by ID
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'paymentReport'|'payment'|'tasks'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks|null
      */
     public function getBankAccountTransaction(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('bankTransactions.getBankAccountTransaction', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Item\BankTransactionsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Item\\BankTransactionsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Item\\BankTransactionsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('bankTransactions.getBankAccountTransaction', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Item\BankTransactionsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Item\\BankTransactionsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -71,7 +71,7 @@ final class BankTransactionsResource extends Resource
      */
     public function syncBankAccountTransactions(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('bankTransactions.syncBankAccountTransactions', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Sync\\SyncRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('bankTransactions.syncBankAccountTransactions', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -87,6 +87,6 @@ final class BankTransactionsResource extends Resource
     public function assignBankAccountTransactionToInvoice(string $id, \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostRequestBody::class);
-        return $this->ctx->send(new Operation('bankTransactions.assignBankAccountTransactionToInvoice', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Item\\AssignInvoice\\AssignInvoiceRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('bankTransactions.assignBankAccountTransactionToInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Item\\AssignInvoice\\AssignInvoiceRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

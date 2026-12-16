@@ -571,4 +571,21 @@ class WalletPass implements AdditionalDataHolder, Parsable
         $this->websiteShortCode = $value;
     }
 
+    /**
+     * Gets the deviceRawData property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getDeviceRawData(): mixed {
+        return $this->additionalData['deviceRawData'] ?? null;
+    }
+
+    /**
+     * Sets the deviceRawData property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the deviceRawData property.
+    */
+    public function setDeviceRawData(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['deviceRawData'] = $value;
+    }
+
 }

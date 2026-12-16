@@ -28,7 +28,7 @@ final class NativeDevicesResource extends Resource
      */
     public function list(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nativeDevices.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\NativeDevicesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\NativeDevicesRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\NativeDevicesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\NativeDevicesRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -42,7 +42,7 @@ final class NativeDevicesResource extends Resource
      */
     public function get(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nativeDevices.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.get', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -56,7 +56,7 @@ final class NativeDevicesResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nativeDevices.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class NativeDevicesResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesPatchRequestBody::class);
-        return $this->ctx->send(new Operation('nativeDevices.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -86,7 +86,7 @@ final class NativeDevicesResource extends Resource
      */
     public function getScreenshot(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nativeDevices.getScreenshot', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\Screenshot\ScreenshotRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\Screenshot\\ScreenshotRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.getScreenshot', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\Screenshot\ScreenshotRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\Screenshot\\ScreenshotRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -101,7 +101,7 @@ final class NativeDevicesResource extends Resource
     public function uploadSlide(array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('nativeDevices.uploadSlide', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Slides\SlidesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Slides\\SlidesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.uploadSlide', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Slides\SlidesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Slides\\SlidesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -115,7 +115,7 @@ final class NativeDevicesResource extends Resource
      */
     public function applyConfigToSameKind(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nativeDevices.applyConfigToSameKind', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\ApplyToSameKind\ApplyToSameKindRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\ApplyToSameKind\\ApplyToSameKindRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.applyConfigToSameKind', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\ApplyToSameKind\ApplyToSameKindRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\ApplyToSameKind\\ApplyToSameKindRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -131,6 +131,6 @@ final class NativeDevicesResource extends Resource
     public function sendCommand(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostRequestBody::class);
-        return $this->ctx->send(new Operation('nativeDevices.sendCommand', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\Command\\CommandRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nativeDevices.sendCommand', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\Command\\CommandRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

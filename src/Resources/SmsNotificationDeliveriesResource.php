@@ -23,13 +23,13 @@ final class SmsNotificationDeliveriesResource extends Resource
      *
      * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
-     * @param array{clickedAt?: string, createdAt?: string, include?: list<string>|string, externalId?: string, limit?: int, notificationDeliveryId?: string, page?: int, sentAt?: string, sortBy?: string, sortDir?: string, status?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'externalId'|'clickedAt'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, externalId?: string|list<string>|null, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, clickedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\SmsNotificationDeliveryWithNotificationDelivery>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('smsNotificationDeliveries.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\SmsNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\SmsNotificationDeliveriesRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\SmsNotificationDeliveriesRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('smsNotificationDeliveries.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalId' => false, 'status' => false, 'clickedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'sentAt' => true, 'notificationDeliveryId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\SmsNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\SmsNotificationDeliveriesRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class SmsNotificationDeliveriesResource extends Resource
      *
      * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
-     * @param array{clickedAt?: string, createdAt?: string, include?: list<string>|string, externalId?: string, limit?: int, notificationDeliveryId?: string, page?: int, sentAt?: string, sortBy?: string, sortDir?: string, status?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'externalId'|'clickedAt'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, externalId?: string|list<string>|null, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, clickedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\SmsNotificationDeliveryWithNotificationDelivery>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('smsNotificationDeliveries.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\SmsNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\SmsNotificationDeliveriesRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\SmsNotificationDeliveriesRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('smsNotificationDeliveries.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'externalId' => false, 'status' => false, 'clickedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'sentAt' => true, 'notificationDeliveryId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\SmsNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\SmsNotificationDeliveriesRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -52,12 +52,12 @@ final class SmsNotificationDeliveriesResource extends Resource
      * Retrieves an SMS notification delivery by its ID. Use include for relations.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'notificationDelivery'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SmsNotificationDeliveryWithNotificationDelivery|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('smsNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\Item\SmsNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\Item\\SmsNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\Item\\SmsNotificationDeliveriesItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('smsNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\Item\SmsNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\Item\\SmsNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

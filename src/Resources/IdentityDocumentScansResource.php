@@ -23,13 +23,13 @@ final class IdentityDocumentScansResource extends Resource
      *
      * Lists identity document scans with pagination, filtering, and sorting.
      *
-     * @param array{auditLogId?: string, contactId?: string, createdAt?: string, customerId?: string, documentKind?: string, include?: list<string>|string, eventLogId?: string, fileCount?: int|float, hasAuditLogs?: bool, hasContact?: bool, hasCustomer?: bool, hasEventLogs?: bool, hasMatchingCustomer?: bool, hasNoAuditLogs?: bool, hasNoContact?: bool, hasNoCustomer?: bool, hasNoEventLogs?: bool, hasNoMatchingCustomer?: bool, hasNoPrintQueueJobs?: bool, hasPrintQueueJobs?: bool, limit?: int, matchingByPersonalNumber?: bool, matchingCustomerId?: string, page?: int, printQueueJobId?: string, provider?: string, sortBy?: string, sortDir?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'provider'|'documentKind'|'fileCount'|'customerId'|'contactId'|'matchingCustomerId'|'matchingByPersonalNumber'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>, customerId?: string|list<string>|null, contactId?: string|list<string>|null, matchingCustomerId?: string|list<string>|null, provider?: 'OSMOND'|list<'OSMOND'>|array{in?: list<'OSMOND'>, notIn?: list<'OSMOND'>}, documentKind?: 'ID_CARD'|'PASSPORT'|'DRIVER_LICENSE'|'VISA'|'RESIDENCE_PERMIT'|'TRAVEL_DOCUMENT'|'BOARDING_PASS'|'VEHICLE_REGISTRATION'|'PAYMENT_CARD'|'UNKNOWN'|list<'ID_CARD'|'UNKNOWN'>|array{in?: list<'ID_CARD'|'UNKNOWN'>, notIn?: list<'ID_CARD'|'UNKNOWN'>}, matchingByPersonalNumber?: bool, fileCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, hasMatchingCustomer?: bool, hasNoMatchingCustomer?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\IdentityDocumentScanWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('identityDocumentScans.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\IdentityDocumentScansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\IdentityDocumentScansRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\IdentityDocumentScansRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('identityDocumentScans.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'customerId' => false, 'contactId' => false, 'matchingCustomerId' => false, 'provider' => false, 'documentKind' => false, 'matchingByPersonalNumber' => false, 'fileCount' => false, 'createdAt' => true, 'hasPrintQueueJobs' => false, 'hasNoPrintQueueJobs' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'printQueueJobId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'hasMatchingCustomer' => false, 'hasNoMatchingCustomer' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\IdentityDocumentScansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\IdentityDocumentScansRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class IdentityDocumentScansResource extends Resource
      *
      * Lists identity document scans with pagination, filtering, and sorting.
      *
-     * @param array{auditLogId?: string, contactId?: string, createdAt?: string, customerId?: string, documentKind?: string, include?: list<string>|string, eventLogId?: string, fileCount?: int|float, hasAuditLogs?: bool, hasContact?: bool, hasCustomer?: bool, hasEventLogs?: bool, hasMatchingCustomer?: bool, hasNoAuditLogs?: bool, hasNoContact?: bool, hasNoCustomer?: bool, hasNoEventLogs?: bool, hasNoMatchingCustomer?: bool, hasNoPrintQueueJobs?: bool, hasPrintQueueJobs?: bool, limit?: int, matchingByPersonalNumber?: bool, matchingCustomerId?: string, page?: int, printQueueJobId?: string, provider?: string, sortBy?: string, sortDir?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'provider'|'documentKind'|'fileCount'|'customerId'|'contactId'|'matchingCustomerId'|'matchingByPersonalNumber'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>, customerId?: string|list<string>|null, contactId?: string|list<string>|null, matchingCustomerId?: string|list<string>|null, provider?: 'OSMOND'|list<'OSMOND'>|array{in?: list<'OSMOND'>, notIn?: list<'OSMOND'>}, documentKind?: 'ID_CARD'|'PASSPORT'|'DRIVER_LICENSE'|'VISA'|'RESIDENCE_PERMIT'|'TRAVEL_DOCUMENT'|'BOARDING_PASS'|'VEHICLE_REGISTRATION'|'PAYMENT_CARD'|'UNKNOWN'|list<'ID_CARD'|'UNKNOWN'>|array{in?: list<'ID_CARD'|'UNKNOWN'>, notIn?: list<'ID_CARD'|'UNKNOWN'>}, matchingByPersonalNumber?: bool, fileCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, hasMatchingCustomer?: bool, hasNoMatchingCustomer?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\IdentityDocumentScanWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('identityDocumentScans.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\IdentityDocumentScansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\IdentityDocumentScansRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\IdentityDocumentScansRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('identityDocumentScans.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'customerId' => false, 'contactId' => false, 'matchingCustomerId' => false, 'provider' => false, 'documentKind' => false, 'matchingByPersonalNumber' => false, 'fileCount' => false, 'createdAt' => true, 'hasPrintQueueJobs' => false, 'hasNoPrintQueueJobs' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'printQueueJobId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'hasMatchingCustomer' => false, 'hasNoMatchingCustomer' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\IdentityDocumentScansRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\IdentityDocumentScansRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -52,13 +52,13 @@ final class IdentityDocumentScansResource extends Resource
      * Gets an identity document scan by its ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\IdentityDocumentScanWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\IdentityDocumentScansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\IdentityDocumentScansItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\IdentityDocumentScansItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\IdentityDocumentScansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\IdentityDocumentScansItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class IdentityDocumentScansResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\IdentityDocumentScansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\IdentityDocumentScansItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\IdentityDocumentScansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\IdentityDocumentScansItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -81,13 +81,13 @@ final class IdentityDocumentScansResource extends Resource
      * Downloads all decrypted files for an identity document scan as a ZIP archive.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function downloadFiles(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.downloadFiles', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Download\DownloadRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Download\\DownloadRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Download\\DownloadRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.downloadFiles', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Download\DownloadRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Download\\DownloadRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -96,13 +96,13 @@ final class IdentityDocumentScansResource extends Resource
      * Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function downloadPdf(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.downloadPdf', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Pdf\\PdfRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Pdf\\PdfRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.downloadPdf', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Pdf\\PdfRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -116,7 +116,7 @@ final class IdentityDocumentScansResource extends Resource
      */
     public function sendPdfToPrinter(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.sendPdfToPrinter', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.sendPdfToPrinter', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -130,7 +130,7 @@ final class IdentityDocumentScansResource extends Resource
      */
     public function getNameMatchSuggestions(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.getNameMatchSuggestions', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\NameMatchSuggestions\NameMatchSuggestionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\NameMatchSuggestions\\NameMatchSuggestionsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.getNameMatchSuggestions', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\NameMatchSuggestions\NameMatchSuggestionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\NameMatchSuggestions\\NameMatchSuggestionsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -146,7 +146,7 @@ final class IdentityDocumentScansResource extends Resource
     public function assignToCustomer(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostRequestBody::class);
-        return $this->ctx->send(new Operation('identityDocumentScans.assignToCustomer', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\AssignCustomer\\AssignCustomerRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.assignToCustomer', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\AssignCustomer\\AssignCustomerRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -162,7 +162,7 @@ final class IdentityDocumentScansResource extends Resource
     public function assignToContact(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostRequestBody::class);
-        return $this->ctx->send(new Operation('identityDocumentScans.assignToContact', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\AssignContact\\AssignContactRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.assignToContact', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\AssignContact\\AssignContactRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -176,7 +176,7 @@ final class IdentityDocumentScansResource extends Resource
      */
     public function createCustomerFrom(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.createCustomerFrom', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateCustomer\CreateCustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\CreateCustomer\\CreateCustomerRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.createCustomerFrom', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateCustomer\CreateCustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\CreateCustomer\\CreateCustomerRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -192,7 +192,7 @@ final class IdentityDocumentScansResource extends Resource
     public function createContactFrom(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactPostRequestBody::class);
-        return $this->ctx->send(new Operation('identityDocumentScans.createContactFrom', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\CreateContact\\CreateContactRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.createContactFrom', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\CreateContact\\CreateContactRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -206,6 +206,6 @@ final class IdentityDocumentScansResource extends Resource
      */
     public function unlink(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentScans.unlink', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Unlink\UnlinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Unlink\\UnlinkRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentScans.unlink', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Unlink\UnlinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Unlink\\UnlinkRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

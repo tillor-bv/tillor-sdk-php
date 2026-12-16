@@ -28,7 +28,7 @@ final class AccountResource extends Resource
      */
     public function me(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('account.me', 'GET', false, true, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Me\MeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Me\\MeRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.me', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Me\MeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Me\\MeRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -43,7 +43,7 @@ final class AccountResource extends Resource
     public function updateLocale(\Tillor\Generated\Account\UpdateLocale\UpdateLocalePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\UpdateLocale\UpdateLocalePostRequestBody::class);
-        return $this->ctx->send(new Operation('account.updateLocale', 'POST', false, false, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Account\UpdateLocale\UpdateLocaleRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\UpdateLocale\\UpdateLocaleRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.updateLocale', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\UpdateLocale\UpdateLocaleRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\UpdateLocale\\UpdateLocaleRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class AccountResource extends Resource
     public function updatePhone(\Tillor\Generated\Account\UpdatePhone\UpdatePhonePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\UpdatePhone\UpdatePhonePostRequestBody::class);
-        return $this->ctx->send(new Operation('account.updatePhone', 'POST', false, false, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Account\UpdatePhone\UpdatePhoneRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\UpdatePhone\\UpdatePhoneRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.updatePhone', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\UpdatePhone\UpdatePhoneRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\UpdatePhone\\UpdatePhoneRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -71,7 +71,7 @@ final class AccountResource extends Resource
      */
     public function settings(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('account.settings', 'GET', false, true, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.settings', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -86,7 +86,7 @@ final class AccountResource extends Resource
     public function updateSettings(\Tillor\Generated\Account\Settings\SettingsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\Settings\SettingsPostRequestBody::class);
-        return $this->ctx->send(new Operation('account.updateSettings', 'POST', false, false, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.updateSettings', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -100,7 +100,7 @@ final class AccountResource extends Resource
      */
     public function getUser(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('account.getUser', 'GET', false, true, ['id'], null), [$id], static fn ($a, array $p) => new \Tillor\Generated\Account\User\Item\UserItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\User\\Item\\UserItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.getUser', 'GET', false, true, ['id'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Account\User\Item\UserItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\User\\Item\\UserItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -113,7 +113,7 @@ final class AccountResource extends Resource
      */
     public function listSessions(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('account.listSessions', 'GET', false, true, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Sessions\SessionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Sessions\\SessionsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.listSessions', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Sessions\SessionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Sessions\\SessionsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -128,6 +128,6 @@ final class AccountResource extends Resource
     public function revokeSession(\Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody::class);
-        return $this->ctx->send(new Operation('account.revokeSession', 'POST', false, false, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Account\RevokeSession\RevokeSessionRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\RevokeSession\\RevokeSessionRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('account.revokeSession', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\RevokeSession\RevokeSessionRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\RevokeSession\\RevokeSessionRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

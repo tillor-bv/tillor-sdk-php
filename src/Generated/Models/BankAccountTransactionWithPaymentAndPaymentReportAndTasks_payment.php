@@ -643,4 +643,38 @@ class BankAccountTransactionWithPaymentAndPaymentReportAndTasks_payment implemen
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the accountingSoftwareMetadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getAccountingSoftwareMetadata(): mixed {
+        return $this->additionalData['accountingSoftwareMetadata'] ?? null;
+    }
+
+    /**
+     * Sets the accountingSoftwareMetadata property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the accountingSoftwareMetadata property.
+    */
+    public function setAccountingSoftwareMetadata(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['accountingSoftwareMetadata'] = $value;
+    }
+
+    /**
+     * Gets the channelInfo property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getChannelInfo(): mixed {
+        return $this->additionalData['channelInfo'] ?? null;
+    }
+
+    /**
+     * Sets the channelInfo property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the channelInfo property.
+    */
+    public function setChannelInfo(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['channelInfo'] = $value;
+    }
+
 }

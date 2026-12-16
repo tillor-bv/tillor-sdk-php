@@ -28,7 +28,7 @@ final class IdentityDocumentReaderResource extends Resource
      */
     public function getConnection(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentReader.getConnection', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection\ConnectionRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Connection\\ConnectionRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentReader.getConnection', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection\ConnectionRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Connection\\ConnectionRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -43,7 +43,7 @@ final class IdentityDocumentReaderResource extends Resource
     public function issueCertificate(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody::class);
-        return $this->ctx->send(new Operation('identityDocumentReader.issueCertificate', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Certificates\\CertificatesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentReader.issueCertificate', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Certificates\\CertificatesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class IdentityDocumentReaderResource extends Resource
     public function issueWebCertificate(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesPostRequestBody::class);
-        return $this->ctx->send(new Operation('identityDocumentReader.issueWebCertificate', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\WebCertificates\\WebCertificatesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentReader.issueWebCertificate', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\WebCertificates\\WebCertificatesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -71,6 +71,6 @@ final class IdentityDocumentReaderResource extends Resource
      */
     public function replaceAuthority(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('identityDocumentReader.replaceAuthority', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Authority\Replace\ReplaceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Authority\\Replace\\ReplaceRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('identityDocumentReader.replaceAuthority', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Authority\Replace\ReplaceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Authority\\Replace\\ReplaceRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

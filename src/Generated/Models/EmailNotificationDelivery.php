@@ -433,4 +433,21 @@ class EmailNotificationDelivery implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the attachments property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getAttachments(): mixed {
+        return $this->additionalData['attachments'] ?? null;
+    }
+
+    /**
+     * Sets the attachments property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the attachments property.
+    */
+    public function setAttachments(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['attachments'] = $value;
+    }
+
 }

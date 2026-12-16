@@ -28,6 +28,6 @@ final class OrgsResource extends Resource
      */
     public function list(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('orgs.list', 'GET', false, true, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\OrgsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\OrgsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('orgs.list', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\OrgsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\OrgsRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

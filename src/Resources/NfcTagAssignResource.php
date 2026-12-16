@@ -30,6 +30,6 @@ final class NfcTagAssignResource extends Resource
      */
     public function assignToCustomer(string $id, string $customerId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nfcTagAssign.assignToCustomer', 'POST', true, false, ['%2Did', 'customerId'], 'organizationId'), [$id, $customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\Assign\Item\WithCustomerItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\Assign\\Item\\WithCustomerItemRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('nfcTagAssign.assignToCustomer', 'POST', true, false, ['%2Did', 'customerId'], 'organizationId', []), [$id, $customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\Assign\Item\WithCustomerItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\Assign\\Item\\WithCustomerItemRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

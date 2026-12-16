@@ -29,7 +29,7 @@ final class AutomationVersionsResource extends Resource
      */
     public function list(string $automationId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('automationVersions.list', 'GET', true, true, ['automation%2Did'], 'organizationId'), [$automationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\Versions\VersionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\Versions\\VersionsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('automationVersions.list', 'GET', true, true, ['automation%2Did'], 'organizationId', []), [$automationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\Versions\VersionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\Versions\\VersionsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -44,6 +44,6 @@ final class AutomationVersionsResource extends Resource
      */
     public function get(string $automationId, string $versionId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('automationVersions.get', 'GET', true, true, ['automation%2Did', 'versionId'], 'organizationId'), [$automationId, $versionId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\Versions\Item\WithVersionItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\Versions\\Item\\WithVersionItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('automationVersions.get', 'GET', true, true, ['automation%2Did', 'versionId'], 'organizationId', []), [$automationId, $versionId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\Versions\Item\WithVersionItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\Versions\\Item\\WithVersionItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

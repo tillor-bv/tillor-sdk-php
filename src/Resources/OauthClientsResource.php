@@ -28,7 +28,7 @@ final class OauthClientsResource extends Resource
      */
     public function list(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('oauthClients.list', 'GET', false, true, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\OauthClientsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\OauthClients\\OauthClientsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('oauthClients.list', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\OauthClientsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\OauthClients\\OauthClientsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -43,7 +43,7 @@ final class OauthClientsResource extends Resource
     public function create(\Tillor\Generated\OauthClients\OauthClientsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\OauthClients\OauthClientsPostRequestBody::class);
-        return $this->ctx->send(new Operation('oauthClients.create', 'POST', false, false, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\OauthClientsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\OauthClients\\OauthClientsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('oauthClients.create', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\OauthClientsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\OauthClients\\OauthClientsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -59,7 +59,7 @@ final class OauthClientsResource extends Resource
     public function update(string $clientId, \Tillor\Generated\OauthClients\Item\WithClientPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\OauthClients\Item\WithClientPutRequestBody::class);
-        return $this->ctx->send(new Operation('oauthClients.update', 'PUT', false, true, ['clientId'], null), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\WithClientItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\OauthClients\\Item\\WithClientItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('oauthClients.update', 'PUT', false, true, ['clientId'], null, []), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\WithClientItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\OauthClients\\Item\\WithClientItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -73,7 +73,7 @@ final class OauthClientsResource extends Resource
      */
     public function delete(string $clientId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('oauthClients.delete', 'DELETE', false, true, ['clientId'], null), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\WithClientItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\OauthClients\\Item\\WithClientItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('oauthClients.delete', 'DELETE', false, true, ['clientId'], null, []), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\WithClientItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\OauthClients\\Item\\WithClientItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -87,6 +87,6 @@ final class OauthClientsResource extends Resource
      */
     public function rotateSecret(string $clientId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('oauthClients.rotateSecret', 'POST', false, false, ['clientId'], null), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\RotateSecret\RotateSecretRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\OauthClients\\Item\\RotateSecret\\RotateSecretRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('oauthClients.rotateSecret', 'POST', false, false, ['clientId'], null, []), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\RotateSecret\RotateSecretRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\OauthClients\\Item\\RotateSecret\\RotateSecretRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

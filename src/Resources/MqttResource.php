@@ -30,7 +30,7 @@ final class MqttResource extends Resource
     public function getCredentials(\Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostRequestBody::class);
-        return $this->ctx->send(new Operation('mqtt.getCredentials', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\Credentials\\CredentialsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mqtt.getCredentials', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\Credentials\\CredentialsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -43,7 +43,7 @@ final class MqttResource extends Resource
      */
     public function listStaticCredentials(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('mqtt.listStaticCredentials', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\StaticCredentials\\StaticCredentialsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mqtt.listStaticCredentials', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\StaticCredentials\\StaticCredentialsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class MqttResource extends Resource
     public function createStaticCredentials(\Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsPostRequestBody::class);
-        return $this->ctx->send(new Operation('mqtt.createStaticCredentials', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\StaticCredentials\\StaticCredentialsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mqtt.createStaticCredentials', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\StaticCredentials\\StaticCredentialsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,6 +72,6 @@ final class MqttResource extends Resource
      */
     public function deleteStaticCredentials(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('mqtt.deleteStaticCredentials', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\Item\StaticCredentialsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\StaticCredentials\\Item\\StaticCredentialsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mqtt.deleteStaticCredentials', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\Item\StaticCredentialsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\StaticCredentials\\Item\\StaticCredentialsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

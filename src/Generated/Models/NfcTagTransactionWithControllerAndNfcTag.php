@@ -686,4 +686,21 @@ class NfcTagTransactionWithControllerAndNfcTag implements AdditionalDataHolder, 
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the reasonTranslationData property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getReasonTranslationData(): mixed {
+        return $this->additionalData['reasonTranslationData'] ?? null;
+    }
+
+    /**
+     * Sets the reasonTranslationData property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the reasonTranslationData property.
+    */
+    public function setReasonTranslationData(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['reasonTranslationData'] = $value;
+    }
+
 }

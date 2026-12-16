@@ -30,6 +30,6 @@ final class TaskLinksResource extends Resource
      */
     public function getCustomer(string $kind, string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskLinks.getCustomer', 'GET', true, true, ['kind', 'id'], 'organizationId'), [$kind, $id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLinks\Item\Item\Customer\CustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLinks\\Item\\Item\\Customer\\CustomerRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskLinks.getCustomer', 'GET', true, true, ['kind', 'id'], 'organizationId', []), [$kind, $id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLinks\Item\Item\Customer\CustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLinks\\Item\\Item\\Customer\\CustomerRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

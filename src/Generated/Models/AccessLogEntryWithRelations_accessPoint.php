@@ -321,4 +321,55 @@ class AccessLogEntryWithRelations_accessPoint implements AdditionalDataHolder, P
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the closeConfig property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getCloseConfig(): mixed {
+        return $this->additionalData['closeConfig'] ?? null;
+    }
+
+    /**
+     * Sets the closeConfig property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the closeConfig property.
+    */
+    public function setCloseConfig(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['closeConfig'] = $value;
+    }
+
+    /**
+     * Gets the dialPinCodes property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getDialPinCodes(): mixed {
+        return $this->additionalData['dialPinCodes'] ?? null;
+    }
+
+    /**
+     * Sets the dialPinCodes property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the dialPinCodes property.
+    */
+    public function setDialPinCodes(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['dialPinCodes'] = $value;
+    }
+
+    /**
+     * Gets the openConfig property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getOpenConfig(): mixed {
+        return $this->additionalData['openConfig'] ?? null;
+    }
+
+    /**
+     * Sets the openConfig property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the openConfig property.
+    */
+    public function setOpenConfig(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['openConfig'] = $value;
+    }
+
 }

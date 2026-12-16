@@ -1789,4 +1789,55 @@ class AuditLog implements AdditionalDataHolder, Parsable
         $this->webhookId = $value;
     }
 
+    /**
+     * Gets the after property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getAfter(): mixed {
+        return $this->additionalData['after'] ?? null;
+    }
+
+    /**
+     * Sets the after property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the after property.
+    */
+    public function setAfter(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['after'] = $value;
+    }
+
+    /**
+     * Gets the before property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getBefore(): mixed {
+        return $this->additionalData['before'] ?? null;
+    }
+
+    /**
+     * Sets the before property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the before property.
+    */
+    public function setBefore(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['before'] = $value;
+    }
+
+    /**
+     * Gets the metadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getMetadata(): mixed {
+        return $this->additionalData['metadata'] ?? null;
+    }
+
+    /**
+     * Sets the metadata property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the metadata property.
+    */
+    public function setMetadata(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['metadata'] = $value;
+    }
+
 }

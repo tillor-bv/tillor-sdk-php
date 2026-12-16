@@ -28,7 +28,7 @@ final class MembersResource extends Resource
      */
     public function getMyPermissions(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('members.getMyPermissions', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Permissions\PermissionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Permissions\\PermissionsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('members.getMyPermissions', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Permissions\PermissionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Permissions\\PermissionsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -36,13 +36,13 @@ final class MembersResource extends Resource
      *
      * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
      *
-     * @param array{include?: list<string>|string, limit?: int, notificationPreferences?: string, organizationId?: string, page?: int, permissions?: string, sortBy?: string, sortDir?: string, userId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'userId'|'organizationId'|'permissions'|'notificationPreferences', sortDir?: 'asc'|'desc', include?: list<'organization'|'user'>, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, organizationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissions?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationPreferences?: array<string, mixed>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsGetResponse_items>
      */
     public function listMemberships(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('members.listMemberships', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\MembershipsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\MembershipsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('members.listMemberships', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'userId' => false, 'organizationId' => false, 'permissions' => false, 'notificationPreferences' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\MembershipsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -50,13 +50,13 @@ final class MembersResource extends Resource
      *
      * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
      *
-     * @param array{include?: list<string>|string, limit?: int, notificationPreferences?: string, organizationId?: string, page?: int, permissions?: string, sortBy?: string, sortDir?: string, userId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'userId'|'organizationId'|'permissions'|'notificationPreferences', sortDir?: 'asc'|'desc', include?: list<'organization'|'user'>, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, organizationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissions?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationPreferences?: array<string, mixed>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsGetResponse_items>
      */
     public function iterateMemberships(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('members.listMemberships', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\MembershipsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\MembershipsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('members.listMemberships', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'userId' => false, 'organizationId' => false, 'permissions' => false, 'notificationPreferences' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\MembershipsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -69,7 +69,7 @@ final class MembersResource extends Resource
      */
     public function getUsers(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('members.getUsers', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Users\UsersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Users\\UsersRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('members.getUsers', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Users\UsersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Users\\UsersRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -82,7 +82,7 @@ final class MembersResource extends Resource
      */
     public function listInvitations(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('members.listInvitations', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\InvitationsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('members.listInvitations', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\InvitationsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -97,7 +97,7 @@ final class MembersResource extends Resource
     public function invite(\Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostRequestBody::class);
-        return $this->ctx->send(new Operation('members.invite', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\InvitationsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('members.invite', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\InvitationsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -111,7 +111,7 @@ final class MembersResource extends Resource
      */
     public function deleteInvitation(string $invitationId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('members.deleteInvitation', 'DELETE', true, true, ['invitationId'], 'organizationId'), [$invitationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\Item\WithInvitationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\Item\\WithInvitationItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('members.deleteInvitation', 'DELETE', true, true, ['invitationId'], 'organizationId', []), [$invitationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\Item\WithInvitationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\Item\\WithInvitationItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -125,7 +125,7 @@ final class MembersResource extends Resource
      */
     public function deleteMembership(string $membershipId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('members.deleteMembership', 'DELETE', true, true, ['membershipId'], 'organizationId'), [$membershipId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\WithMembershipItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\Item\\WithMembershipItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('members.deleteMembership', 'DELETE', true, true, ['membershipId'], 'organizationId', []), [$membershipId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\WithMembershipItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\Item\\WithMembershipItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -141,6 +141,6 @@ final class MembersResource extends Resource
     public function updateMembershipPermissions(string $membershipId, \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('members.updateMembershipPermissions', 'PATCH', true, false, ['membershipId'], 'organizationId'), [$membershipId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\Item\\Permissions\\PermissionsRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('members.updateMembershipPermissions', 'PATCH', true, false, ['membershipId'], 'organizationId', []), [$membershipId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\Item\\Permissions\\PermissionsRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

@@ -23,12 +23,12 @@ final class HolidaysResource extends Resource
      *
      * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
      *
-     * @param array{countryIsoCode?: string, groupCode?: string, kind?: string, languageIsoCode?: string, subdivisionCode?: string, validFrom?: string, validTo?: string} $query
+     * @param array{validFrom: string, validTo: string, kind?: 'school'|'public', countryIsoCode?: string, languageIsoCode?: string, subdivisionCode?: string, groupCode?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Holidays\HolidaysGetResponse|null
      */
     public function list(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('holidays.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Holidays\HolidaysRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Holidays\\HolidaysRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Holidays\\HolidaysRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('holidays.list', 'GET', true, true, [], 'organizationId', ['validFrom' => false, 'validTo' => false, 'kind' => false, 'countryIsoCode' => false, 'languageIsoCode' => false, 'subdivisionCode' => false, 'groupCode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Holidays\HolidaysRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Holidays\\HolidaysRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

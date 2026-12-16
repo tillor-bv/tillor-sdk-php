@@ -32,7 +32,7 @@ final class MapResource extends Resource
      */
     public function getTile(string $x, string $y, string $z, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('map.getTile', 'GET', false, true, ['x', 'y', 'z'], null), [$x, $y, $z], static fn ($a, array $p) => new \Tillor\Generated\Map\Tiles\Item\Item\Item\WithZItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Map\\Tiles\\Item\\Item\\Item\\WithZItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Map\\Tiles\\Item\\Item\\Item\\WithZItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('map.getTile', 'GET', false, true, ['x', 'y', 'z'], null, ['style' => false]), [$x, $y, $z], static fn ($a, array $p) => new \Tillor\Generated\Map\Tiles\Item\Item\Item\WithZItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Map\\Tiles\\Item\\Item\\Item\\WithZItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -43,12 +43,12 @@ final class MapResource extends Resource
      * @param string $x
      * @param string $y
      * @param string $z
-     * @param array{orgId?: string, style?: string} $query
+     * @param array{style?: string, orgId: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getOverlayTile(string $x, string $y, string $z, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('map.getOverlayTile', 'GET', false, true, ['x', 'y', 'z'], null), [$x, $y, $z], static fn ($a, array $p) => new \Tillor\Generated\Map\Overlay\Item\Item\Item\WithZItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Map\\Overlay\\Item\\Item\\Item\\WithZItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Map\\Overlay\\Item\\Item\\Item\\WithZItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('map.getOverlayTile', 'GET', false, true, ['x', 'y', 'z'], null, ['style' => false, 'orgId' => false]), [$x, $y, $z], static fn ($a, array $p) => new \Tillor\Generated\Map\Overlay\Item\Item\Item\WithZItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Map\\Overlay\\Item\\Item\\Item\\WithZItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

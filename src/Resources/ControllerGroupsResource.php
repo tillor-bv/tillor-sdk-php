@@ -23,13 +23,13 @@ final class ControllerGroupsResource extends Resource
      *
      * Lists controller groups with pagination, filtering, and sorting.
      *
-     * @param array{auditLogId?: string, authorizedNfcTagId?: string, controllerId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasAuthorizedNfcTags?: bool, hasControllers?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoAuthorizedNfcTags?: bool, hasNoControllers?: bool, hasNoEventLogs?: bool, limit?: int, name?: string, page?: int, search?: string, sortBy?: string, sortDir?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'authorizedNfcTags'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasAuthorizedNfcTags?: bool, hasNoAuthorizedNfcTags?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, authorizedNfcTagId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\ControllerGroupWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('controllerGroups.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('controllerGroups.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'hasControllers' => false, 'hasNoControllers' => false, 'hasAuthorizedNfcTags' => false, 'hasNoAuthorizedNfcTags' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'controllerId' => false, 'authorizedNfcTagId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class ControllerGroupsResource extends Resource
      *
      * Lists controller groups with pagination, filtering, and sorting.
      *
-     * @param array{auditLogId?: string, authorizedNfcTagId?: string, controllerId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasAuthorizedNfcTags?: bool, hasControllers?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoAuthorizedNfcTags?: bool, hasNoControllers?: bool, hasNoEventLogs?: bool, limit?: int, name?: string, page?: int, search?: string, sortBy?: string, sortDir?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'authorizedNfcTags'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasAuthorizedNfcTags?: bool, hasNoAuthorizedNfcTags?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, authorizedNfcTagId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\ControllerGroupWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('controllerGroups.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('controllerGroups.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'hasControllers' => false, 'hasNoControllers' => false, 'hasAuthorizedNfcTags' => false, 'hasNoAuthorizedNfcTags' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'controllerId' => false, 'authorizedNfcTagId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class ControllerGroupsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostRequestBody::class);
-        return $this->ctx->send(new Operation('controllerGroups.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerGroups.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -67,13 +67,13 @@ final class ControllerGroupsResource extends Resource
      * Gets a controller group by its ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'controllers'|'authorizedNfcTags'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ControllerGroupWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('controllerGroups.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('controllerGroups.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -87,7 +87,7 @@ final class ControllerGroupsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('controllerGroups.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerGroups.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -103,6 +103,6 @@ final class ControllerGroupsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('controllerGroups.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerGroups.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

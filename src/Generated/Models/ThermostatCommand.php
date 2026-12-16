@@ -433,4 +433,21 @@ class ThermostatCommand implements AdditionalDataHolder, Parsable
         $this->type = $value;
     }
 
+    /**
+     * Gets the parameters property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getParameters(): mixed {
+        return $this->additionalData['parameters'] ?? null;
+    }
+
+    /**
+     * Sets the parameters property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the parameters property.
+    */
+    public function setParameters(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['parameters'] = $value;
+    }
+
 }

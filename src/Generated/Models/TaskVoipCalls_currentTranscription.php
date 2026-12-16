@@ -226,4 +226,21 @@ class TaskVoipCalls_currentTranscription implements AdditionalDataHolder, Parsab
         $this->text = $value;
     }
 
+    /**
+     * Gets the speech property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getSpeech(): mixed {
+        return $this->additionalData['speech'] ?? null;
+    }
+
+    /**
+     * Sets the speech property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the speech property.
+    */
+    public function setSpeech(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['speech'] = $value;
+    }
+
 }

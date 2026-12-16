@@ -23,12 +23,12 @@ final class RealtimeResource extends Resource
      *
      * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
      *
-     * @param array{channel?: string, events?: string} $query
+     * @param array{events?: list<string>|string, channel?: 'events'|'controller-logs'|'controller-io'} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function subscribe(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('realtime.subscribe', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Realtime\Subscribe\SubscribeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Realtime\\Subscribe\\SubscribeRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Realtime\\Subscribe\\SubscribeRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('realtime.subscribe', 'GET', true, true, [], 'organizationId', ['events' => false, 'channel' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Realtime\Subscribe\SubscribeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Realtime\\Subscribe\\SubscribeRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

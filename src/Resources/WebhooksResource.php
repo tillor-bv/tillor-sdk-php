@@ -23,13 +23,13 @@ final class WebhooksResource extends Resource
      *
      * Lists webhooks for the organization.
      *
-     * @param array{auditLogId?: string, createdAt?: string, deadLetterId?: string, enabled?: bool, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasDeadLetters?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoDeadLetters?: bool, hasNoEventLogs?: bool, limit?: int, page?: int, search?: string, sortBy?: string, sortDir?: string, subscribedEventKeys?: string, updatedAt?: string, url?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\Webhook>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'enabled' => false, 'createdAt' => true, 'updatedAt' => true, 'url' => false, 'subscribedEventKeys' => false, 'hasDeadLetters' => false, 'hasNoDeadLetters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'deadLetterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class WebhooksResource extends Resource
      *
      * Lists webhooks for the organization.
      *
-     * @param array{auditLogId?: string, createdAt?: string, deadLetterId?: string, enabled?: bool, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasDeadLetters?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoDeadLetters?: bool, hasNoEventLogs?: bool, limit?: int, page?: int, search?: string, sortBy?: string, sortDir?: string, subscribedEventKeys?: string, updatedAt?: string, url?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\Webhook>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'enabled' => false, 'createdAt' => true, 'updatedAt' => true, 'url' => false, 'subscribedEventKeys' => false, 'hasDeadLetters' => false, 'hasNoDeadLetters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'deadLetterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class WebhooksResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\Webhooks\WebhooksPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\WebhooksPostRequestBody::class);
-        return $this->ctx->send(new Operation('webhooks.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('webhooks.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -71,7 +71,7 @@ final class WebhooksResource extends Resource
      */
     public function getDeliveryStats(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('webhooks.getDeliveryStats', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\DeliveryStats\DeliveryStatsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\DeliveryStats\\DeliveryStatsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('webhooks.getDeliveryStats', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\DeliveryStats\DeliveryStatsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\DeliveryStats\\DeliveryStatsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -86,7 +86,7 @@ final class WebhooksResource extends Resource
     public function retryDeliveries(\Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostRequestBody::class);
-        return $this->ctx->send(new Operation('webhooks.retryDeliveries', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\RetryDeliveries\\RetryDeliveriesRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('webhooks.retryDeliveries', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\RetryDeliveries\\RetryDeliveriesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -95,13 +95,13 @@ final class WebhooksResource extends Resource
      * Gets a webhook by ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'deadLetters'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Webhook|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('webhooks.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('webhooks.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -117,7 +117,7 @@ final class WebhooksResource extends Resource
     public function delete(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteRequestBody::class);
-        return $this->ctx->send(new Operation('webhooks.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('webhooks.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -133,6 +133,6 @@ final class WebhooksResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody::class);
-        return $this->ctx->send(new Operation('webhooks.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('webhooks.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

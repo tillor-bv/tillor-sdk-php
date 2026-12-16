@@ -367,4 +367,123 @@ class EventLogWithRelations_customFieldDefinition implements AdditionalDataHolde
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the config property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getConfig(): mixed {
+        return $this->additionalData['config'] ?? null;
+    }
+
+    /**
+     * Sets the config property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the config property.
+    */
+    public function setConfig(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['config'] = $value;
+    }
+
+    /**
+     * Gets the layout property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getLayout(): mixed {
+        return $this->additionalData['layout'] ?? null;
+    }
+
+    /**
+     * Sets the layout property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the layout property.
+    */
+    public function setLayout(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['layout'] = $value;
+    }
+
+    /**
+     * Gets the readAccess property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getReadAccess(): mixed {
+        return $this->additionalData['readAccess'] ?? null;
+    }
+
+    /**
+     * Sets the readAccess property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the readAccess property.
+    */
+    public function setReadAccess(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['readAccess'] = $value;
+    }
+
+    /**
+     * Gets the requiredWhen property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getRequiredWhen(): mixed {
+        return $this->additionalData['requiredWhen'] ?? null;
+    }
+
+    /**
+     * Sets the requiredWhen property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the requiredWhen property.
+    */
+    public function setRequiredWhen(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['requiredWhen'] = $value;
+    }
+
+    /**
+     * Gets the rules property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getRules(): mixed {
+        return $this->additionalData['rules'] ?? null;
+    }
+
+    /**
+     * Sets the rules property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the rules property.
+    */
+    public function setRules(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['rules'] = $value;
+    }
+
+    /**
+     * Gets the visibleWhen property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getVisibleWhen(): mixed {
+        return $this->additionalData['visibleWhen'] ?? null;
+    }
+
+    /**
+     * Sets the visibleWhen property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the visibleWhen property.
+    */
+    public function setVisibleWhen(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['visibleWhen'] = $value;
+    }
+
+    /**
+     * Gets the writeAccess property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getWriteAccess(): mixed {
+        return $this->additionalData['writeAccess'] ?? null;
+    }
+
+    /**
+     * Sets the writeAccess property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the writeAccess property.
+    */
+    public function setWriteAccess(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['writeAccess'] = $value;
+    }
+
 }

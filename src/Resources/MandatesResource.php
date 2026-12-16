@@ -28,7 +28,7 @@ final class MandatesResource extends Resource
      */
     public function supportedMethods(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('mandates.supportedMethods', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethodsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\SupportedMethods\\SupportedMethodsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mandates.supportedMethods', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethodsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\SupportedMethods\\SupportedMethodsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -42,7 +42,7 @@ final class MandatesResource extends Resource
      */
     public function get(string $mandateId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('mandates.get', 'GET', true, true, ['mandateId'], 'organizationId'), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\WithMandateItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\WithMandateItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mandates.get', 'GET', true, true, ['mandateId'], 'organizationId', []), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\WithMandateItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\WithMandateItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -56,7 +56,7 @@ final class MandatesResource extends Resource
      */
     public function delete(string $mandateId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('mandates.delete', 'DELETE', true, true, ['mandateId'], 'organizationId'), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\WithMandateItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\WithMandateItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mandates.delete', 'DELETE', true, true, ['mandateId'], 'organizationId', []), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\WithMandateItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\WithMandateItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,6 +72,6 @@ final class MandatesResource extends Resource
     public function executePayment(string $mandateId, \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsPostRequestBody::class);
-        return $this->ctx->send(new Operation('mandates.executePayment', 'POST', true, false, ['mandateId'], 'organizationId'), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('mandates.executePayment', 'POST', true, false, ['mandateId'], 'organizationId', []), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

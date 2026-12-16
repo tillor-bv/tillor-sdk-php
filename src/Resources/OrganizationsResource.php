@@ -28,7 +28,7 @@ final class OrganizationsResource extends Resource
      */
     public function list(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('organizations.list', 'GET', false, true, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Organizations\OrganizationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Organizations\\OrganizationsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizations.list', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Organizations\OrganizationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Organizations\\OrganizationsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -42,6 +42,6 @@ final class OrganizationsResource extends Resource
      */
     public function get(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('organizations.get', 'GET', false, true, ['%2Did'], null), [$id], static fn ($a, array $p) => new \Tillor\Generated\Organizations\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Organizations\\Item\\ItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('organizations.get', 'GET', false, true, ['%2Did'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Organizations\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Organizations\\Item\\ItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

@@ -23,6 +23,10 @@ foreach ($page as $customer) echo $customer->getId(), PHP_EOL;
 `organization` takes the organization's id or its slug. Request bodies are plain arrays (or the
 generated model); responses are the generated models with getters.
 
+The API lives at `https://api.tillor.eu` (the default) and also at `https://tillor.eu/api`. Pass
+either as `baseUrl`, with or without a trailing slash; a base with a path keeps that path
+(`'baseUrl' => 'https://tillor.eu/api'` calls `https://tillor.eu/api/orgs/...`).
+
 ## Organizations and credentials
 
 Every organization-scoped call needs an organization: set a default on the client, or make a
@@ -49,14 +53,37 @@ $platform = new \Tillor\Tillor([
 ## Pagination
 
 ```php
-$first = $tillor->customers->page(['status' => 'ACTIVE']);
+$first = $tillor->customers->page(['status' => 'VIP']);
 $second = $first->nextPage();                    // null on the last page
 
-foreach ($tillor->customers->iterate(['status' => 'ACTIVE']) as $customer) {
+foreach ($tillor->customers->iterate(['status' => 'VIP']) as $customer) {
     echo $customer->getId(), PHP_EOL;
 }
 $ten = $tillor->customers->iterate()->toArray(10);
 ```
+
+## Filters
+
+Query parameters are a plain array keyed by the API's parameter names; the docblock of each method
+lists them with the shapes the API takes. Object filters are sent in bracket notation:
+
+```php
+$tillor->paymentGroups->page(['metadata' => ['externalShiftId' => 'shift-42'], 'limit' => 5]);
+// GET /orgs/{org}/payment-groups?metadata[externalShiftId]=shift-42&limit=5
+
+$tillor->invoices->page([
+    'paymentStatus' => ['in' => ['UNPAID', 'PARTIALLY_PAID']],   // or 'UNPAID', or ['UNPAID', 'PAID']
+    'createdAt' => ['from' => new DateTimeImmutable('2026-01-01'), 'to' => '2026-06-30'],
+    'dueDate' => null,                                             // IS NULL
+]);
+```
+
+A parameter the operation does not have, an empty list, or a value a query string cannot carry
+throws `TillorConfigurationException`; nothing is dropped silently. Dates are sent in UTC.
+
+Free-form JSON (`metadata`, translations, any property without a fixed shape) reads and writes as
+plain PHP values: `$group->getMetadata()` is an array, and `['metadata' => [...]]` in a request body is
+sent as given.
 
 ## Errors
 

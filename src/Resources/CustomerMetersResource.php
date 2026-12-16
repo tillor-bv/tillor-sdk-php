@@ -30,6 +30,6 @@ final class CustomerMetersResource extends Resource
      */
     public function getOpenBatch(string $customerId, string $meterId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('customerMeters.getOpenBatch', 'GET', true, true, ['customer%2Did', 'meterId'], 'organizationId'), [$customerId, $meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Meters\Item\Batch\BatchRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Meters\\Item\\Batch\\BatchRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('customerMeters.getOpenBatch', 'GET', true, true, ['customer%2Did', 'meterId'], 'organizationId', []), [$customerId, $meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Meters\Item\Batch\BatchRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Meters\\Item\\Batch\\BatchRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

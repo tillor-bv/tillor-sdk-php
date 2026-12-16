@@ -23,13 +23,13 @@ final class TerrainsResource extends Resource
      *
      * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
      *
-     * @param array{auditLogId?: string, bookable?: bool, calculatedTariff?: string, commentId?: string, createdAt?: string, customFields?: string, description?: string, include?: list<string>|string, eventLogId?: string, geoJson?: string, hasAuditLogs?: bool, hasComments?: bool, hasEventLogs?: bool, hasMeterCabinets?: bool, hasMeters?: bool, hasNoAuditLogs?: bool, hasNoComments?: bool, hasNoEventLogs?: bool, hasNoMeterCabinets?: bool, hasNoMeters?: bool, hasNoOccupations?: bool, hasNoReservations?: bool, hasNoTasks?: bool, hasNoTerrainType?: bool, hasNoThermostats?: bool, hasOccupations?: bool, hasReservations?: bool, hasTasks?: bool, hasTerrainType?: bool, hasThermostats?: bool, limit?: int, metadata?: string, meterCabinetId?: string, meterId?: string, name?: string, occupationId?: string, page?: int, reservationId?: string, search?: string, sortBy?: string, sortDir?: string, surfaceArea?: int|float, taskId?: string, terrainTypeId?: string, thermostatId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'bookable'|'createdAt'|'updatedAt'|'geoJson'|'surfaceArea'|'metadata'|'customFields'|'calculatedTariff'|'terrainTypeId', sortDir?: 'asc'|'desc', include?: list<'terrainType'|'reservations'|'meters'|'meterCabinets'|'thermostats'|'occupations'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'>, terrainTypeId?: string|list<string>|null, bookable?: bool, surfaceArea?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, geoJson?: array<string, mixed>, metadata?: array<string, mixed>, customFields?: array<string, mixed>, calculatedTariff?: array<string, mixed>, hasReservations?: bool, hasNoReservations?: bool, hasMeters?: bool, hasNoMeters?: bool, hasMeterCabinets?: bool, hasNoMeterCabinets?: bool, hasThermostats?: bool, hasNoThermostats?: bool, hasOccupations?: bool, hasNoOccupations?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterCabinetId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, thermostatId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrainType?: bool, hasNoTerrainType?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Terrains\TerrainsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('terrains.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\TerrainsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('terrains.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'terrainTypeId' => false, 'bookable' => false, 'surfaceArea' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'geoJson' => true, 'metadata' => true, 'customFields' => true, 'calculatedTariff' => true, 'hasReservations' => false, 'hasNoReservations' => false, 'hasMeters' => false, 'hasNoMeters' => false, 'hasMeterCabinets' => false, 'hasNoMeterCabinets' => false, 'hasThermostats' => false, 'hasNoThermostats' => false, 'hasOccupations' => false, 'hasNoOccupations' => false, 'hasComments' => false, 'hasNoComments' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'reservationId' => false, 'meterId' => false, 'meterCabinetId' => false, 'thermostatId' => false, 'occupationId' => false, 'commentId' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasTerrainType' => false, 'hasNoTerrainType' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\TerrainsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class TerrainsResource extends Resource
      *
      * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
      *
-     * @param array{auditLogId?: string, bookable?: bool, calculatedTariff?: string, commentId?: string, createdAt?: string, customFields?: string, description?: string, include?: list<string>|string, eventLogId?: string, geoJson?: string, hasAuditLogs?: bool, hasComments?: bool, hasEventLogs?: bool, hasMeterCabinets?: bool, hasMeters?: bool, hasNoAuditLogs?: bool, hasNoComments?: bool, hasNoEventLogs?: bool, hasNoMeterCabinets?: bool, hasNoMeters?: bool, hasNoOccupations?: bool, hasNoReservations?: bool, hasNoTasks?: bool, hasNoTerrainType?: bool, hasNoThermostats?: bool, hasOccupations?: bool, hasReservations?: bool, hasTasks?: bool, hasTerrainType?: bool, hasThermostats?: bool, limit?: int, metadata?: string, meterCabinetId?: string, meterId?: string, name?: string, occupationId?: string, page?: int, reservationId?: string, search?: string, sortBy?: string, sortDir?: string, surfaceArea?: int|float, taskId?: string, terrainTypeId?: string, thermostatId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'bookable'|'createdAt'|'updatedAt'|'geoJson'|'surfaceArea'|'metadata'|'customFields'|'calculatedTariff'|'terrainTypeId', sortDir?: 'asc'|'desc', include?: list<'terrainType'|'reservations'|'meters'|'meterCabinets'|'thermostats'|'occupations'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'>, terrainTypeId?: string|list<string>|null, bookable?: bool, surfaceArea?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, geoJson?: array<string, mixed>, metadata?: array<string, mixed>, customFields?: array<string, mixed>, calculatedTariff?: array<string, mixed>, hasReservations?: bool, hasNoReservations?: bool, hasMeters?: bool, hasNoMeters?: bool, hasMeterCabinets?: bool, hasNoMeterCabinets?: bool, hasThermostats?: bool, hasNoThermostats?: bool, hasOccupations?: bool, hasNoOccupations?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterCabinetId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, thermostatId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrainType?: bool, hasNoTerrainType?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Terrains\TerrainsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('terrains.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\TerrainsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('terrains.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'terrainTypeId' => false, 'bookable' => false, 'surfaceArea' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'geoJson' => true, 'metadata' => true, 'customFields' => true, 'calculatedTariff' => true, 'hasReservations' => false, 'hasNoReservations' => false, 'hasMeters' => false, 'hasNoMeters' => false, 'hasMeterCabinets' => false, 'hasNoMeterCabinets' => false, 'hasThermostats' => false, 'hasNoThermostats' => false, 'hasOccupations' => false, 'hasNoOccupations' => false, 'hasComments' => false, 'hasNoComments' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'reservationId' => false, 'meterId' => false, 'meterCabinetId' => false, 'thermostatId' => false, 'occupationId' => false, 'commentId' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasTerrainType' => false, 'hasNoTerrainType' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\TerrainsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class TerrainsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\Terrains\TerrainsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terrains\TerrainsPostRequestBody::class);
-        return $this->ctx->send(new Operation('terrains.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\TerrainsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terrains.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\TerrainsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -66,13 +66,13 @@ final class TerrainsResource extends Resource
      *
      * Lists terrains without occupation and without an active reservation that overlaps the stay. The stay is checkIn to checkOut (open-ended without checkOut); without checkIn it is tonight, today to tomorrow. Set includeOccupied=true to also return occupied terrains, includeReserved=true to ignore reservations, and bookable=true to limit to bookable terrains only.
      *
-     * @param array{bookable?: bool, checkIn?: \DateTimeInterface|string, checkOut?: string, excludeReservationId?: string, includeOccupied?: bool, includeReserved?: bool} $query
+     * @param array{checkIn?: string|\DateTimeInterface, checkOut?: string|\DateTimeInterface|null, excludeReservationId?: string, includeOccupied?: bool, includeReserved?: bool, bookable?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Terrain>|null
      */
     public function listAvailable(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('terrains.listAvailable', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Available\AvailableRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Available\\AvailableRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Available\\AvailableRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('terrains.listAvailable', 'GET', true, true, [], 'organizationId', ['checkIn' => false, 'checkOut' => false, 'excludeReservationId' => false, 'includeOccupied' => false, 'includeReserved' => false, 'bookable' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Available\AvailableRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Available\\AvailableRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -81,13 +81,13 @@ final class TerrainsResource extends Resource
      * Retrieves a specific terrain by its ID. Supports virtual fields: customer, occupation (same as list endpoint).
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'terrainType'|'reservations'|'meters'|'meterCabinets'|'thermostats'|'occupations'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsGetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('terrains.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('terrains.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -103,7 +103,7 @@ final class TerrainsResource extends Resource
     public function replace(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPutRequestBody::class);
-        return $this->ctx->send(new Operation('terrains.replace', 'PUT', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terrains.replace', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -117,7 +117,7 @@ final class TerrainsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('terrains.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terrains.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -133,7 +133,7 @@ final class TerrainsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('terrains.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terrains.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -146,7 +146,7 @@ final class TerrainsResource extends Resource
      */
     public function generateXlsxExport(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('terrains.generateXlsxExport', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Export\\ExportRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terrains.generateXlsxExport', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -161,7 +161,7 @@ final class TerrainsResource extends Resource
     public function exportMapPdf(array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('terrains.exportMapPdf', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\MapPdf\MapPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\MapPdf\\MapPdfRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terrains.exportMapPdf', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\MapPdf\MapPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\MapPdf\\MapPdfRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -176,6 +176,6 @@ final class TerrainsResource extends Resource
     public function importXlsx(array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('terrains.importXlsx', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Import\\ImportRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terrains.importXlsx', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Import\\ImportRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

@@ -30,31 +30,31 @@ final class AccessControllersResource extends Resource
     public function clearApbListOn(\Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody::class);
-        return $this->ctx->send(new Operation('accessControllers.clearApbListOn', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\ClearApbList\\ClearApbListRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessControllers.clearApbListOn', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\ClearApbList\\ClearApbListRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
      * List Access Controllers
      *
-     * @param array{accessPointLinkId?: string, auditLogId?: string, controllerType?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAccessPointLinks?: bool, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAccessPointLinks?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoOperations?: bool, hasOperations?: bool, isActive?: bool, limit?: int, name?: string, operationId?: string, page?: int, sortBy?: string, sortDir?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'controllerType'|'accessMethodTypes'|'isActive'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessPointLinks'|'operations'|'auditLogs'|'eventLogs'>, controllerType?: 'KOOLE_KC80'|list<'KOOLE_KC80'>|array{in?: list<'KOOLE_KC80'>, notIn?: list<'KOOLE_KC80'>}, isActive?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessPointLinks?: bool, hasNoAccessPointLinks?: bool, hasOperations?: bool, hasNoOperations?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, accessPointLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, operationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AccessControllerWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('accessControllers.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('accessControllers.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'controllerType' => false, 'isActive' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'hasAccessPointLinks' => false, 'hasNoAccessPointLinks' => false, 'hasOperations' => false, 'hasNoOperations' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'accessPointLinkId' => false, 'operationId' => false, 'auditLogId' => false, 'eventLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
      * List Access Controllers
      *
-     * @param array{accessPointLinkId?: string, auditLogId?: string, controllerType?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAccessPointLinks?: bool, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAccessPointLinks?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoOperations?: bool, hasOperations?: bool, isActive?: bool, limit?: int, name?: string, operationId?: string, page?: int, sortBy?: string, sortDir?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'controllerType'|'accessMethodTypes'|'isActive'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessPointLinks'|'operations'|'auditLogs'|'eventLogs'>, controllerType?: 'KOOLE_KC80'|list<'KOOLE_KC80'>|array{in?: list<'KOOLE_KC80'>, notIn?: list<'KOOLE_KC80'>}, isActive?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessPointLinks?: bool, hasNoAccessPointLinks?: bool, hasOperations?: bool, hasNoOperations?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, accessPointLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, operationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AccessControllerWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('accessControllers.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('accessControllers.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'controllerType' => false, 'isActive' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'hasAccessPointLinks' => false, 'hasNoAccessPointLinks' => false, 'hasOperations' => false, 'hasNoOperations' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'accessPointLinkId' => false, 'operationId' => false, 'auditLogId' => false, 'eventLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -69,20 +69,20 @@ final class AccessControllersResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersPostRequestBody::class);
-        return $this->ctx->send(new Operation('accessControllers.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessControllers.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
      * Get Access Controller
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'accessPointLinks'|'operations'|'auditLogs'|'eventLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessControllerWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessControllers.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('accessControllers.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -96,7 +96,7 @@ final class AccessControllersResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessControllers.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessControllers.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -112,6 +112,6 @@ final class AccessControllersResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersPatchRequestBody::class);
-        return $this->ctx->send(new Operation('accessControllers.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessControllers.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

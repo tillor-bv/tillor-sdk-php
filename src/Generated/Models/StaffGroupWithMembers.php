@@ -180,4 +180,21 @@ class StaffGroupWithMembers implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the permissionOverrides property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getPermissionOverrides(): mixed {
+        return $this->additionalData['permissionOverrides'] ?? null;
+    }
+
+    /**
+     * Sets the permissionOverrides property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the permissionOverrides property.
+    */
+    public function setPermissionOverrides(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['permissionOverrides'] = $value;
+    }
+
 }

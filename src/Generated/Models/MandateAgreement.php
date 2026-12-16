@@ -847,4 +847,38 @@ class MandateAgreement implements AdditionalDataHolder, Parsable
         $this->viewTokenHash = $value;
     }
 
+    /**
+     * Gets the creditorSnapshot property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getCreditorSnapshot(): mixed {
+        return $this->additionalData['creditorSnapshot'] ?? null;
+    }
+
+    /**
+     * Sets the creditorSnapshot property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the creditorSnapshot property.
+    */
+    public function setCreditorSnapshot(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['creditorSnapshot'] = $value;
+    }
+
+    /**
+     * Gets the debtorAddress property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getDebtorAddress(): mixed {
+        return $this->additionalData['debtorAddress'] ?? null;
+    }
+
+    /**
+     * Sets the debtorAddress property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the debtorAddress property.
+    */
+    public function setDebtorAddress(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['debtorAddress'] = $value;
+    }
+
 }

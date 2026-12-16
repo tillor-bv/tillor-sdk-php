@@ -30,6 +30,6 @@ final class EmailNotificationDeliveryAttachmentsResource extends Resource
      */
     public function getUrl(string $id, string $index, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('emailNotificationDeliveryAttachments.getUrl', 'GET', true, true, ['id', 'index'], 'organizationId'), [$id, $index], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\Attachments\Item\Url\UrlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\EmailNotificationDeliveries\\Item\\Attachments\\Item\\Url\\UrlRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('emailNotificationDeliveryAttachments.getUrl', 'GET', true, true, ['id', 'index'], 'organizationId', []), [$id, $index], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\Attachments\Item\Url\UrlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\EmailNotificationDeliveries\\Item\\Attachments\\Item\\Url\\UrlRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

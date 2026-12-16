@@ -30,6 +30,6 @@ final class PrinterResource extends Resource
     public function printPdf(\Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody::class);
-        return $this->ctx->send(new Operation('printer.printPdf', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Printer\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('printer.printPdf', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Printer\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

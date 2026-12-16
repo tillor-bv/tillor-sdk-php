@@ -30,6 +30,6 @@ final class ControllerShortLinksResource extends Resource
      */
     public function get(string $targetType, string $targetId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('controllerShortLinks.get', 'GET', true, true, ['targetType', 'targetId'], 'organizationId'), [$targetType, $targetId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerShortLinks\Item\Item\WithTargetItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerShortLinks\\Item\\Item\\WithTargetItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('controllerShortLinks.get', 'GET', true, true, ['targetType', 'targetId'], 'organizationId', []), [$targetType, $targetId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerShortLinks\Item\Item\WithTargetItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerShortLinks\\Item\\Item\\WithTargetItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

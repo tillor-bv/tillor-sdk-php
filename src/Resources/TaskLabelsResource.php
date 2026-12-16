@@ -23,13 +23,13 @@ final class TaskLabelsResource extends Resource
      *
      * Lists available task labels.
      *
-     * @param array{auditLogId?: string, color?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoTasks?: bool, hasTasks?: bool, limit?: int, name?: string, page?: int, search?: string, sortBy?: string, sortDir?: string, targetDays?: int|float, taskId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'color'|'targetDays'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'tasks'|'eventLogs'|'auditLogs'>, targetDays?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsGetResponse_items>
      */
     public function listLabels(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('taskLabels.listLabels', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('taskLabels.listLabels', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'targetDays' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'color' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class TaskLabelsResource extends Resource
      *
      * Lists available task labels.
      *
-     * @param array{auditLogId?: string, color?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoTasks?: bool, hasTasks?: bool, limit?: int, name?: string, page?: int, search?: string, sortBy?: string, sortDir?: string, targetDays?: int|float, taskId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'color'|'targetDays'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'tasks'|'eventLogs'|'auditLogs'>, targetDays?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsGetResponse_items>
      */
     public function iterateLabels(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('taskLabels.listLabels', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('taskLabels.listLabels', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'targetDays' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'color' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class TaskLabelsResource extends Resource
     public function createLabel(\Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsPostRequestBody::class);
-        return $this->ctx->send(new Operation('taskLabels.createLabel', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskLabels.createLabel', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class TaskLabelsResource extends Resource
      */
     public function getLabel(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskLabels.getLabel', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskLabels.getLabel', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -86,7 +86,7 @@ final class TaskLabelsResource extends Resource
      */
     public function deleteLabel(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskLabels.deleteLabel', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskLabels.deleteLabel', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -102,6 +102,6 @@ final class TaskLabelsResource extends Resource
     public function updateLabel(string $id, \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('taskLabels.updateLabel', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskLabels.updateLabel', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

@@ -30,6 +30,6 @@ final class LandingResource extends Resource
     public function submitContactForm(\Tillor\Generated\Landing\Contact\ContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Landing\Contact\ContactPostRequestBody::class);
-        return $this->ctx->send(new Operation('landing.submitContactForm', 'POST', false, false, [], null), [], static fn ($a, array $p) => new \Tillor\Generated\Landing\Contact\ContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Landing\\Contact\\ContactRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('landing.submitContactForm', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Landing\Contact\ContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Landing\\Contact\\ContactRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

@@ -23,12 +23,12 @@ final class SearchResource extends Resource
      *
      * Searches across multiple resources.
      *
-     * @param array{data?: bool, indexes?: list<string>|string, limit?: int|float, limits?: string, query?: string, skip?: int|float} $query
+     * @param array{indexes?: list<'customer'|'invoice'|'occupation'|'paymentReport'|'reservation'|'voipcall'|'terrain'|'meter'|'task'|'nfcTag'>, query: string, skip?: int|float, limit?: int|float, limits?: array<string, int|float>, data?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Search\SearchGetResponse|null
      */
     public function search(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('search.search', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Search\SearchRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Search\\SearchRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Search\\SearchRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('search.search', 'GET', true, true, [], 'organizationId', ['indexes' => false, 'query' => false, 'skip' => false, 'limit' => false, 'limits' => true, 'data' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Search\SearchRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Search\\SearchRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

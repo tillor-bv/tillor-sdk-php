@@ -23,12 +23,12 @@ final class PostResource extends Resource
      *
      * Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
      *
-     * @param array{country?: string, zipCode?: string} $query
+     * @param array{country?: string|null, zipCode?: string|null} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Post\RegisteredQuote\RegisteredQuoteGetResponse|null
      */
     public function getRegisteredQuote(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('post.getRegisteredQuote', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Post\RegisteredQuote\RegisteredQuoteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Post\\RegisteredQuote\\RegisteredQuoteRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Post\\RegisteredQuote\\RegisteredQuoteRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('post.getRegisteredQuote', 'GET', true, true, [], 'organizationId', ['country' => false, 'zipCode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Post\RegisteredQuote\RegisteredQuoteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Post\\RegisteredQuote\\RegisteredQuoteRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

@@ -203,4 +203,21 @@ class ProductConfiguredAction implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the config property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getConfig(): mixed {
+        return $this->additionalData['config'] ?? null;
+    }
+
+    /**
+     * Sets the config property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the config property.
+    */
+    public function setConfig(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['config'] = $value;
+    }
+
 }

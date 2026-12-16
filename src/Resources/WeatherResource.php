@@ -23,12 +23,12 @@ final class WeatherResource extends Resource
      *
      * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
      *
-     * @param array{from?: string, to?: string} $query
+     * @param array{from: string, to: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Weather\WeatherGetResponse|null
      */
     public function listDaily(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('weather.listDaily', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Weather\WeatherRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Weather\\WeatherRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Weather\\WeatherRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('weather.listDaily', 'GET', true, true, [], 'organizationId', ['from' => false, 'to' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Weather\WeatherRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Weather\\WeatherRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

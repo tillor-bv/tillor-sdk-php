@@ -133,4 +133,21 @@ class TillorErrorData implements AdditionalDataHolder, Parsable
         $this->traceId = $value;
     }
 
+    /**
+     * Gets the issues property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getIssues(): mixed {
+        return $this->additionalData['issues'] ?? null;
+    }
+
+    /**
+     * Sets the issues property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the issues property.
+    */
+    public function setIssues(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['issues'] = $value;
+    }
+
 }

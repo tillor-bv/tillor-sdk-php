@@ -367,4 +367,38 @@ class NotificationDeliveryWithRelations_triggeredByUser implements AdditionalDat
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the notificationSettings property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getNotificationSettings(): mixed {
+        return $this->additionalData['notificationSettings'] ?? null;
+    }
+
+    /**
+     * Sets the notificationSettings property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the notificationSettings property.
+    */
+    public function setNotificationSettings(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['notificationSettings'] = $value;
+    }
+
+    /**
+     * Gets the settings property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getSettings(): mixed {
+        return $this->additionalData['settings'] ?? null;
+    }
+
+    /**
+     * Sets the settings property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the settings property.
+    */
+    public function setSettings(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['settings'] = $value;
+    }
+
 }

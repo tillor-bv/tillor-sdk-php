@@ -318,4 +318,21 @@ class AccessControllerWithRelations implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the commandConfig property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getCommandConfig(): mixed {
+        return $this->additionalData['commandConfig'] ?? null;
+    }
+
+    /**
+     * Sets the commandConfig property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the commandConfig property.
+    */
+    public function setCommandConfig(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['commandConfig'] = $value;
+    }
+
 }

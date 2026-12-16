@@ -23,13 +23,13 @@ final class StaffGroupsResource extends Resource
      *
      * Lists colleague groups and their members.
      *
-     * @param array{auditLogId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasMembers?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoMembers?: bool, hasNoSharedTaskViews?: bool, hasNoTasks?: bool, hasSharedTaskViews?: bool, hasTasks?: bool, limit?: int, memberId?: string, name?: string, page?: int, permissionOverrides?: string, search?: string, sharedTaskViewId?: string, sortBy?: string, sortDir?: string, taskId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'permissionOverrides'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'members'|'tasks'|'sharedTaskViews'|'directoryGroup'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissionOverrides?: array<string, mixed>, hasMembers?: bool, hasNoMembers?: bool, hasTasks?: bool, hasNoTasks?: bool, hasSharedTaskViews?: bool, hasNoSharedTaskViews?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, memberId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedTaskViewId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('staffGroups.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('staffGroups.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'permissionOverrides' => true, 'hasMembers' => false, 'hasNoMembers' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasSharedTaskViews' => false, 'hasNoSharedTaskViews' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'memberId' => false, 'taskId' => false, 'sharedTaskViewId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class StaffGroupsResource extends Resource
      *
      * Lists colleague groups and their members.
      *
-     * @param array{auditLogId?: string, createdAt?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasMembers?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoMembers?: bool, hasNoSharedTaskViews?: bool, hasNoTasks?: bool, hasSharedTaskViews?: bool, hasTasks?: bool, limit?: int, memberId?: string, name?: string, page?: int, permissionOverrides?: string, search?: string, sharedTaskViewId?: string, sortBy?: string, sortDir?: string, taskId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'permissionOverrides'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'members'|'tasks'|'sharedTaskViews'|'directoryGroup'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissionOverrides?: array<string, mixed>, hasMembers?: bool, hasNoMembers?: bool, hasTasks?: bool, hasNoTasks?: bool, hasSharedTaskViews?: bool, hasNoSharedTaskViews?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, memberId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedTaskViewId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('staffGroups.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('staffGroups.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'permissionOverrides' => true, 'hasMembers' => false, 'hasNoMembers' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasSharedTaskViews' => false, 'hasNoSharedTaskViews' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'memberId' => false, 'taskId' => false, 'sharedTaskViewId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class StaffGroupsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsPostRequestBody::class);
-        return $this->ctx->send(new Operation('staffGroups.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('staffGroups.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class StaffGroupsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('staffGroups.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\Item\\StaffGroupsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('staffGroups.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\Item\\StaffGroupsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -88,6 +88,6 @@ final class StaffGroupsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('staffGroups.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\Item\\StaffGroupsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('staffGroups.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\Item\\StaffGroupsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

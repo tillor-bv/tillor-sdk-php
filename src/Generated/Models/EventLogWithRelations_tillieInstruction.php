@@ -183,4 +183,21 @@ class EventLogWithRelations_tillieInstruction implements AdditionalDataHolder, P
         $this->updatedById = $value;
     }
 
+    /**
+     * Gets the procedure property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getProcedure(): mixed {
+        return $this->additionalData['procedure'] ?? null;
+    }
+
+    /**
+     * Sets the procedure property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the procedure property.
+    */
+    public function setProcedure(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['procedure'] = $value;
+    }
+
 }

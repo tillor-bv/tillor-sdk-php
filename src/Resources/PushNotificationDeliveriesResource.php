@@ -23,13 +23,13 @@ final class PushNotificationDeliveriesResource extends Resource
      *
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
-     * @param array{createdAt?: string, include?: list<string>|string, limit?: int, notificationDeliveryId?: string, page?: int, sentAt?: string, sortBy?: string, sortDir?: string, status?: string, updatedAt?: string, userId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'userId'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('pushNotificationDeliveries.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\PushNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\PushNotificationDeliveriesRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\PushNotificationDeliveriesRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('pushNotificationDeliveries.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'status' => false, 'createdAt' => true, 'updatedAt' => true, 'sentAt' => true, 'notificationDeliveryId' => false, 'userId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\PushNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\PushNotificationDeliveriesRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class PushNotificationDeliveriesResource extends Resource
      *
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
-     * @param array{createdAt?: string, include?: list<string>|string, limit?: int, notificationDeliveryId?: string, page?: int, sentAt?: string, sortBy?: string, sortDir?: string, status?: string, updatedAt?: string, userId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'userId'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('pushNotificationDeliveries.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\PushNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\PushNotificationDeliveriesRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\PushNotificationDeliveriesRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('pushNotificationDeliveries.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'status' => false, 'createdAt' => true, 'updatedAt' => true, 'sentAt' => true, 'notificationDeliveryId' => false, 'userId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\PushNotificationDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\PushNotificationDeliveriesRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -52,13 +52,13 @@ final class PushNotificationDeliveriesResource extends Resource
      * Retrieves a push notification delivery by its ID. Use include for relations.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'notificationDelivery'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('pushNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\PushNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\Item\\PushNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\Item\\PushNotificationDeliveriesItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('pushNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\PushNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\Item\\PushNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -72,6 +72,6 @@ final class PushNotificationDeliveriesResource extends Resource
      */
     public function resend(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('pushNotificationDeliveries.resend', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\Resend\ResendRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\Item\\Resend\\ResendRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('pushNotificationDeliveries.resend', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\Resend\ResendRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\Item\\Resend\\ResendRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

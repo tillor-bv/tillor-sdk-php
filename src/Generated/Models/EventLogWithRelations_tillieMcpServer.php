@@ -321,4 +321,38 @@ class EventLogWithRelations_tillieMcpServer implements AdditionalDataHolder, Par
         $this->url = $value;
     }
 
+    /**
+     * Gets the knownTools property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getKnownTools(): mixed {
+        return $this->additionalData['knownTools'] ?? null;
+    }
+
+    /**
+     * Sets the knownTools property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the knownTools property.
+    */
+    public function setKnownTools(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['knownTools'] = $value;
+    }
+
+    /**
+     * Gets the toolOverrides property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getToolOverrides(): mixed {
+        return $this->additionalData['toolOverrides'] ?? null;
+    }
+
+    /**
+     * Sets the toolOverrides property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the toolOverrides property.
+    */
+    public function setToolOverrides(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['toolOverrides'] = $value;
+    }
+
 }

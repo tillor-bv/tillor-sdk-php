@@ -64,6 +64,10 @@ final class TillorMiddleware
         $refreshed = false;
         // Credentials and caller headers go to the API only, never to a host a redirect points at.
         $trusted = self::origin($request->getUri()) === $this->apiOrigin;
+        if ($trusted && $ctx !== null && $ctx->query !== '' && $request->getUri()->getQuery() === '') {
+            $request = $request->withUri($request->getUri()->withQuery($ctx->query));
+            $url = (string) $request->getUri();
+        }
 
         for ($attempt = 0; ; $attempt++) {
             $event = ['method' => $method, 'url' => $url, 'organizationId' => $organizationId, 'attempt' => $attempt];

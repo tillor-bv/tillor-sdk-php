@@ -23,13 +23,13 @@ final class PrintQueueResource extends Resource
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      *
-     * @param array{accessMethodId?: string, attemptCount?: int|float, claimedAt?: string, createdAt?: string, documentId?: string, include?: list<string>|string, finishedAt?: string, hasAccessMethod?: bool, hasDocument?: bool, hasIdentityDocumentScan?: bool, hasInvoice?: bool, hasNoAccessMethod?: bool, hasNoDocument?: bool, hasNoIdentityDocumentScan?: bool, hasNoInvoice?: bool, hasNoPaymentReport?: bool, hasNoTask?: bool, hasPaymentReport?: bool, hasTask?: bool, identityDocumentScanId?: string, invoiceId?: string, lastError?: string, limit?: int, page?: int, paymentReportId?: string, pdfUrl?: string, referenceId?: string, scheduledAt?: string, sortBy?: string, sortDir?: string, status?: string, taskId?: string, type?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'type'|'referenceId'|'status'|'invoiceId'|'paymentReportId'|'accessMethodId'|'identityDocumentScanId'|'taskId'|'documentId'|'pdfUrl'|'scheduledAt'|'attemptCount'|'lastError'|'claimedAt'|'finishedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'paymentReport'|'accessMethod'|'identityDocumentScan'|'task'|'document'>, invoiceId?: string|list<string>|null, paymentReportId?: string|list<string>|null, accessMethodId?: string|list<string>|null, identityDocumentScanId?: string|list<string>|null, taskId?: string|list<string>|null, documentId?: string|list<string>|null, type?: 'INVOICE_A4'|'INVOICE_POS'|'PAYMENT_REPORT'|'IDENTITY_DOCUMENT_SCAN'|'ACCESS_METHOD_POS'|'TASK_A4'|'TASK_POS'|'DOCUMENT_A4'|list<'INVOICE_A4'|'DOCUMENT_A4'>|array{in?: list<'INVOICE_A4'|'DOCUMENT_A4'>, notIn?: list<'INVOICE_A4'|'DOCUMENT_A4'>}, status?: 'PENDING'|'SCHEDULED'|'PROCESSING'|'COMPLETED'|'FAILED'|'CANCELLED'|list<'PENDING'|'CANCELLED'>|array{in?: list<'PENDING'|'CANCELLED'>, notIn?: list<'PENDING'|'CANCELLED'>}, attemptCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, scheduledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, claimedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, finishedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, referenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, pdfUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastError?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasIdentityDocumentScan?: bool, hasNoIdentityDocumentScan?: bool, hasTask?: bool, hasNoTask?: bool, hasDocument?: bool, hasNoDocument?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PrintQueueJobWithRelations>
      */
     public function listJobs(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('printQueue.listJobs', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\PrintQueueRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\PrintQueueRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\PrintQueueRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('printQueue.listJobs', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'invoiceId' => false, 'paymentReportId' => false, 'accessMethodId' => false, 'identityDocumentScanId' => false, 'taskId' => false, 'documentId' => false, 'type' => false, 'status' => false, 'attemptCount' => false, 'scheduledAt' => true, 'claimedAt' => true, 'finishedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'referenceId' => false, 'pdfUrl' => false, 'lastError' => false, 'hasInvoice' => false, 'hasNoInvoice' => false, 'hasPaymentReport' => false, 'hasNoPaymentReport' => false, 'hasAccessMethod' => false, 'hasNoAccessMethod' => false, 'hasIdentityDocumentScan' => false, 'hasNoIdentityDocumentScan' => false, 'hasTask' => false, 'hasNoTask' => false, 'hasDocument' => false, 'hasNoDocument' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\PrintQueueRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\PrintQueueRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class PrintQueueResource extends Resource
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      *
-     * @param array{accessMethodId?: string, attemptCount?: int|float, claimedAt?: string, createdAt?: string, documentId?: string, include?: list<string>|string, finishedAt?: string, hasAccessMethod?: bool, hasDocument?: bool, hasIdentityDocumentScan?: bool, hasInvoice?: bool, hasNoAccessMethod?: bool, hasNoDocument?: bool, hasNoIdentityDocumentScan?: bool, hasNoInvoice?: bool, hasNoPaymentReport?: bool, hasNoTask?: bool, hasPaymentReport?: bool, hasTask?: bool, identityDocumentScanId?: string, invoiceId?: string, lastError?: string, limit?: int, page?: int, paymentReportId?: string, pdfUrl?: string, referenceId?: string, scheduledAt?: string, sortBy?: string, sortDir?: string, status?: string, taskId?: string, type?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'type'|'referenceId'|'status'|'invoiceId'|'paymentReportId'|'accessMethodId'|'identityDocumentScanId'|'taskId'|'documentId'|'pdfUrl'|'scheduledAt'|'attemptCount'|'lastError'|'claimedAt'|'finishedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'paymentReport'|'accessMethod'|'identityDocumentScan'|'task'|'document'>, invoiceId?: string|list<string>|null, paymentReportId?: string|list<string>|null, accessMethodId?: string|list<string>|null, identityDocumentScanId?: string|list<string>|null, taskId?: string|list<string>|null, documentId?: string|list<string>|null, type?: 'INVOICE_A4'|'INVOICE_POS'|'PAYMENT_REPORT'|'IDENTITY_DOCUMENT_SCAN'|'ACCESS_METHOD_POS'|'TASK_A4'|'TASK_POS'|'DOCUMENT_A4'|list<'INVOICE_A4'|'DOCUMENT_A4'>|array{in?: list<'INVOICE_A4'|'DOCUMENT_A4'>, notIn?: list<'INVOICE_A4'|'DOCUMENT_A4'>}, status?: 'PENDING'|'SCHEDULED'|'PROCESSING'|'COMPLETED'|'FAILED'|'CANCELLED'|list<'PENDING'|'CANCELLED'>|array{in?: list<'PENDING'|'CANCELLED'>, notIn?: list<'PENDING'|'CANCELLED'>}, attemptCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, scheduledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, claimedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, finishedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, referenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, pdfUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastError?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasIdentityDocumentScan?: bool, hasNoIdentityDocumentScan?: bool, hasTask?: bool, hasNoTask?: bool, hasDocument?: bool, hasNoDocument?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PrintQueueJobWithRelations>
      */
     public function iterateJobs(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('printQueue.listJobs', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\PrintQueueRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\PrintQueueRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\PrintQueueRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('printQueue.listJobs', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'invoiceId' => false, 'paymentReportId' => false, 'accessMethodId' => false, 'identityDocumentScanId' => false, 'taskId' => false, 'documentId' => false, 'type' => false, 'status' => false, 'attemptCount' => false, 'scheduledAt' => true, 'claimedAt' => true, 'finishedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'referenceId' => false, 'pdfUrl' => false, 'lastError' => false, 'hasInvoice' => false, 'hasNoInvoice' => false, 'hasPaymentReport' => false, 'hasNoPaymentReport' => false, 'hasAccessMethod' => false, 'hasNoAccessMethod' => false, 'hasIdentityDocumentScan' => false, 'hasNoIdentityDocumentScan' => false, 'hasTask' => false, 'hasNoTask' => false, 'hasDocument' => false, 'hasNoDocument' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\PrintQueueRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\PrintQueueRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -56,7 +56,7 @@ final class PrintQueueResource extends Resource
      */
     public function getControl(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('printQueue.getControl', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Control\ControlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Control\\ControlRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('printQueue.getControl', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Control\ControlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Control\\ControlRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -71,7 +71,7 @@ final class PrintQueueResource extends Resource
     public function setPaused(\Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostRequestBody::class);
-        return $this->ctx->send(new Operation('printQueue.setPaused', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PauseRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Pause\\PauseRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('printQueue.setPaused', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PauseRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Pause\\PauseRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -80,13 +80,13 @@ final class PrintQueueResource extends Resource
      * Retrieves a print queue job by its ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'invoice'|'paymentReport'|'accessMethod'|'identityDocumentScan'|'task'|'document'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PrintQueueJobWithRelations|null
      */
     public function getJob(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('printQueue.getJob', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\PrintQueueItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\PrintQueueItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\PrintQueueItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('printQueue.getJob', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\PrintQueueItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\PrintQueueItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -100,7 +100,7 @@ final class PrintQueueResource extends Resource
      */
     public function retryJob(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('printQueue.retryJob', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\Retry\RetryRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\Retry\\RetryRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('printQueue.retryJob', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\Retry\RetryRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\Retry\\RetryRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -114,7 +114,7 @@ final class PrintQueueResource extends Resource
      */
     public function cancelJob(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('printQueue.cancelJob', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('printQueue.cancelJob', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -129,6 +129,6 @@ final class PrintQueueResource extends Resource
     public function flush(\Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostRequestBody::class);
-        return $this->ctx->send(new Operation('printQueue.flush', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Flush\\FlushRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('printQueue.flush', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Flush\\FlushRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

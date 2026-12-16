@@ -23,13 +23,13 @@ final class MeterCabinetsResource extends Resource
      *
      * Lists all meter cabinets with optional filtering and sorting.
      *
-     * @param array{auditLogId?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasMeters?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoMeters?: bool, hasNoTerrain?: bool, hasTerrain?: bool, limit?: int, meterId?: string, name?: string, page?: int, search?: string, sortBy?: string, sortDir?: string, terrainId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'createdAt'|'updatedAt'|'terrainId', sortDir?: 'asc'|'desc', include?: list<'terrain'|'meters'|'eventLogs'|'auditLogs'>, terrainId?: string|list<string>|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasMeters?: bool, hasNoMeters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, meterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrain?: bool, hasNoTerrain?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\MeterCabinetWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('meterCabinets.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('meterCabinets.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'terrainId' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'hasMeters' => false, 'hasNoMeters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'meterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasTerrain' => false, 'hasNoTerrain' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class MeterCabinetsResource extends Resource
      *
      * Lists all meter cabinets with optional filtering and sorting.
      *
-     * @param array{auditLogId?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasMeters?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoMeters?: bool, hasNoTerrain?: bool, hasTerrain?: bool, limit?: int, meterId?: string, name?: string, page?: int, search?: string, sortBy?: string, sortDir?: string, terrainId?: string, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'createdAt'|'updatedAt'|'terrainId', sortDir?: 'asc'|'desc', include?: list<'terrain'|'meters'|'eventLogs'|'auditLogs'>, terrainId?: string|list<string>|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasMeters?: bool, hasNoMeters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, meterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrain?: bool, hasNoTerrain?: bool, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\MeterCabinetWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('meterCabinets.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('meterCabinets.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'terrainId' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'hasMeters' => false, 'hasNoMeters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'meterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasTerrain' => false, 'hasNoTerrain' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class MeterCabinetsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsPostRequestBody::class);
-        return $this->ctx->send(new Operation('meterCabinets.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('meterCabinets.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -67,13 +67,13 @@ final class MeterCabinetsResource extends Resource
      * Retrieves a meter cabinet by its ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'terrain'|'meters'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MeterCabinetWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('meterCabinets.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('meterCabinets.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -89,7 +89,7 @@ final class MeterCabinetsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsPutRequestBody::class);
-        return $this->ctx->send(new Operation('meterCabinets.update', 'PUT', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('meterCabinets.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -103,6 +103,6 @@ final class MeterCabinetsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('meterCabinets.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('meterCabinets.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

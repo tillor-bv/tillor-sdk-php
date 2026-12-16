@@ -734,4 +734,21 @@ class AttachmentWithRelations_tillieKnowledgeSource implements AdditionalDataHol
         $this->url = $value;
     }
 
+    /**
+     * Gets the crawlState property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getCrawlState(): mixed {
+        return $this->additionalData['crawlState'] ?? null;
+    }
+
+    /**
+     * Sets the crawlState property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the crawlState property.
+    */
+    public function setCrawlState(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['crawlState'] = $value;
+    }
+
 }

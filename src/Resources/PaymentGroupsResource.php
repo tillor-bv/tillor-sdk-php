@@ -23,13 +23,13 @@ final class PaymentGroupsResource extends Resource
      *
      * Lists all payment groups with filtering, sorting, and pagination (including JSON path filters on `metadata`, e.g. `?metadata[externalKey]=...`). Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`, or `withStats=`) to enrich each row with `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (single member query, regardless of page size). Combine with `include=invoice` to also load the assigned invoice — both are how the PaymentGroupsTable and its row dropdown (assign when OPEN; sync eligible Mollie payments; delete when OPEN with no payments) consume this endpoint.
      *
-     * @param array{assignedAt?: string, auditLogId?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasInvoice?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoInvoice?: bool, hasNoPayments?: bool, hasPayments?: bool, invoiceId?: string, limit?: int, metadata?: string, name?: string, page?: int, paymentId?: string, search?: string, sortBy?: string, sortDir?: string, status?: string, updatedAt?: string, withStats?: bool} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'status'|'metadata'|'invoiceId'|'assignedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'payments'|'eventLogs'|'auditLogs'>, invoiceId?: string|list<string>|null, status?: 'OPEN'|'ASSIGNED'|list<'OPEN'|'ASSIGNED'>|array{in?: list<'OPEN'|'ASSIGNED'>, notIn?: list<'OPEN'|'ASSIGNED'>}, assignedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, search?: string, withStats?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PaymentGroupWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('paymentGroups.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('paymentGroups.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'invoiceId' => false, 'status' => false, 'assignedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'metadata' => true, 'hasPayments' => false, 'hasNoPayments' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'paymentId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasInvoice' => false, 'hasNoInvoice' => false, 'search' => false, 'withStats' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class PaymentGroupsResource extends Resource
      *
      * Lists all payment groups with filtering, sorting, and pagination (including JSON path filters on `metadata`, e.g. `?metadata[externalKey]=...`). Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`, or `withStats=`) to enrich each row with `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (single member query, regardless of page size). Combine with `include=invoice` to also load the assigned invoice — both are how the PaymentGroupsTable and its row dropdown (assign when OPEN; sync eligible Mollie payments; delete when OPEN with no payments) consume this endpoint.
      *
-     * @param array{assignedAt?: string, auditLogId?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasInvoice?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoInvoice?: bool, hasNoPayments?: bool, hasPayments?: bool, invoiceId?: string, limit?: int, metadata?: string, name?: string, page?: int, paymentId?: string, search?: string, sortBy?: string, sortDir?: string, status?: string, updatedAt?: string, withStats?: bool} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'status'|'metadata'|'invoiceId'|'assignedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'payments'|'eventLogs'|'auditLogs'>, invoiceId?: string|list<string>|null, status?: 'OPEN'|'ASSIGNED'|list<'OPEN'|'ASSIGNED'>|array{in?: list<'OPEN'|'ASSIGNED'>, notIn?: list<'OPEN'|'ASSIGNED'>}, assignedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, search?: string, withStats?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PaymentGroupWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('paymentGroups.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('paymentGroups.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'invoiceId' => false, 'status' => false, 'assignedAt' => true, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'metadata' => true, 'hasPayments' => false, 'hasNoPayments' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'paymentId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasInvoice' => false, 'hasNoInvoice' => false, 'search' => false, 'withStats' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -58,7 +58,7 @@ final class PaymentGroupsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsPostRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\PaymentGroupsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -67,13 +67,13 @@ final class PaymentGroupsResource extends Resource
      * Retrieves a payment group by its ID, optionally with member payments and assigned invoice. Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`) to add `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (same fields as the list endpoint).
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string, withStats?: bool} $query
+     * @param array{include?: list<'invoice'|'payments'|'eventLogs'|'auditLogs'>, withStats?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroupWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentGroups.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\PaymentGroupsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\PaymentGroupsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('paymentGroups.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false, 'withStats' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\PaymentGroupsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -87,7 +87,7 @@ final class PaymentGroupsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentGroups.delete', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\PaymentGroupsItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\PaymentGroupsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -103,7 +103,7 @@ final class PaymentGroupsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.update', 'PATCH', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\PaymentGroupsItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\PaymentGroupsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -119,7 +119,7 @@ final class PaymentGroupsResource extends Resource
     public function addPaymentsToGroup(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.addPaymentsToGroup', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.addPaymentsToGroup', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -135,7 +135,7 @@ final class PaymentGroupsResource extends Resource
     public function removePaymentsFromGroup(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.removePaymentsFromGroup', 'DELETE', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.removePaymentsFromGroup', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -151,7 +151,7 @@ final class PaymentGroupsResource extends Resource
     public function assignGroupToInvoice(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoicePostRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.assignGroupToInvoice', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\AssignToInvoice\\AssignToInvoiceRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.assignGroupToInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\AssignToInvoice\\AssignToInvoiceRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -165,7 +165,7 @@ final class PaymentGroupsResource extends Resource
      */
     public function unassignGroupFromInvoice(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentGroups.unassignGroupFromInvoice', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\UnassignFromInvoice\UnassignFromInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\UnassignFromInvoice\\UnassignFromInvoiceRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.unassignGroupFromInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\UnassignFromInvoice\UnassignFromInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\UnassignFromInvoice\\UnassignFromInvoiceRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -179,6 +179,6 @@ final class PaymentGroupsResource extends Resource
      */
     public function syncPayments(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentGroups.syncPayments', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\SyncPayments\SyncPaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\SyncPayments\\SyncPaymentsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.syncPayments', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\SyncPayments\SyncPaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\SyncPayments\\SyncPaymentsRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

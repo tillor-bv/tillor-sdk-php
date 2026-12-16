@@ -28,6 +28,6 @@ final class BankAccountsResource extends Resource
      */
     public function list(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('bankAccounts.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankAccounts\BankAccountsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankAccounts\\BankAccountsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('bankAccounts.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankAccounts\BankAccountsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankAccounts\\BankAccountsRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

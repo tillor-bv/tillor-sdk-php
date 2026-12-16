@@ -1085,4 +1085,38 @@ class ReservationWithRelations implements AdditionalDataHolder, Parsable
         $this->updatedAt = $value;
     }
 
+    /**
+     * Gets the bookingSnapshot property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getBookingSnapshot(): mixed {
+        return $this->additionalData['bookingSnapshot'] ?? null;
+    }
+
+    /**
+     * Sets the bookingSnapshot property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the bookingSnapshot property.
+    */
+    public function setBookingSnapshot(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['bookingSnapshot'] = $value;
+    }
+
+    /**
+     * Gets the customFields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getCustomFields(): mixed {
+        return $this->additionalData['customFields'] ?? null;
+    }
+
+    /**
+     * Sets the customFields property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the customFields property.
+    */
+    public function setCustomFields(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['customFields'] = $value;
+    }
+
 }

@@ -29,7 +29,7 @@ final class TerminalsResource extends Resource
      */
     public function list(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('terminals.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\TerminalsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\TerminalsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\Terminals\\TerminalsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('terminals.list', 'GET', true, true, [], 'organizationId', ['activeOnly' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\TerminalsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\TerminalsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -45,7 +45,7 @@ final class TerminalsResource extends Resource
     public function executePayment(string $terminalId, \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsPostRequestBody::class);
-        return $this->ctx->send(new Operation('terminals.executePayment', 'POST', true, false, ['terminalId'], 'organizationId'), [$terminalId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terminals.executePayment', 'POST', true, false, ['terminalId'], 'organizationId', []), [$terminalId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -59,7 +59,7 @@ final class TerminalsResource extends Resource
      */
     public function cancelPayment(string $paymentId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('terminals.cancelPayment', 'DELETE', true, true, ['paymentId'], 'organizationId'), [$paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\WithPaymentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Payments\\Item\\WithPaymentItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terminals.cancelPayment', 'DELETE', true, true, ['paymentId'], 'organizationId', []), [$paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\WithPaymentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Payments\\Item\\WithPaymentItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -75,6 +75,6 @@ final class TerminalsResource extends Resource
     public function setPaymentFollowUps(string $paymentId, \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsPutRequestBody::class);
-        return $this->ctx->send(new Operation('terminals.setPaymentFollowUps', 'PUT', true, true, ['paymentId'], 'organizationId'), [$paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Payments\\Item\\FollowUps\\FollowUpsRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('terminals.setPaymentFollowUps', 'PUT', true, true, ['paymentId'], 'organizationId', []), [$paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Payments\\Item\\FollowUps\\FollowUpsRequestBuilderPutRequestConfiguration', [], $request);
     }
 }

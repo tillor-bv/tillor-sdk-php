@@ -29,7 +29,7 @@ final class AccessPointsResource extends Resource
      */
     public function open(string $accessPointId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessPoints.open', 'POST', true, false, ['accessPoint%2Did'], 'organizationId'), [$accessPointId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\Open\OpenRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\Open\\OpenRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessPoints.open', 'POST', true, false, ['accessPoint%2Did'], 'organizationId', []), [$accessPointId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\Open\OpenRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\Open\\OpenRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -43,7 +43,7 @@ final class AccessPointsResource extends Resource
      */
     public function close(string $accessPointId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessPoints.close', 'POST', true, false, ['accessPoint%2Did'], 'organizationId'), [$accessPointId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\Close\CloseRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\Close\\CloseRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessPoints.close', 'POST', true, false, ['accessPoint%2Did'], 'organizationId', []), [$accessPointId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\Close\CloseRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\Close\\CloseRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -51,13 +51,13 @@ final class AccessPointsResource extends Resource
      *
      * Lists all access points with filtering, sorting, and pagination
      *
-     * @param array{accessControllerLinkId?: string, accessLogEntryId?: string, actuatorType?: string, auditLogId?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAccessControllerLinks?: bool, hasAccessLogEntries?: bool, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAccessControllerLinks?: bool, hasNoAccessLogEntries?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoStateEvents?: bool, hasNoVehiclePresences?: bool, hasStateEvents?: bool, hasVehiclePresences?: bool, isActive?: bool, lastLprHeartbeatAt?: string, limit?: int, name?: string, page?: int, physicalState?: string, physicalStateChangedAt?: string, sortBy?: string, sortDir?: string, stateEventId?: string, type?: string, updatedAt?: string, vehiclePresenceId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'type'|'actuatorType'|'isActive'|'description'|'physicalState'|'physicalStateChangedAt'|'lastLprHeartbeatAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessLogEntries'|'accessControllerLinks'|'vehiclePresences'|'stateEvents'|'eventLogs'|'auditLogs'>, type?: 'ENTRANCE'|'EXIT'|list<'ENTRANCE'|'EXIT'>|array{in?: list<'ENTRANCE'|'EXIT'>, notIn?: list<'ENTRANCE'|'EXIT'>}, actuatorType?: 'CONNECTOR'|'SHELLY'|'UNIFI'|list<'CONNECTOR'|'UNIFI'>|array{in?: list<'CONNECTOR'|'UNIFI'>, notIn?: list<'CONNECTOR'|'UNIFI'>}, physicalState?: 'OPEN'|'CLOSED'|'MOVING'|'UNKNOWN'|list<'OPEN'|'UNKNOWN'>|array{in?: list<'OPEN'|'UNKNOWN'>, notIn?: list<'OPEN'|'UNKNOWN'>}, isActive?: bool, physicalStateChangedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastLprHeartbeatAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasAccessControllerLinks?: bool, hasNoAccessControllerLinks?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasStateEvents?: bool, hasNoStateEvents?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessControllerLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, stateEventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AccessPointWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('accessPoints.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('accessPoints.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'type' => false, 'actuatorType' => false, 'physicalState' => false, 'isActive' => false, 'physicalStateChangedAt' => true, 'lastLprHeartbeatAt' => true, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'hasAccessLogEntries' => false, 'hasNoAccessLogEntries' => false, 'hasAccessControllerLinks' => false, 'hasNoAccessControllerLinks' => false, 'hasVehiclePresences' => false, 'hasNoVehiclePresences' => false, 'hasStateEvents' => false, 'hasNoStateEvents' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'accessLogEntryId' => false, 'accessControllerLinkId' => false, 'vehiclePresenceId' => false, 'stateEventId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -65,13 +65,13 @@ final class AccessPointsResource extends Resource
      *
      * Lists all access points with filtering, sorting, and pagination
      *
-     * @param array{accessControllerLinkId?: string, accessLogEntryId?: string, actuatorType?: string, auditLogId?: string, createdAt?: string, description?: string, include?: list<string>|string, eventLogId?: string, hasAccessControllerLinks?: bool, hasAccessLogEntries?: bool, hasAuditLogs?: bool, hasEventLogs?: bool, hasNoAccessControllerLinks?: bool, hasNoAccessLogEntries?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoStateEvents?: bool, hasNoVehiclePresences?: bool, hasStateEvents?: bool, hasVehiclePresences?: bool, isActive?: bool, lastLprHeartbeatAt?: string, limit?: int, name?: string, page?: int, physicalState?: string, physicalStateChangedAt?: string, sortBy?: string, sortDir?: string, stateEventId?: string, type?: string, updatedAt?: string, vehiclePresenceId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'type'|'actuatorType'|'isActive'|'description'|'physicalState'|'physicalStateChangedAt'|'lastLprHeartbeatAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessLogEntries'|'accessControllerLinks'|'vehiclePresences'|'stateEvents'|'eventLogs'|'auditLogs'>, type?: 'ENTRANCE'|'EXIT'|list<'ENTRANCE'|'EXIT'>|array{in?: list<'ENTRANCE'|'EXIT'>, notIn?: list<'ENTRANCE'|'EXIT'>}, actuatorType?: 'CONNECTOR'|'SHELLY'|'UNIFI'|list<'CONNECTOR'|'UNIFI'>|array{in?: list<'CONNECTOR'|'UNIFI'>, notIn?: list<'CONNECTOR'|'UNIFI'>}, physicalState?: 'OPEN'|'CLOSED'|'MOVING'|'UNKNOWN'|list<'OPEN'|'UNKNOWN'>|array{in?: list<'OPEN'|'UNKNOWN'>, notIn?: list<'OPEN'|'UNKNOWN'>}, isActive?: bool, physicalStateChangedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastLprHeartbeatAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasAccessControllerLinks?: bool, hasNoAccessControllerLinks?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasStateEvents?: bool, hasNoStateEvents?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessControllerLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, stateEventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AccessPointWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('accessPoints.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('accessPoints.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'type' => false, 'actuatorType' => false, 'physicalState' => false, 'isActive' => false, 'physicalStateChangedAt' => true, 'lastLprHeartbeatAt' => true, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'hasAccessLogEntries' => false, 'hasNoAccessLogEntries' => false, 'hasAccessControllerLinks' => false, 'hasNoAccessControllerLinks' => false, 'hasVehiclePresences' => false, 'hasNoVehiclePresences' => false, 'hasStateEvents' => false, 'hasNoStateEvents' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'accessLogEntryId' => false, 'accessControllerLinkId' => false, 'vehiclePresenceId' => false, 'stateEventId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -86,7 +86,7 @@ final class AccessPointsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsPostRequestBody::class);
-        return $this->ctx->send(new Operation('accessPoints.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessPoints.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -99,7 +99,7 @@ final class AccessPointsResource extends Resource
      */
     public function getUnifiProtectPlaybackContext(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessPoints.getUnifiProtectPlaybackContext', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\UnifiProtectPlayback\UnifiProtectPlaybackRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\UnifiProtectPlayback\\UnifiProtectPlaybackRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessPoints.getUnifiProtectPlaybackContext', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\UnifiProtectPlayback\UnifiProtectPlaybackRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\UnifiProtectPlayback\\UnifiProtectPlaybackRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -108,13 +108,13 @@ final class AccessPointsResource extends Resource
      * Gets an access point by its ID with optional includes
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'accessLogEntries'|'accessControllerLinks'|'vehiclePresences'|'stateEvents'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPointWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessPoints.get', 'GET', true, true, ['accessPoint%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('accessPoints.get', 'GET', true, true, ['accessPoint%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -130,7 +130,7 @@ final class AccessPointsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointPutRequestBody::class);
-        return $this->ctx->send(new Operation('accessPoints.update', 'PUT', true, true, ['accessPoint%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessPoints.update', 'PUT', true, true, ['accessPoint%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -144,6 +144,6 @@ final class AccessPointsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessPoints.delete', 'DELETE', true, true, ['accessPoint%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('accessPoints.delete', 'DELETE', true, true, ['accessPoint%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

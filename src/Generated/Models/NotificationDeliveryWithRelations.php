@@ -663,4 +663,21 @@ class NotificationDeliveryWithRelations implements AdditionalDataHolder, Parsabl
         $this->whatsappDeliveries = $value;
     }
 
+    /**
+     * Gets the metadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getMetadata(): mixed {
+        return $this->additionalData['metadata'] ?? null;
+    }
+
+    /**
+     * Sets the metadata property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the metadata property.
+    */
+    public function setMetadata(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['metadata'] = $value;
+    }
+
 }

@@ -318,4 +318,21 @@ class PushNotificationDelivery implements AdditionalDataHolder, Parsable
         $this->userId = $value;
     }
 
+    /**
+     * Gets the data property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
+     * @return mixed
+    */
+    public function getData(): mixed {
+        return $this->additionalData['data'] ?? null;
+    }
+
+    /**
+     * Sets the data property value: any JSON-encodable PHP value.
+     * @param mixed $value Value to set for the data property.
+    */
+    public function setData(mixed $value): void {
+        $this->additionalData ??= [];
+        $this->additionalData['data'] = $value;
+    }
+
 }

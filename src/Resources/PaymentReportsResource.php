@@ -23,13 +23,13 @@ final class PaymentReportsResource extends Resource
      *
      * Lists all payment reports with filtering, sorting, and pagination.
      *
-     * @param array{bankAccountTransactionId?: string, commentId?: string, createdAt?: string, displayId?: string, include?: list<string>|string, eventLogId?: string, hasBankAccountTransactions?: bool, hasComments?: bool, hasEventLogs?: bool, hasNoBankAccountTransactions?: bool, hasNoComments?: bool, hasNoEventLogs?: bool, hasNoPayments?: bool, hasNoPrintQueueJobs?: bool, hasPayments?: bool, hasPrintQueueJobs?: bool, limit?: int, metadata?: string, mollieSettlement?: string, mollieSettlementId?: string, page?: int, paymentCount?: int|float, paymentId?: string, printQueueJobId?: string, reportDate?: string, search?: string, sortBy?: string, sortDir?: string, status?: string, totalAmount?: int|float, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'reportDate'|'status'|'totalAmount'|'paymentCount'|'mollieSettlementId'|'mollieSettlement'|'metadata'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'payments'|'bankAccountTransactions'|'eventLogs'|'comments'|'printQueueJobs'>, mollieSettlementId?: string|list<string>|null, status?: 'CONCEPT'|'FINAL'|list<'CONCEPT'|'FINAL'>|array{in?: list<'CONCEPT'|'FINAL'>, notIn?: list<'CONCEPT'|'FINAL'>}, totalAmount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paymentCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, reportDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mollieSettlement?: array<string, mixed>, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasBankAccountTransactions?: bool, hasNoBankAccountTransactions?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasComments?: bool, hasNoComments?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bankAccountTransactionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PaymentReportWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('paymentReports.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\PaymentReportsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\PaymentReportsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\PaymentReportsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('paymentReports.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'mollieSettlementId' => false, 'status' => false, 'totalAmount' => false, 'paymentCount' => false, 'reportDate' => true, 'createdAt' => true, 'updatedAt' => true, 'displayId' => false, 'mollieSettlement' => true, 'metadata' => true, 'hasPayments' => false, 'hasNoPayments' => false, 'hasBankAccountTransactions' => false, 'hasNoBankAccountTransactions' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasComments' => false, 'hasNoComments' => false, 'hasPrintQueueJobs' => false, 'hasNoPrintQueueJobs' => false, 'paymentId' => false, 'bankAccountTransactionId' => false, 'eventLogId' => false, 'commentId' => false, 'printQueueJobId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\PaymentReportsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\PaymentReportsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -37,13 +37,13 @@ final class PaymentReportsResource extends Resource
      *
      * Lists all payment reports with filtering, sorting, and pagination.
      *
-     * @param array{bankAccountTransactionId?: string, commentId?: string, createdAt?: string, displayId?: string, include?: list<string>|string, eventLogId?: string, hasBankAccountTransactions?: bool, hasComments?: bool, hasEventLogs?: bool, hasNoBankAccountTransactions?: bool, hasNoComments?: bool, hasNoEventLogs?: bool, hasNoPayments?: bool, hasNoPrintQueueJobs?: bool, hasPayments?: bool, hasPrintQueueJobs?: bool, limit?: int, metadata?: string, mollieSettlement?: string, mollieSettlementId?: string, page?: int, paymentCount?: int|float, paymentId?: string, printQueueJobId?: string, reportDate?: string, search?: string, sortBy?: string, sortDir?: string, status?: string, totalAmount?: int|float, updatedAt?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'reportDate'|'status'|'totalAmount'|'paymentCount'|'mollieSettlementId'|'mollieSettlement'|'metadata'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'payments'|'bankAccountTransactions'|'eventLogs'|'comments'|'printQueueJobs'>, mollieSettlementId?: string|list<string>|null, status?: 'CONCEPT'|'FINAL'|list<'CONCEPT'|'FINAL'>|array{in?: list<'CONCEPT'|'FINAL'>, notIn?: list<'CONCEPT'|'FINAL'>}, totalAmount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paymentCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, reportDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mollieSettlement?: array<string, mixed>, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasBankAccountTransactions?: bool, hasNoBankAccountTransactions?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasComments?: bool, hasNoComments?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bankAccountTransactionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PaymentReportWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('paymentReports.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\PaymentReportsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\PaymentReportsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\PaymentReportsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('paymentReports.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'mollieSettlementId' => false, 'status' => false, 'totalAmount' => false, 'paymentCount' => false, 'reportDate' => true, 'createdAt' => true, 'updatedAt' => true, 'displayId' => false, 'mollieSettlement' => true, 'metadata' => true, 'hasPayments' => false, 'hasNoPayments' => false, 'hasBankAccountTransactions' => false, 'hasNoBankAccountTransactions' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasComments' => false, 'hasNoComments' => false, 'hasPrintQueueJobs' => false, 'hasNoPrintQueueJobs' => false, 'paymentId' => false, 'bankAccountTransactionId' => false, 'eventLogId' => false, 'commentId' => false, 'printQueueJobId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\PaymentReportsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\PaymentReportsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -52,13 +52,13 @@ final class PaymentReportsResource extends Resource
      * Retrieves a payment report by its ID with associated payments.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'payments'|'bankAccountTransactions'|'eventLogs'|'comments'|'printQueueJobs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentReportWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.get', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\PaymentReportsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\PaymentReportsItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\PaymentReportsItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('paymentReports.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\PaymentReportsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\PaymentReportsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -72,7 +72,7 @@ final class PaymentReportsResource extends Resource
      */
     public function getNavigation(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.getNavigation', 'GET', true, true, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Navigation\NavigationRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Navigation\\NavigationRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentReports.getNavigation', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Navigation\NavigationRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Navigation\\NavigationRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -86,7 +86,7 @@ final class PaymentReportsResource extends Resource
      */
     public function getPdf(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.getPdf', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Pdf\\PdfRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentReports.getPdf', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Pdf\\PdfRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -100,7 +100,7 @@ final class PaymentReportsResource extends Resource
      */
     public function sendToPrinter(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.sendToPrinter', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\EscapedPrint\\PrintRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentReports.sendToPrinter', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\EscapedPrint\\PrintRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -114,7 +114,7 @@ final class PaymentReportsResource extends Resource
      */
     public function export(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.export', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentReports.export', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -122,13 +122,13 @@ final class PaymentReportsResource extends Resource
      *
      * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
      *
-     * @param array{month?: int, period?: int, year?: int} $query
+     * @param array{year: int, month?: int, period?: int} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function downloadMonthlyExport(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.downloadMonthlyExport', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Export\Monthly\MonthlyRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Export\\Monthly\\MonthlyRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Export\\Monthly\\MonthlyRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('paymentReports.downloadMonthlyExport', 'GET', true, true, [], 'organizationId', ['year' => false, 'month' => false, 'period' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Export\Monthly\MonthlyRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Export\\Monthly\\MonthlyRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -142,6 +142,6 @@ final class PaymentReportsResource extends Resource
      */
     public function recalculate(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.recalculate', 'POST', true, false, ['id'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Recalculate\RecalculateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Recalculate\\RecalculateRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('paymentReports.recalculate', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Recalculate\RecalculateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Recalculate\\RecalculateRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

@@ -28,6 +28,6 @@ final class ConnectorsResource extends Resource
      */
     public function list(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('connectors.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connectors\ConnectorsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Connectors\\ConnectorsRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('connectors.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connectors\ConnectorsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Connectors\\ConnectorsRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

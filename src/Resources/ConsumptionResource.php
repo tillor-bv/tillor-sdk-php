@@ -29,7 +29,7 @@ final class ConsumptionResource extends Resource
      */
     public function markBatchAsInvoiced(string $batchId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('consumption.markBatchAsInvoiced', 'POST', true, false, ['batchId'], 'organizationId'), [$batchId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkInvoiced\MarkInvoicedRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Consumption\\Batches\\Item\\MarkInvoiced\\MarkInvoicedRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('consumption.markBatchAsInvoiced', 'POST', true, false, ['batchId'], 'organizationId', []), [$batchId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkInvoiced\MarkInvoicedRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Consumption\\Batches\\Item\\MarkInvoiced\\MarkInvoicedRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -43,6 +43,6 @@ final class ConsumptionResource extends Resource
      */
     public function markBatchAsNotInvoiced(string $batchId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('consumption.markBatchAsNotInvoiced', 'POST', true, false, ['batchId'], 'organizationId'), [$batchId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkNotInvoiced\MarkNotInvoicedRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Consumption\\Batches\\Item\\MarkNotInvoiced\\MarkNotInvoicedRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('consumption.markBatchAsNotInvoiced', 'POST', true, false, ['batchId'], 'organizationId', []), [$batchId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkNotInvoiced\MarkNotInvoicedRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Consumption\\Batches\\Item\\MarkNotInvoiced\\MarkNotInvoicedRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

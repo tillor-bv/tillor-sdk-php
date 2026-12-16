@@ -28,7 +28,7 @@ final class TaskViewsResource extends Resource
      */
     public function listFollowed(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.listFollowed', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Followed\FollowedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Followed\\FollowedRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.listFollowed', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Followed\FollowedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Followed\\FollowedRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -42,7 +42,7 @@ final class TaskViewsResource extends Resource
      */
     public function follow(string $viewId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.follow', 'PUT', true, true, ['%2Did'], 'organizationId'), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Follow\FollowRequestBuilder($p, $a), static fn ($b, $c) => $b->put($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Follow\\FollowRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.follow', 'PUT', true, true, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Follow\FollowRequestBuilder($p, $a), static fn ($b, $c) => $b->put($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Follow\\FollowRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -56,7 +56,7 @@ final class TaskViewsResource extends Resource
      */
     public function unfollow(string $viewId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.unfollow', 'DELETE', true, true, ['%2Did'], 'organizationId'), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Follow\FollowRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Follow\\FollowRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.unfollow', 'DELETE', true, true, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Follow\FollowRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Follow\\FollowRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -64,13 +64,13 @@ final class TaskViewsResource extends Resource
      *
      * Lists the task views visible to the current user: every organization view plus their own personal views.
      *
-     * @param array{auditLogId?: string, color?: string, createdAt?: string, definition?: string, description?: string, include?: list<string>|string, eventLogId?: string, followId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasFollows?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoFollows?: bool, hasNoOwner?: bool, hasNoSharedWith?: bool, hasNoSharedWithGroups?: bool, hasNoShares?: bool, hasNoTasks?: bool, hasNoUserStates?: bool, hasOwner?: bool, hasSharedWith?: bool, hasSharedWithGroups?: bool, hasShares?: bool, hasTasks?: bool, hasUserStates?: bool, icon?: string, kind?: string, limit?: int, name?: string, ownerId?: string, page?: int, scope?: string, sharedWithGroupId?: string, sharedWithId?: string, shareId?: string, sortBy?: string, sortDir?: string, sortOrder?: int|float, taskId?: string, updatedAt?: string, userStateId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'icon'|'color'|'kind'|'scope'|'ownerId'|'sortOrder'|'definition'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'sharedWith'|'sharedWithGroups'|'owner'|'tasks'|'userStates'|'shares'|'follows'|'eventLogs'|'auditLogs'>, ownerId?: string|list<string>|null, kind?: 'MANUAL'|'SMART'|list<'MANUAL'|'SMART'>|array{in?: list<'MANUAL'|'SMART'>, notIn?: list<'MANUAL'|'SMART'>}, scope?: 'PERSONAL'|'ORGANIZATION'|list<'PERSONAL'|'ORGANIZATION'>|array{in?: list<'PERSONAL'|'ORGANIZATION'>, notIn?: list<'PERSONAL'|'ORGANIZATION'>}, sortOrder?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, icon?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, definition?: array<string, mixed>, hasSharedWith?: bool, hasNoSharedWith?: bool, hasSharedWithGroups?: bool, hasNoSharedWithGroups?: bool, hasTasks?: bool, hasNoTasks?: bool, hasUserStates?: bool, hasNoUserStates?: bool, hasShares?: bool, hasNoShares?: bool, hasFollows?: bool, hasNoFollows?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, sharedWithId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedWithGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userStateId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, shareId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, followId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasOwner?: bool, hasNoOwner?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\TaskViewWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('taskViews.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->page(new Operation('taskViews.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'ownerId' => false, 'kind' => false, 'scope' => false, 'sortOrder' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'icon' => false, 'color' => false, 'definition' => true, 'hasSharedWith' => false, 'hasNoSharedWith' => false, 'hasSharedWithGroups' => false, 'hasNoSharedWithGroups' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasUserStates' => false, 'hasNoUserStates' => false, 'hasShares' => false, 'hasNoShares' => false, 'hasFollows' => false, 'hasNoFollows' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'sharedWithId' => false, 'sharedWithGroupId' => false, 'taskId' => false, 'userStateId' => false, 'shareId' => false, 'followId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasOwner' => false, 'hasNoOwner' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -78,13 +78,13 @@ final class TaskViewsResource extends Resource
      *
      * Lists the task views visible to the current user: every organization view plus their own personal views.
      *
-     * @param array{auditLogId?: string, color?: string, createdAt?: string, definition?: string, description?: string, include?: list<string>|string, eventLogId?: string, followId?: string, hasAuditLogs?: bool, hasEventLogs?: bool, hasFollows?: bool, hasNoAuditLogs?: bool, hasNoEventLogs?: bool, hasNoFollows?: bool, hasNoOwner?: bool, hasNoSharedWith?: bool, hasNoSharedWithGroups?: bool, hasNoShares?: bool, hasNoTasks?: bool, hasNoUserStates?: bool, hasOwner?: bool, hasSharedWith?: bool, hasSharedWithGroups?: bool, hasShares?: bool, hasTasks?: bool, hasUserStates?: bool, icon?: string, kind?: string, limit?: int, name?: string, ownerId?: string, page?: int, scope?: string, sharedWithGroupId?: string, sharedWithId?: string, shareId?: string, sortBy?: string, sortDir?: string, sortOrder?: int|float, taskId?: string, updatedAt?: string, userStateId?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'icon'|'color'|'kind'|'scope'|'ownerId'|'sortOrder'|'definition'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'sharedWith'|'sharedWithGroups'|'owner'|'tasks'|'userStates'|'shares'|'follows'|'eventLogs'|'auditLogs'>, ownerId?: string|list<string>|null, kind?: 'MANUAL'|'SMART'|list<'MANUAL'|'SMART'>|array{in?: list<'MANUAL'|'SMART'>, notIn?: list<'MANUAL'|'SMART'>}, scope?: 'PERSONAL'|'ORGANIZATION'|list<'PERSONAL'|'ORGANIZATION'>|array{in?: list<'PERSONAL'|'ORGANIZATION'>, notIn?: list<'PERSONAL'|'ORGANIZATION'>}, sortOrder?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, icon?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, definition?: array<string, mixed>, hasSharedWith?: bool, hasNoSharedWith?: bool, hasSharedWithGroups?: bool, hasNoSharedWithGroups?: bool, hasTasks?: bool, hasNoTasks?: bool, hasUserStates?: bool, hasNoUserStates?: bool, hasShares?: bool, hasNoShares?: bool, hasFollows?: bool, hasNoFollows?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, sharedWithId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedWithGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userStateId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, shareId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, followId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasOwner?: bool, hasNoOwner?: bool} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\TaskViewWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('taskViews.list', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->iterate(new Operation('taskViews.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'ownerId' => false, 'kind' => false, 'scope' => false, 'sortOrder' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'icon' => false, 'color' => false, 'definition' => true, 'hasSharedWith' => false, 'hasNoSharedWith' => false, 'hasSharedWithGroups' => false, 'hasNoSharedWithGroups' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasUserStates' => false, 'hasNoUserStates' => false, 'hasShares' => false, 'hasNoShares' => false, 'hasFollows' => false, 'hasNoFollows' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'sharedWithId' => false, 'sharedWithGroupId' => false, 'taskId' => false, 'userStateId' => false, 'shareId' => false, 'followId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasOwner' => false, 'hasNoOwner' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -99,7 +99,7 @@ final class TaskViewsResource extends Resource
     public function create(\Tillor\Generated\Orgs\Item\TaskViews\TaskViewsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsPostRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.create', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -112,7 +112,7 @@ final class TaskViewsResource extends Resource
      */
     public function getFavorite(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.getFavorite', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Favorite\\FavoriteRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.getFavorite', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Favorite\\FavoriteRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -127,7 +127,7 @@ final class TaskViewsResource extends Resource
     public function setFavorite(\Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.setFavorite', 'PUT', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Favorite\\FavoriteRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.setFavorite', 'PUT', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Favorite\\FavoriteRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -140,7 +140,7 @@ final class TaskViewsResource extends Resource
      */
     public function getAllTasksView(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.getAllTasksView', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderGetRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.getAllTasksView', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -155,7 +155,7 @@ final class TaskViewsResource extends Resource
     public function replaceAllTasksView(\Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.replaceAllTasksView', 'PUT', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.replaceAllTasksView', 'PUT', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderPutRequestConfiguration', [], $request);
     }
 
     /**
@@ -164,13 +164,13 @@ final class TaskViewsResource extends Resource
      * Gets a task view by its ID.
      *
      * @param string $id Id
-     * @param array{include?: list<string>|string} $query
+     * @param array{include?: list<'sharedWith'|'sharedWithGroups'|'owner'|'tasks'|'userStates'|'shares'|'follows'|'eventLogs'|'auditLogs'>} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskViewWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.get', 'GET', true, true, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('taskViews.get', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -184,7 +184,7 @@ final class TaskViewsResource extends Resource
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.delete', 'DELETE', true, true, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.delete', 'DELETE', true, true, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -200,7 +200,7 @@ final class TaskViewsResource extends Resource
     public function update(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\PatchRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.update', 'PATCH', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderPatchRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.update', 'PATCH', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -208,13 +208,13 @@ final class TaskViewsResource extends Resource
      *
      * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
      *
-     * @param array{definition?: string, dueFrom?: \DateTimeInterface|string, dueTo?: \DateTimeInterface|string, groupKey?: string, includeTaskPool?: bool, limit?: int, page?: int, poolSearch?: string, search?: string, viewId?: string} $query
+     * @param array{viewId?: string, definition?: array{version?: 1, filter?: array{match?: 'all'|'any', conditions?: list<array{field: 'status'|'priority'|'assignee'|'label'|'customer'|'view'|'entity'|'dueDate'|'createdAt'|'text'|'parent'|'blocked', operator: 'in'|'notIn'|'isEmpty'|'isNotEmpty'|'contains'|'notContains'|'between'|'relative', values?: list<string>, value?: string, from?: string|\DateTimeInterface, to?: string|\DateTimeInterface, preset?: 'overdue'|'today'|'tomorrow'|'thisWeek'|'nextWeek'|'thisMonth'|'past'|'future'}>}, groupBy?: 'NONE'|'MANUAL'|'STATUS'|'PRIORITY'|'ASSIGNEE'|'LABEL'|'CUSTOMER'|'DUE_DATE', lanes?: list<array{id: string, name: string, color?: 'blue'|'sky'|'cyan'|'teal'|'emerald'|'green'|'lime'|'yellow'|'amber'|'orange'|'red'|'rose'|'pink'|'fuchsia'|'purple'|'violet'|'indigo'|'slate'|'gray'|'stone'|null}>, sortBy?: 'MANUAL'|'dueDate'|'priority'|'status'|'name'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', layout?: 'TABLE'|'BOARD'|'CALENDAR', columns?: list<'name'|'status'|'priority'|'dueDate'|'views'|'assignees'|'links'|'labels'>, showUnassigned?: bool, showCompleted?: 'all'|'none'|'1d'|'7d'|'30d'}, search?: string, poolSearch?: string, limit?: int, page?: int, groupKey?: string, includeTaskPool?: bool, dueFrom?: string|\DateTimeInterface, dueTo?: string|\DateTimeInterface} $query
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsGetResponse|null
      */
     public function listTaskGroups(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskViews.listTaskGroups', 'GET', true, true, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Groups\\GroupsRequestBuilderGetRequestConfiguration', 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Groups\\GroupsRequestBuilderGetQueryParameters', $query, $request);
+        return $this->ctx->send(new Operation('taskViews.listTaskGroups', 'GET', true, true, [], 'organizationId', ['viewId' => false, 'definition' => true, 'search' => false, 'poolSearch' => false, 'limit' => false, 'page' => false, 'groupKey' => false, 'includeTaskPool' => false, 'dueFrom' => false, 'dueTo' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Groups\\GroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -229,7 +229,7 @@ final class TaskViewsResource extends Resource
     public function reorder(\Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderPostRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.reorder', 'POST', true, false, [], 'organizationId'), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.reorder', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -245,7 +245,7 @@ final class TaskViewsResource extends Resource
     public function duplicate(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.duplicate', 'POST', true, false, ['%2Did'], 'organizationId'), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Duplicate\\DuplicateRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.duplicate', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Duplicate\\DuplicateRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -261,7 +261,7 @@ final class TaskViewsResource extends Resource
     public function addTasksTo(string $viewId, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksPostRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.addTasksTo', 'POST', true, false, ['%2Did'], 'organizationId'), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Tasks\\TasksRequestBuilderPostRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.addTasksTo', 'POST', true, false, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Tasks\\TasksRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -277,6 +277,6 @@ final class TaskViewsResource extends Resource
     public function removeTasksFrom(string $viewId, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksDeleteRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.removeTasksFrom', 'DELETE', true, true, ['%2Did'], 'organizationId'), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Tasks\\TasksRequestBuilderDeleteRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('taskViews.removeTasksFrom', 'DELETE', true, true, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Tasks\\TasksRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

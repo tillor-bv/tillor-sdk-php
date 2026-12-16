@@ -30,6 +30,6 @@ final class MeterAssignResource extends Resource
      */
     public function assign(string $meterId, string $terrainId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('meterAssign.assign', 'PUT', true, true, ['meterId', 'terrainId'], 'organizationId'), [$meterId, $terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Assign\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Assign\\Item\\WithTerrainItemRequestBuilderPutRequestConfiguration', null, [], $request);
+        return $this->ctx->send(new Operation('meterAssign.assign', 'PUT', true, true, ['meterId', 'terrainId'], 'organizationId', []), [$meterId, $terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Assign\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Assign\\Item\\WithTerrainItemRequestBuilderPutRequestConfiguration', [], $request);
     }
 }
