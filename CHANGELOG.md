@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-16)
+
+- An empty `include` or `fields` list is left out instead of throwing. An empty filter list still throws, because leaving a filter out widens the result.
+- `baseUrl` is the API root as given. Only the bare `https://tillor.eu` gets `/api`; any other host (staging, `https://tillor.test`) needs its own `/api` path, now stated in the README. A base with a query or fragment is refused.
+- Operations marked `x-tillor-sdk.redirect: "location"` in the spec return the URL their redirect points at instead of following it. No operation is marked yet; when the spec marks one, the sync counts it as a breaking change.
+
 ## 0.3.0 (2026-12-16)
 
 - Breaking: query arguments are serialized by the SDK from the spec's parameter list; an unknown key throws. The docblocks carry phpstan shapes from the spec.

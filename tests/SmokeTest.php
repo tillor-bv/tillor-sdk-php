@@ -375,7 +375,7 @@ final class SmokeTest extends TestCase
         $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
         foreach ([
             [['status' => ['in' => []]], "'status[in]' is an empty list"],
-            [['include' => []], "'include' is an empty list"],
+            [['status' => []], "'status' is an empty list"],
             [['externalShiftId' => 's1'], "unknown query parameter 'externalShiftId'"],
             [['limit' => INF], "'limit' cannot be written"],
             [['metadata' => ['a[b]' => 'x']], "key 'a[b]'"],
@@ -388,6 +388,55 @@ final class SmokeTest extends TestCase
             }
         }
         $this->assertSame([], $this->seen());
+    }
+
+    #[Test]
+    public function leavesOutAnEmptyIncludeList(): void
+    {
+        $this->scenario('list');
+        $this->client(['apiKey' => 'k', 'organization' => 'o'])->paymentGroups->page(['include' => [], 'limit' => 5]);
+        $this->assertSame('limit=5', $this->seen()[0]['query']);
+    }
+
+    #[Test]
+    public function returnsTheRedirectTargetOfALocationOperationWithoutFollowingIt(): void
+    {
+        $this->scenario('location');
+        $resource = $this->client(['apiKey' => 'secret_key', 'organization' => 'o'])->walletPass;
+        $ctx = (fn () => $this->ctx)->call($resource);
+        $run = fn (string $id) => $ctx->send(
+            new \Tillor\Internal\Operation('walletPass.google', 'GET', true, true, ['id'], 'organizationId', []),
+            [$id],
+            static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a),
+            fn ($b, $c) => $ctx->location($b->toGetRequestInformation($c), ['404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]),
+            'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration',
+            [],
+            null,
+        );
+
+        $this->assertSame('https://pay.google.com/gp/v/save/eyJhbGciOi', $run('am_1'));
+        $this->assertCount(1, $this->seen());
+        $this->assertSame('/orgs/o/wallet-pass/access-methods/am_1/google', $this->seen()[0]['path']);
+        $this->assertSame(self::$baseUrl . '/api/wallet/landing?x=1', $run('am_rel'));
+        try {
+            $run('am_x');
+            $this->fail('no exception for a 404');
+        } catch (TillorApiException $e) {
+            $this->assertSame(404, $e->statusCode);
+            $this->assertSame('ACCESS_METHOD_NOT_FOUND', $e->domainCode);
+        }
+    }
+
+    #[Test]
+    public function takesTheBaseUrlAsTheApiRoot(): void
+    {
+        $this->assertSame('https://api.tillor.eu', Tillor::normalizeBaseUrl('https://api.tillor.eu/'));
+        $this->assertSame('https://tillor.eu/api', Tillor::normalizeBaseUrl('https://tillor.eu/api/'));
+        $this->assertSame('https://tillor.eu/api', Tillor::normalizeBaseUrl('https://tillor.eu'));
+        $this->assertSame('https://staging.tillor.eu/api', Tillor::normalizeBaseUrl('https://staging.tillor.eu/api'));
+        $this->assertSame('https://tillor.test', Tillor::normalizeBaseUrl('https://tillor.test'));
+        $this->expectException(TillorConfigurationException::class);
+        Tillor::normalizeBaseUrl('https://api.tillor.eu?x=1');
     }
 
     #[Test]

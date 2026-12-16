@@ -23,6 +23,13 @@ final class RequestContext implements RequestOption
         public readonly ?int $maxRetries,
         public readonly array $headers,
         public readonly string $query = '',
+        public readonly bool $followRedirects = true,
     ) {
+    }
+
+    /** The same settings, for a request whose redirect is returned instead of followed. */
+    public function withoutRedirects(): self
+    {
+        return new self($this->organizationId, $this->retryable, $this->credentials, $this->timeout, $this->maxRetries, $this->headers, $this->query, false);
     }
 }

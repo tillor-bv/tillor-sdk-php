@@ -86,6 +86,17 @@ switch ($scenario) {
     case 'doc':
         $json(200, ['id' => 'doc_1']);
         break;
+    case 'location':
+        if (str_contains($path, '/am_x/')) {
+            $error(404, 'NOT_FOUND', 'No such pass', ['domainCode' => 'ACCESS_METHOD_NOT_FOUND']);
+        } elseif (str_contains($path, '/am_rel/')) {
+            http_response_code(302);
+            header('Location: /api/wallet/landing?x=1');
+        } else {
+            http_response_code(302);
+            header('Location: https://pay.google.com/gp/v/save/eyJhbGciOi');
+        }
+        break;
     case 'redirect':
         if (str_starts_with($path, '/storage/')) {
             http_response_code(200);

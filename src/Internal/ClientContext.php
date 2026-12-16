@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Tillor\Internal;
 
 use GuzzleHttp\Exception\TransferException;
+use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
 use GuzzleHttp\Psr7\Utils;
 use Microsoft\Kiota\Abstractions\ApiException;
 use Microsoft\Kiota\Abstractions\Enum;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Http\Middleware\Options\HeadersInspectionHandlerOption;
 use Tillor\FileInput;
 use Tillor\Page;
 use Tillor\PageIterator;
@@ -44,6 +47,31 @@ final class ClientContext
     {
         return $this->adapter->sendPrimitiveAsync($info, \Psr\Http\Message\StreamInterface::class, $errorMappings)
             ->then(static fn ($stream) => $stream ?? Utils::streamFor(''));
+    }
+
+    /**
+     * Sends the request without following its redirect and resolves to the URL it points at (a page for a
+     * browser). An error status throws as usual; an answer without a redirect throws too.
+     *
+     * @param array<string, array{class-string, string}> $errorMappings
+     * @return \Http\Promise\Promise<string>
+     */
+    public function location(RequestInformation $info, array $errorMappings): \Http\Promise\Promise
+    {
+        $context = $info->getRequestOptions()[RequestContext::class] ?? null;
+        if ($context instanceof RequestContext) {
+            $info->addRequestOptions($context->withoutRedirects());
+        }
+        $headers = new HeadersInspectionHandlerOption(true);
+        $info->addRequestOptions($headers);
+        return $this->adapter->sendNoContentAsync($info, $errorMappings)->then(static function () use ($headers, $info): string {
+            $location = array_values(array_filter($headers->getResponseHeaders()->get('Location'), static fn ($v) => $v !== ''))[0] ?? null;
+            if ($location === null) {
+                throw new ApiException('The API answered without the redirect this operation returns.');
+            }
+            // The adapter has set the base URL on the request by now.
+            return (string) UriResolver::resolve(new Uri($info->getUri()), new Uri($location));
+        });
     }
 
     /**
@@ -218,7 +246,9 @@ final class ClientContext
                 $known = $op->queryParameters === [] ? 'none' : implode(', ', array_keys($op->queryParameters));
                 throw new TillorConfigurationException("{$op->key}: unknown query parameter '{$name}' (known: {$known})");
             }
-            if ($value === [] && $op->queryParameters[$name]) {
+            // An empty object-only filter means "no filter"; an empty include/fields list asks for nothing extra.
+            // An empty filter list still throws, because leaving a filter out widens the result.
+            if ($value === [] && ($op->queryParameters[$name] || in_array($name, ['include', 'fields'], true))) {
                 continue;
             }
             self::queryPairs($op, $name, $name, $value, true, $pairs);

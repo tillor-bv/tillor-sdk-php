@@ -23,9 +23,12 @@ foreach ($page as $customer) echo $customer->getId(), PHP_EOL;
 `organization` takes the organization's id or its slug. Request bodies are plain arrays (or the
 generated model); responses are the generated models with getters.
 
-The API lives at `https://api.tillor.eu` (the default) and also at `https://tillor.eu/api`. Pass
-either as `baseUrl`, with or without a trailing slash; a base with a path keeps that path
-(`'baseUrl' => 'https://tillor.eu/api'` calls `https://tillor.eu/api/orgs/...`).
+`baseUrl` is the API root, the part of the URL before `/orgs/...`. It defaults to
+`https://api.tillor.eu`; `https://tillor.eu/api` works too. For any other host (staging, a local
+server, a proxy) pass the whole root including its path, e.g. `'baseUrl' => 'https://tillor.test/api'`: the SDK adds nothing to it, so
+`https://tillor.test` calls `https://tillor.test/orgs/...`. The one shortcut is the bare
+`https://tillor.eu`, which gets the `/api` the site serves the API under. A trailing slash is ignored;
+a query or fragment is refused.
 
 ## Organizations and credentials
 
@@ -78,8 +81,10 @@ $tillor->invoices->page([
 ]);
 ```
 
-A parameter the operation does not have, an empty list, or a value a query string cannot carry
-throws `TillorConfigurationException`; nothing is dropped silently. Dates are sent in UTC.
+A parameter the operation does not have, an empty filter list, or a value a query string cannot
+carry throws `TillorConfigurationException`; nothing is dropped silently. An empty `include` or
+`fields` list is left out, since it only asks for nothing extra; an empty filter list
+(`'status' => []`) throws, because leaving a filter out would widen the result. Dates are sent in UTC.
 
 Free-form JSON (`metadata`, translations, any property without a fixed shape) reads and writes as
 plain PHP values: `$group->getMetadata()` is an array, and `['metadata' => [...]]` in a request body is
@@ -129,7 +134,7 @@ $tillor->payments->create($body, ['idempotencyKey' => bin2hex(random_bytes(16))]
 
 An operation the API answers with a redirect (a document's PDF or download) follows it and returns
 the file: `$pdf = $tillor->documents->getPdf($documentId); // StreamInterface`. Credentials and your extra headers go only to the API's own host, never to the host a
-redirect points at (signed download URLs). An enum value this version does not know yet reads as `null`
+redirect points at (signed download URLs). An operation whose redirect leads to a page meant for a browser (marked `x-tillor-sdk.redirect: "location"` in the spec) is not followed: it returns the URL the redirect points at, as a string. An enum value this version does not know yet reads as `null`
 instead of failing the whole response.
 
 ## How this SDK is made

@@ -14,9 +14,11 @@ use Microsoft\Kiota\Bundle\DefaultRequestAdapter;
 use Microsoft\Kiota\Http\Middleware\KiotaMiddleware;
 use Microsoft\Kiota\Serialization\Form\FormParseNodeFactory;
 use Microsoft\Kiota\Serialization\Text\TextParseNodeFactory;
+use Psr\Http\Message\RequestInterface;
 use Tillor\Internal\ClientContext;
 use Tillor\Internal\Credentials;
 use Tillor\Internal\JsonParseNodeFactory;
+use Tillor\Internal\RequestContext;
 use Tillor\Internal\TillorMiddleware;
 use Tillor\Resources\TillorResources;
 
@@ -31,7 +33,7 @@ use Tillor\Resources\TillorResources;
  */
 class Tillor extends TillorResources
 {
-    public const VERSION = '0.3.0';
+    public const VERSION = '0.3.1';
 
     public const DEFAULT_BASE_URL = 'https://api.tillor.eu';
 
@@ -67,10 +69,19 @@ class Tillor extends TillorResources
             }
         };
 
-        $baseUrl = rtrim($options['baseUrl'] ?? self::DEFAULT_BASE_URL, '/');
+        $baseUrl = self::normalizeBaseUrl($options['baseUrl'] ?? self::DEFAULT_BASE_URL);
         // Redirects wrap the Tillor middleware, so every hop is checked and only the API host gets credentials.
         $stack = new HandlerStack($options['handler'] ?? GuzzleUtils::chooseHandler());
         $stack->push(KiotaMiddleware::parameterNamesDecoding(), 'kiotaParameterNamesDecoding');
+        $stack->push(KiotaMiddleware::headersInspection(), 'kiotaHeadersInspection');
+        // An operation that returns its redirect's URL turns Guzzle's redirects off for that request.
+        $stack->push(static fn (callable $next) => static function (RequestInterface $request, array $options) use ($next) {
+            $context = $options[RequestContext::class] ?? null;
+            if ($context instanceof RequestContext && !$context->followRedirects) {
+                $options['allow_redirects'] = false;
+            }
+            return $next($request, $options);
+        }, 'tillorRedirects');
         $stack->push(GuzzleMiddleware::redirect(), 'redirect');
         $stack->push(new TillorMiddleware((float) ($options['timeout'] ?? 30.0), $retry, $userAgent, $options['hooks'] ?? [], $sleep, TillorMiddleware::origin($baseUrl)), 'tillor');
 
@@ -119,5 +130,20 @@ class Tillor extends TillorResources
     private function init(ClientContext $ctx): void
     {
         parent::__construct($ctx);
+    }
+
+    /**
+     * @internal The API root as given, without a trailing slash; only the bare tillor.eu site gets the /api it
+     *     serves the API under.
+     */
+    public static function normalizeBaseUrl(string $baseUrl): string
+    {
+        $parts = parse_url($baseUrl);
+        if ($parts === false || !in_array($parts['scheme'] ?? '', ['http', 'https'], true) || !isset($parts['host']) || isset($parts['query']) || isset($parts['fragment'])) {
+            throw new TillorConfigurationException("baseUrl must be an http(s) URL without query or fragment, like https://api.tillor.eu; got {$baseUrl}");
+        }
+        $base = rtrim($baseUrl, '/');
+        $path = rtrim($parts['path'] ?? '', '/');
+        return $path === '' && in_array(strtolower($parts['host']), ['tillor.eu', 'www.tillor.eu'], true) ? $base . '/api' : $base;
     }
 }
