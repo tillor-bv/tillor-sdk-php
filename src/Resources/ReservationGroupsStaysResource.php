@@ -25,7 +25,7 @@ final class ReservationGroupsStaysResource extends Resource
      *
      * @param string $reservationGroupId Id
      * @param \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\StaysPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
     public function add(string $reservationGroupId, \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\StaysPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -41,7 +41,7 @@ final class ReservationGroupsStaysResource extends Resource
      *
      * @param string $reservationGroupId Id
      * @param string $reservationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
     public function link(string $reservationGroupId, string $reservationId, RequestOptions|array|null $request = null): mixed
@@ -56,7 +56,7 @@ final class ReservationGroupsStaysResource extends Resource
      *
      * @param string $reservationGroupId Id
      * @param string $reservationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Stays\Item\WithReservationDeleteResponse|null
      */
     public function remove(string $reservationGroupId, string $reservationId, RequestOptions|array|null $request = null): mixed

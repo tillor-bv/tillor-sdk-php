@@ -25,7 +25,7 @@ final class CustomersMetersResource extends Resource
      *
      * @param string $customerId Id
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Meters\Item\Batch\BatchGetResponse|null
      */
     public function getOpenBatch(string $customerId, string $meterId, RequestOptions|array|null $request = null): mixed

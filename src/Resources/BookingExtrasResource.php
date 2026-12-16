@@ -24,7 +24,7 @@ final class BookingExtrasResource extends Resource
      * Adds an optional add-on guests can pick while booking.
      *
      * @param \Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingExtra|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class BookingExtrasResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingExtra|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class BookingExtrasResource extends Resource
      * Removes an add-on.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingExtra|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed

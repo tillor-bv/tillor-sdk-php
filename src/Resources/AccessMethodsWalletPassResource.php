@@ -24,7 +24,7 @@ final class AccessMethodsWalletPassResource extends Resource
      * Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getApple(string $id, RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class AccessMethodsWalletPassResource extends Resource
      * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string The URL the API redirects to, to open in a browser. It is not fetched.
      */
     public function getGoogleUrl(string $id, RequestOptions|array|null $request = null): string
@@ -52,7 +52,7 @@ final class AccessMethodsWalletPassResource extends Resource
      * Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncPostResponse|null
      */
     public function sync(string $id, RequestOptions|array|null $request = null): mixed

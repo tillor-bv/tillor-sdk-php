@@ -23,7 +23,7 @@ final class MembersInvitationsResource extends Resource
      *
      * Returns pending invitations for the current organization. Requires organization:memberships:write.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Organization\Invitations\Invitations>|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class MembersInvitationsResource extends Resource
      * Invites a user by email. Existing accounts are added as members immediately; unknown emails get a pending invitation that is redeemed when they first sign in. Requires organization:memberships:write.
      *
      * @param \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostResponse|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -52,7 +52,7 @@ final class MembersInvitationsResource extends Resource
      * Deletes a pending invitation from the current organization. Requires organization:memberships:write.
      *
      * @param string $invitationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Invitations\Item\WithInvitationDeleteResponse|null
      */
     public function delete(string $invitationId, RequestOptions|array|null $request = null): mixed

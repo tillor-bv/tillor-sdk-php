@@ -24,7 +24,7 @@ final class ReservationsResource extends Resource
      * Lists reservations with pagination, filtering, sorting, and includes.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'status'|'note'|'checkIn'|'checkOut'|'checkedInAt'|'checkedOutAt'|'canceledAt'|'numberOfToddlers'|'numberOfChildren'|'numberOfAdults'|'numberOfAnimals'|'paidUntil'|'createdAt'|'updatedAt'|'preferredTerrainId'|'customerId'|'reservationGroupId'|'licensePlates'|'customFields'|'allowOnlinePayments'|'sendConfirmationEmails'|'source'|'bookingReference'|'holdExpiresAt'|'bookingSnapshot'|'invoiceId'|'pendingPaymentMailSentAt'|'balanceReminderSentAt'|'arrivalReminderSentAt'|'checkoutFollowUpSentAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'preferredTerrain'|'occupations'|'guestSegments'|'extras'|'accessMethods'|'invoiceItems'|'promoCodeRedemption'|'reservationGroup'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'invoice'>, preferredTerrainId?: string|list<string>|null, reservationGroupId?: string|list<string>|null, invoiceId?: string|list<string>|null, status?: 'REQUESTED'|'PENDING_PAYMENT'|'BOOKED'|'CHECKED_IN'|'CHECKED_OUT'|'CANCELED'|list<'REQUESTED'|'CANCELED'>|array{in?: list<'REQUESTED'|'CANCELED'>, notIn?: list<'REQUESTED'|'CANCELED'>}, source?: 'STAFF'|'WEBSITE'|'API'|list<'STAFF'|'API'>|array{in?: list<'STAFF'|'API'>, notIn?: list<'STAFF'|'API'>}, allowOnlinePayments?: bool, sendConfirmationEmails?: bool, numberOfToddlers?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, numberOfChildren?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, numberOfAdults?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, numberOfAnimals?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, checkIn?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkOut?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkedInAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkedOutAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, canceledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, paidUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, holdExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, pendingPaymentMailSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, balanceReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, arrivalReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkoutFollowUpSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, note?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, licensePlates?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bookingReference?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFields?: array<string, mixed>, bookingSnapshot?: array<string, mixed>, hasOccupations?: bool, hasNoOccupations?: bool, hasGuestSegments?: bool, hasNoGuestSegments?: bool, hasExtras?: bool, hasNoExtras?: bool, hasAccessMethods?: bool, hasNoAccessMethods?: bool, hasInvoiceItems?: bool, hasNoInvoiceItems?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, guestSegmentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, extraId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessMethodId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, invoiceItemId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasPreferredTerrain?: bool, hasNoPreferredTerrain?: bool, hasReservationGroup?: bool, hasNoReservationGroup?: bool, hasInvoice?: bool, hasNoInvoice?: bool, mapViewOn?: string|\DateTimeInterface, mapUpcomingHorizonDays?: int} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\ReservationWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class ReservationsResource extends Resource
      * Lists reservations with pagination, filtering, sorting, and includes.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'status'|'note'|'checkIn'|'checkOut'|'checkedInAt'|'checkedOutAt'|'canceledAt'|'numberOfToddlers'|'numberOfChildren'|'numberOfAdults'|'numberOfAnimals'|'paidUntil'|'createdAt'|'updatedAt'|'preferredTerrainId'|'customerId'|'reservationGroupId'|'licensePlates'|'customFields'|'allowOnlinePayments'|'sendConfirmationEmails'|'source'|'bookingReference'|'holdExpiresAt'|'bookingSnapshot'|'invoiceId'|'pendingPaymentMailSentAt'|'balanceReminderSentAt'|'arrivalReminderSentAt'|'checkoutFollowUpSentAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'preferredTerrain'|'occupations'|'guestSegments'|'extras'|'accessMethods'|'invoiceItems'|'promoCodeRedemption'|'reservationGroup'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'invoice'>, preferredTerrainId?: string|list<string>|null, reservationGroupId?: string|list<string>|null, invoiceId?: string|list<string>|null, status?: 'REQUESTED'|'PENDING_PAYMENT'|'BOOKED'|'CHECKED_IN'|'CHECKED_OUT'|'CANCELED'|list<'REQUESTED'|'CANCELED'>|array{in?: list<'REQUESTED'|'CANCELED'>, notIn?: list<'REQUESTED'|'CANCELED'>}, source?: 'STAFF'|'WEBSITE'|'API'|list<'STAFF'|'API'>|array{in?: list<'STAFF'|'API'>, notIn?: list<'STAFF'|'API'>}, allowOnlinePayments?: bool, sendConfirmationEmails?: bool, numberOfToddlers?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, numberOfChildren?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, numberOfAdults?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, numberOfAnimals?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, checkIn?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkOut?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkedInAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkedOutAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, canceledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, paidUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, holdExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, pendingPaymentMailSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, balanceReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, arrivalReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, checkoutFollowUpSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, note?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, licensePlates?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bookingReference?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFields?: array<string, mixed>, bookingSnapshot?: array<string, mixed>, hasOccupations?: bool, hasNoOccupations?: bool, hasGuestSegments?: bool, hasNoGuestSegments?: bool, hasExtras?: bool, hasNoExtras?: bool, hasAccessMethods?: bool, hasNoAccessMethods?: bool, hasInvoiceItems?: bool, hasNoInvoiceItems?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, guestSegmentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, extraId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessMethodId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, invoiceItemId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasPreferredTerrain?: bool, hasNoPreferredTerrain?: bool, hasReservationGroup?: bool, hasNoReservationGroup?: bool, hasInvoice?: bool, hasNoInvoice?: bool, mapViewOn?: string|\DateTimeInterface, mapUpcomingHorizonDays?: int} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\ReservationWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class ReservationsResource extends Resource
      * Creates a new reservation.
      *
      * @param \Tillor\Generated\Orgs\Item\Reservations\ReservationsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Reservations\ReservationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class ReservationsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'preferredTerrain'|'occupations'|'guestSegments'|'extras'|'accessMethods'|'invoiceItems'|'promoCodeRedemption'|'reservationGroup'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'invoice'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -83,7 +83,7 @@ final class ReservationsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Reservations\Item\PutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Reservations\Item\PutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -98,7 +98,7 @@ final class ReservationsResource extends Resource
      * Records check-in (status → checked in).
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function checkIn(string $id, RequestOptions|array|null $request = null): mixed
@@ -112,7 +112,7 @@ final class ReservationsResource extends Resource
      * Records check-out (status → checked out).
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function checkOut(string $id, RequestOptions|array|null $request = null): mixed
@@ -126,7 +126,7 @@ final class ReservationsResource extends Resource
      * Clears check-out timestamp and sets status back to checked in (accidental check-out).
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function revertCheckOut(string $id, RequestOptions|array|null $request = null): mixed
@@ -140,7 +140,7 @@ final class ReservationsResource extends Resource
      * Clears check-in timestamp and sets status back to booked (accidental check-in). Not allowed when already checked out.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function revertCheckIn(string $id, RequestOptions|array|null $request = null): mixed
@@ -154,7 +154,7 @@ final class ReservationsResource extends Resource
      * Records cancellation (status → canceled). Only allowed while the reservation is still booked (not checked in).
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function cancel(string $id, RequestOptions|array|null $request = null): mixed
@@ -168,7 +168,7 @@ final class ReservationsResource extends Resource
      * Clears cancellation and sets status back to booked (accidental cancellation). Only allowed when the reservation was canceled before check-in.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function revertCancel(string $id, RequestOptions|array|null $request = null): mixed
@@ -182,7 +182,7 @@ final class ReservationsResource extends Resource
      * Null when the reservation is not part of a group.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Reservations\Item\Group\GroupGetResponse|null
      */
     public function getGroup(string $id, RequestOptions|array|null $request = null): mixed

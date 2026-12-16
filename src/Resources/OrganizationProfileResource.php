@@ -26,7 +26,7 @@ final class OrganizationProfileResource extends Resource
      *
      * Returns an organization by ID if the user has access. Same result as `GET /organizations/{id}`.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WithOrganizationGetResponse|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class OrganizationProfileResource extends Resource
      *
      * Returns legal and contact details for the current organization. Requires organization:settings:read or organization:settings:write.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Profile\ProfileGetResponse|null
      */
     public function getProfile(RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class OrganizationProfileResource extends Resource
      * Updates the current organization's profile. Members with organization:settings:write can change IBAN and address. Super-admins can change all profile fields except maintenance mode, which is toggled from /orgs.
      *
      * @param \Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\OrganizationPatchResponse|null
      */
     public function update(\Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

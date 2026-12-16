@@ -24,7 +24,7 @@ final class BookingPromoCodesRedemptionsResource extends Resource
      * The reservations that used a code, newest first.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\Redemptions\Redemptions>|null
      */
     public function list(string $id, RequestOptions|array|null $request = null): mixed

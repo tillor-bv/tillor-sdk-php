@@ -24,7 +24,7 @@ final class WeatherResource extends Resource
      * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
      *
      * @param array{from: string, to: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Weather\WeatherGetResponse|null
      */
     public function listDaily(array $query = [], RequestOptions|array|null $request = null): mixed

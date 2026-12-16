@@ -24,7 +24,7 @@ final class ReservationExtrasResource extends Resource
      * Add-ons on the reservation with their agreed price.
      *
      * @param string $reservationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\ReservationExtra>|null
      */
     public function list(string $reservationId, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class ReservationExtrasResource extends Resource
      *
      * @param string $reservationId Id
      * @param \Tillor\Generated\Orgs\Item\Reservations\Item\Extras\ExtrasPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationExtra|null
      */
     public function upsert(string $reservationId, \Tillor\Generated\Orgs\Item\Reservations\Item\Extras\ExtrasPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class ReservationExtrasResource extends Resource
      *
      * @param string $reservationId Id
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Reservations\Item\Extras\Item\ExtrasDeleteResponse|null
      */
     public function delete(string $reservationId, string $id, RequestOptions|array|null $request = null): mixed

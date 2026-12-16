@@ -24,7 +24,7 @@ final class AttachmentsResource extends Resource
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'size'|'mimeType'|'storageType'|'s3Folder'|'s3Key'|'previewS3Key'|'commentId'|'taskId'|'inboxMessageId'|'eventLogId'|'meterReadingId'|'tillieKnowledgeSourceId'|'customFieldEntity'|'customFieldPath'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'comment'|'task'|'inboxMessage'|'eventLog'|'meterReading'|'tillieKnowledgeSource'|'createdBy'>, commentId?: string|list<string>|null, taskId?: string|list<string>|null, inboxMessageId?: string|list<string>|null, eventLogId?: string|list<string>|null, meterReadingId?: string|list<string>|null, tillieKnowledgeSourceId?: string|list<string>|null, createdById?: string|list<string>|null, storageType?: 'S3'|'DIRECT'|'LINK'|list<'S3'|'LINK'>|array{in?: list<'S3'|'LINK'>, notIn?: list<'S3'|'LINK'>}, customFieldEntity?: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'PRODUCT'|'DOCUMENT'|'RESERVATION'|'ACCESS_METHOD'|list<'CUSTOMER'|'ACCESS_METHOD'>|array{in?: list<'CUSTOMER'|'ACCESS_METHOD'>, notIn?: list<'CUSTOMER'|'ACCESS_METHOD'>}, size?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, mimeType?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, previewS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFieldPath?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasComment?: bool, hasNoComment?: bool, hasTask?: bool, hasNoTask?: bool, hasInboxMessage?: bool, hasNoInboxMessage?: bool, hasEventLog?: bool, hasNoEventLog?: bool, hasMeterReading?: bool, hasNoMeterReading?: bool, hasTillieKnowledgeSource?: bool, hasNoTillieKnowledgeSource?: bool, hasCreatedBy?: bool, hasNoCreatedBy?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AttachmentWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class AttachmentsResource extends Resource
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'size'|'mimeType'|'storageType'|'s3Folder'|'s3Key'|'previewS3Key'|'commentId'|'taskId'|'inboxMessageId'|'eventLogId'|'meterReadingId'|'tillieKnowledgeSourceId'|'customFieldEntity'|'customFieldPath'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'comment'|'task'|'inboxMessage'|'eventLog'|'meterReading'|'tillieKnowledgeSource'|'createdBy'>, commentId?: string|list<string>|null, taskId?: string|list<string>|null, inboxMessageId?: string|list<string>|null, eventLogId?: string|list<string>|null, meterReadingId?: string|list<string>|null, tillieKnowledgeSourceId?: string|list<string>|null, createdById?: string|list<string>|null, storageType?: 'S3'|'DIRECT'|'LINK'|list<'S3'|'LINK'>|array{in?: list<'S3'|'LINK'>, notIn?: list<'S3'|'LINK'>}, customFieldEntity?: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'PRODUCT'|'DOCUMENT'|'RESERVATION'|'ACCESS_METHOD'|list<'CUSTOMER'|'ACCESS_METHOD'>|array{in?: list<'CUSTOMER'|'ACCESS_METHOD'>, notIn?: list<'CUSTOMER'|'ACCESS_METHOD'>}, size?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, mimeType?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, s3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, previewS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFieldPath?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasComment?: bool, hasNoComment?: bool, hasTask?: bool, hasNoTask?: bool, hasInboxMessage?: bool, hasNoInboxMessage?: bool, hasEventLog?: bool, hasNoEventLog?: bool, hasMeterReading?: bool, hasNoMeterReading?: bool, hasTillieKnowledgeSource?: bool, hasNoTillieKnowledgeSource?: bool, hasCreatedBy?: bool, hasNoCreatedBy?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AttachmentWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class AttachmentsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'comment'|'task'|'inboxMessage'|'eventLog'|'meterReading'|'tillieKnowledgeSource'|'createdBy'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AttachmentWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class AttachmentsResource extends Resource
      * Deletes an attachment that is not yet linked to a sent inbox message. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Attachment|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class AttachmentsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Attachment|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -97,7 +97,7 @@ final class AttachmentsResource extends Resource
      * Uploads a file as an orphan attachment. Pass purpose so inbox uploads require `inbox:write`, task uploads `tasks:write` and a visible task, meter reading pictures `meters:write`. Types a browser could render as markup or script are stored as `application/octet-stream`. With purpose `customField` (plus customFieldEntity and customFieldPath) the file is for a FILE custom field: the field's write access, type and size limits apply; save the returned id as the field's value, an upload no record holds is deleted after a day. Blobs are always encrypted at rest (AES-256-GCM).
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Attachments\Upload\UploadPostResponse|null
      */
     public function upload(array $body, RequestOptions|array|null $request = null): mixed
@@ -112,7 +112,7 @@ final class AttachmentsResource extends Resource
      * Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
      *
      * @param \Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostResponse|null
      */
     public function createLink(\Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -127,7 +127,7 @@ final class AttachmentsResource extends Resource
      * Downloads an attachment. PDFs, raster images and mp4/webm videos keep their type; every other file is sent as `application/octet-stream`.
      *
      * @param string $attachmentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function download(string $attachmentId, RequestOptions|array|null $request = null): mixed
@@ -141,7 +141,7 @@ final class AttachmentsResource extends Resource
      * Returns a signed preview URL for the attachment. Open in a browser to view PDFs/images inline.
      *
      * @param string $attachmentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function preview(string $attachmentId, RequestOptions|array|null $request = null): mixed
@@ -155,7 +155,7 @@ final class AttachmentsResource extends Resource
      * Returns how to show the attachment in a browser (image or PDF rendition). Starts PDF generation for office files and Outlook messages when the rendition is missing; poll while the status is `generating`.
      *
      * @param string $attachmentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewPostResponse|null
      */
     public function ensurePreview(string $attachmentId, RequestOptions|array|null $request = null): mixed

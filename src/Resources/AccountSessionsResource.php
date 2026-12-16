@@ -23,7 +23,7 @@ final class AccountSessionsResource extends Resource
      *
      * Returns all active sessions for the current user (without session tokens), including app metadata when available.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Account\Sessions\Sessions>|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class AccountSessionsResource extends Resource
      * Deletes an active session for the current user. Does not return session tokens.
      *
      * @param \Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\RevokeSession\RevokeSessionPostResponse|null
      */
     public function revoke(\Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

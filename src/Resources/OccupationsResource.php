@@ -24,7 +24,7 @@ final class OccupationsResource extends Resource
      * Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'occupationType'|'rentPeriod'|'price'|'description'|'paidUntil'|'invoicedUntil'|'customFields'|'createdAt'|'updatedAt'|'customerId'|'reservationId'|'terrainId'|'extendProductId', sortDir?: 'asc'|'desc', include?: list<'customer'|'reservation'|'terrain'|'extendProduct'|'eventLogs'|'auditLogs'>, reservationId?: string|list<string>|null, extendProductId?: string|list<string>|null, occupationType?: 'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'|list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>|array{in?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>, notIn?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>}, price?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paidUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, invoicedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, terrainId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, rentPeriod?: array<string, mixed>, customFields?: array<string, mixed>, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReservation?: bool, hasNoReservation?: bool, hasExtendProduct?: bool, hasNoExtendProduct?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Occupations\OccupationsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class OccupationsResource extends Resource
      * Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'occupationType'|'rentPeriod'|'price'|'description'|'paidUntil'|'invoicedUntil'|'customFields'|'createdAt'|'updatedAt'|'customerId'|'reservationId'|'terrainId'|'extendProductId', sortDir?: 'asc'|'desc', include?: list<'customer'|'reservation'|'terrain'|'extendProduct'|'eventLogs'|'auditLogs'>, reservationId?: string|list<string>|null, extendProductId?: string|list<string>|null, occupationType?: 'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'|list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>|array{in?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>, notIn?: list<'OWN_ACCOMMODATION'|'RENTAL_CARAVAN'>}, price?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paidUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, invoicedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, terrainId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, rentPeriod?: array<string, mixed>, customFields?: array<string, mixed>, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReservation?: bool, hasNoReservation?: bool, hasExtendProduct?: bool, hasNoExtendProduct?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Occupations\OccupationsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class OccupationsResource extends Resource
      * Creates a new occupation (optional description, paid until and invoiced until).
      *
      * @param \Tillor\Generated\Orgs\Item\Occupations\OccupationsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Occupation|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Occupations\OccupationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class OccupationsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'reservation'|'terrain'|'extendProduct'|'eventLogs'|'auditLogs'|'meters'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsGetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -83,7 +83,7 @@ final class OccupationsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Occupation|null
      */
     public function delete(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -99,7 +99,7 @@ final class OccupationsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Occupation|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -114,7 +114,7 @@ final class OccupationsResource extends Resource
      * Gets the occupation for a specific terrain, if it exists.
      *
      * @param string $terrainId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainGetResponse|null
      */
     public function getByTerrain(string $terrainId, RequestOptions|array|null $request = null): mixed
@@ -128,7 +128,7 @@ final class OccupationsResource extends Resource
      * Creates one draft invoice for the customer with the first Extend occupation period product (sorted by name) and one anchor line per occupation id (same order as the request). Invoice-bundle children are resolved server-side per anchor. When requested, appends billable meter consumption for all meters on those occupations' terrains to the same draft. All occupation ids must belong to the same customer.
      *
      * @param \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostResponse|null
      */
     public function createExtendDraftInvoices(\Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

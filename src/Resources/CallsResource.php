@@ -24,7 +24,7 @@ final class CallsResource extends Resource
      * Lists VOIP calls with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'to'|'from'|'state'|'direction'|'customerId'|'contactId'|'createdAt'|'updatedAt'|'duration'|'recordingStatus'|'maybeCallerName'|'currentTranscriptionId', sortDir?: 'asc'|'desc', include?: list<'customer'|'contact'|'logs'|'tasks'|'currentTranscription'|'transcriptions'>, customerId?: string|list<string>|null, contactId?: string|list<string>|null, currentTranscriptionId?: string|list<string>|null, state?: 'CREATED'|'RINGING'|'ANSWERED'|'WARM_TRANSFER'|'COLD_TRANSFER'|'IN_PROGRESS'|'HUNG_UP'|'FAILED'|'ENDED'|list<'CREATED'|'ENDED'>|array{in?: list<'CREATED'|'ENDED'>, notIn?: list<'CREATED'|'ENDED'>}, direction?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, recordingStatus?: 'PENDING'|'FOUND'|'NOT_FOUND'|list<'PENDING'|'NOT_FOUND'>|array{in?: list<'PENDING'|'NOT_FOUND'>, notIn?: list<'PENDING'|'NOT_FOUND'>}, duration?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, externalId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, to?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, from?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, maybeCallerName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasLogs?: bool, hasNoLogs?: bool, hasTasks?: bool, hasNoTasks?: bool, hasTranscriptions?: bool, hasNoTranscriptions?: bool, logId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, transcriptionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, hasCurrentTranscription?: bool, hasNoCurrentTranscription?: bool, search?: string, phoneNumber?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\VoipCallWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class CallsResource extends Resource
      * Lists VOIP calls with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'to'|'from'|'state'|'direction'|'customerId'|'contactId'|'createdAt'|'updatedAt'|'duration'|'recordingStatus'|'maybeCallerName'|'currentTranscriptionId', sortDir?: 'asc'|'desc', include?: list<'customer'|'contact'|'logs'|'tasks'|'currentTranscription'|'transcriptions'>, customerId?: string|list<string>|null, contactId?: string|list<string>|null, currentTranscriptionId?: string|list<string>|null, state?: 'CREATED'|'RINGING'|'ANSWERED'|'WARM_TRANSFER'|'COLD_TRANSFER'|'IN_PROGRESS'|'HUNG_UP'|'FAILED'|'ENDED'|list<'CREATED'|'ENDED'>|array{in?: list<'CREATED'|'ENDED'>, notIn?: list<'CREATED'|'ENDED'>}, direction?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, recordingStatus?: 'PENDING'|'FOUND'|'NOT_FOUND'|list<'PENDING'|'NOT_FOUND'>|array{in?: list<'PENDING'|'NOT_FOUND'>, notIn?: list<'PENDING'|'NOT_FOUND'>}, duration?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, externalId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, to?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, from?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, maybeCallerName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasLogs?: bool, hasNoLogs?: bool, hasTasks?: bool, hasNoTasks?: bool, hasTranscriptions?: bool, hasNoTranscriptions?: bool, logId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, transcriptionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, hasCurrentTranscription?: bool, hasNoCurrentTranscription?: bool, search?: string, phoneNumber?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\VoipCallWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class CallsResource extends Resource
      * Initiates a new VOIP call between two phone numbers.
      *
      * @param \Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class CallsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'contact'|'logs'|'tasks'|'currentTranscription'|'transcriptions'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\VoipCallWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class CallsResource extends Resource
      * Force a new transcription using the currently configured provider and model
      *
      * @param string $callId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Calls\Item\Retranscribe\RetranscribePostResponse|null
      */
     public function retranscribe(string $callId, RequestOptions|array|null $request = null): mixed
@@ -96,7 +96,7 @@ final class CallsResource extends Resource
      * Force a new summary using the currently configured provider and model
      *
      * @param string $callId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Calls\Item\Resummarize\ResummarizePostResponse|null
      */
     public function resummarize(string $callId, RequestOptions|array|null $request = null): mixed
@@ -110,7 +110,7 @@ final class CallsResource extends Resource
      * Downloads the recording for a specific call
      *
      * @param string $callId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getRecording(string $callId, RequestOptions|array|null $request = null): mixed
@@ -125,7 +125,7 @@ final class CallsResource extends Resource
      *
      * @param string $callId Id
      * @param \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostResponse|null
      */
     public function sendOrganizationDetails(string $callId, \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

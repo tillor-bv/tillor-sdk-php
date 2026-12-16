@@ -24,7 +24,7 @@ final class MandateAgreementsResource extends Resource
      * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'reference'|'status'|'locale'|'templateVersion'|'customerId'|'debtorName'|'debtorEmail'|'creditorSnapshot'|'viewTokenHash'|'expiresAt'|'signedAt'|'signerIp'|'signerUserAgent'|'verificationCodeHash'|'codeSentAt'|'verificationTarget'|'signatureMethod'|'documentSha256'|'signedDocumentId'|'mandateId'|'selectedMethod'|'setupPaymentId'|'useForUtilityBills'|'failureReason'|'halfwayReminderSentAt'|'twoDayReminderSentAt'|'expiryDayReminderSentAt'|'createdById'|'signedOnDeviceById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'signedDocument'|'mandate'>, signedDocumentId?: string|list<string>|null, mandateId?: string|list<string>|null, setupPaymentId?: string|list<string>|null, createdById?: string|list<string>|null, signedOnDeviceById?: string|list<string>|null, status?: 'SENT'|'SIGNED'|'ACTIVE'|'FAILED'|'EXPIRED'|'CANCELED'|'REVOKED'|list<'SENT'|'REVOKED'>|array{in?: list<'SENT'|'REVOKED'>, notIn?: list<'SENT'|'REVOKED'>}, selectedMethod?: 'UNKNOWN'|'ACH'|'APPLE_PAY'|'BACS'|'BANCONTACT'|'BANK_TRANSFER'|'PONTO_BANK_TRANSFER'|'ENABLE_BANKING_BANK_TRANSFER'|'INTERNAL_TRANSFER'|'CASH'|'CREDITCARD'|'EPS'|'GIFT_CARD'|'GIROPAY'|'GOOGLE_PAY'|'IDEAL'|'KLARNA'|'MASTERCARD'|'MEASTRO'|'PAYPAL'|'POINT_OF_SALE'|'SEPA'|'SOFORT'|'SWIFT'|'VISA'|'VPAY'|'VOUCHER'|'PAY_BY_BANK'|'AMERICAN_EXPRESS'|'CARTA_SI'|'CARTE_BLEUE'|'DANKORT'|'DINERS_CLUB'|'DISCOVER'|'JCB'|'LASER'|'UNIONPAY'|'ALMA'|'BANCOMATPAY'|'BILLIE'|'BILLINK'|'BLIK'|'RIVERTY'|'SATISPAY'|'SWISH'|'TRUSTLY'|'TWINT'|'MBWAY'|'MULTIBANCO'|'PAYCONIQ'|'BIZUM'|'KLARNA_SLICE_IT'|'MOBILEPAY'|'VIPPS'|'WERO'|'PAYSAFECARD'|'PRZELEWY24'|'CARTES_BANCAIRES'|'OTHERS'|list<'UNKNOWN'|'OTHERS'>|array{in?: list<'UNKNOWN'|'OTHERS'>, notIn?: list<'UNKNOWN'|'OTHERS'>}, useForUtilityBills?: bool, expiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, signedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, codeSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, halfwayReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, twoDayReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, expiryDayReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, reference?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, locale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, templateVersion?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, debtorName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, debtorEmail?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, viewTokenHash?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signerIp?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signerUserAgent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, verificationCodeHash?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, verificationTarget?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signatureMethod?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, documentSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, failureReason?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, creditorSnapshot?: array<string, mixed>, hasSignedDocument?: bool, hasNoSignedDocument?: bool, hasMandate?: bool, hasNoMandate?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\MandateAgreementWithCustomerAndMandateAndSignedDocument>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class MandateAgreementsResource extends Resource
      * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'reference'|'status'|'locale'|'templateVersion'|'customerId'|'debtorName'|'debtorEmail'|'creditorSnapshot'|'viewTokenHash'|'expiresAt'|'signedAt'|'signerIp'|'signerUserAgent'|'verificationCodeHash'|'codeSentAt'|'verificationTarget'|'signatureMethod'|'documentSha256'|'signedDocumentId'|'mandateId'|'selectedMethod'|'setupPaymentId'|'useForUtilityBills'|'failureReason'|'halfwayReminderSentAt'|'twoDayReminderSentAt'|'expiryDayReminderSentAt'|'createdById'|'signedOnDeviceById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'signedDocument'|'mandate'>, signedDocumentId?: string|list<string>|null, mandateId?: string|list<string>|null, setupPaymentId?: string|list<string>|null, createdById?: string|list<string>|null, signedOnDeviceById?: string|list<string>|null, status?: 'SENT'|'SIGNED'|'ACTIVE'|'FAILED'|'EXPIRED'|'CANCELED'|'REVOKED'|list<'SENT'|'REVOKED'>|array{in?: list<'SENT'|'REVOKED'>, notIn?: list<'SENT'|'REVOKED'>}, selectedMethod?: 'UNKNOWN'|'ACH'|'APPLE_PAY'|'BACS'|'BANCONTACT'|'BANK_TRANSFER'|'PONTO_BANK_TRANSFER'|'ENABLE_BANKING_BANK_TRANSFER'|'INTERNAL_TRANSFER'|'CASH'|'CREDITCARD'|'EPS'|'GIFT_CARD'|'GIROPAY'|'GOOGLE_PAY'|'IDEAL'|'KLARNA'|'MASTERCARD'|'MEASTRO'|'PAYPAL'|'POINT_OF_SALE'|'SEPA'|'SOFORT'|'SWIFT'|'VISA'|'VPAY'|'VOUCHER'|'PAY_BY_BANK'|'AMERICAN_EXPRESS'|'CARTA_SI'|'CARTE_BLEUE'|'DANKORT'|'DINERS_CLUB'|'DISCOVER'|'JCB'|'LASER'|'UNIONPAY'|'ALMA'|'BANCOMATPAY'|'BILLIE'|'BILLINK'|'BLIK'|'RIVERTY'|'SATISPAY'|'SWISH'|'TRUSTLY'|'TWINT'|'MBWAY'|'MULTIBANCO'|'PAYCONIQ'|'BIZUM'|'KLARNA_SLICE_IT'|'MOBILEPAY'|'VIPPS'|'WERO'|'PAYSAFECARD'|'PRZELEWY24'|'CARTES_BANCAIRES'|'OTHERS'|list<'UNKNOWN'|'OTHERS'>|array{in?: list<'UNKNOWN'|'OTHERS'>, notIn?: list<'UNKNOWN'|'OTHERS'>}, useForUtilityBills?: bool, expiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, signedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, codeSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, halfwayReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, twoDayReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, expiryDayReminderSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, reference?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, locale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, templateVersion?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, debtorName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, debtorEmail?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, viewTokenHash?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signerIp?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signerUserAgent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, verificationCodeHash?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, verificationTarget?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signatureMethod?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, documentSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, failureReason?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, creditorSnapshot?: array<string, mixed>, hasSignedDocument?: bool, hasNoSignedDocument?: bool, hasMandate?: bool, hasNoMandate?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\MandateAgreementWithCustomerAndMandateAndSignedDocument>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class MandateAgreementsResource extends Resource
      * Generates a SEPA mandate for the customer (IBAN optional) and sends it to sign: by email link, or on the reception iPad. The provider mandate is created once it is signed. Signed agreements are legal evidence, so there is no update or delete; use cancel or revoke.
      *
      * @param \Tillor\Generated\Orgs\Item\MandateAgreements\MandateAgreementsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
     public function create(\Tillor\Generated\Orgs\Item\MandateAgreements\MandateAgreementsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class MandateAgreementsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'signedDocument'|'mandate'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreementWithCustomerAndMandateAndSignedDocument|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class MandateAgreementsResource extends Resource
      * Issues a fresh signing link for an agreement that is still unsigned or expired.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
     public function resend(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -96,7 +96,7 @@ final class MandateAgreementsResource extends Resource
      * Emails another signing reminder for an agreement that is still waiting, without extending the expiry date.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
     public function sendReminder(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -110,7 +110,7 @@ final class MandateAgreementsResource extends Resource
      * Withdraws a mandate request the customer has not signed.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
     public function cancel(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -124,7 +124,7 @@ final class MandateAgreementsResource extends Resource
      * Revokes the active mandate behind a signed agreement at the provider. The agreement keeps its signed document (archived) and the customer is notified.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
     public function revoke(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -138,7 +138,7 @@ final class MandateAgreementsResource extends Resource
      * Returns a link to the signed mandate PDF, or null while it is unsigned.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\SignedDocumentUrl\SignedDocumentUrlGetResponse|null
      */
     public function getSignedDocumentUrl(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -151,7 +151,7 @@ final class MandateAgreementsResource extends Resource
      *
      * Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\SigningDevice\SigningDeviceGetResponse|null
      */
     public function getSigningDeviceAvailability(RequestOptions|array|null $request = null): mixed
@@ -165,7 +165,7 @@ final class MandateAgreementsResource extends Resource
      * Shows an unsigned mandate on the reception iPad so the customer signs it there.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function sendToDevice(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -179,7 +179,7 @@ final class MandateAgreementsResource extends Resource
      * What the reception iPad shows while a customer signs: mandate details, creditor, masked IBAN, first-payment methods and the SMS code state.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\DeviceGetResponse|null
      */
     public function getForDevice(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -193,7 +193,7 @@ final class MandateAgreementsResource extends Resource
      * Texts the customer the code that confirms an IBAN mandate signed on the iPad.
      *
      * @param string $agreementId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\VerificationCode\VerificationCodePostResponse|null
      */
     public function sendDeviceVerificationCode(string $agreementId, RequestOptions|array|null $request = null): mixed
@@ -208,7 +208,7 @@ final class MandateAgreementsResource extends Resource
      *
      * @param string $agreementId Id
      * @param \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostResponse|null
      */
     public function signOnDevice(string $agreementId, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -224,7 +224,7 @@ final class MandateAgreementsResource extends Resource
      *
      * @param string $agreementId Id
      * @param \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostResponse|null
      */
     public function startDeviceCheckout(string $agreementId, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -240,7 +240,7 @@ final class MandateAgreementsResource extends Resource
      *
      * @param string $agreementId Id
      * @param string $paymentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\Item\WithPaymentGetResponse|null
      */
     public function getDeviceCheckoutState(string $agreementId, string $paymentId, RequestOptions|array|null $request = null): mixed

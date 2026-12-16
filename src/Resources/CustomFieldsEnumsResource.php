@@ -23,7 +23,7 @@ final class CustomFieldsEnumsResource extends Resource
      *
      * Lists the organization's reusable pick lists with their options.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\CustomEnumWithOptions>|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class CustomFieldsEnumsResource extends Resource
      * Creates a reusable pick list. The key and the option values are immutable.
      *
      * @param \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomEnumWithOptions|null
      */
     public function create(\Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -52,7 +52,7 @@ final class CustomFieldsEnumsResource extends Resource
      * Deletes a pick list. Refused (409) while a custom field still uses it.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class CustomFieldsEnumsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomEnumWithOptions|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

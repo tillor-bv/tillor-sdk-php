@@ -24,7 +24,7 @@ final class LandingResource extends Resource
      * Submits a contact form from the landing page with captcha verification
      *
      * @param \Tillor\Generated\Landing\Contact\ContactPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Landing\Contact\ContactPostResponse|null
      */
     public function submitContactForm(\Tillor\Generated\Landing\Contact\ContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

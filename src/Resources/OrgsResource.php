@@ -23,7 +23,7 @@ final class OrgsResource extends Resource
      *
      * Returns the organizations the user is a member of (every organization for a super admin). Same result as `GET /organizations`.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function list(RequestOptions|array|null $request = null): mixed

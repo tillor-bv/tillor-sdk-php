@@ -24,7 +24,7 @@ final class TerminalsPaymentsResource extends Resource
      * Cancels a terminal payment.
      *
      * @param string $paymentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
     public function cancel(string $paymentId, RequestOptions|array|null $request = null): mixed

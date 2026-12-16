@@ -26,7 +26,7 @@ final class OrganizationsResource extends Resource
      *
      * Returns a list of organizations the user is a member of
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class OrganizationsResource extends Resource
      * Returns an organization by ID if the user has access.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Organizations\Item\GetResponse|null
      */
     public function get(string $id, RequestOptions|array|null $request = null): mixed

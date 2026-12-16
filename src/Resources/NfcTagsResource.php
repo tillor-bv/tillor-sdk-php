@@ -29,7 +29,7 @@ final class NfcTagsResource extends Resource
      * Lists NFC tags with pagination, filtering, and sorting. Use include for relations.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'uid'|'type'|'createdAt'|'updatedAt'|'balance'|'blockedAt'|'activatedFrom'|'activatedUntil'|'physicalBalance'|'physicalCheckedAt'|'ndefUrl'|'ndefUrlSeenAt'|'displayName'|'customerId', sortDir?: 'asc'|'desc', include?: list<'authorizedGroups'|'customer'|'transactions'|'physicalCheckReceipts'|'walletPasses'|'eventLogs'|'auditLogs'>, customerId?: string|list<string>|null, type?: 'CARD'|'BRACELET'|'STICKER'|'KEY_FOB'|'WALLET'|list<'CARD'|'WALLET'>|array{in?: list<'CARD'|'WALLET'>, notIn?: list<'CARD'|'WALLET'>}, balance?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, physicalBalance?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, blockedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, activatedFrom?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, activatedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, physicalCheckedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, ndefUrlSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, uid?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, ndefUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, displayName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAuthorizedGroups?: bool, hasNoAuthorizedGroups?: bool, hasTransactions?: bool, hasNoTransactions?: bool, hasPhysicalCheckReceipts?: bool, hasNoPhysicalCheckReceipts?: bool, hasWalletPasses?: bool, hasNoWalletPasses?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, authorizedGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, transactionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, physicalCheckReceiptId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, walletPassId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, search?: string, status?: 'ACTIVE'|'INACTIVE'|'BLOCKED'|list<'ACTIVE'|'BLOCKED'>|array{in?: list<'ACTIVE'|'BLOCKED'>, notIn?: list<'ACTIVE'|'BLOCKED'>}, physicalChecked?: bool, physicalUnchecked?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\NfcTagWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -43,7 +43,7 @@ final class NfcTagsResource extends Resource
      * Lists NFC tags with pagination, filtering, and sorting. Use include for relations.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'uid'|'type'|'createdAt'|'updatedAt'|'balance'|'blockedAt'|'activatedFrom'|'activatedUntil'|'physicalBalance'|'physicalCheckedAt'|'ndefUrl'|'ndefUrlSeenAt'|'displayName'|'customerId', sortDir?: 'asc'|'desc', include?: list<'authorizedGroups'|'customer'|'transactions'|'physicalCheckReceipts'|'walletPasses'|'eventLogs'|'auditLogs'>, customerId?: string|list<string>|null, type?: 'CARD'|'BRACELET'|'STICKER'|'KEY_FOB'|'WALLET'|list<'CARD'|'WALLET'>|array{in?: list<'CARD'|'WALLET'>, notIn?: list<'CARD'|'WALLET'>}, balance?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, physicalBalance?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, blockedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, activatedFrom?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, activatedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, physicalCheckedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, ndefUrlSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, uid?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, ndefUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, displayName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAuthorizedGroups?: bool, hasNoAuthorizedGroups?: bool, hasTransactions?: bool, hasNoTransactions?: bool, hasPhysicalCheckReceipts?: bool, hasNoPhysicalCheckReceipts?: bool, hasWalletPasses?: bool, hasNoWalletPasses?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, authorizedGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, transactionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, physicalCheckReceiptId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, walletPassId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, search?: string, status?: 'ACTIVE'|'INACTIVE'|'BLOCKED'|list<'ACTIVE'|'BLOCKED'>|array{in?: list<'ACTIVE'|'BLOCKED'>, notIn?: list<'ACTIVE'|'BLOCKED'>}, physicalChecked?: bool, physicalUnchecked?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\NfcTagWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -57,7 +57,7 @@ final class NfcTagsResource extends Resource
      * Creates a virtual NFC tag (type WALLET) for a customer, with a server-generated uid. It works like a card (balance, groups, block, period) and is added to Apple or Google Wallet through the links of POST /wallet-pass/nfc-tags/{id}/links.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Virtual\VirtualPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTag|null
      */
     public function createVirtual(\Tillor\Generated\Orgs\Item\NfcTags\Virtual\VirtualPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -73,7 +73,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $uid
      * @param array{include?: list<'authorizedGroups'|'customer'|'transactions'|'physicalCheckReceipts'|'walletPasses'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTagWithRelations|null
      */
     public function getByUid(string $uid, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -87,7 +87,7 @@ final class NfcTagsResource extends Resource
      * Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostResponse|null
      */
     public function getCardKey(\Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -102,7 +102,7 @@ final class NfcTagsResource extends Resource
      * Upserts the tag by UID, stores Ultralight C provision metadata, and returns the tag plus personalUrl: the tag's card link, to write as the card's NDEF URL. The card link never changes for a tag, also when its customer does. Pass ndefUrl (the URL read from the card, null when it has none) so the tag page can show what is on the card. Requires nfc-tags:pos:provision.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\RegisterProvision\RegisterProvisionPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\RegisterProvision\RegisterProvisionPostResponse|null
      */
     public function registerProvisioned(\Tillor\Generated\Orgs\Item\NfcTags\RegisterProvision\RegisterProvisionPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -117,7 +117,7 @@ final class NfcTagsResource extends Resource
      * Call before writing the NXP factory key back to an Ultralight C card. Forgets the card key and blocks the tag, so the card can be provisioned again elsewhere. Refused (409) for tags with a balance, a pending transaction or top-up, or a wallet credential; an unknown UID or a repeated call succeeds. Requires nfc-tags:pos:provision.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Unprovision\UnprovisionPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Unprovision\UnprovisionPostResponse|null
      */
     public function unprovision(\Tillor\Generated\Orgs\Item\NfcTags\Unprovision\UnprovisionPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -132,7 +132,7 @@ final class NfcTagsResource extends Resource
      * Reserve an NFC POS tap. amount is required in euros (negative = charge, positive = top-up). Requires nfc-tags:pos:charge or nfc-tags:pos:top-up matching the sign.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Tap\TapPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTapResult|null
      */
     public function reserveTap(\Tillor\Generated\Orgs\Item\NfcTags\Tap\TapPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -147,7 +147,7 @@ final class NfcTagsResource extends Resource
      * Records the balance observed on the tag and the outcome of any corrective write. Pass ndefUrl (the URL read from the card, null when it has none); personalUrl in the answer is the URL that belongs on the card: rewrite the card's NDEF URL when they differ.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckPostResponse|null
      */
     public function reportPhysicalCheck(\Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -162,7 +162,7 @@ final class NfcTagsResource extends Resource
      * Confirm or cancel a reserved NFC POS tap.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Tap\Confirm\ConfirmPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcConfirmResult|null
      */
     public function confirmTap(\Tillor\Generated\Orgs\Item\NfcTags\Tap\Confirm\ConfirmPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -177,7 +177,7 @@ final class NfcTagsResource extends Resource
      * Sends a notification about low balance for an NFC tag.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\NotifyLowBalance\NotifyLowBalancePostResponse|null
      */
     public function sendLowBalanceNotification(string $id, RequestOptions|array|null $request = null): mixed
@@ -191,7 +191,7 @@ final class NfcTagsResource extends Resource
      * Generates a personal URL for accessing NFC tag information.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function createPersonalUrl(string $id, RequestOptions|array|null $request = null): mixed
@@ -205,7 +205,7 @@ final class NfcTagsResource extends Resource
      * The card link that belongs on the tag's NDEF record (personalUrl, null until the POS asked for it) and the URL the POS last read from the card (ndefUrl, with ndefUrlSeenAt; both null when never read).
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\CardLink\CardLinkGetResponse|null
      */
     public function getCardLink(string $id, RequestOptions|array|null $request = null): mixed
@@ -220,7 +220,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'authorizedGroups'|'customer'|'transactions'|'physicalCheckReceipts'|'walletPasses'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTagWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -235,7 +235,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $id Id
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\Assign\Item\WithCustomerPostResponse|null
      */
     public function assignToCustomer(string $id, string $customerId, RequestOptions|array|null $request = null): mixed
@@ -249,7 +249,7 @@ final class NfcTagsResource extends Resource
      * Removes the customer assignment from an NFC tag.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\Unassign\UnassignPostResponse|null
      */
     public function unassign(string $id, RequestOptions|array|null $request = null): mixed
@@ -264,7 +264,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\Balance\Add\AddPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\Balance\Add\AddPostResponse|null
      */
     public function topUp(string $id, \Tillor\Generated\Orgs\Item\NfcTags\Item\Balance\Add\AddPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -280,7 +280,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\Balance\BalancePutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\Balance\BalancePutResponse|null
      */
     public function setBalance(string $id, \Tillor\Generated\Orgs\Item\NfcTags\Item\Balance\BalancePutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -296,7 +296,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\AuthorizedGroups\AuthorizedGroupsPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function updateAuthorizedGroups(string $id, \Tillor\Generated\Orgs\Item\NfcTags\Item\AuthorizedGroups\AuthorizedGroupsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -312,7 +312,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\Blocked\BlockedPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTag|null
      */
     public function setBlocked(string $id, \Tillor\Generated\Orgs\Item\NfcTags\Item\Blocked\BlockedPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -328,7 +328,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $nfcTagId Id
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostResponse|null
      */
     public function createTopUpInvoice(string $nfcTagId, \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -344,7 +344,7 @@ final class NfcTagsResource extends Resource
      *
      * @param string $nfcTagId Id
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTag|null
      */
     public function setSelfServiceBlocked(string $nfcTagId, \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed

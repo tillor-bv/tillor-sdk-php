@@ -24,7 +24,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * Lists the organization's custom field definitions, ordered per entity by position.
      *
      * @param array{entity?: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'PRODUCT'|'DOCUMENT'|'RESERVATION'|'ACCESS_METHOD', scope?: 'visible'|'all'} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Definitions>|null
      */
     public function list(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * Adds a custom field to an entity. The key is immutable afterwards.
      *
      * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostResponse|null
      */
     public function create(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * Removes a custom field. Stored values stay in the entities' JSON but are hidden.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchResponse|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -84,7 +84,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      *
      * @param string $id Id
      * @param array{memberPath?: string, type: 'TEXT'|'LONG_TEXT'|'NUMBER'|'CURRENCY'|'BOOLEAN'|'DATE'|'SELECT'|'MULTI_SELECT'|'REFERENCE'|'GROUP'|'LIST'|'FILE'|'JSON', enumId?: string, createEnumFromValues?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\Preview\PreviewGetResponse|null
      */
     public function previewConversion(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -99,7 +99,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostResponse|null
      */
     public function convert(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -114,7 +114,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * Sets the display order of an entity's custom fields.
      *
      * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\Reorder>|null
      */
     public function reorder(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

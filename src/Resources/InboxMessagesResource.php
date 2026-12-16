@@ -24,7 +24,7 @@ final class InboxMessagesResource extends Resource
      * Sends an outbound message in an existing inbox thread.
      *
      * @param \Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function send(\Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class InboxMessagesResource extends Resource
      * Removes an outbound message on channels that support it. Website inbox messages are soft-deleted in Tillor only. Staff can remove their own messages with inbox:write; other staff or AI messages require inbox:messages:manage-others.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class InboxMessagesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

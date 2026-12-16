@@ -24,7 +24,7 @@ final class ControllerGroupsResource extends Resource
      * Lists controller groups with pagination, filtering, and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'authorizedNfcTags'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasAuthorizedNfcTags?: bool, hasNoAuthorizedNfcTags?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, authorizedNfcTagId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\ControllerGroupWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class ControllerGroupsResource extends Resource
      * Lists controller groups with pagination, filtering, and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'controllers'|'authorizedNfcTags'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasControllers?: bool, hasNoControllers?: bool, hasAuthorizedNfcTags?: bool, hasNoAuthorizedNfcTags?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, controllerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, authorizedNfcTagId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\ControllerGroupWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class ControllerGroupsResource extends Resource
      * Creates a controller group used for NFC authorized-groups and controller assignment.
      *
      * @param \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostResponse|null
      */
     public function create(\Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class ControllerGroupsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'controllers'|'authorizedNfcTags'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ControllerGroupWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class ControllerGroupsResource extends Resource
      * Deletes a controller group. Controllers in the group are unassigned, not deleted.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -97,7 +97,7 @@ final class ControllerGroupsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchResponse|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

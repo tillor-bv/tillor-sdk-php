@@ -22,7 +22,7 @@ final class MiscResource extends Resource
      * Send image to display (testing)
      *
      * @param \Tillor\Generated\Orgs\Item\Misc\Display\SendImage\SendImagePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Misc\Display\SendImage\SendImagePostResponse|null
      */
     public function sendImage(\Tillor\Generated\Orgs\Item\Misc\Display\SendImage\SendImagePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -35,7 +35,7 @@ final class MiscResource extends Resource
      * Send PDF to display (testing)
      *
      * @param \Tillor\Generated\Orgs\Item\Misc\Display\SendPdf\SendPdfPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Misc\Display\SendPdf\SendPdfPostResponse|null
      */
     public function sendPdf(\Tillor\Generated\Orgs\Item\Misc\Display\SendPdf\SendPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -49,7 +49,7 @@ final class MiscResource extends Resource
      *
      * Returns what should currently be shown on the on-site iPad (PDF, image, or nothing). Used by the display device to re-sync after reconnecting, so a stale receipt is cleared or an active one restored even if a realtime event was missed during the disconnect.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Misc\Display\Current\CurrentGetResponse|null
      */
     public function getCurrentDisplay(RequestOptions|array|null $request = null): mixed

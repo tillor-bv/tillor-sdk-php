@@ -26,7 +26,7 @@ final class AutomationHooksResource extends Resource
      * @param string $id Id
      * @param string $token
      * @param string|resource|\Psr\Http\Message\StreamInterface $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AutomationHooks\Item\Item\WithTokenPostResponse|null
      */
     public function receiveAutomationWebhook(string $id, string $token, mixed $body, RequestOptions|array|null $request = null): mixed

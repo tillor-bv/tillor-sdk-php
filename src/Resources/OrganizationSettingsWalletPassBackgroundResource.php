@@ -23,7 +23,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      *
      * Returns whether a custom Apple Wallet Poster Generic background is configured.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundGetResponse|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× @3x master before storage.
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
     public function upload(array $body, RequestOptions|array|null $request = null): mixed
@@ -52,7 +52,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      * Removes the custom Apple Wallet background and restores the default gradient.
      *
      * @param \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
     public function delete(\Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -66,7 +66,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      *
      * Returns the uploaded Apple Wallet background image for settings preview.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getPreview(RequestOptions|array|null $request = null): mixed

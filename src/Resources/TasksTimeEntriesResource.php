@@ -24,7 +24,7 @@ final class TasksTimeEntriesResource extends Resource
      * Lists the time logged on a task, newest day first.
      *
      * @param string $taskId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\TaskTimeEntryWithUser>|null
      */
     public function list(string $taskId, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class TasksTimeEntriesResource extends Resource
      *
      * @param string $taskId Id
      * @param \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskTimeEntryWithUser|null
      */
     public function create(string $taskId, \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class TasksTimeEntriesResource extends Resource
      * Deletes a time entry the current user logged.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskTimeEntry|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed

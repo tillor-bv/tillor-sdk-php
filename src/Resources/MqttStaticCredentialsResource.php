@@ -23,7 +23,7 @@ final class MqttStaticCredentialsResource extends Resource
      *
      * Lists static (long-lived) MQTT credentials for this organization.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentials>|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class MqttStaticCredentialsResource extends Resource
      * Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
      *
      * @param \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsPostResponse|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\StaticCredentialsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -52,7 +52,7 @@ final class MqttStaticCredentialsResource extends Resource
      * Deletes static MQTT credentials and disconnects the client if it is connected.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Mqtt\StaticCredentials\Item\StaticCredentialsDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed

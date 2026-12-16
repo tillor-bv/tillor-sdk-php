@@ -24,7 +24,7 @@ final class ConnectorResource extends Resource
      * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
      *
      * @param array{expiresInSeconds?: int|float} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Connector\Credentials\CredentialsGetResponse|null
      */
     public function getCredentials(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class ConnectorResource extends Resource
      * Publishes MQTT so the connector uploads queued access-log entries (e.g. LPR), applies connector controller operations, and polls connected access hardware for pending log lines.
      *
      * @param \Tillor\Generated\Orgs\Item\Connector\PendingPush\PendingPushPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Connector\PendingPush\PendingPushPostResponse|null
      */
     public function requestPendingPush(\Tillor\Generated\Orgs\Item\Connector\PendingPush\PendingPushPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class ConnectorResource extends Resource
      * Publishes MQTT so the connector clears its local access-control cache (queued logs, synced methods/points, device logs) and then runs a full sync to rebuild. Intended for debug/ops recovery.
      *
      * @param \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostResponse|null
      */
     public function resetCache(\Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

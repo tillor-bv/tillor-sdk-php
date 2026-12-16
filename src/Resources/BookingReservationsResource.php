@@ -24,7 +24,7 @@ final class BookingReservationsResource extends Resource
      * The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
      *
      * @param string $reservationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote\QuoteGetResponse|null
      */
     public function getQuote(string $reservationId, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class BookingReservationsResource extends Resource
      *
      * @param string $reservationId Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostResponse|null
      */
     public function applyPromoCode(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class BookingReservationsResource extends Resource
      * Releases the code's use and returns the price without it.
      *
      * @param string $reservationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeDeleteResponse|null
      */
     public function removePromoCode(string $reservationId, RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class BookingReservationsResource extends Resource
      *
      * @param string $reservationId Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostResponse|null
      */
     public function createInvoice(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -84,7 +84,7 @@ final class BookingReservationsResource extends Resource
      * Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
      *
      * @param string $reservationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\InvoiceAdjustment\InvoiceAdjustmentPostResponse|null
      */
     public function createInvoiceAdjustment(string $reservationId, RequestOptions|array|null $request = null): mixed

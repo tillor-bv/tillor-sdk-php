@@ -30,7 +30,7 @@ final class InboxResource extends Resource
      *
      * Returns the public widget key and HTML snippet to embed the Tillor website chat on an external site.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Website\Embed\EmbedGetResponse|null
      */
     public function getWebsiteEmbed(RequestOptions|array|null $request = null): mixed
@@ -43,7 +43,7 @@ final class InboxResource extends Resource
      *
      * Returns which messaging channel integrations are installed for this organization.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\ChannelAvailability\ChannelAvailabilityGetResponse|null
      */
     public function getChannelAvailability(RequestOptions|array|null $request = null): mixed
@@ -56,7 +56,7 @@ final class InboxResource extends Resource
      *
      * Returns the number of open inbox threads with unread inbound messages (not yet opened in the inbox).
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\UnreadCount\UnreadCountGetResponse|null
      */
     public function getUnreadCount(RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class InboxResource extends Resource
      *
      * Schedules a background job to import recent messages from all Messenger conversations on the connected Facebook Page.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\SyncMessengerConversations\SyncMessengerConversationsPostResponse|null
      */
     public function syncMessengerConversations(RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class InboxResource extends Resource
      *
      * Returns whether language detection can run for this organization.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\TranslationSettings\TranslationSettingsGetResponse|null
      */
     public function getTranslationSettings(RequestOptions|array|null $request = null): mixed

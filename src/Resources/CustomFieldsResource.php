@@ -29,7 +29,7 @@ final class CustomFieldsResource extends Resource
      * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
      *
      * @param array{target: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'INVOICE'|'RESERVATION'|'PAYMENT_REPORT'|'VOIP_CALL'|'CONTACT'|'PRODUCT'|'METER_CABINET'|'PAYMENT'|'DOCUMENT'|'NFC_TAG'|'ACCESS_METHOD', ids: list<string>|string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\CustomFields\References\References>|null
      */
     public function resolveReferences(array $query = [], RequestOptions|array|null $request = null): mixed

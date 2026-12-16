@@ -23,7 +23,7 @@ final class MandatesResource extends Resource
      *
      * Gets the supported mandate methods.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethods>|null
      */
     public function listSupportedMethods(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class MandatesResource extends Resource
      * Gets a mandate by its ID.
      *
      * @param string $mandateId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Mandate|null
      */
     public function get(string $mandateId, RequestOptions|array|null $request = null): mixed
@@ -51,7 +51,7 @@ final class MandatesResource extends Resource
      * Deletes a mandate for a customer.
      *
      * @param string $mandateId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function delete(string $mandateId, RequestOptions|array|null $request = null): mixed
@@ -66,7 +66,7 @@ final class MandatesResource extends Resource
      *
      * @param string $mandateId Id
      * @param \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
     public function executePayment(string $mandateId, \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

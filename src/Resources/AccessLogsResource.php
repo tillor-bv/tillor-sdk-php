@@ -24,7 +24,7 @@ final class AccessLogsResource extends Resource
      * Lists access log entries with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'customerId'|'value'|'accessMethodType'|'accessMethodStatus'|'status'|'accessMethodId'|'accessPointId'|'matchedLprEntryId'|'externalUuid'|'metadata'|'secondReadingOutcome'|'secondReadingPlate'|'secondReadingAt'|'secondReading'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'accessMethod'|'lastForAccessMethod'|'accessPoint'|'matchedLprEntry'|'matchedByEntries'>, customerId?: string|list<string>|null, accessMethodId?: string|list<string>|null, accessPointId?: string|list<string>|null, matchedLprEntryId?: string|list<string>|null, accessMethodType?: 'NFC'|'QR_CODE'|'LPR'|'PIN_CODE'|list<'NFC'|'PIN_CODE'>|array{in?: list<'NFC'|'PIN_CODE'>, notIn?: list<'NFC'|'PIN_CODE'>}, accessMethodStatus?: 'BLOCKED'|'INACTIVE'|'SOFT_BLOCKED'|'ACTIVE'|list<'BLOCKED'|'ACTIVE'>|array{in?: list<'BLOCKED'|'ACTIVE'>, notIn?: list<'BLOCKED'|'ACTIVE'>}, status?: 'ALLOWED_ENTRY'|'ALLOWED_ENTRY_OPEN_FAILED'|'BLOCKED_ENTRY'|'BLOCKED_ENTRY_INACTIVE'|'BLOCKED_ENTRY_EXPIRED'|'BLOCKED_ENTRY_INVALID'|'BLOCKED_ENTRY_DEVICE_ERROR'|'BLOCKED_ENTRY_DIRECTION_MISMATCH'|'BLOCKED_ENTRY_DENIED'|'BLOCKED_ENTRY_NO_CAR'|'SOFT_BLOCKED_ENTRY'|'SYSTEM_MESSAGE'|'UNKNOWN'|list<'ALLOWED_ENTRY'|'UNKNOWN'>|array{in?: list<'ALLOWED_ENTRY'|'UNKNOWN'>, notIn?: list<'ALLOWED_ENTRY'|'UNKNOWN'>}, secondReadingOutcome?: 'CONFIRMED'|'MISMATCH'|'REGISTRATION_SUSPECT'|'PARTIAL'|'NO_PLATE'|list<'CONFIRMED'|'NO_PLATE'>|array{in?: list<'CONFIRMED'|'NO_PLATE'>, notIn?: list<'CONFIRMED'|'NO_PLATE'>}, secondReadingAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, value?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, externalUuid?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, secondReadingPlate?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, secondReading?: array<string, mixed>, hasMatchedByEntries?: bool, hasNoMatchedByEntries?: bool, matchedByEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasAccessPoint?: bool, hasNoAccessPoint?: bool, hasMatchedLprEntry?: bool, hasNoMatchedLprEntry?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AccessLogEntryWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class AccessLogsResource extends Resource
      * Lists access log entries with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'customerId'|'value'|'accessMethodType'|'accessMethodStatus'|'status'|'accessMethodId'|'accessPointId'|'matchedLprEntryId'|'externalUuid'|'metadata'|'secondReadingOutcome'|'secondReadingPlate'|'secondReadingAt'|'secondReading'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'accessMethod'|'lastForAccessMethod'|'accessPoint'|'matchedLprEntry'|'matchedByEntries'>, customerId?: string|list<string>|null, accessMethodId?: string|list<string>|null, accessPointId?: string|list<string>|null, matchedLprEntryId?: string|list<string>|null, accessMethodType?: 'NFC'|'QR_CODE'|'LPR'|'PIN_CODE'|list<'NFC'|'PIN_CODE'>|array{in?: list<'NFC'|'PIN_CODE'>, notIn?: list<'NFC'|'PIN_CODE'>}, accessMethodStatus?: 'BLOCKED'|'INACTIVE'|'SOFT_BLOCKED'|'ACTIVE'|list<'BLOCKED'|'ACTIVE'>|array{in?: list<'BLOCKED'|'ACTIVE'>, notIn?: list<'BLOCKED'|'ACTIVE'>}, status?: 'ALLOWED_ENTRY'|'ALLOWED_ENTRY_OPEN_FAILED'|'BLOCKED_ENTRY'|'BLOCKED_ENTRY_INACTIVE'|'BLOCKED_ENTRY_EXPIRED'|'BLOCKED_ENTRY_INVALID'|'BLOCKED_ENTRY_DEVICE_ERROR'|'BLOCKED_ENTRY_DIRECTION_MISMATCH'|'BLOCKED_ENTRY_DENIED'|'BLOCKED_ENTRY_NO_CAR'|'SOFT_BLOCKED_ENTRY'|'SYSTEM_MESSAGE'|'UNKNOWN'|list<'ALLOWED_ENTRY'|'UNKNOWN'>|array{in?: list<'ALLOWED_ENTRY'|'UNKNOWN'>, notIn?: list<'ALLOWED_ENTRY'|'UNKNOWN'>}, secondReadingOutcome?: 'CONFIRMED'|'MISMATCH'|'REGISTRATION_SUSPECT'|'PARTIAL'|'NO_PLATE'|list<'CONFIRMED'|'NO_PLATE'>|array{in?: list<'CONFIRMED'|'NO_PLATE'>, notIn?: list<'CONFIRMED'|'NO_PLATE'>}, secondReadingAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, value?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, externalUuid?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, secondReadingPlate?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, secondReading?: array<string, mixed>, hasMatchedByEntries?: bool, hasNoMatchedByEntries?: bool, matchedByEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasAccessPoint?: bool, hasNoAccessPoint?: bool, hasMatchedLprEntry?: bool, hasNoMatchedLprEntry?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AccessLogEntryWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class AccessLogsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'accessMethod'|'lastForAccessMethod'|'accessPoint'|'matchedLprEntry'|'matchedByEntries'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessLogEntryWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class AccessLogsResource extends Resource
      *
      * @param string $id Id
      * @param array{offsetSeconds?: int, exact?: bool|'true'|'false'} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessLogs\Item\CameraSnapshot\CameraSnapshotGetResponse|null
      */
     public function getCameraSnapshot(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class AccessLogsResource extends Resource
      * Queues a reading of the UniFi Protect recording around an NFC/QR entry that has no coupled LPR entry. A plate found in it becomes an LPR entry at the tap time, coupled to the tap (and converts the QR when it auto-converts and the reading is unambiguous); no plate is stored on the tap as NO_PLATE or PARTIAL. Protect must still have the recording.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessLogs\Item\ReadPlateFromRecording\ReadPlateFromRecordingPostResponse|null
      */
     public function readPlateFromRecording(string $id, RequestOptions|array|null $request = null): mixed
@@ -96,7 +96,7 @@ final class AccessLogsResource extends Resource
      * The second reading of the plate by the local LPR reader service: the outcome compared with the stored plate (CONFIRMED, MISMATCH, REGISTRATION_SUSPECT, PARTIAL or NO_PLATE), the plate the reader read, the reader's details and a crop of the plate. NFC/QR entries return the reading of their coupled LPR entry, or their own NO_PLATE / PARTIAL reading when the recording of a tap without a camera read had no plate. Null when the entry has not been read.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessLogs\Item\SecondReading\SecondReadingGetResponse|null
      */
     public function getSecondReading(string $id, RequestOptions|array|null $request = null): mixed
@@ -110,7 +110,7 @@ final class AccessLogsResource extends Resource
      * Generates an XLSX export of all access log entries.
      *
      * @param \Tillor\Generated\Orgs\Item\AccessLogs\Export\ExportPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function export(\Tillor\Generated\Orgs\Item\AccessLogs\Export\ExportPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -125,7 +125,7 @@ final class AccessLogsResource extends Resource
      * Generates an XLSX export of access log entries for a specific customer.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function exportForCustomer(string $customerId, RequestOptions|array|null $request = null): mixed

@@ -24,7 +24,7 @@ final class NativeDeviceSoundsFilesResource extends Resource
      * The uploaded clip for this organization. The name is a content hash, so a cached copy never has to be revalidated.
      *
      * @param string $file
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function get(string $file, RequestOptions|array|null $request = null): mixed

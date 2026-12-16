@@ -24,7 +24,7 @@ final class PaymentReportsResource extends Resource
      * Lists all payment reports with filtering, sorting, and pagination.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'reportDate'|'status'|'totalAmount'|'paymentCount'|'mollieSettlementId'|'mollieSettlement'|'metadata'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'payments'|'bankAccountTransactions'|'eventLogs'|'comments'|'printQueueJobs'>, mollieSettlementId?: string|list<string>|null, status?: 'CONCEPT'|'FINAL'|list<'CONCEPT'|'FINAL'>|array{in?: list<'CONCEPT'|'FINAL'>, notIn?: list<'CONCEPT'|'FINAL'>}, totalAmount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paymentCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, reportDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mollieSettlement?: array<string, mixed>, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasBankAccountTransactions?: bool, hasNoBankAccountTransactions?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasComments?: bool, hasNoComments?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bankAccountTransactionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PaymentReportWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class PaymentReportsResource extends Resource
      * Lists all payment reports with filtering, sorting, and pagination.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'reportDate'|'status'|'totalAmount'|'paymentCount'|'mollieSettlementId'|'mollieSettlement'|'metadata'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'payments'|'bankAccountTransactions'|'eventLogs'|'comments'|'printQueueJobs'>, mollieSettlementId?: string|list<string>|null, status?: 'CONCEPT'|'FINAL'|list<'CONCEPT'|'FINAL'>|array{in?: list<'CONCEPT'|'FINAL'>, notIn?: list<'CONCEPT'|'FINAL'>}, totalAmount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, paymentCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, reportDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mollieSettlement?: array<string, mixed>, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasBankAccountTransactions?: bool, hasNoBankAccountTransactions?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasComments?: bool, hasNoComments?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bankAccountTransactionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PaymentReportWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class PaymentReportsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'payments'|'bankAccountTransactions'|'eventLogs'|'comments'|'printQueueJobs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentReportWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class PaymentReportsResource extends Resource
      * Gets navigation information for a payment report.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\Navigation\NavigationGetResponse|null
      */
     public function getNavigation(string $id, RequestOptions|array|null $request = null): mixed
@@ -81,7 +81,7 @@ final class PaymentReportsResource extends Resource
      * Generates a PDF for the payment report and returns a URL for inline viewing.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function getPdf(string $id, RequestOptions|array|null $request = null): mixed
@@ -95,7 +95,7 @@ final class PaymentReportsResource extends Resource
      * Sends the payment report PDF to a printer.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintPostResponse|null
      */
     public function print(string $id, RequestOptions|array|null $request = null): mixed
@@ -109,7 +109,7 @@ final class PaymentReportsResource extends Resource
      * Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingPostResponse|null
      */
     public function exportToAccounting(string $id, RequestOptions|array|null $request = null): mixed
@@ -123,7 +123,7 @@ final class PaymentReportsResource extends Resource
      * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
      *
      * @param array{year: int, month?: int, period?: int} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getMonthlyExport(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -137,7 +137,7 @@ final class PaymentReportsResource extends Resource
      * Recalculates total amount and payment count from linked payments, syncs Mollie settlement refund links when the report has a settlement, and emits update events for accounting export when configured.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\Recalculate\RecalculatePostResponse|null
      */
     public function recalculate(string $id, RequestOptions|array|null $request = null): mixed

@@ -24,7 +24,7 @@ final class StorageResource extends Resource
      * Returns a file using a signed token. No URLs are accepted.
      *
      * @param string $token
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getPreview(string $token, RequestOptions|array|null $request = null): mixed

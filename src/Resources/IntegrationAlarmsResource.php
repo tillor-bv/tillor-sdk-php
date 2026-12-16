@@ -24,7 +24,7 @@ final class IntegrationAlarmsResource extends Resource
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'message'|'startedAt'|'resolvedAt'|'metadata'|'meterId'|'icyControllerId'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'meter'|'icyController'>, externalId?: string|list<string>|null, meterId?: string|list<string>|null, icyControllerId?: string|list<string>|null, startedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, resolvedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, message?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasMeter?: bool, hasNoMeter?: bool, hasIcyController?: bool, hasNoIcyController?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\IntegrationAlarmWithIcyControllerAndMeter>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class IntegrationAlarmsResource extends Resource
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'message'|'startedAt'|'resolvedAt'|'metadata'|'meterId'|'icyControllerId'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'meter'|'icyController'>, externalId?: string|list<string>|null, meterId?: string|list<string>|null, icyControllerId?: string|list<string>|null, startedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, resolvedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, message?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasMeter?: bool, hasNoMeter?: bool, hasIcyController?: bool, hasNoIcyController?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\IntegrationAlarmWithIcyControllerAndMeter>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class IntegrationAlarmsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'meter'|'icyController'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\IntegrationAlarmWithIcyControllerAndMeter|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed

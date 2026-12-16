@@ -27,7 +27,7 @@ final class MetersResource extends Resource
      * Lists meters with pagination, filtering, and sorting. Supports filtering by type, provider, terrain, and search. Can include relations like terrain (with nested occupations and customer), lastReading, alarms, and metadata. Use 'customer' or 'occupation' in include to fetch nested data through terrain.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'serial'|'type'|'provider'|'customFields'|'createdAt'|'updatedAt'|'terrainId'|'lastReadingId'|'manualMetadata'|'meterCabinetId', sortDir?: 'asc'|'desc', include?: list<'readings'|'terrain'|'lastReading'|'alarms'|'anomalies'|'consumptionBatches'|'icyMetadata'|'tillorHydrodigitMetadata'|'tillorEm300Metadata'|'meterCabinet'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'|'activeAlarms'>, terrainId?: string|list<string>|null, lastReadingId?: string|list<string>|null, meterCabinetId?: string|list<string>|null, type?: 'ELECTRICITY'|'WATER'|'GAS'|list<'ELECTRICITY'|'GAS'>|array{in?: list<'ELECTRICITY'|'GAS'>, notIn?: list<'ELECTRICITY'|'GAS'>}, provider?: 'MANUAL'|'ICY'|'TILLOR_HYDRODIGIT'|'TILLOR_EM300'|list<'MANUAL'|'TILLOR_EM300'>|array{in?: list<'MANUAL'|'TILLOR_EM300'>, notIn?: list<'MANUAL'|'TILLOR_EM300'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, serial?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFields?: array<string, mixed>, manualMetadata?: array<string, mixed>, hasReadings?: bool, hasNoReadings?: bool, hasAlarms?: bool, hasNoAlarms?: bool, hasAnomalies?: bool, hasNoAnomalies?: bool, hasConsumptionBatches?: bool, hasNoConsumptionBatches?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, readingId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, alarmId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, anomalyId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, consumptionBatchId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrain?: bool, hasNoTerrain?: bool, hasLastReading?: bool, hasNoLastReading?: bool, hasMeterCabinet?: bool, hasNoMeterCabinet?: bool, search?: string, hasActiveAlarms?: bool, switchOn?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Meters\MetersGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -41,7 +41,7 @@ final class MetersResource extends Resource
      * Lists meters with pagination, filtering, and sorting. Supports filtering by type, provider, terrain, and search. Can include relations like terrain (with nested occupations and customer), lastReading, alarms, and metadata. Use 'customer' or 'occupation' in include to fetch nested data through terrain.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'serial'|'type'|'provider'|'customFields'|'createdAt'|'updatedAt'|'terrainId'|'lastReadingId'|'manualMetadata'|'meterCabinetId', sortDir?: 'asc'|'desc', include?: list<'readings'|'terrain'|'lastReading'|'alarms'|'anomalies'|'consumptionBatches'|'icyMetadata'|'tillorHydrodigitMetadata'|'tillorEm300Metadata'|'meterCabinet'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'|'activeAlarms'>, terrainId?: string|list<string>|null, lastReadingId?: string|list<string>|null, meterCabinetId?: string|list<string>|null, type?: 'ELECTRICITY'|'WATER'|'GAS'|list<'ELECTRICITY'|'GAS'>|array{in?: list<'ELECTRICITY'|'GAS'>, notIn?: list<'ELECTRICITY'|'GAS'>}, provider?: 'MANUAL'|'ICY'|'TILLOR_HYDRODIGIT'|'TILLOR_EM300'|list<'MANUAL'|'TILLOR_EM300'>|array{in?: list<'MANUAL'|'TILLOR_EM300'>, notIn?: list<'MANUAL'|'TILLOR_EM300'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, serial?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customFields?: array<string, mixed>, manualMetadata?: array<string, mixed>, hasReadings?: bool, hasNoReadings?: bool, hasAlarms?: bool, hasNoAlarms?: bool, hasAnomalies?: bool, hasNoAnomalies?: bool, hasConsumptionBatches?: bool, hasNoConsumptionBatches?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, readingId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, alarmId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, anomalyId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, consumptionBatchId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrain?: bool, hasNoTerrain?: bool, hasLastReading?: bool, hasNoLastReading?: bool, hasMeterCabinet?: bool, hasNoMeterCabinet?: bool, search?: string, hasActiveAlarms?: bool, switchOn?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Meters\MetersGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -55,7 +55,7 @@ final class MetersResource extends Resource
      * Creates a new meter with the provided data.
      *
      * @param \Tillor\Generated\Orgs\Item\Meters\MetersPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Meter|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Meters\MetersPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -71,7 +71,7 @@ final class MetersResource extends Resource
      *
      * @param string $meterId Id
      * @param array{include?: list<'readings'|'terrain'|'lastReading'|'alarms'|'anomalies'|'consumptionBatches'|'icyMetadata'|'tillorHydrodigitMetadata'|'tillorEm300Metadata'|'meterCabinet'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'|'activeAlarms'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Meters\Item\WithMeterGetResponse|null
      */
     public function get(string $meterId, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -85,7 +85,7 @@ final class MetersResource extends Resource
      * Deletes a meter.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Meters\Item\WithMeterDeleteResponse|null
      */
     public function delete(string $meterId, RequestOptions|array|null $request = null): mixed
@@ -100,7 +100,7 @@ final class MetersResource extends Resource
      *
      * @param string $meterId Id
      * @param \Tillor\Generated\Orgs\Item\Meters\Item\WithMeterPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Meter|null
      */
     public function update(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\WithMeterPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -115,7 +115,7 @@ final class MetersResource extends Resource
      * Gets the capabilities for a meter.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Meters\Item\Capabilities\CapabilitiesGetResponse|null
      */
     public function getCapabilities(string $meterId, RequestOptions|array|null $request = null): mixed
@@ -129,7 +129,7 @@ final class MetersResource extends Resource
      * Lists external meters from a specific provider.
      *
      * @param array{provider: 'MANUAL'|'ICY'|'TILLOR_HYDRODIGIT'|'TILLOR_EM300', excludeExisting?: bool, includeSerials?: list<string>|string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Meters\External\External>|null
      */
     public function listExternal(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -143,7 +143,7 @@ final class MetersResource extends Resource
      * Gets the name of an external meter.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function getExternalName(string $meterId, RequestOptions|array|null $request = null): mixed
@@ -158,7 +158,7 @@ final class MetersResource extends Resource
      *
      * @param string $meterId Id
      * @param \Tillor\Generated\Orgs\Item\Meters\Item\Sync\SyncPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Meter|null
      */
     public function sync(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Sync\SyncPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -172,7 +172,7 @@ final class MetersResource extends Resource
      *
      * Generates an XLSX export of meters grouped by provider with provider-specific sheets.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function export(RequestOptions|array|null $request = null): mixed
@@ -186,7 +186,7 @@ final class MetersResource extends Resource
      * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ImportMeters|null
      */
     public function import(array $body, RequestOptions|array|null $request = null): mixed
@@ -202,7 +202,7 @@ final class MetersResource extends Resource
      *
      * @param string $meterId Id
      * @param \Tillor\Generated\Orgs\Item\Meters\Item\EscapedSwitch\SwitchPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return bool|null
      */
     public function setSwitchState(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\EscapedSwitch\SwitchPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -216,7 +216,7 @@ final class MetersResource extends Resource
      *
      * Lists the amperage steps configured for this organization's iCY branch.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<float>|null
      */
     public function listAmperageOptions(RequestOptions|array|null $request = null): mixed
@@ -231,7 +231,7 @@ final class MetersResource extends Resource
      *
      * @param string $meterId Id
      * @param \Tillor\Generated\Orgs\Item\Meters\Item\Amperage\AmperagePutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return bool|null
      */
     public function setCurrentAmperage(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Amperage\AmperagePutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -247,7 +247,7 @@ final class MetersResource extends Resource
      *
      * @param string $meterId Id
      * @param string $terrainId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Meter|null
      */
     public function assignToTerrain(string $meterId, string $terrainId, RequestOptions|array|null $request = null): mixed
@@ -261,7 +261,7 @@ final class MetersResource extends Resource
      * Unassigns a meter from its terrain.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Meter|null
      */
     public function unassign(string $meterId, RequestOptions|array|null $request = null): mixed
@@ -275,7 +275,7 @@ final class MetersResource extends Resource
      * Clears all alarms for a meter.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function clearAlarms(string $meterId, RequestOptions|array|null $request = null): mixed
@@ -289,7 +289,7 @@ final class MetersResource extends Resource
      * Resets the amperage warning notification count for a meter.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return bool|null
      */
     public function resetAmperageWarnings(string $meterId, RequestOptions|array|null $request = null): mixed
@@ -304,7 +304,7 @@ final class MetersResource extends Resource
      *
      * @param string $meterId Id
      * @param array{start?: string|\DateTimeInterface, end?: string|\DateTimeInterface, granularity?: 'day'|'hour'} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Meters\Item\ConsumptionTrends\ConsumptionTrendsGetResponse|null
      */
     public function getConsumptionTrends(string $meterId, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -318,7 +318,7 @@ final class MetersResource extends Resource
      * Returns park-wide consumption trends grouped per meter type, derived from meter readings, optionally narrowed by meter type and provider.
      *
      * @param array{start?: string|\DateTimeInterface, end?: string|\DateTimeInterface, types?: list<'ELECTRICITY'|'WATER'|'GAS'>|'ELECTRICITY'|'GAS', providers?: list<'MANUAL'|'ICY'|'TILLOR_HYDRODIGIT'|'TILLOR_EM300'>|'MANUAL'|'TILLOR_EM300', granularity?: 'day'|'hour'} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Meters\ConsumptionTrends\ConsumptionTrendsGetResponse|null
      */
     public function getParkConsumptionTrends(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -332,7 +332,7 @@ final class MetersResource extends Resource
      * Gets all consumption batches for a meter across all customers.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Meters\Item\Batches\Batches>|null
      */
     public function listBatches(string $meterId, RequestOptions|array|null $request = null): mixed

@@ -27,7 +27,7 @@ final class MapResource extends Resource
      * @param string $y
      * @param string $z
      * @param array{style?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getTile(string $x, string $y, string $z, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -44,7 +44,7 @@ final class MapResource extends Resource
      * @param string $y
      * @param string $z
      * @param array{style?: string, orgId: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getOverlayTile(string $x, string $y, string $z, array $query = [], RequestOptions|array|null $request = null): mixed

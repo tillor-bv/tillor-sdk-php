@@ -23,7 +23,7 @@ final class IntegrationsResource extends Resource
      *
      * Lists all available VoIP accounts from the Voys provider.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Integrations\Voys\Accounts\Accounts>|null
      */
     public function listAccounts(RequestOptions|array|null $request = null): mixed
@@ -36,7 +36,7 @@ final class IntegrationsResource extends Resource
      *
      * Returns the organization's phonebook in XML format for VoIP phones
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getPhonebook(RequestOptions|array|null $request = null): mixed

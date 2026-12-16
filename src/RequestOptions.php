@@ -14,6 +14,8 @@ final class RequestOptions
      *     The Tillor API does not deduplicate on this header yet, so a retried POST can run twice.
      * @param array<string, string> $headers Extra request headers.
      * @param string|null $organization Organization id or slug for this call only.
+     * @param float|null $connectTimeout Seconds to wait for the connection per attempt; overrides the client's
+     *     connectTimeout.
      */
     public function __construct(
         public readonly ?float $timeout = null,
@@ -21,6 +23,7 @@ final class RequestOptions
         public readonly ?string $idempotencyKey = null,
         public readonly array $headers = [],
         public readonly ?string $organization = null,
+        public readonly ?float $connectTimeout = null,
     ) {
     }
 
@@ -31,7 +34,7 @@ final class RequestOptions
             return $options;
         }
         $options ??= [];
-        $known = ['timeout', 'maxRetries', 'idempotencyKey', 'headers', 'organization'];
+        $known = ['timeout', 'connectTimeout', 'maxRetries', 'idempotencyKey', 'headers', 'organization'];
         $unknown = array_diff(array_keys($options), $known);
         if ($unknown) {
             throw new TillorConfigurationException('Unknown request option(s): ' . implode(', ', $unknown));
@@ -42,6 +45,7 @@ final class RequestOptions
             $options['idempotencyKey'] ?? null,
             $options['headers'] ?? [],
             $options['organization'] ?? null,
+            isset($options['connectTimeout']) ? (float) $options['connectTimeout'] : null,
         );
     }
 }

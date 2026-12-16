@@ -25,7 +25,7 @@ final class WalletPassGuestResource extends Resource
      *
      * @param string $id Id
      * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledGetResponse|null
      */
     public function getAccessMethodInstalled(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class WalletPassGuestResource extends Resource
      *
      * @param string $id Id
      * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getAccessMethod(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class WalletPassGuestResource extends Resource
      *
      * @param string $id Id
      * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string The URL the API redirects to, to open in a browser. It is not fetched.
      */
     public function getAccessMethodGoogleUrl(string $id, array $query = [], RequestOptions|array|null $request = null): string
@@ -70,7 +70,7 @@ final class WalletPassGuestResource extends Resource
      *
      * @param string $id Id
      * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getNfcTag(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -85,7 +85,7 @@ final class WalletPassGuestResource extends Resource
      *
      * @param string $id Id
      * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string The URL the API redirects to, to open in a browser. It is not fetched.
      */
     public function getNfcTagGoogleUrl(string $id, array $query = [], RequestOptions|array|null $request = null): string

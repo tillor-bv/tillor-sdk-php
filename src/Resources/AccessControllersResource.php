@@ -24,7 +24,7 @@ final class AccessControllersResource extends Resource
      * Creates SYSTEM controller operations (CBLADALL) for each active Koole KC80 whose access method types include NFC or QR_CODE, then pings the connector via operation-sync MQTT to claim and execute them immediately (no full access-control sync).
      *
      * @param \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostResponse|null
      */
     public function clearApbList(\Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class AccessControllersResource extends Resource
      * List Access Controllers
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'controllerType'|'accessMethodTypes'|'isActive'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessPointLinks'|'operations'|'auditLogs'|'eventLogs'>, controllerType?: 'KOOLE_KC80'|list<'KOOLE_KC80'>|array{in?: list<'KOOLE_KC80'>, notIn?: list<'KOOLE_KC80'>}, isActive?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessPointLinks?: bool, hasNoAccessPointLinks?: bool, hasOperations?: bool, hasNoOperations?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, accessPointLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, operationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AccessControllerWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -49,7 +49,7 @@ final class AccessControllersResource extends Resource
      * List Access Controllers
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'controllerType'|'accessMethodTypes'|'isActive'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessPointLinks'|'operations'|'auditLogs'|'eventLogs'>, controllerType?: 'KOOLE_KC80'|list<'KOOLE_KC80'>|array{in?: list<'KOOLE_KC80'>, notIn?: list<'KOOLE_KC80'>}, isActive?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessPointLinks?: bool, hasNoAccessPointLinks?: bool, hasOperations?: bool, hasNoOperations?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, accessPointLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, operationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AccessControllerWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -63,7 +63,7 @@ final class AccessControllersResource extends Resource
      * Creates an access controller (for example a KC80). Optional accessPointLinks attach entrance/exit points.
      *
      * @param \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessController|null
      */
     public function create(\Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -77,7 +77,7 @@ final class AccessControllersResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'accessPointLinks'|'operations'|'auditLogs'|'eventLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessControllerWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -91,7 +91,7 @@ final class AccessControllersResource extends Resource
      * Deletes an access controller and its access-point links.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessController|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -106,7 +106,7 @@ final class AccessControllersResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessController|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

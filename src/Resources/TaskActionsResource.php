@@ -26,7 +26,7 @@ final class TaskActionsResource extends Resource
      * @param string $id Id
      * @param string $actionId Id
      * @param \Tillor\Generated\Orgs\Item\Tasks\Item\Actions\Item\Choose\ChoosePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Task|null
      */
     public function choose(string $id, string $actionId, \Tillor\Generated\Orgs\Item\Tasks\Item\Actions\Item\Choose\ChoosePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

@@ -27,7 +27,7 @@ final class BookingPromoCodesResource extends Resource
      * Adds a discount code for the booking widget.
      *
      * @param \Tillor\Generated\Orgs\Item\Booking\PromoCodes\PromoCodesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingPromoCode|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Booking\PromoCodes\PromoCodesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -43,7 +43,7 @@ final class BookingPromoCodesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingPromoCode|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\PromoCodesPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -58,7 +58,7 @@ final class BookingPromoCodesResource extends Resource
      * Removes a discount code.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingPromoCode|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed

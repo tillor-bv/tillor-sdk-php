@@ -24,7 +24,7 @@ final class IdentityDocumentReaderWebCertificatesResource extends Resource
      * Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `<host>.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
      *
      * @param \Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function create(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

@@ -25,7 +25,7 @@ final class LedgerOpeningBalancesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerLedgerOpeningBalance|null
      */
     public function delete(string $id, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -41,7 +41,7 @@ final class LedgerOpeningBalancesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerLedgerOpeningBalance|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -56,7 +56,7 @@ final class LedgerOpeningBalancesResource extends Resource
      * Matches each row to a customer (Tillor customer number or id) and an existing opening balance (same ledger and reference), without writing anything. Returns the status per row and the total per ledger.
      *
      * @param \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostResponse|null
      */
     public function previewImport(\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -71,7 +71,7 @@ final class LedgerOpeningBalancesResource extends Resource
      * Creates opening balances and updates the ones whose reference already exists; rows without a matching customer or repeated in the file are skipped. Refused as a whole (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when a row would take a guarded ledger below zero. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
      *
      * @param \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostResponse|null
      */
     public function import(\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

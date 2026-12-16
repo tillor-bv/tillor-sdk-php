@@ -10,16 +10,22 @@ use GuzzleHttp\Middleware as GuzzleMiddleware;
 use GuzzleHttp\Utils as GuzzleUtils;
 use Microsoft\Kiota\Abstractions\Authentication\AnonymousAuthenticationProvider;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNodeFactoryRegistry;
-use Microsoft\Kiota\Bundle\DefaultRequestAdapter;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriterFactoryRegistry;
 use Microsoft\Kiota\Http\Middleware\KiotaMiddleware;
 use Microsoft\Kiota\Serialization\Form\FormParseNodeFactory;
+use Microsoft\Kiota\Serialization\Form\FormSerializationWriterFactory;
+use Microsoft\Kiota\Serialization\Multipart\MultipartSerializationWriterFactory;
 use Microsoft\Kiota\Serialization\Text\TextParseNodeFactory;
+use Microsoft\Kiota\Serialization\Text\TextSerializationWriterFactory;
 use Psr\Http\Message\RequestInterface;
 use Tillor\Internal\ClientContext;
+use Tillor\Internal\Concurrency;
 use Tillor\Internal\Credentials;
+use Tillor\Internal\JsonBodyWriterFactory;
 use Tillor\Internal\JsonParseNodeFactory;
 use Tillor\Internal\RequestContext;
 use Tillor\Internal\TillorMiddleware;
+use Tillor\Internal\TillorRequestAdapter;
 use Tillor\Resources\TillorResources;
 
 /**
@@ -33,7 +39,7 @@ use Tillor\Resources\TillorResources;
  */
 class Tillor extends TillorResources
 {
-    public const VERSION = '0.5.0';
+    public const VERSION = '0.6.0';
 
     public const DEFAULT_BASE_URL = 'https://api.tillor.eu';
 
@@ -45,29 +51,28 @@ class Tillor extends TillorResources
      *     organization?: string,
      *     baseUrl?: string,
      *     timeout?: float,
+     *     connectTimeout?: float,
      *     retry?: array{maxRetries?: int, baseDelay?: float, maxDelay?: float, maxRetryAfter?: float},
      *     hooks?: array{onRequest?: callable(array): void, onResponse?: callable(array): void, onRetry?: callable(array): void, onError?: callable(array): void},
      *     appInfo?: string,
      *     handler?: callable,
      *     sleep?: callable(float): void,
      * } $options apiKey, accessToken or credentials (a callback per organization);
-     *     organization is an id or a slug; timeout and retry delays are in seconds;
+     *     organization is an id or a slug; timeout (per attempt), connectTimeout (to set up the connection, per
+     *     attempt; unset leaves it to the HTTP handler) and retry delays are in seconds;
      *     handler replaces Guzzle's HTTP handler (proxies, tests).
      */
     public function __construct(array $options = [])
     {
-        $known = ['apiKey', 'accessToken', 'credentials', 'organization', 'baseUrl', 'timeout', 'retry', 'hooks', 'appInfo', 'handler', 'sleep'];
+        $known = ['apiKey', 'accessToken', 'credentials', 'organization', 'baseUrl', 'timeout', 'connectTimeout', 'retry', 'hooks', 'appInfo', 'handler', 'sleep'];
         $unknown = array_diff(array_keys($options), $known);
         if ($unknown) {
             throw new TillorConfigurationException('Unknown option(s): ' . implode(', ', $unknown));
         }
         $retry = ($options['retry'] ?? []) + ['maxRetries' => 3, 'baseDelay' => 0.5, 'maxDelay' => 30.0, 'maxRetryAfter' => 60.0];
         $userAgent = 'tillor-sdk-php/' . self::VERSION . ' php/' . PHP_VERSION . (isset($options['appInfo']) ? ' ' . $options['appInfo'] : '');
-        $sleep = isset($options['sleep']) ? \Closure::fromCallable($options['sleep']) : static function (float $seconds): void {
-            if ($seconds > 0) {
-                usleep((int) round($seconds * 1_000_000));
-            }
-        };
+        // The default sleep lets other calls run while one waits to retry inside concurrently().
+        $sleep = isset($options['sleep']) ? \Closure::fromCallable($options['sleep']) : static fn (float $seconds) => Concurrency::sleep($seconds);
 
         $baseUrl = self::normalizeBaseUrl($options['baseUrl'] ?? self::DEFAULT_BASE_URL);
         // Redirects wrap the Tillor middleware, so every hop is checked and only the API host gets credentials.
@@ -83,13 +88,17 @@ class Tillor extends TillorResources
             return $next($request, $options);
         }, 'tillorRedirects');
         $stack->push(GuzzleMiddleware::redirect(), 'redirect');
-        $stack->push(new TillorMiddleware((float) ($options['timeout'] ?? 30.0), $retry, $userAgent, $options['hooks'] ?? [], $sleep, TillorMiddleware::origin($baseUrl)), 'tillor');
+        $stack->push(new TillorMiddleware((float) ($options['timeout'] ?? 30.0), isset($options['connectTimeout']) ? (float) $options['connectTimeout'] : null, $retry, $userAgent, $options['hooks'] ?? [], $sleep, TillorMiddleware::origin($baseUrl)), 'tillor');
 
         $parsers = new ParseNodeFactoryRegistry();
         foreach ([new JsonParseNodeFactory(), new TextParseNodeFactory(), new FormParseNodeFactory()] as $factory) {
             $parsers->contentTypeAssociatedFactories[$factory->getValidContentType()] = $factory;
         }
-        $adapter = new DefaultRequestAdapter(new AnonymousAuthenticationProvider(), $parsers, null, new Client(['handler' => $stack, 'http_errors' => false]));
+        $writers = new SerializationWriterFactoryRegistry();
+        foreach ([new JsonBodyWriterFactory(), new TextSerializationWriterFactory(), new FormSerializationWriterFactory(), new MultipartSerializationWriterFactory()] as $factory) {
+            $writers->contentTypeAssociatedFactories[$factory->getValidContentType()] = $factory;
+        }
+        $adapter = new TillorRequestAdapter(new AnonymousAuthenticationProvider(), $parsers, $writers, new Client(['handler' => $stack, 'http_errors' => false]));
         $adapter->setBaseUrl($baseUrl);
 
         $credentials = Credentials::from($options);
@@ -119,6 +128,29 @@ class Tillor extends TillorResources
         $client = (new \ReflectionClass(static::class))->newInstanceWithoutConstructor();
         $client->init($this->ctx->withOrganization($organization, Credentials::from($credentials, $this->ctx->credentials)));
         return $client;
+    }
+
+    /**
+     * Runs SDK calls side by side and returns their results under the same keys, like Laravel's
+     * Http::pool. Each callable makes ordinary SDK calls (on this client or any other); while one
+     * waits on the network the others send theirs. Errors, retries and hooks work as for a single
+     * call. When a callable throws, the others still finish, then the first exception (in the order
+     * of $calls) is thrown; catch inside a callable to keep a failure as a result instead.
+     *
+     *     ['a' => $a, 'b' => $b] = $tillor->concurrently([
+     *         'a' => fn () => $tillor->customers->get('cus_1'),
+     *         'b' => fn () => $tillor->invoices->page(['limit' => 5]),
+     *     ]);
+     *
+     * @template K of array-key
+     * @template T
+     * @param array<K, callable(): T> $calls
+     * @param int $limit How many calls run at the same time at most.
+     * @return array<K, T>
+     */
+    public function concurrently(array $calls, int $limit = 10): array
+    {
+        return Concurrency::run($calls, $limit);
     }
 
     /** The organization this client is scoped to, if any. */

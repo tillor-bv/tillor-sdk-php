@@ -24,7 +24,7 @@ final class TranslationsResource extends Resource
      * Fetches frontend-safe translations for a specific locale. Optionally filters by a JSON path (e.g., 'modules.customers'). Notifications are excluded for security reasons.
      *
      * @param array{locale?: 'nl'|'fr'|'en'|'de'|'es'|'it'|'pl'|'pt'|'ro', path?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Translations\TranslationsGetResponse|null
      */
     public function get(array $query = [], RequestOptions|array|null $request = null): mixed

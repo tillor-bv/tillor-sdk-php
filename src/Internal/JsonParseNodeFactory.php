@@ -16,6 +16,10 @@ final class JsonParseNodeFactory implements ParseNodeFactory
         if (strcasecmp($this->getValidContentType(), $contentType) !== 0) {
             throw new \InvalidArgumentException("expected a {$this->getValidContentType()} content type.");
         }
+        // A body someone already read (a middleware, a test double) is read from the start.
+        if ($rawResponse->isSeekable()) {
+            $rawResponse->rewind();
+        }
         $contents = $rawResponse->getContents();
         if ($contents === '') {
             throw new \InvalidArgumentException('$rawResponse cannot be empty.');

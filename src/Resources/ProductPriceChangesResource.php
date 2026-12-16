@@ -24,7 +24,7 @@ final class ProductPriceChangesResource extends Resource
      * Lists the queued and applied price changes of a product, newest date first. `effectiveFrom` is a date in the organization's time zone; `appliedAt` is set once the price was copied onto the product.
      *
      * @param string $productId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\ProductPriceChange>|null
      */
     public function list(string $productId, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class ProductPriceChangesResource extends Resource
      *
      * @param string $productId Id
      * @param \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\PriceChangesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ProductPriceChange|null
      */
     public function create(string $productId, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\PriceChangesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -56,7 +56,7 @@ final class ProductPriceChangesResource extends Resource
      * @param string $productId Id
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\Item\PriceChangesDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ProductPriceChange|null
      */
     public function delete(string $productId, string $id, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\Item\PriceChangesDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed

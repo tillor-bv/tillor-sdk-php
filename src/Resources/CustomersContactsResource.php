@@ -24,7 +24,7 @@ final class CustomersContactsResource extends Resource
      * Lists all contacts for a customer.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Contact>|null
      */
     public function list(string $customerId, RequestOptions|array|null $request = null): mixed

@@ -24,7 +24,7 @@ final class TasksSharesResource extends Resource
      * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
      *
      * @param array{viewId?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\TaskShareLink>|null
      */
     public function list(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class TasksSharesResource extends Resource
      * Creates a new private link, either a view-only task board or an ICS subscription. Earlier links keep working until they are invalidated.
      *
      * @param \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskShareLink|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class TasksSharesResource extends Resource
      * Invalidates one of this user's share links. Other links are left as they are.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskShareLink|null
      */
     public function revoke(string $id, RequestOptions|array|null $request = null): mixed

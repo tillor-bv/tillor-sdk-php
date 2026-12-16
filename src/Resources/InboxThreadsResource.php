@@ -27,7 +27,7 @@ final class InboxThreadsResource extends Resource
      * Lists omnichannel inbox conversation threads for the organization.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'channel'|'status'|'participantExternalId'|'participantPhone'|'participantEmail'|'participantDisplayName'|'participantCustomFields'|'participantAvatarS3Folder'|'participantAvatarS3Key'|'participantUserAgent'|'participantIpAddress'|'participantLocale'|'participantTracingData'|'participantLastSeenAt'|'participantCurrentPageUrl'|'externalThreadId'|'customerId'|'contactId'|'lastMessageAt'|'lastMessageDirection'|'lastMessagePreview'|'hasUnread'|'staffTypingExpiresAt'|'participantTypingExpiresAt'|'participantUnreadFollowupEmailSentAt'|'pinnedAt'|'aiAssistantMode'|'aiAssistantPausedUntil'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>, externalThreadId?: string|list<string>|null, customerId?: string|list<string>|null, contactId?: string|list<string>|null, channel?: 'WHATSAPP'|'MESSENGER'|'INSTAGRAM'|'WEBSITE'|list<'WHATSAPP'|'WEBSITE'>|array{in?: list<'WHATSAPP'|'WEBSITE'>, notIn?: list<'WHATSAPP'|'WEBSITE'>}, status?: 'OPEN'|'ARCHIVED'|list<'OPEN'|'ARCHIVED'>|array{in?: list<'OPEN'|'ARCHIVED'>, notIn?: list<'OPEN'|'ARCHIVED'>}, lastMessageDirection?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, aiAssistantMode?: 'AUTO'|'ENABLED'|'DISABLED'|list<'AUTO'|'DISABLED'>|array{in?: list<'AUTO'|'DISABLED'>, notIn?: list<'AUTO'|'DISABLED'>}, hasUnread?: bool, participantLastSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastMessageAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, staffTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantUnreadFollowupEmailSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, pinnedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, aiAssistantPausedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantExternalId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantPhone?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantEmail?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantDisplayName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantUserAgent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantIpAddress?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantLocale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCurrentPageUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastMessagePreview?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCustomFields?: array<string, mixed>, participantTracingData?: array<string, mixed>, hasEmailReplyTokens?: bool, hasNoEmailReplyTokens?: bool, hasMessages?: bool, hasNoMessages?: bool, hasEvents?: bool, hasNoEvents?: bool, hasAiHandoffs?: bool, hasNoAiHandoffs?: bool, hasTags?: bool, hasNoTags?: bool, hasTasks?: bool, hasNoTasks?: bool, emailReplyTokenId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, messageId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, aiHandoffId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, tagId?: list<string>|array{notIn: list<string>}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Inbox\InboxGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -41,7 +41,7 @@ final class InboxThreadsResource extends Resource
      * Lists omnichannel inbox conversation threads for the organization.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'channel'|'status'|'participantExternalId'|'participantPhone'|'participantEmail'|'participantDisplayName'|'participantCustomFields'|'participantAvatarS3Folder'|'participantAvatarS3Key'|'participantUserAgent'|'participantIpAddress'|'participantLocale'|'participantTracingData'|'participantLastSeenAt'|'participantCurrentPageUrl'|'externalThreadId'|'customerId'|'contactId'|'lastMessageAt'|'lastMessageDirection'|'lastMessagePreview'|'hasUnread'|'staffTypingExpiresAt'|'participantTypingExpiresAt'|'participantUnreadFollowupEmailSentAt'|'pinnedAt'|'aiAssistantMode'|'aiAssistantPausedUntil'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>, externalThreadId?: string|list<string>|null, customerId?: string|list<string>|null, contactId?: string|list<string>|null, channel?: 'WHATSAPP'|'MESSENGER'|'INSTAGRAM'|'WEBSITE'|list<'WHATSAPP'|'WEBSITE'>|array{in?: list<'WHATSAPP'|'WEBSITE'>, notIn?: list<'WHATSAPP'|'WEBSITE'>}, status?: 'OPEN'|'ARCHIVED'|list<'OPEN'|'ARCHIVED'>|array{in?: list<'OPEN'|'ARCHIVED'>, notIn?: list<'OPEN'|'ARCHIVED'>}, lastMessageDirection?: 'INBOUND'|'OUTBOUND'|list<'INBOUND'|'OUTBOUND'>|array{in?: list<'INBOUND'|'OUTBOUND'>, notIn?: list<'INBOUND'|'OUTBOUND'>}, aiAssistantMode?: 'AUTO'|'ENABLED'|'DISABLED'|list<'AUTO'|'DISABLED'>|array{in?: list<'AUTO'|'DISABLED'>, notIn?: list<'AUTO'|'DISABLED'>}, hasUnread?: bool, participantLastSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastMessageAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, staffTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantTypingExpiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantUnreadFollowupEmailSentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, pinnedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, aiAssistantPausedUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, participantExternalId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantPhone?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantEmail?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantDisplayName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Folder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantAvatarS3Key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantUserAgent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantIpAddress?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantLocale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCurrentPageUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastMessagePreview?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, participantCustomFields?: array<string, mixed>, participantTracingData?: array<string, mixed>, hasEmailReplyTokens?: bool, hasNoEmailReplyTokens?: bool, hasMessages?: bool, hasNoMessages?: bool, hasEvents?: bool, hasNoEvents?: bool, hasAiHandoffs?: bool, hasNoAiHandoffs?: bool, hasTags?: bool, hasNoTags?: bool, hasTasks?: bool, hasNoTasks?: bool, emailReplyTokenId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, messageId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, aiHandoffId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, tagId?: list<string>|array{notIn: list<string>}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Inbox\InboxGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -56,7 +56,7 @@ final class InboxThreadsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -71,7 +71,7 @@ final class InboxThreadsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -87,7 +87,7 @@ final class InboxThreadsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantProfile\ParticipantProfileGetResponse|null
      */
     public function getParticipantProfile(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -102,7 +102,7 @@ final class InboxThreadsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getParticipantAvatar(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -116,7 +116,7 @@ final class InboxThreadsResource extends Resource
      * Marks every open inbox thread with unread inbound messages as read for the organization.
      *
      * @param \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostResponse|null
      */
     public function markAllRead(\Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -131,7 +131,7 @@ final class InboxThreadsResource extends Resource
      * Updates staff typing state for a thread and sends typing indicators on channels that support them.
      *
      * @param \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostResponse|null
      */
     public function signalTyping(\Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -147,7 +147,7 @@ final class InboxThreadsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'emailReplyTokens'|'customer'|'contact'|'messages'|'events'|'aiHandoffs'|'tags'|'tasks'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Typing\TypingGetResponse|null
      */
     public function getTyping(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -161,7 +161,7 @@ final class InboxThreadsResource extends Resource
      * Schedules a background sync for one thread: Messenger/Instagram re-import Graph history; WhatsApp retries pending image downloads.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Sync\SyncPostResponse|null
      */
     public function sync(string $id, RequestOptions|array|null $request = null): mixed
@@ -175,7 +175,7 @@ final class InboxThreadsResource extends Resource
      * Generates a plain-text export of an inbox thread, including messages and timeline events.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function export(string $id, RequestOptions|array|null $request = null): mixed
@@ -189,7 +189,7 @@ final class InboxThreadsResource extends Resource
      * Marks an inbox thread as archived.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function archive(string $id, RequestOptions|array|null $request = null): mixed
@@ -203,7 +203,7 @@ final class InboxThreadsResource extends Resource
      * Restores an archived inbox thread to the open conversations list.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function unarchive(string $id, RequestOptions|array|null $request = null): mixed
@@ -217,7 +217,7 @@ final class InboxThreadsResource extends Resource
      * Marks multiple open inbox threads as archived (maximum 1000).
      *
      * @param \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostResponse|null
      */
     public function archiveMany(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -232,7 +232,7 @@ final class InboxThreadsResource extends Resource
      * Restores multiple archived inbox threads to the open conversations list (maximum 1000).
      *
      * @param \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostResponse|null
      */
     public function unarchiveMany(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -247,7 +247,7 @@ final class InboxThreadsResource extends Resource
      * Generates an AI assistant draft reply to the latest visitor message for staff to review before sending.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GenerateAiDraftReply\GenerateAiDraftReplyPostResponse|null
      */
     public function generateAiDraftReply(string $id, RequestOptions|array|null $request = null): mixed
@@ -262,7 +262,7 @@ final class InboxThreadsResource extends Resource
      *
      * @param string $threadId Id
      * @param \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostResponse|null
      */
     public function previewOutboundTranslation(string $threadId, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -277,7 +277,7 @@ final class InboxThreadsResource extends Resource
      * Translates missing inbound and AI messages in a thread into the organization language.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\EnsureTranslations\EnsureTranslationsPostResponse|null
      */
     public function ensureTranslations(string $id, RequestOptions|array|null $request = null): mixed
@@ -291,7 +291,7 @@ final class InboxThreadsResource extends Resource
      * Clears the language stored on the thread and detects it again from the guest's recent messages, translating them into the organization language.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\DetectLanguage\DetectLanguagePostResponse|null
      */
     public function detectLanguage(string $id, RequestOptions|array|null $request = null): mixed
@@ -305,7 +305,7 @@ final class InboxThreadsResource extends Resource
      * Sets delivery receipts on inbound website chat messages after staff loaded the conversation.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\MarkInboundDelivered\MarkInboundDeliveredPostResponse|null
      */
     public function markInboundDelivered(string $id, RequestOptions|array|null $request = null): mixed
@@ -319,7 +319,7 @@ final class InboxThreadsResource extends Resource
      * Pins an inbox thread to the top of the open conversations list.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function pin(string $id, RequestOptions|array|null $request = null): mixed
@@ -333,7 +333,7 @@ final class InboxThreadsResource extends Resource
      * Removes the pin from an inbox thread.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
     public function unpin(string $id, RequestOptions|array|null $request = null): mixed

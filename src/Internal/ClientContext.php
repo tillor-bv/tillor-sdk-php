@@ -124,7 +124,9 @@ final class ClientContext
     }
 
     /**
-     * An array body becomes the generated model by a JSON round trip, so callers can pass plain arrays.
+     * A model goes out as the model serializes. A plain array goes out as the caller wrote it: JSON-encoded as
+     * is, so a field the caller left out stays out (the server applies its own default), key order stays and
+     * `25.0` stays `25.0`. The returned instance only stands in for the array; it is never serialized itself.
      *
      * @template T of Parsable
      * @param T|array<string, mixed> $body
@@ -136,12 +138,11 @@ final class ClientContext
         if ($body instanceof Parsable) {
             return $body;
         }
-        $json = json_encode($body === [] ? new \stdClass() : $body, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_SLASHES);
-        $node = $this->adapter->getParseNodeFactory()->getRootParseNode('application/json', Utils::streamFor($json));
-        $model = $node->getObjectValue([$class, 'createFromDiscriminatorValue']);
+        $model = (new \ReflectionClass($class))->newInstanceWithoutConstructor();
         if (!$model instanceof Parsable) {
-            throw new TillorConfigurationException("Cannot build {$class} from the given array.");
+            throw new TillorConfigurationException("Cannot send a body as {$class}.");
         }
+        JsonBodyWriter::attach($model, $body);
         return $model;
     }
 
@@ -203,6 +204,8 @@ final class ClientContext
             $options->maxRetries,
             $headers,
             self::queryString($op, $query),
+            true,
+            $options->connectTimeout,
         );
         $config = new $configClass(null, [$context]);
         try {

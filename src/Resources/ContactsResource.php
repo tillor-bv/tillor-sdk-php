@@ -24,7 +24,7 @@ final class ContactsResource extends Resource
      * Lists contacts of every customer, newest first; `search` matches name or email.
      *
      * @param array{search?: string, limit?: int} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Contacts\Contacts>|null
      */
     public function list(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class ContactsResource extends Resource
      * Creates a new contact for a customer. Optional `identityDocumentScanId` links a scan to the new contact in the same atomic transaction when the scan is not already tied to another contact and, if already linked to a customer, that customer matches `customerId`.
      *
      * @param \Tillor\Generated\Orgs\Item\Contacts\ContactsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Contacts\ContactsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class ContactsResource extends Resource
      * Retrieves a contact by their ID.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsGetResponse|null
      */
     public function get(string $id, RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class ContactsResource extends Resource
      * Deletes a contact by their ID. Linked identity document scans are permanently deleted (not reassigned to the customer).
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class ContactsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

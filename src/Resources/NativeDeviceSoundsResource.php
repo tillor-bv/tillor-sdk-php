@@ -26,7 +26,7 @@ final class NativeDeviceSoundsResource extends Resource
      *
      * Sounds that replace the built-in tablet sounds for every device, unless a device sets its own.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsGetResponse|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class NativeDeviceSoundsResource extends Resource
      * Sets the sounds every device plays instead of the built-in ones, and pushes them. A key left out keeps the Tillor sound. A device can still override a key.
      *
      * @param \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutResponse|null
      */
     public function update(\Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class NativeDeviceSoundsResource extends Resource
      * Stores an MP3, WAV, M4A or AAC (at most 8 MB) and returns the public path to use as an organization or device sound.
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Upload\UploadPostResponse|null
      */
     public function upload(array $body, RequestOptions|array|null $request = null): mixed

@@ -24,7 +24,7 @@ final class WebhooksResource extends Resource
      * Lists webhooks for the organization.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\Webhook>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class WebhooksResource extends Resource
      * Lists webhooks for the organization.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\Webhook>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class WebhooksResource extends Resource
      * Creates a new webhook. subscribedEventKeys must only include events the current member is allowed to receive (see organization permissions).
      *
      * @param \Tillor\Generated\Orgs\Item\Webhooks\WebhooksPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Webhook|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Webhooks\WebhooksPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -66,7 +66,7 @@ final class WebhooksResource extends Resource
      *
      * Returns counts of webhook deliveries waiting for retry and permanently failed deliveries for the organization, grouped by webhook endpoint.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Webhooks\DeliveryStats\DeliveryStatsGetResponse|null
      */
     public function getDeliveryStats(RequestOptions|array|null $request = null): mixed
@@ -80,7 +80,7 @@ final class WebhooksResource extends Resource
      * Retries webhook dead-letter deliveries. Use `mode: failed` to re-queue permanently failed deliveries and attempt immediate redelivery (synchronous). Use `mode: force` to retry pending scheduled and permanently failed deliveries immediately in the background, ignoring retry wait times. Pass optional `id` to scope to one enabled webhook; omit `id` for all enabled webhooks.
      *
      * @param \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostResponse|null
      */
     public function retryDeliveries(\Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -96,7 +96,7 @@ final class WebhooksResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'deadLetters'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Webhook|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -111,7 +111,7 @@ final class WebhooksResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteResponse|null
      */
     public function delete(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -127,7 +127,7 @@ final class WebhooksResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Webhook|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

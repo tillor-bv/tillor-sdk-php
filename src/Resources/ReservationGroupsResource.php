@@ -27,7 +27,7 @@ final class ReservationGroupsResource extends Resource
      * The lead customer, the invoice and every stay in the group with its guests and extras.
      *
      * @param string $reservationGroupId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
     public function get(string $reservationGroupId, RequestOptions|array|null $request = null): mixed
@@ -42,7 +42,7 @@ final class ReservationGroupsResource extends Resource
      *
      * @param string $reservationGroupId Id
      * @param \Tillor\Generated\Orgs\Item\ReservationGroups\Item\WithReservationGroupPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
     public function update(string $reservationGroupId, \Tillor\Generated\Orgs\Item\ReservationGroups\Item\WithReservationGroupPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -57,7 +57,7 @@ final class ReservationGroupsResource extends Resource
      * The reservation becomes the group's first stay and its customer the lead.
      *
      * @param \Tillor\Generated\Orgs\Item\ReservationGroups\ReservationGroupsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
     public function create(\Tillor\Generated\Orgs\Item\ReservationGroups\ReservationGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -73,7 +73,7 @@ final class ReservationGroupsResource extends Resource
      *
      * @param string $reservationGroupId Id
      * @param array{search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\ReservationGroups\Item\Candidates\Candidates>|null
      */
     public function listCandidates(string $reservationGroupId, array $query = [], RequestOptions|array|null $request = null): mixed

@@ -23,7 +23,7 @@ final class ApiKeysResource extends Resource
      *
      * Lists all API keys for the authenticated user
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\ApiKey>|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class ApiKeysResource extends Resource
      * Creates a new API key for the authenticated user
      *
      * @param \Tillor\Generated\ApiKeys\ApiKeysPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Create|null
      */
     public function create(\Tillor\Generated\ApiKeys\ApiKeysPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class ApiKeysResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\ApiKeys\Item\ApiKeysPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ApiKey|null
      */
     public function update(string $id, \Tillor\Generated\ApiKeys\Item\ApiKeysPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class ApiKeysResource extends Resource
      * Deletes an API key
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\ApiKeys\Item\ApiKeysDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class ApiKeysResource extends Resource
      * Regenerates an API key (invalidates the old, returns full new key once)
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Create|null
      */
     public function renew(string $id, RequestOptions|array|null $request = null): mixed

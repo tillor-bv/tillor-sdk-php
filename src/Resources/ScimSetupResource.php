@@ -23,7 +23,7 @@ final class ScimSetupResource extends Resource
      *
      * The last setup run while it runs and for an hour after it finished, with a read-only token to follow it. Null when there is none.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Setup\SetupGetResponse|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class ScimSetupResource extends Resource
      * Starts a background run that creates the Entra enterprise app, configures provisioning and pushes groups, with the admin's delegated Microsoft Graph token. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      *
      * @param \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostResponse|null
      */
     public function start(\Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

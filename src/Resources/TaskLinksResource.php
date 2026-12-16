@@ -25,7 +25,7 @@ final class TaskLinksResource extends Resource
      *
      * @param string $kind
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskLinks\Item\Item\Customer\CustomerGetResponse|null
      */
     public function getCustomer(string $kind, string $id, RequestOptions|array|null $request = null): mixed

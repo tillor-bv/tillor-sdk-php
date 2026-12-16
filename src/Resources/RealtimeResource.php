@@ -24,7 +24,7 @@ final class RealtimeResource extends Resource
      * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
      *
      * @param array{events?: list<string>|string, channel?: 'events'|'controller-logs'|'controller-io'} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function subscribe(array $query = [], RequestOptions|array|null $request = null): mixed

@@ -23,7 +23,7 @@ final class PaymentsResource extends Resource
      *
      * Payment methods the provider is currently reporting problems with. Returns an empty list when the provider status source is unavailable.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Payments\MethodStatuses\MethodStatuses>|null
      */
     public function listMethodStatuses(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class PaymentsResource extends Resource
      * Generates an in-memory PDF with organization header, payment details, and bank transfer evidence when available.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getPdf(string $id, RequestOptions|array|null $request = null): mixed
@@ -51,7 +51,7 @@ final class PaymentsResource extends Resource
      * Generates the payment evidence PDF and sends it to iPad devices.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Payments\Item\SendPdfToIpad\SendPdfToIpadPostResponse|null
      */
     public function sendPdfToIpad(string $id, RequestOptions|array|null $request = null): mixed
@@ -65,7 +65,7 @@ final class PaymentsResource extends Resource
      * Emails the customer that their bank transfer was matched to the invoice by hand and asks them to use the invoice's structured communication next time. The payment must be a bank transfer linked to a booked invoice (not a credit note) whose customer has an email address and which has a structured communication.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function sendManualBankTransferReminder(string $id, RequestOptions|array|null $request = null): mixed
@@ -79,7 +79,7 @@ final class PaymentsResource extends Resource
      * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'amount'|'amountRefunded'|'amountRemaining'|'currency'|'description'|'reference'|'createdAt'|'updatedAt'|'expiresAt'|'paidAt'|'delayUntil'|'errorMessage'|'errorMessageTranslationKey'|'status'|'method'|'channel'|'provider'|'channelInfo'|'accountingSoftwareProvider'|'accountingSoftwareMetadata'|'createdById'|'invoiceId'|'customerId'|'mandateId'|'paymentReportId'|'paymentGroupId', sortDir?: 'asc'|'desc', include?: list<'createdBy'|'invoice'|'customer'|'statusChanges'|'setupMandate'|'mandate'|'eventLogs'|'auditLogs'|'notificationDeliveries'|'comments'|'paymentReport'|'paymentGroup'|'bankAccountTransaction'>, createdById?: string|list<string>|null, invoiceId?: string|list<string>|null, customerId?: string|list<string>|null, mandateId?: string|list<string>|null, paymentReportId?: string|list<string>|null, paymentGroupId?: string|list<string>|null, status?: 'PENDING'|'AUTHORIZED'|'PAID'|'CANCELED'|'FAILED'|'EXPIRED'|'REFUNDED'|'PARTIALLY_REFUNDED'|'REFUND_PENDING'|'PARTIAL_REFUND_PENDING'|'CHARGED_BACK'|list<'PENDING'|'CHARGED_BACK'>|array{in?: list<'PENDING'|'CHARGED_BACK'>, notIn?: list<'PENDING'|'CHARGED_BACK'>}, method?: 'UNKNOWN'|'ACH'|'APPLE_PAY'|'BACS'|'BANCONTACT'|'BANK_TRANSFER'|'PONTO_BANK_TRANSFER'|'ENABLE_BANKING_BANK_TRANSFER'|'INTERNAL_TRANSFER'|'CASH'|'CREDITCARD'|'EPS'|'GIFT_CARD'|'GIROPAY'|'GOOGLE_PAY'|'IDEAL'|'KLARNA'|'MASTERCARD'|'MEASTRO'|'PAYPAL'|'POINT_OF_SALE'|'SEPA'|'SOFORT'|'SWIFT'|'VISA'|'VPAY'|'VOUCHER'|'PAY_BY_BANK'|'AMERICAN_EXPRESS'|'CARTA_SI'|'CARTE_BLEUE'|'DANKORT'|'DINERS_CLUB'|'DISCOVER'|'JCB'|'LASER'|'UNIONPAY'|'ALMA'|'BANCOMATPAY'|'BILLIE'|'BILLINK'|'BLIK'|'RIVERTY'|'SATISPAY'|'SWISH'|'TRUSTLY'|'TWINT'|'MBWAY'|'MULTIBANCO'|'PAYCONIQ'|'BIZUM'|'KLARNA_SLICE_IT'|'MOBILEPAY'|'VIPPS'|'WERO'|'PAYSAFECARD'|'PRZELEWY24'|'CARTES_BANCAIRES'|'OTHERS'|list<'UNKNOWN'|'OTHERS'>|array{in?: list<'UNKNOWN'|'OTHERS'>, notIn?: list<'UNKNOWN'|'OTHERS'>}, channel?: 'MANUAL'|'BANK_TRANSFER'|'TERMINAL'|'ONLINE'|'MANDATE'|list<'MANUAL'|'MANDATE'>|array{in?: list<'MANUAL'|'MANDATE'>, notIn?: list<'MANUAL'|'MANDATE'>}, provider?: 'MOLLIE'|'PONTO'|'ENABLE_BANKING'|'MANUAL'|list<'MOLLIE'|'MANUAL'>|array{in?: list<'MOLLIE'|'MANUAL'>, notIn?: list<'MOLLIE'|'MANUAL'>}, accountingSoftwareProvider?: 'ADMISOL'|'ODOO'|list<'ADMISOL'|'ODOO'>|array{in?: list<'ADMISOL'|'ODOO'>, notIn?: list<'ADMISOL'|'ODOO'>}, amount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountRefunded?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountRemaining?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, expiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, paidAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, delayUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reference?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, errorMessage?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, errorMessageTranslationKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, channelInfo?: array<string, mixed>, accountingSoftwareMetadata?: array<string, mixed>, hasStatusChanges?: bool, hasNoStatusChanges?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasNotificationDeliveries?: bool, hasNoNotificationDeliveries?: bool, hasComments?: bool, hasNoComments?: bool, statusChangeId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCreatedBy?: bool, hasNoCreatedBy?: bool, hasInvoice?: bool, hasNoInvoice?: bool, hasCustomer?: bool, hasNoCustomer?: bool, hasMandate?: bool, hasNoMandate?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasPaymentGroup?: bool, hasNoPaymentGroup?: bool, search?: string, cardFingerprint?: string, maskedNumber?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PaymentWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -93,7 +93,7 @@ final class PaymentsResource extends Resource
      * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'amount'|'amountRefunded'|'amountRemaining'|'currency'|'description'|'reference'|'createdAt'|'updatedAt'|'expiresAt'|'paidAt'|'delayUntil'|'errorMessage'|'errorMessageTranslationKey'|'status'|'method'|'channel'|'provider'|'channelInfo'|'accountingSoftwareProvider'|'accountingSoftwareMetadata'|'createdById'|'invoiceId'|'customerId'|'mandateId'|'paymentReportId'|'paymentGroupId', sortDir?: 'asc'|'desc', include?: list<'createdBy'|'invoice'|'customer'|'statusChanges'|'setupMandate'|'mandate'|'eventLogs'|'auditLogs'|'notificationDeliveries'|'comments'|'paymentReport'|'paymentGroup'|'bankAccountTransaction'>, createdById?: string|list<string>|null, invoiceId?: string|list<string>|null, customerId?: string|list<string>|null, mandateId?: string|list<string>|null, paymentReportId?: string|list<string>|null, paymentGroupId?: string|list<string>|null, status?: 'PENDING'|'AUTHORIZED'|'PAID'|'CANCELED'|'FAILED'|'EXPIRED'|'REFUNDED'|'PARTIALLY_REFUNDED'|'REFUND_PENDING'|'PARTIAL_REFUND_PENDING'|'CHARGED_BACK'|list<'PENDING'|'CHARGED_BACK'>|array{in?: list<'PENDING'|'CHARGED_BACK'>, notIn?: list<'PENDING'|'CHARGED_BACK'>}, method?: 'UNKNOWN'|'ACH'|'APPLE_PAY'|'BACS'|'BANCONTACT'|'BANK_TRANSFER'|'PONTO_BANK_TRANSFER'|'ENABLE_BANKING_BANK_TRANSFER'|'INTERNAL_TRANSFER'|'CASH'|'CREDITCARD'|'EPS'|'GIFT_CARD'|'GIROPAY'|'GOOGLE_PAY'|'IDEAL'|'KLARNA'|'MASTERCARD'|'MEASTRO'|'PAYPAL'|'POINT_OF_SALE'|'SEPA'|'SOFORT'|'SWIFT'|'VISA'|'VPAY'|'VOUCHER'|'PAY_BY_BANK'|'AMERICAN_EXPRESS'|'CARTA_SI'|'CARTE_BLEUE'|'DANKORT'|'DINERS_CLUB'|'DISCOVER'|'JCB'|'LASER'|'UNIONPAY'|'ALMA'|'BANCOMATPAY'|'BILLIE'|'BILLINK'|'BLIK'|'RIVERTY'|'SATISPAY'|'SWISH'|'TRUSTLY'|'TWINT'|'MBWAY'|'MULTIBANCO'|'PAYCONIQ'|'BIZUM'|'KLARNA_SLICE_IT'|'MOBILEPAY'|'VIPPS'|'WERO'|'PAYSAFECARD'|'PRZELEWY24'|'CARTES_BANCAIRES'|'OTHERS'|list<'UNKNOWN'|'OTHERS'>|array{in?: list<'UNKNOWN'|'OTHERS'>, notIn?: list<'UNKNOWN'|'OTHERS'>}, channel?: 'MANUAL'|'BANK_TRANSFER'|'TERMINAL'|'ONLINE'|'MANDATE'|list<'MANUAL'|'MANDATE'>|array{in?: list<'MANUAL'|'MANDATE'>, notIn?: list<'MANUAL'|'MANDATE'>}, provider?: 'MOLLIE'|'PONTO'|'ENABLE_BANKING'|'MANUAL'|list<'MOLLIE'|'MANUAL'>|array{in?: list<'MOLLIE'|'MANUAL'>, notIn?: list<'MOLLIE'|'MANUAL'>}, accountingSoftwareProvider?: 'ADMISOL'|'ODOO'|list<'ADMISOL'|'ODOO'>|array{in?: list<'ADMISOL'|'ODOO'>, notIn?: list<'ADMISOL'|'ODOO'>}, amount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountRefunded?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountRemaining?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, expiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, paidAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, delayUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reference?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, errorMessage?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, errorMessageTranslationKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, channelInfo?: array<string, mixed>, accountingSoftwareMetadata?: array<string, mixed>, hasStatusChanges?: bool, hasNoStatusChanges?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasNotificationDeliveries?: bool, hasNoNotificationDeliveries?: bool, hasComments?: bool, hasNoComments?: bool, statusChangeId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCreatedBy?: bool, hasNoCreatedBy?: bool, hasInvoice?: bool, hasNoInvoice?: bool, hasCustomer?: bool, hasNoCustomer?: bool, hasMandate?: bool, hasNoMandate?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasPaymentGroup?: bool, hasNoPaymentGroup?: bool, search?: string, cardFingerprint?: string, maskedNumber?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PaymentWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -108,7 +108,7 @@ final class PaymentsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'createdBy'|'invoice'|'customer'|'statusChanges'|'setupMandate'|'mandate'|'eventLogs'|'auditLogs'|'notificationDeliveries'|'comments'|'paymentReport'|'paymentGroup'|'bankAccountTransaction'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -123,7 +123,7 @@ final class PaymentsResource extends Resource
      *
      * @param string $paymentId Id
      * @param array{creditInvoiceId: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Payments\Item\CreditRefundEpcQr\CreditRefundEpcQrGetResponse|null
      */
     public function getCreditRefundEpcQr(string $paymentId, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -137,7 +137,7 @@ final class PaymentsResource extends Resource
      * For a Tillor payment backed by a supported provider, fetches latest state from the provider and reapplies webhook-equivalent processing. The server derives the provider transaction id from stored payment fields.
      *
      * @param string $paymentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function sync(string $paymentId, RequestOptions|array|null $request = null): mixed
@@ -151,7 +151,7 @@ final class PaymentsResource extends Resource
      * Provider-discriminated ingest. `MOLLIE`: returns an existing Tillor payment when `channelInfo.externalId` matches `paymentId`, otherwise fetches from Mollie using `paymentId` + `profileId`. `MANUAL`: upserts a PAID transferrable payment by `externalId` and assigns it to an OPEN PaymentGroup (`paymentGroupName` / `paymentGroupExternalId`). Requires invoice correction permission.
      *
      * @param \Tillor\Generated\Orgs\Item\Payments\IngestExternal\IngestExternalPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Payments\IngestExternal\IngestExternalPostResponse|null
      */
     public function ingestExternal(\Tillor\Generated\Orgs\Item\Payments\IngestExternal\IngestExternalPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -166,7 +166,7 @@ final class PaymentsResource extends Resource
      * Deletes a transferrable MANUAL payment previously ingested via `POST /payments/ingest-external` when `channelInfo.externalId` matches. No-ops with `deleted: false` when missing. Requires invoice correction permission.
      *
      * @param string $externalId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Payments\External\Item\WithExternalDeleteResponse|null
      */
     public function deleteExternal(string $externalId, RequestOptions|array|null $request = null): mixed
@@ -180,7 +180,7 @@ final class PaymentsResource extends Resource
      * Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
      *
      * @param array{customerId?: string, limit?: int|float} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Payments\Unassigned\Unassigned>|null
      */
     public function listUnassigned(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -195,7 +195,7 @@ final class PaymentsResource extends Resource
      *
      * @param string $paymentId Id
      * @param \Tillor\Generated\Orgs\Item\Payments\Item\Invoice\InvoicePatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
     public function updateInvoiceAssignment(string $paymentId, \Tillor\Generated\Orgs\Item\Payments\Item\Invoice\InvoicePatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -210,7 +210,7 @@ final class PaymentsResource extends Resource
      * Creates a new manual payment.
      *
      * @param \Tillor\Generated\Orgs\Item\Payments\Manual\ManualPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Payments\Manual\ManualPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -225,7 +225,7 @@ final class PaymentsResource extends Resource
      * Deletes a manual payment.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -239,7 +239,7 @@ final class PaymentsResource extends Resource
      * Sends a delayed mandate payment to the bank immediately.
      *
      * @param string $paymentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
     public function skipDelay(string $paymentId, RequestOptions|array|null $request = null): mixed

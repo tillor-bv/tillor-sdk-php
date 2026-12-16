@@ -26,7 +26,7 @@ final class AccountResource extends Resource
      *
      * Returns the current user's session information
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Me\MeGetResponse|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class AccountResource extends Resource
      * Updates the authenticated user's locale preference in the database
      *
      * @param \Tillor\Generated\Account\UpdateLocale\UpdateLocalePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\User|null
      */
     public function updateLocale(\Tillor\Generated\Account\UpdateLocale\UpdateLocalePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class AccountResource extends Resource
      * Updates the authenticated user's phone number in the database
      *
      * @param \Tillor\Generated\Account\UpdatePhone\UpdatePhonePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\User|null
      */
     public function updatePhone(\Tillor\Generated\Account\UpdatePhone\UpdatePhonePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class AccountResource extends Resource
      *
      * Returns the authenticated user's own app settings, with defaults filled in
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Settings\SettingsGetResponse|null
      */
     public function getSettings(RequestOptions|array|null $request = null): mixed
@@ -83,7 +83,7 @@ final class AccountResource extends Resource
      * Changes the given app settings of the authenticated user; others stay as they are
      *
      * @param \Tillor\Generated\Account\Settings\SettingsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Settings\SettingsPostResponse|null
      */
     public function updateSettings(\Tillor\Generated\Account\Settings\SettingsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -98,7 +98,7 @@ final class AccountResource extends Resource
      * Returns a user by their ID. Only returns profile data if the user shares an organization with the caller.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\User\Item\UserGetResponse|null
      */
     public function getUser(string $id, RequestOptions|array|null $request = null): mixed

@@ -27,7 +27,7 @@ final class PaymentGroupsResource extends Resource
      * Lists all payment groups with filtering, sorting, and pagination (including JSON path filters on `metadata`, e.g. `?metadata[externalKey]=...`). Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`, or `withStats=`) to enrich each row with `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (single member query, regardless of page size). Combine with `include=invoice` to also load the assigned invoice — both are how the PaymentGroupsTable and its row dropdown (assign when OPEN; sync eligible Mollie payments; delete when OPEN with no payments) consume this endpoint.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'status'|'metadata'|'invoiceId'|'assignedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'payments'|'eventLogs'|'auditLogs'>, invoiceId?: string|list<string>|null, status?: 'OPEN'|'ASSIGNED'|list<'OPEN'|'ASSIGNED'>|array{in?: list<'OPEN'|'ASSIGNED'>, notIn?: list<'OPEN'|'ASSIGNED'>}, assignedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, search?: string, withStats?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PaymentGroupWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -41,7 +41,7 @@ final class PaymentGroupsResource extends Resource
      * Lists all payment groups with filtering, sorting, and pagination (including JSON path filters on `metadata`, e.g. `?metadata[externalKey]=...`). Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`, or `withStats=`) to enrich each row with `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (single member query, regardless of page size). Combine with `include=invoice` to also load the assigned invoice — both are how the PaymentGroupsTable and its row dropdown (assign when OPEN; sync eligible Mollie payments; delete when OPEN with no payments) consume this endpoint.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'status'|'metadata'|'invoiceId'|'assignedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'payments'|'eventLogs'|'auditLogs'>, invoiceId?: string|list<string>|null, status?: 'OPEN'|'ASSIGNED'|list<'OPEN'|'ASSIGNED'>|array{in?: list<'OPEN'|'ASSIGNED'>, notIn?: list<'OPEN'|'ASSIGNED'>}, assignedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, hasPayments?: bool, hasNoPayments?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, search?: string, withStats?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PaymentGroupWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -55,7 +55,7 @@ final class PaymentGroupsResource extends Resource
      * Creates a new payment group. The customer is propagated per member payment from the invoice at assign-time, not stored on the group itself. Optional `metadata` is an integration-owned JSON object for dedupe keys, external shift ids, etc.
      *
      * @param \Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
     public function create(\Tillor\Generated\Orgs\Item\PaymentGroups\PaymentGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -71,7 +71,7 @@ final class PaymentGroupsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'invoice'|'payments'|'eventLogs'|'auditLogs'>, withStats?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroupWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -85,7 +85,7 @@ final class PaymentGroupsResource extends Resource
      * Deletes an OPEN payment group. Member payments are unlinked from the group (ON DELETE SET NULL); payment rows are not deleted.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -100,7 +100,7 @@ final class PaymentGroupsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\PaymentGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -116,7 +116,7 @@ final class PaymentGroupsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoicePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
     public function assignToInvoice(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -131,7 +131,7 @@ final class PaymentGroupsResource extends Resource
      * Reverses an assignment: clears invoiceId/customerId on each member payment that is still pointing at the group's invoice, and flips the group back to OPEN.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
     public function unassignFromInvoice(string $id, RequestOptions|array|null $request = null): mixed
@@ -145,7 +145,7 @@ final class PaymentGroupsResource extends Resource
      * Loads all Tillor payments in the payment group by `id`, then refreshes each from the backing provider where supported (Mollie webhook-equivalent pathway). Non-applicable payments are skipped; failures are aggregated without stopping the remainder.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentGroups\Item\SyncPayments\SyncPaymentsPostResponse|null
      */
     public function syncPayments(string $id, RequestOptions|array|null $request = null): mixed

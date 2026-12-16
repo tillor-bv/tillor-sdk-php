@@ -24,7 +24,7 @@ final class PrinterResource extends Resource
      * Prints a PDF from a URL to the organization's printer.
      *
      * @param \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostResponse|null
      */
     public function printPdf(\Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

@@ -31,7 +31,7 @@ final class CustomersResource extends Resource
      * Lists customers with pagination, filtering, sorting, and includes. Supports virtual fields (terrains, meters, consumption), filtering by id, status, customerType, displayId, and text search.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'firstName'|'lastName'|'email'|'phone'|'address'|'city'|'state'|'zipCode'|'country'|'vatNumber'|'notes'|'birthday'|'customerType'|'status'|'metadata'|'customFields'|'locale'|'createdAt'|'updatedAt'|'consentToCommunications'|'consentToMarketing', sortDir?: 'asc'|'desc', include?: list<'invoicingSettings'|'communicationSettings'|'meterConsumptionBatches'|'invoices'|'reservations'|'bookingPromoCodeRedemptions'|'reservationGroups'|'voipCalls'|'occupations'|'payments'|'mandates'|'mandateAgreements'|'signatureRequests'|'nfcTags'|'mollieCustomer'|'tasks'|'peppolRecipients'|'documents'|'accessMethods'|'accessMethodOperationTargets'|'accessLogEntries'|'notificationDeliveries'|'comments'|'contacts'|'eventLogs'|'auditLogs'|'identityDocumentScans'|'identityDocumentScanMatchSuggestions'|'inboxThreads'|'vehiclePresences'|'ledgerOpeningBalances'|'portalSessions'|'terrains'|'meters'|'consumption'>, customerType?: 'STANDARD'|'WORKER_RENTAL_CARAVAN'|'WORKER_TOWING_CARAVAN'|list<'STANDARD'|'WORKER_TOWING_CARAVAN'>|array{in?: list<'STANDARD'|'WORKER_TOWING_CARAVAN'>, notIn?: list<'STANDARD'|'WORKER_TOWING_CARAVAN'>}, status?: 'DEFAULT'|'PREFERRED'|'WARNING'|'BLACKLISTED'|'VIP'|list<'DEFAULT'|'VIP'>|array{in?: list<'DEFAULT'|'VIP'>, notIn?: list<'DEFAULT'|'VIP'>}, consentToCommunications?: bool, consentToMarketing?: bool, displayId?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, birthday?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, firstName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, email?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, phone?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, address?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, city?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, state?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, zipCode?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, country?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vatNumber?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notes?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, locale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, customFields?: array<string, mixed>, hasMeterConsumptionBatches?: bool, hasNoMeterConsumptionBatches?: bool, hasInvoices?: bool, hasNoInvoices?: bool, hasReservations?: bool, hasNoReservations?: bool, hasBookingPromoCodeRedemptions?: bool, hasNoBookingPromoCodeRedemptions?: bool, hasReservationGroups?: bool, hasNoReservationGroups?: bool, hasVoipCalls?: bool, hasNoVoipCalls?: bool, hasOccupations?: bool, hasNoOccupations?: bool, hasPayments?: bool, hasNoPayments?: bool, hasMandates?: bool, hasNoMandates?: bool, hasMandateAgreements?: bool, hasNoMandateAgreements?: bool, hasSignatureRequests?: bool, hasNoSignatureRequests?: bool, hasNfcTags?: bool, hasNoNfcTags?: bool, hasTasks?: bool, hasNoTasks?: bool, hasPeppolRecipients?: bool, hasNoPeppolRecipients?: bool, hasDocuments?: bool, hasNoDocuments?: bool, hasAccessMethods?: bool, hasNoAccessMethods?: bool, hasAccessMethodOperationTargets?: bool, hasNoAccessMethodOperationTargets?: bool, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasNotificationDeliveries?: bool, hasNoNotificationDeliveries?: bool, hasComments?: bool, hasNoComments?: bool, hasContacts?: bool, hasNoContacts?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasIdentityDocumentScans?: bool, hasNoIdentityDocumentScans?: bool, hasIdentityDocumentScanMatchSuggestions?: bool, hasNoIdentityDocumentScanMatchSuggestions?: bool, hasInboxThreads?: bool, hasNoInboxThreads?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasLedgerOpeningBalances?: bool, hasNoLedgerOpeningBalances?: bool, hasPortalSessions?: bool, hasNoPortalSessions?: bool, meterConsumptionBatchId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, invoiceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bookingPromoCodeRedemptionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, voipCallId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mandateId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mandateAgreementId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signatureRequestId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, nfcTagId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, peppolRecipientId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, documentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessMethodId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessMethodOperationTargetId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, contactId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, identityDocumentScanId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, identityDocumentScanMatchSuggestionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, inboxThreadId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, ledgerOpeningBalanceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, portalSessionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Customers\CustomersGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -45,7 +45,7 @@ final class CustomersResource extends Resource
      * Lists customers with pagination, filtering, sorting, and includes. Supports virtual fields (terrains, meters, consumption), filtering by id, status, customerType, displayId, and text search.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'firstName'|'lastName'|'email'|'phone'|'address'|'city'|'state'|'zipCode'|'country'|'vatNumber'|'notes'|'birthday'|'customerType'|'status'|'metadata'|'customFields'|'locale'|'createdAt'|'updatedAt'|'consentToCommunications'|'consentToMarketing', sortDir?: 'asc'|'desc', include?: list<'invoicingSettings'|'communicationSettings'|'meterConsumptionBatches'|'invoices'|'reservations'|'bookingPromoCodeRedemptions'|'reservationGroups'|'voipCalls'|'occupations'|'payments'|'mandates'|'mandateAgreements'|'signatureRequests'|'nfcTags'|'mollieCustomer'|'tasks'|'peppolRecipients'|'documents'|'accessMethods'|'accessMethodOperationTargets'|'accessLogEntries'|'notificationDeliveries'|'comments'|'contacts'|'eventLogs'|'auditLogs'|'identityDocumentScans'|'identityDocumentScanMatchSuggestions'|'inboxThreads'|'vehiclePresences'|'ledgerOpeningBalances'|'portalSessions'|'terrains'|'meters'|'consumption'>, customerType?: 'STANDARD'|'WORKER_RENTAL_CARAVAN'|'WORKER_TOWING_CARAVAN'|list<'STANDARD'|'WORKER_TOWING_CARAVAN'>|array{in?: list<'STANDARD'|'WORKER_TOWING_CARAVAN'>, notIn?: list<'STANDARD'|'WORKER_TOWING_CARAVAN'>}, status?: 'DEFAULT'|'PREFERRED'|'WARNING'|'BLACKLISTED'|'VIP'|list<'DEFAULT'|'VIP'>|array{in?: list<'DEFAULT'|'VIP'>, notIn?: list<'DEFAULT'|'VIP'>}, consentToCommunications?: bool, consentToMarketing?: bool, displayId?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, birthday?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, firstName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastName?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, email?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, phone?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, address?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, city?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, state?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, zipCode?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, country?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vatNumber?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notes?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, locale?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, customFields?: array<string, mixed>, hasMeterConsumptionBatches?: bool, hasNoMeterConsumptionBatches?: bool, hasInvoices?: bool, hasNoInvoices?: bool, hasReservations?: bool, hasNoReservations?: bool, hasBookingPromoCodeRedemptions?: bool, hasNoBookingPromoCodeRedemptions?: bool, hasReservationGroups?: bool, hasNoReservationGroups?: bool, hasVoipCalls?: bool, hasNoVoipCalls?: bool, hasOccupations?: bool, hasNoOccupations?: bool, hasPayments?: bool, hasNoPayments?: bool, hasMandates?: bool, hasNoMandates?: bool, hasMandateAgreements?: bool, hasNoMandateAgreements?: bool, hasSignatureRequests?: bool, hasNoSignatureRequests?: bool, hasNfcTags?: bool, hasNoNfcTags?: bool, hasTasks?: bool, hasNoTasks?: bool, hasPeppolRecipients?: bool, hasNoPeppolRecipients?: bool, hasDocuments?: bool, hasNoDocuments?: bool, hasAccessMethods?: bool, hasNoAccessMethods?: bool, hasAccessMethodOperationTargets?: bool, hasNoAccessMethodOperationTargets?: bool, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasNotificationDeliveries?: bool, hasNoNotificationDeliveries?: bool, hasComments?: bool, hasNoComments?: bool, hasContacts?: bool, hasNoContacts?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasIdentityDocumentScans?: bool, hasNoIdentityDocumentScans?: bool, hasIdentityDocumentScanMatchSuggestions?: bool, hasNoIdentityDocumentScanMatchSuggestions?: bool, hasInboxThreads?: bool, hasNoInboxThreads?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasLedgerOpeningBalances?: bool, hasNoLedgerOpeningBalances?: bool, hasPortalSessions?: bool, hasNoPortalSessions?: bool, meterConsumptionBatchId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, invoiceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, bookingPromoCodeRedemptionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, voipCallId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mandateId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mandateAgreementId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signatureRequestId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, nfcTagId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, peppolRecipientId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, documentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessMethodId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessMethodOperationTargetId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, contactId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, identityDocumentScanId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, identityDocumentScanMatchSuggestionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, inboxThreadId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, ledgerOpeningBalanceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, portalSessionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Customers\CustomersGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -59,7 +59,7 @@ final class CustomersResource extends Resource
      * Creates a new customer with the provided data. Optional `displayId` keeps a customer number from another system: it must be unused and not above the highest number in use (409 when taken, 400 when too high); without it the next number is assigned. Optional `identityDocumentScanId` links an unassigned (pending) identity document scan to the new customer in the same atomic transaction.
      *
      * @param \Tillor\Generated\Orgs\Item\Customers\CustomersPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Customers\CustomersPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -75,7 +75,7 @@ final class CustomersResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'invoicingSettings'|'communicationSettings'|'meterConsumptionBatches'|'invoices'|'reservations'|'bookingPromoCodeRedemptions'|'reservationGroups'|'voipCalls'|'occupations'|'payments'|'mandates'|'mandateAgreements'|'signatureRequests'|'nfcTags'|'mollieCustomer'|'tasks'|'peppolRecipients'|'documents'|'accessMethods'|'accessMethodOperationTargets'|'accessLogEntries'|'notificationDeliveries'|'comments'|'contacts'|'eventLogs'|'auditLogs'|'identityDocumentScans'|'identityDocumentScanMatchSuggestions'|'inboxThreads'|'vehiclePresences'|'ledgerOpeningBalances'|'portalSessions'|'terrains'|'meters'|'consumption'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CustomerGetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -89,7 +89,7 @@ final class CustomersResource extends Resource
      * Deletes a customer by their ID.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -104,7 +104,7 @@ final class CustomersResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Customers\Item\CustomerPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\CustomerPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -119,7 +119,7 @@ final class CustomersResource extends Resource
      * Checks if a customer already exists by first name + last name or phone number. Used to prevent duplicate creation.
      *
      * @param \Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostResponse|null
      */
     public function checkExists(\Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -134,7 +134,7 @@ final class CustomersResource extends Resource
      * Retrieves the invoicing settings for a customer.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesGetResponse|null
      */
     public function getInvoicingSettings(string $id, RequestOptions|array|null $request = null): mixed
@@ -149,7 +149,7 @@ final class CustomersResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchResponse|null
      */
     public function updateInvoicingSettings(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -164,7 +164,7 @@ final class CustomersResource extends Resource
      * Retrieves the communication settings for a customer.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsGetResponse|null
      */
     public function getCommunicationSettings(string $id, RequestOptions|array|null $request = null): mixed
@@ -179,7 +179,7 @@ final class CustomersResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchResponse|null
      */
     public function updateCommunicationSettings(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -194,7 +194,7 @@ final class CustomersResource extends Resource
      * Retrieves all communications for a specific customer.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\VoipCall>|null
      */
     public function getCommunication(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -208,7 +208,7 @@ final class CustomersResource extends Resource
      * Returns the customer, their communication settings and the call plan features. Used by the active-call card UI.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CallCard\CallCardGetResponse|null
      */
     public function getCallCard(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -222,7 +222,7 @@ final class CustomersResource extends Resource
      * Returns what the customer page and the call card show at a glance: checked-in and upcoming reservations, and meters that are 'on' (switchState=true) with an unresolved alarm.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\KeyInfo\KeyInfoGetResponse|null
      */
     public function getKeyInfo(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -236,7 +236,7 @@ final class CustomersResource extends Resource
      * Returns the latest customer-level identity document scan metadata for rendering a face portrait.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\FacePortrait\FacePortraitGetResponse|null
      */
     public function getFacePortrait(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -249,7 +249,7 @@ final class CustomersResource extends Resource
      *
      * Generates an XLSX export of customers with insurance documents.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function export(RequestOptions|array|null $request = null): mixed
@@ -263,7 +263,7 @@ final class CustomersResource extends Resource
      * Generates an in-memory PDF with organization header, booked invoices (totals, invoice date, due date), and connected PAID payments.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getInvoiceOverviewPdf(string $id, RequestOptions|array|null $request = null): mixed
@@ -277,7 +277,7 @@ final class CustomersResource extends Resource
      * Generates an XLSX with booked invoices (totals, invoice date, due date) and connected PAID payments.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getInvoiceOverviewXlsx(string $id, RequestOptions|array|null $request = null): mixed
@@ -291,7 +291,7 @@ final class CustomersResource extends Resource
      * Generates the customer invoice overview PDF and sends it to iPad devices.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\SendInvoiceOverviewPdfToIpad\SendInvoiceOverviewPdfToIpadPostResponse|null
      */
     public function sendInvoiceOverviewPdfToIpad(string $id, RequestOptions|array|null $request = null): mixed
@@ -305,7 +305,7 @@ final class CustomersResource extends Resource
      * Sends the customer address to the organization's installed accounting integration.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\ExportToAccounting\ExportToAccountingPostResponse|null
      */
     public function exportToAccounting(string $id, RequestOptions|array|null $request = null): mixed
@@ -319,7 +319,7 @@ final class CustomersResource extends Resource
      * Lists the customer's booked balance on every ledger that a product guards. Drafts do not count.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\GuardedLedgerBalances\GuardedLedgerBalances>|null
      */
     public function listGuardedLedgerBalances(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -333,7 +333,7 @@ final class CustomersResource extends Resource
      * Lists every ledger the customer has booked invoice lines on, with the booked balance, the products booked on it and whether a product guards it. Drafts do not count.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\LedgerAccounts\LedgerAccounts>|null
      */
     public function listLedgerAccounts(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -348,7 +348,7 @@ final class CustomersResource extends Resource
      *
      * @param string $customerId Id
      * @param string $ledger
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\LedgerAccounts\Item\Entries\EntriesGetResponse|null
      */
     public function listLedgerAccountEntries(string $customerId, string $ledger, RequestOptions|array|null $request = null): mixed
@@ -362,7 +362,7 @@ final class CustomersResource extends Resource
      * Gets the total outstanding balance for a customer's invoices.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return float|null
      */
     public function getOutstandingBalance(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -376,7 +376,7 @@ final class CustomersResource extends Resource
      * Gets the distinct products that have been used in a customer's invoices.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Product>|null
      */
     public function getProducts(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -391,7 +391,7 @@ final class CustomersResource extends Resource
      *
      * @param string $customerId Id
      * @param array{terrainId: string, excludeInvoiceId?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\ExtendOccupationCreditSources\ExtendOccupationCreditSources>|null
      */
     public function listExtendOccupationCreditSources(string $customerId, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -405,7 +405,7 @@ final class CustomersResource extends Resource
      * Lists customers with outstanding consumption. Supports pagination, sorting, and filters (no water/electricity/gas outstanding, last utility invoice min days ago, automatic billing).
      *
      * @param array{page?: int|float, limit?: int|float, sortBy?: 'totalOutstandingAmount'|'lastUtilityInvoiceDate'|'customer'|'autoBillEnabled', sortDir?: 'asc'|'desc', hasWaterOutstanding?: bool, hasElectricityOutstanding?: bool, hasGasOutstanding?: bool, customerType?: list<'STANDARD'|'WORKER_RENTAL_CARAVAN'|'WORKER_TOWING_CARAVAN'>|'STANDARD'|'WORKER_TOWING_CARAVAN', lastUtilityInvoiceMinDaysAgo?: int, autoBillEnabled?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Customers\OutstandingConsumption\OutstandingConsumptionGetResponse_items>
      */
     public function listOutstandingConsumption(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -419,7 +419,7 @@ final class CustomersResource extends Resource
      * Lists customers with outstanding consumption. Supports pagination, sorting, and filters (no water/electricity/gas outstanding, last utility invoice min days ago, automatic billing).
      *
      * @param array{page?: int|float, limit?: int|float, sortBy?: 'totalOutstandingAmount'|'lastUtilityInvoiceDate'|'customer'|'autoBillEnabled', sortDir?: 'asc'|'desc', hasWaterOutstanding?: bool, hasElectricityOutstanding?: bool, hasGasOutstanding?: bool, customerType?: list<'STANDARD'|'WORKER_RENTAL_CARAVAN'|'WORKER_TOWING_CARAVAN'>|'STANDARD'|'WORKER_TOWING_CARAVAN', lastUtilityInvoiceMinDaysAgo?: int, autoBillEnabled?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Customers\OutstandingConsumption\OutstandingConsumptionGetResponse_items>
      */
     public function iterateOutstandingConsumption(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -433,7 +433,7 @@ final class CustomersResource extends Resource
      * Gets consumption summary for all meters for a customer.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerConsumptionSummary|null
      */
     public function getConsumptionSummary(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -448,7 +448,7 @@ final class CustomersResource extends Resource
      *
      * @param string $customerId Id
      * @param \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostResponse|null
      */
     public function invoiceAllConsumption(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -464,7 +464,7 @@ final class CustomersResource extends Resource
      *
      * @param string $customerId Id
      * @param \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostResponse|null
      */
     public function invoiceBookSendAndPrint(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

@@ -24,7 +24,7 @@ final class ConsumptionBatchesResource extends Resource
      * Marks a consumption batch as invoiced without creating an invoice.
      *
      * @param string $batchId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkInvoiced\MarkInvoicedPostResponse|null
      */
     public function markInvoiced(string $batchId, RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class ConsumptionBatchesResource extends Resource
      * Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
      *
      * @param string $batchId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkNotInvoiced\MarkNotInvoicedPostResponse|null
      */
     public function markNotInvoiced(string $batchId, RequestOptions|array|null $request = null): mixed

@@ -23,7 +23,7 @@ final class NfcTagsWalletPassResource extends Resource
      *
      * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusGetResponse|null
      */
     public function getStatus(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class NfcTagsWalletPassResource extends Resource
      * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksGetResponse|null
      */
     public function listLinks(string $id, RequestOptions|array|null $request = null): mixed
@@ -51,7 +51,7 @@ final class NfcTagsWalletPassResource extends Resource
      * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityGetResponse|null
      */
     public function getActivity(string $id, RequestOptions|array|null $request = null): mixed

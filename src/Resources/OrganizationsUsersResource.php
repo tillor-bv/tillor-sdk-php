@@ -25,7 +25,7 @@ final class OrganizationsUsersResource extends Resource
      *
      * @param string $organizationId Id
      * @param string $userId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Organizations\Item\Users\Item\WithUserPostResponse|null
      */
     public function add(string $organizationId, string $userId, RequestOptions|array|null $request = null): mixed

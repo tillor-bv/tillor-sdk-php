@@ -24,7 +24,7 @@ final class AddressesResource extends Resource
      * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
      *
      * @param array{query: string, zipCode?: string, city?: string, countryCode?: string, limit?: int, mode?: 'complete'|'verify'} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Addresses\Suggestions\SuggestionsGetResponse|null
      */
     public function listSuggestions(array $query = [], RequestOptions|array|null $request = null): mixed

@@ -24,7 +24,7 @@ final class VehiclePresencesResource extends Resource
      * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'plate'|'status'|'enteredAt'|'lastSeenAt'|'leftAt'|'ghostedAt'|'lastAccessPointId'|'accessMethodId'|'customerId'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'lastAccessPoint'|'accessMethod'|'customer'>, lastAccessPointId?: string|list<string>|null, accessMethodId?: string|list<string>|null, customerId?: string|list<string>|null, status?: 'INSIDE'|'GHOST'|'LEFT'|list<'INSIDE'|'LEFT'>|array{in?: list<'INSIDE'|'LEFT'>, notIn?: list<'INSIDE'|'LEFT'>}, enteredAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, leftAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, ghostedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, plate?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasLastAccessPoint?: bool, hasNoLastAccessPoint?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasCustomer?: bool, hasNoCustomer?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\VehiclePresences\VehiclePresencesGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class VehiclePresencesResource extends Resource
      * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'plate'|'status'|'enteredAt'|'lastSeenAt'|'leftAt'|'ghostedAt'|'lastAccessPointId'|'accessMethodId'|'customerId'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'lastAccessPoint'|'accessMethod'|'customer'>, lastAccessPointId?: string|list<string>|null, accessMethodId?: string|list<string>|null, customerId?: string|list<string>|null, status?: 'INSIDE'|'GHOST'|'LEFT'|list<'INSIDE'|'LEFT'>|array{in?: list<'INSIDE'|'LEFT'>, notIn?: list<'INSIDE'|'LEFT'>}, enteredAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastSeenAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, leftAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, ghostedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, plate?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasLastAccessPoint?: bool, hasNoLastAccessPoint?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasCustomer?: bool, hasNoCustomer?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\VehiclePresences\VehiclePresencesGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class VehiclePresencesResource extends Resource
      * Returns park occupancy trends derived from LPR reads at barriers: an entries/exits/occupancy series bucketed per hour or day in the organization timezone, an hour-of-day profile for spotting popular hours, and range totals
      *
      * @param array{start?: string|\DateTimeInterface, end?: string|\DateTimeInterface} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\VehiclePresences\Trends\TrendsGetResponse|null
      */
     public function getTrends(array $query = [], RequestOptions|array|null $request = null): mixed

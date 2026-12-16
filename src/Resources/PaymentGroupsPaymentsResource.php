@@ -25,7 +25,7 @@ final class PaymentGroupsPaymentsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
     public function add(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -41,7 +41,7 @@ final class PaymentGroupsPaymentsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
     public function remove(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed

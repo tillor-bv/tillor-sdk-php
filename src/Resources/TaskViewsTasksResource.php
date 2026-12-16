@@ -25,7 +25,7 @@ final class TaskViewsTasksResource extends Resource
      *
      * @param string $viewId Id
      * @param \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function add(string $viewId, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -41,7 +41,7 @@ final class TaskViewsTasksResource extends Resource
      *
      * @param string $viewId Id
      * @param \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function remove(string $viewId, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed

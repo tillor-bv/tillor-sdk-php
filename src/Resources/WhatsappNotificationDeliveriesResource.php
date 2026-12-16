@@ -24,7 +24,7 @@ final class WhatsappNotificationDeliveriesResource extends Resource
      * Lists WhatsApp notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'readStatus'|'readAt'|'externalMessageId'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, externalMessageId?: string|list<string>|null, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, readStatus?: 'UNREAD'|'READ'|list<'UNREAD'|'READ'>|array{in?: list<'UNREAD'|'READ'>, notIn?: list<'UNREAD'|'READ'>}, readAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\WhatsAppNotificationDeliveryWithNotificationDelivery>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class WhatsappNotificationDeliveriesResource extends Resource
      * Lists WhatsApp notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'readStatus'|'readAt'|'externalMessageId'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, externalMessageId?: string|list<string>|null, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, readStatus?: 'UNREAD'|'READ'|list<'UNREAD'|'READ'>|array{in?: list<'UNREAD'|'READ'>, notIn?: list<'UNREAD'|'READ'>}, readAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\WhatsAppNotificationDeliveryWithNotificationDelivery>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class WhatsappNotificationDeliveriesResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'notificationDelivery'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\WhatsAppNotificationDeliveryWithNotificationDelivery|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed

@@ -23,7 +23,7 @@ final class OauthClientsResource extends Resource
      *
      * Lists all OAuth clients for the authenticated user
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\OAuthClient>|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class OauthClientsResource extends Resource
      * Creates a new OAuth client for the authenticated user
      *
      * @param \Tillor\Generated\OauthClients\OauthClientsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\OauthClients\OauthClientsPostResponse|null
      */
     public function create(\Tillor\Generated\OauthClients\OauthClientsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class OauthClientsResource extends Resource
      *
      * @param string $clientId Id
      * @param \Tillor\Generated\OauthClients\Item\WithClientPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\OAuthClient|null
      */
     public function update(string $clientId, \Tillor\Generated\OauthClients\Item\WithClientPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class OauthClientsResource extends Resource
      * Deletes an OAuth client
      *
      * @param string $clientId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\OauthClients\Item\WithClientDeleteResponse|null
      */
     public function delete(string $clientId, RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class OauthClientsResource extends Resource
      * Rotates the client secret (confidential clients only)
      *
      * @param string $clientId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\OauthClients\Item\RotateSecret\RotateSecretPostResponse|null
      */
     public function rotateSecret(string $clientId, RequestOptions|array|null $request = null): mixed

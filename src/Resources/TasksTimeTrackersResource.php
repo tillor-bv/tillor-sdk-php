@@ -24,7 +24,7 @@ final class TasksTimeTrackersResource extends Resource
      * Lists in-progress timers on a task, so colleagues can see who is working.
      *
      * @param string $taskId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\TaskTimeTrackerWithUser>|null
      */
     public function list(string $taskId, RequestOptions|array|null $request = null): mixed

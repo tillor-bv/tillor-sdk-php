@@ -38,7 +38,7 @@ final class BookingResource extends Resource
      *
      * Returns the public widget key, the hosted booking page URL and the script snippet that embeds the booking widget on an external site.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Embed\EmbedGetResponse|null
      */
     public function getEmbed(RequestOptions|array|null $request = null): mixed
@@ -51,7 +51,7 @@ final class BookingResource extends Resource
      *
      * Accommodation types with their online-booking settings, rates, extras, promo codes and closures.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Catalog\CatalogGetResponse|null
      */
     public function getCatalog(RequestOptions|array|null $request = null): mixed

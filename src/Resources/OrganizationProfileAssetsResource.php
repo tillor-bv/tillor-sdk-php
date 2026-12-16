@@ -25,7 +25,7 @@ final class OrganizationProfileAssetsResource extends Resource
      *
      * @param string $kind
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindPostResponse|null
      */
     public function upload(string $kind, array $body, RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class OrganizationProfileAssetsResource extends Resource
      * Falls back to the Tillor mark (logo) or the default public-page background.
      *
      * @param string $kind
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindDeleteResponse|null
      */
     public function delete(string $kind, RequestOptions|array|null $request = null): mixed

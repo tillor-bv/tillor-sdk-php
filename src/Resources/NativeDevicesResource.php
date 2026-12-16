@@ -26,7 +26,7 @@ final class NativeDevicesResource extends Resource
      *
      * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\NativeDevices\NativeDevices>|null
      */
     public function list(RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class NativeDevicesResource extends Resource
      * One device with its last heartbeat and pushed settings.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesGetResponse|null
      */
     public function get(string $id, RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class NativeDevicesResource extends Resource
      * Removes the device from the list. A device that is still in use registers again on its next heartbeat, without pushed settings.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class NativeDevicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NativeDevice|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -84,7 +84,7 @@ final class NativeDevicesResource extends Resource
      * The screenshot the device uploaded in answer to the last `screenshot` command, or null when it never sent one.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\Screenshot\ScreenshotGetResponse|null
      */
     public function getScreenshot(string $id, RequestOptions|array|null $request = null): mixed
@@ -98,7 +98,7 @@ final class NativeDevicesResource extends Resource
      * Copies this device's settings to every other tablet (or kiosk) of the organization and pushes them.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\NativeDevice>|null
      */
     public function applyConfigToSameKind(string $id, RequestOptions|array|null $request = null): mixed
@@ -113,7 +113,7 @@ final class NativeDevicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostResponse|null
      */
     public function sendCommand(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

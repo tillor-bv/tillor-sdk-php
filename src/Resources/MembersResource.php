@@ -28,7 +28,7 @@ final class MembersResource extends Resource
      *
      * Returns the effective permission ids for the current user in the current organization.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Permissions\PermissionsGetResponse|null
      */
     public function getMyPermissions(RequestOptions|array|null $request = null): mixed
@@ -41,7 +41,7 @@ final class MembersResource extends Resource
      *
      * Returns a list of users in the current organization.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Organization\Users\Users>|null
      */
     public function getUsers(RequestOptions|array|null $request = null): mixed

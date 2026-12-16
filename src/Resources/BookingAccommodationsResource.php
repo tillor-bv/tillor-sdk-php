@@ -25,7 +25,7 @@ final class BookingAccommodationsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TerrainType|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed

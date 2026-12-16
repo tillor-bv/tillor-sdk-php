@@ -24,7 +24,7 @@ final class CustomersLedgerOpeningBalancesResource extends Resource
      * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
      *
      * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\CustomerLedgerOpeningBalance>|null
      */
     public function list(string $customerId, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class CustomersLedgerOpeningBalancesResource extends Resource
      *
      * @param string $customerId Id
      * @param \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerLedgerOpeningBalance|null
      */
     public function create(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

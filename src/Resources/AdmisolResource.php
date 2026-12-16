@@ -23,7 +23,7 @@ final class AdmisolResource extends Resource
      *
      * Retrieves a list of open customer documents (invoices) from Admisol.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Admisol\CustOpenDocs\CustOpenDocsGetResponse|null
      */
     public function listCustomerOpenDocuments(RequestOptions|array|null $request = null): mixed

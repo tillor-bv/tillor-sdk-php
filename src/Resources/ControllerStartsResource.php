@@ -24,7 +24,7 @@ final class ControllerStartsResource extends Resource
      * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'occurredAt', sortDir?: 'asc'|'desc', occurredAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, controllerId?: string|list<string>, paymentPointId?: string|list<string>, status?: 'STARTED'|'WAITING'|'FAILED'|'REFUSED'|'UNPAID'|list<'STARTED'|'UNPAID'>|array{in?: list<'STARTED'|'UNPAID'>, notIn?: list<'STARTED'|'UNPAID'>}, source?: 'QR'|'NFC'|list<'QR'|'NFC'>|array{in?: list<'QR'|'NFC'>, notIn?: list<'QR'|'NFC'>}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\ControllerStarts\ControllerStartsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class ControllerStartsResource extends Resource
      * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'occurredAt', sortDir?: 'asc'|'desc', occurredAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, controllerId?: string|list<string>, paymentPointId?: string|list<string>, status?: 'STARTED'|'WAITING'|'FAILED'|'REFUSED'|'UNPAID'|list<'STARTED'|'UNPAID'>|array{in?: list<'STARTED'|'UNPAID'>, notIn?: list<'STARTED'|'UNPAID'>}, source?: 'QR'|'NFC'|list<'QR'|'NFC'>|array{in?: list<'QR'|'NFC'>, notIn?: list<'QR'|'NFC'>}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\ControllerStarts\ControllerStartsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator

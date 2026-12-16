@@ -25,7 +25,7 @@ final class CommentsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'resolvedBy'|'customer'|'invoice'|'reservation'|'payment'|'terrain'|'meter'|'paymentReport'|'task'|'createdBy'|'parent'|'replies'|'mentionedUsers'|'attachments'|'tasks'|'emailReplyTokens'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class CommentsResource extends Resource
      * Deletes a comment. Users can only delete their own comments unless they are a super admin.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Comment|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class CommentsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Comments\Item\CommentsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\CommentsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class CommentsResource extends Resource
      * Lists comments with filtering, sorting, and pagination.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'content'|'sanitizedContent'|'style'|'pinned'|'inboundEmailId'|'createdAt'|'updatedAt'|'resolvedAt'|'resolvedById'|'customerId'|'invoiceId'|'reservationId'|'paymentId'|'terrainId'|'meterId'|'paymentReportId'|'taskId'|'createdById'|'parentId', sortDir?: 'asc'|'desc', include?: list<'resolvedBy'|'customer'|'invoice'|'reservation'|'payment'|'terrain'|'meter'|'paymentReport'|'task'|'createdBy'|'parent'|'replies'|'mentionedUsers'|'attachments'|'tasks'|'emailReplyTokens'|'eventLogs'|'auditLogs'>, inboundEmailId?: string|list<string>|null, resolvedById?: string|list<string>|null, customerId?: string|list<string>|null, invoiceId?: string|list<string>|null, reservationId?: string|list<string>|null, paymentId?: string|list<string>|null, terrainId?: string|list<string>|null, meterId?: string|list<string>|null, paymentReportId?: string|list<string>|null, taskId?: string|list<string>|null, createdById?: string|list<string>|null, parentId?: string|list<string>|null, style?: 'NORMAL'|'INFO'|'WARNING'|'ALERT'|list<'NORMAL'|'ALERT'>|array{in?: list<'NORMAL'|'ALERT'>, notIn?: list<'NORMAL'|'ALERT'>}, pinned?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, resolvedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, content?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sanitizedContent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReplies?: bool, hasNoReplies?: bool, hasMentionedUsers?: bool, hasNoMentionedUsers?: bool, hasAttachments?: bool, hasNoAttachments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEmailReplyTokens?: bool, hasNoEmailReplyTokens?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, replyId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mentionedUserId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, attachmentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, emailReplyTokenId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasResolvedBy?: bool, hasNoResolvedBy?: bool, hasCustomer?: bool, hasNoCustomer?: bool, hasInvoice?: bool, hasNoInvoice?: bool, hasReservation?: bool, hasNoReservation?: bool, hasPayment?: bool, hasNoPayment?: bool, hasTerrain?: bool, hasNoTerrain?: bool, hasMeter?: bool, hasNoMeter?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasTask?: bool, hasNoTask?: bool, hasCreatedBy?: bool, hasNoCreatedBy?: bool, hasParent?: bool, hasNoParent?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\CommentWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -83,7 +83,7 @@ final class CommentsResource extends Resource
      * Lists comments with filtering, sorting, and pagination.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'content'|'sanitizedContent'|'style'|'pinned'|'inboundEmailId'|'createdAt'|'updatedAt'|'resolvedAt'|'resolvedById'|'customerId'|'invoiceId'|'reservationId'|'paymentId'|'terrainId'|'meterId'|'paymentReportId'|'taskId'|'createdById'|'parentId', sortDir?: 'asc'|'desc', include?: list<'resolvedBy'|'customer'|'invoice'|'reservation'|'payment'|'terrain'|'meter'|'paymentReport'|'task'|'createdBy'|'parent'|'replies'|'mentionedUsers'|'attachments'|'tasks'|'emailReplyTokens'|'eventLogs'|'auditLogs'>, inboundEmailId?: string|list<string>|null, resolvedById?: string|list<string>|null, customerId?: string|list<string>|null, invoiceId?: string|list<string>|null, reservationId?: string|list<string>|null, paymentId?: string|list<string>|null, terrainId?: string|list<string>|null, meterId?: string|list<string>|null, paymentReportId?: string|list<string>|null, taskId?: string|list<string>|null, createdById?: string|list<string>|null, parentId?: string|list<string>|null, style?: 'NORMAL'|'INFO'|'WARNING'|'ALERT'|list<'NORMAL'|'ALERT'>|array{in?: list<'NORMAL'|'ALERT'>, notIn?: list<'NORMAL'|'ALERT'>}, pinned?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, resolvedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, content?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sanitizedContent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReplies?: bool, hasNoReplies?: bool, hasMentionedUsers?: bool, hasNoMentionedUsers?: bool, hasAttachments?: bool, hasNoAttachments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEmailReplyTokens?: bool, hasNoEmailReplyTokens?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, replyId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mentionedUserId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, attachmentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, emailReplyTokenId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasResolvedBy?: bool, hasNoResolvedBy?: bool, hasCustomer?: bool, hasNoCustomer?: bool, hasInvoice?: bool, hasNoInvoice?: bool, hasReservation?: bool, hasNoReservation?: bool, hasPayment?: bool, hasNoPayment?: bool, hasTerrain?: bool, hasNoTerrain?: bool, hasMeter?: bool, hasNoMeter?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasTask?: bool, hasNoTask?: bool, hasCreatedBy?: bool, hasNoCreatedBy?: bool, hasParent?: bool, hasNoParent?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\CommentWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -97,7 +97,7 @@ final class CommentsResource extends Resource
      * Creates a new comment with the provided data.
      *
      * @param \Tillor\Generated\Orgs\Item\Comments\CommentsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Comments\CommentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -112,7 +112,7 @@ final class CommentsResource extends Resource
      * Lists comments as a tree structure with nested replies. Filter by customerId, invoiceId, terrainId, etc.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'content'|'sanitizedContent'|'style'|'pinned'|'inboundEmailId'|'createdAt'|'updatedAt'|'resolvedAt'|'resolvedById'|'customerId'|'invoiceId'|'reservationId'|'paymentId'|'terrainId'|'meterId'|'paymentReportId'|'taskId'|'createdById'|'parentId', sortDir?: 'asc'|'desc', include?: list<'resolvedBy'|'customer'|'invoice'|'reservation'|'payment'|'terrain'|'meter'|'paymentReport'|'task'|'createdBy'|'parent'|'replies'|'mentionedUsers'|'attachments'|'tasks'|'emailReplyTokens'|'eventLogs'|'auditLogs'>, inboundEmailId?: string|list<string>|null, resolvedById?: string|list<string>|null, customerId?: string|list<string>|null, invoiceId?: string|list<string>|null, reservationId?: string|list<string>|null, paymentId?: string|list<string>|null, terrainId?: string|list<string>|null, meterId?: string|list<string>|null, paymentReportId?: string|list<string>|null, taskId?: string|list<string>|null, createdById?: string|list<string>|null, parentId?: string|list<string>|null, style?: 'NORMAL'|'INFO'|'WARNING'|'ALERT'|list<'NORMAL'|'ALERT'>|array{in?: list<'NORMAL'|'ALERT'>, notIn?: list<'NORMAL'|'ALERT'>}, pinned?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, resolvedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, content?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sanitizedContent?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReplies?: bool, hasNoReplies?: bool, hasMentionedUsers?: bool, hasNoMentionedUsers?: bool, hasAttachments?: bool, hasNoAttachments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEmailReplyTokens?: bool, hasNoEmailReplyTokens?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, replyId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, mentionedUserId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, attachmentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, emailReplyTokenId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasResolvedBy?: bool, hasNoResolvedBy?: bool, hasCustomer?: bool, hasNoCustomer?: bool, hasInvoice?: bool, hasNoInvoice?: bool, hasReservation?: bool, hasNoReservation?: bool, hasPayment?: bool, hasNoPayment?: bool, hasTerrain?: bool, hasNoTerrain?: bool, hasMeter?: bool, hasNoMeter?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasTask?: bool, hasNoTask?: bool, hasCreatedBy?: bool, hasNoCreatedBy?: bool, hasParent?: bool, hasNoParent?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Comments\Tree\Tree>|null
      */
     public function listAsTree(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -126,7 +126,7 @@ final class CommentsResource extends Resource
      * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
      *
      * @param array{customerId?: string|list<string>|null, invoiceId?: string|list<string>|null, reservationId?: string|list<string>|null, paymentId?: string|list<string>|null, terrainId?: string|list<string>|null, meterId?: string|list<string>|null, paymentReportId?: string|list<string>|null, taskId?: string|list<string>|null, rootCommentId?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getPdf(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -140,7 +140,7 @@ final class CommentsResource extends Resource
      * Builds the same PDF as export, stores it temporarily, and returns a signed `/api/storage/preview/...` URL (like comment attachments).
      *
      * @param array{customerId?: string|list<string>|null, invoiceId?: string|list<string>|null, reservationId?: string|list<string>|null, paymentId?: string|list<string>|null, terrainId?: string|list<string>|null, meterId?: string|list<string>|null, paymentReportId?: string|list<string>|null, taskId?: string|list<string>|null, rootCommentId?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function previewPdf(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -155,7 +155,7 @@ final class CommentsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Comments\Item\Pin\PinPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
     public function pin(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\Pin\PinPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -171,7 +171,7 @@ final class CommentsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Comments\Item\Resolve\ResolvePatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
     public function resolve(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\Resolve\ResolvePatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

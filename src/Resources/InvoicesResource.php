@@ -24,7 +24,7 @@ final class InvoicesResource extends Resource
      * Lists all invoices in the system with pagination support.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'status'|'type'|'paymentStatus'|'invoiceDate'|'dueDate'|'paidDate'|'amountSubtotal'|'amountTax'|'amountPaid'|'amountTotal'|'amountOutstanding'|'note'|'internalNote'|'currency'|'createdAt'|'updatedAt'|'customerId'|'structuredCommunication'|'originalDisplayId'|'reversedFromInvoiceId'|'bookedById'|'mandateId'|'mandateCollectionScheduledAt'|'excludeFromAutomatedReminders'|'excludeFromAutomatedRemindersUntil'|'peppolProvider'|'peppolDocumentId'|'peppolUblFolder'|'peppolUblKey', sortDir?: 'asc'|'desc', include?: list<'customer'|'items'|'payments'|'paymentGroups'|'reversedFromInvoice'|'reversalInvoices'|'bookedBy'|'mandate'|'eventLogs'|'auditLogs'|'notificationDeliveries'|'comments'|'tasks'|'meterConsumptionBatches'|'printQueueJobs'|'reservations'|'reservationGroups'|'paymentInfo'>, originalDisplayId?: string|list<string>|null, reversedFromInvoiceId?: string|list<string>|null, bookedById?: string|list<string>|null, mandateId?: string|list<string>|null, peppolDocumentId?: string|list<string>|null, status?: 'DRAFT'|'BOOKED'|list<'DRAFT'|'BOOKED'>|array{in?: list<'DRAFT'|'BOOKED'>, notIn?: list<'DRAFT'|'BOOKED'>}, type?: 'INVOICE'|'CREDIT_NOTE'|list<'INVOICE'|'CREDIT_NOTE'>|array{in?: list<'INVOICE'|'CREDIT_NOTE'>, notIn?: list<'INVOICE'|'CREDIT_NOTE'>}, paymentStatus?: 'UNPAID'|'PARTIALLY_PAID'|'PENDING'|'PAID'|list<'UNPAID'|'PAID'>|array{in?: list<'UNPAID'|'PAID'>, notIn?: list<'UNPAID'|'PAID'>}, peppolProvider?: 'SCRADA'|'RECOMMAND'|list<'SCRADA'|'RECOMMAND'>|array{in?: list<'SCRADA'|'RECOMMAND'>, notIn?: list<'SCRADA'|'RECOMMAND'>}, excludeFromAutomatedReminders?: bool, amountSubtotal?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountTax?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountPaid?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountTotal?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountOutstanding?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, invoiceDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, dueDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, paidDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, mandateCollectionScheduledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, excludeFromAutomatedRemindersUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, note?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, internalNote?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, structuredCommunication?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, peppolUblFolder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, peppolUblKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasItems?: bool, hasNoItems?: bool, hasPayments?: bool, hasNoPayments?: bool, hasPaymentGroups?: bool, hasNoPaymentGroups?: bool, hasReversalInvoices?: bool, hasNoReversalInvoices?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasNotificationDeliveries?: bool, hasNoNotificationDeliveries?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasMeterConsumptionBatches?: bool, hasNoMeterConsumptionBatches?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasReservations?: bool, hasNoReservations?: bool, hasReservationGroups?: bool, hasNoReservationGroups?: bool, itemId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, paymentGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reversalInvoiceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterConsumptionBatchId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReversedFromInvoice?: bool, hasNoReversedFromInvoice?: bool, hasBookedBy?: bool, hasNoBookedBy?: bool, hasMandate?: bool, hasNoMandate?: bool, search?: string, customerType?: list<'STANDARD'|'WORKER_RENTAL_CARAVAN'|'WORKER_TOWING_CARAVAN'>|'STANDARD'|'WORKER_TOWING_CARAVAN', productId?: string|list<string>, hasOutstandingBalance?: bool, lastReminderMinDaysAgo?: int} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Invoices\InvoicesGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class InvoicesResource extends Resource
      * Lists all invoices in the system with pagination support.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'displayId'|'status'|'type'|'paymentStatus'|'invoiceDate'|'dueDate'|'paidDate'|'amountSubtotal'|'amountTax'|'amountPaid'|'amountTotal'|'amountOutstanding'|'note'|'internalNote'|'currency'|'createdAt'|'updatedAt'|'customerId'|'structuredCommunication'|'originalDisplayId'|'reversedFromInvoiceId'|'bookedById'|'mandateId'|'mandateCollectionScheduledAt'|'excludeFromAutomatedReminders'|'excludeFromAutomatedRemindersUntil'|'peppolProvider'|'peppolDocumentId'|'peppolUblFolder'|'peppolUblKey', sortDir?: 'asc'|'desc', include?: list<'customer'|'items'|'payments'|'paymentGroups'|'reversedFromInvoice'|'reversalInvoices'|'bookedBy'|'mandate'|'eventLogs'|'auditLogs'|'notificationDeliveries'|'comments'|'tasks'|'meterConsumptionBatches'|'printQueueJobs'|'reservations'|'reservationGroups'|'paymentInfo'>, originalDisplayId?: string|list<string>|null, reversedFromInvoiceId?: string|list<string>|null, bookedById?: string|list<string>|null, mandateId?: string|list<string>|null, peppolDocumentId?: string|list<string>|null, status?: 'DRAFT'|'BOOKED'|list<'DRAFT'|'BOOKED'>|array{in?: list<'DRAFT'|'BOOKED'>, notIn?: list<'DRAFT'|'BOOKED'>}, type?: 'INVOICE'|'CREDIT_NOTE'|list<'INVOICE'|'CREDIT_NOTE'>|array{in?: list<'INVOICE'|'CREDIT_NOTE'>, notIn?: list<'INVOICE'|'CREDIT_NOTE'>}, paymentStatus?: 'UNPAID'|'PARTIALLY_PAID'|'PENDING'|'PAID'|list<'UNPAID'|'PAID'>|array{in?: list<'UNPAID'|'PAID'>, notIn?: list<'UNPAID'|'PAID'>}, peppolProvider?: 'SCRADA'|'RECOMMAND'|list<'SCRADA'|'RECOMMAND'>|array{in?: list<'SCRADA'|'RECOMMAND'>, notIn?: list<'SCRADA'|'RECOMMAND'>}, excludeFromAutomatedReminders?: bool, amountSubtotal?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountTax?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountPaid?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountTotal?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, amountOutstanding?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, invoiceDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, dueDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, paidDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, mandateCollectionScheduledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, excludeFromAutomatedRemindersUntil?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, displayId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, note?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, internalNote?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, structuredCommunication?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, peppolUblFolder?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, peppolUblKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasItems?: bool, hasNoItems?: bool, hasPayments?: bool, hasNoPayments?: bool, hasPaymentGroups?: bool, hasNoPaymentGroups?: bool, hasReversalInvoices?: bool, hasNoReversalInvoices?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasNotificationDeliveries?: bool, hasNoNotificationDeliveries?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasMeterConsumptionBatches?: bool, hasNoMeterConsumptionBatches?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasReservations?: bool, hasNoReservations?: bool, hasReservationGroups?: bool, hasNoReservationGroups?: bool, itemId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, paymentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, paymentGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reversalInvoiceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterConsumptionBatchId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, reservationGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReversedFromInvoice?: bool, hasNoReversedFromInvoice?: bool, hasBookedBy?: bool, hasNoBookedBy?: bool, hasMandate?: bool, hasNoMandate?: bool, search?: string, customerType?: list<'STANDARD'|'WORKER_RENTAL_CARAVAN'|'WORKER_TOWING_CARAVAN'>|'STANDARD'|'WORKER_TOWING_CARAVAN', productId?: string|list<string>, hasOutstandingBalance?: bool, lastReminderMinDaysAgo?: int} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Invoices\InvoicesGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class InvoicesResource extends Resource
      * Creates a new invoice with the provided data.
      *
      * @param \Tillor\Generated\Orgs\Item\Invoices\InvoicesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InvoiceWithItems|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Invoices\InvoicesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -66,7 +66,7 @@ final class InvoicesResource extends Resource
      *
      * Returns total invoice count, open and overdue counts (unpaid or partially paid booked invoices, credit notes excluded), and the sum of outstanding amounts for open booked invoices and credit notes in the organization's currency.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\DashboardStats\DashboardStatsGetResponse|null
      */
     public function getDashboardStats(RequestOptions|array|null $request = null): mixed
@@ -81,7 +81,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'items'|'payments'|'paymentGroups'|'reversedFromInvoice'|'reversalInvoices'|'bookedBy'|'mandate'|'eventLogs'|'auditLogs'|'notificationDeliveries'|'comments'|'tasks'|'meterConsumptionBatches'|'printQueueJobs'|'reservations'|'reservationGroups'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\GetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -96,7 +96,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\PutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InvoiceWithItemsAndPayments|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\PutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -111,7 +111,7 @@ final class InvoicesResource extends Resource
      * Deletes an invoice by its ID.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Invoice|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -125,7 +125,7 @@ final class InvoicesResource extends Resource
      * Generates and returns a PDF for the specified invoice.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function getPdf(string $id, RequestOptions|array|null $request = null): mixed
@@ -140,7 +140,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\PersonalUrl\PersonalUrlPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function createPersonalUrl(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\PersonalUrl\PersonalUrlPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -156,7 +156,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\Mandate\MandatePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Invoice|null
      */
     public function updateMandate(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\Mandate\MandatePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -172,7 +172,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\AutomatedReminders\AutomatedRemindersPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\AutomatedReminders\AutomatedRemindersPostResponse|null
      */
     public function updateAutomatedReminders(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\AutomatedReminders\AutomatedRemindersPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -187,7 +187,7 @@ final class InvoicesResource extends Resource
      * Resolves bundle child lines for a product with metadata.invoiceBundle using the same resolver and expand rules as replaceInvoice when that invoice rebuild runs for an anchor. Pass anchorLineQuantity when bundle steps use quantityScale anchor_line_quantity so preview matches the extend-occupation / period main line. When the anchor is Extend occupation period, pass terrainId so ICY meter steps match that terrain, and invoiceBillingAnchorEndDateIso (anchor endDate) when steps use extendAccessMethod. Pass invoiceItemsForBillOnceContext and anchorItemListIndex together so steps with billOncePerInvoice behave like replaceInvoice (shared steps only under the first eligible anchor in array order). Optional existingAnchorSnapshots aligns regenerate detection with the last-loaded invoice for preview.
      *
      * @param \Tillor\Generated\Orgs\Item\Invoices\PreviewBundleLines\PreviewBundleLinesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Invoices\PreviewBundleLines\PreviewBundleLines>|null
      */
     public function previewBundleLines(\Tillor\Generated\Orgs\Item\Invoices\PreviewBundleLines\PreviewBundleLinesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -203,7 +203,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\Book\BookPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InvoiceWithItems|null
      */
     public function book(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\Book\BookPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -218,7 +218,7 @@ final class InvoicesResource extends Resource
      * Gets navigation information for an invoice.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\Navigation\NavigationGetResponse|null
      */
     public function getNavigation(string $id, RequestOptions|array|null $request = null): mixed
@@ -233,7 +233,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\PrintPdf\PrintPdfPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function printPdf(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\PrintPdf\PrintPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -248,7 +248,7 @@ final class InvoicesResource extends Resource
      * Gets payment information for an invoice.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\PaymentInfo\PaymentInfoGetResponse|null
      */
     public function getPaymentInformation(string $id, RequestOptions|array|null $request = null): mixed
@@ -263,7 +263,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\SendNotification\SendNotificationPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\SendNotification\SendNotificationPostResponse|null
      */
     public function sendNotification(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\SendNotification\SendNotificationPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -279,7 +279,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\SendReminder\SendReminderPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\SendReminder\SendReminderPostResponse|null
      */
     public function sendReminder(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\SendReminder\SendReminderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -294,7 +294,7 @@ final class InvoicesResource extends Resource
      * Creates a new draft invoice with the same items as the source invoice.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InvoiceWithItems|null
      */
     public function copy(string $id, RequestOptions|array|null $request = null): mixed
@@ -308,7 +308,7 @@ final class InvoicesResource extends Resource
      * Creates a new draft invoice with reversed type (credit note becomes invoice, invoice becomes credit note) and negated amounts.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InvoiceWithItems|null
      */
     public function reverse(string $id, RequestOptions|array|null $request = null): mixed
@@ -322,7 +322,7 @@ final class InvoicesResource extends Resource
      * Recalculates all amounts for an invoice including subtotal, tax, total, amount paid, and outstanding amount. Also updates payment status.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InvoiceWithItemsAndPayments|null
      */
     public function recalculate(string $id, RequestOptions|array|null $request = null): mixed
@@ -337,7 +337,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\RevertToDraft\RevertToDraftPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Invoice|null
      */
     public function revertToDraft(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\RevertToDraft\RevertToDraftPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -353,7 +353,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\RestoreVersion\RestoreVersionPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InvoiceWithItemsAndPayments|null
      */
     public function restoreVersion(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\RestoreVersion\RestoreVersionPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -369,7 +369,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\MoveToCustomer\MoveToCustomerPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\MoveToCustomer\MoveToCustomerPostResponse|null
      */
     public function moveToCustomer(string $id, \Tillor\Generated\Orgs\Item\Invoices\Item\MoveToCustomer\MoveToCustomerPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -384,7 +384,7 @@ final class InvoicesResource extends Resource
      * Exports a booked invoice to the organization's installed accounting integration.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\ExportToAccounting\ExportToAccountingPostResponse|null
      */
     public function exportToAccounting(string $id, RequestOptions|array|null $request = null): mixed
@@ -398,7 +398,7 @@ final class InvoicesResource extends Resource
      * Sends the invoice PDF to iPad devices via realtime event.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Invoices\Item\SendPdfToIpad\SendPdfToIpadPostResponse|null
      */
     public function sendPdfToIpad(string $id, RequestOptions|array|null $request = null): mixed
@@ -412,7 +412,7 @@ final class InvoicesResource extends Resource
      * Manually sends a booked invoice over Peppol after confirming eligibility (booked, not yet sent, customer has a Peppol recipient id). Recovers invoices whose automatic send on booking did not go out.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function sendOverPeppol(string $id, RequestOptions|array|null $request = null): mixed
@@ -426,7 +426,7 @@ final class InvoicesResource extends Resource
      * Lists all terminal payments for an invoice.
      *
      * @param string $invoiceId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Payment>|null
      */
     public function listPayments(string $invoiceId, RequestOptions|array|null $request = null): mixed
@@ -441,7 +441,7 @@ final class InvoicesResource extends Resource
      *
      * @param string $invoiceId Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\PaymentLink\PaymentLinkPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function createPaymentLink(string $invoiceId, \Tillor\Generated\Orgs\Item\Invoices\Item\PaymentLink\PaymentLinkPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

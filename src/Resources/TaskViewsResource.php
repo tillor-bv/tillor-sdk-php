@@ -30,7 +30,7 @@ final class TaskViewsResource extends Resource
      *
      * Lists the ids of the task views the current user gets a daily digest of.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<string>|null
      */
     public function listFollowed(RequestOptions|array|null $request = null): mixed
@@ -44,7 +44,7 @@ final class TaskViewsResource extends Resource
      * Sends the current user a daily email digest of what is open in the view.
      *
      * @param string $viewId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function follow(string $viewId, RequestOptions|array|null $request = null): mixed
@@ -58,7 +58,7 @@ final class TaskViewsResource extends Resource
      * Stops the current user's daily digest of the view.
      *
      * @param string $viewId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function unfollow(string $viewId, RequestOptions|array|null $request = null): mixed
@@ -72,7 +72,7 @@ final class TaskViewsResource extends Resource
      * Lists the task views visible to the current user: every organization view plus their own personal views.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'icon'|'color'|'kind'|'scope'|'ownerId'|'sortOrder'|'definition'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'sharedWith'|'sharedWithGroups'|'owner'|'tasks'|'userStates'|'shares'|'follows'|'eventLogs'|'auditLogs'>, ownerId?: string|list<string>|null, kind?: 'MANUAL'|'SMART'|list<'MANUAL'|'SMART'>|array{in?: list<'MANUAL'|'SMART'>, notIn?: list<'MANUAL'|'SMART'>}, scope?: 'PERSONAL'|'ORGANIZATION'|list<'PERSONAL'|'ORGANIZATION'>|array{in?: list<'PERSONAL'|'ORGANIZATION'>, notIn?: list<'PERSONAL'|'ORGANIZATION'>}, sortOrder?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, icon?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, definition?: array<string, mixed>, hasSharedWith?: bool, hasNoSharedWith?: bool, hasSharedWithGroups?: bool, hasNoSharedWithGroups?: bool, hasTasks?: bool, hasNoTasks?: bool, hasUserStates?: bool, hasNoUserStates?: bool, hasShares?: bool, hasNoShares?: bool, hasFollows?: bool, hasNoFollows?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, sharedWithId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedWithGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userStateId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, shareId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, followId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasOwner?: bool, hasNoOwner?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\TaskViewWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -86,7 +86,7 @@ final class TaskViewsResource extends Resource
      * Lists the task views visible to the current user: every organization view plus their own personal views.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'icon'|'color'|'kind'|'scope'|'ownerId'|'sortOrder'|'definition'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'sharedWith'|'sharedWithGroups'|'owner'|'tasks'|'userStates'|'shares'|'follows'|'eventLogs'|'auditLogs'>, ownerId?: string|list<string>|null, kind?: 'MANUAL'|'SMART'|list<'MANUAL'|'SMART'>|array{in?: list<'MANUAL'|'SMART'>, notIn?: list<'MANUAL'|'SMART'>}, scope?: 'PERSONAL'|'ORGANIZATION'|list<'PERSONAL'|'ORGANIZATION'>|array{in?: list<'PERSONAL'|'ORGANIZATION'>, notIn?: list<'PERSONAL'|'ORGANIZATION'>}, sortOrder?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, icon?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, definition?: array<string, mixed>, hasSharedWith?: bool, hasNoSharedWith?: bool, hasSharedWithGroups?: bool, hasNoSharedWithGroups?: bool, hasTasks?: bool, hasNoTasks?: bool, hasUserStates?: bool, hasNoUserStates?: bool, hasShares?: bool, hasNoShares?: bool, hasFollows?: bool, hasNoFollows?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, sharedWithId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedWithGroupId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userStateId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, shareId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, followId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasOwner?: bool, hasNoOwner?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\TaskViewWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -100,7 +100,7 @@ final class TaskViewsResource extends Resource
      * Creates a new manual or smart task view.
      *
      * @param \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
     public function create(\Tillor\Generated\Orgs\Item\TaskViews\TaskViewsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -114,7 +114,7 @@ final class TaskViewsResource extends Resource
      *
      * Returns the view the current user pinned to their dashboard, or null when they have none.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteGetResponse|null
      */
     public function getFavorite(RequestOptions|array|null $request = null): mixed
@@ -128,7 +128,7 @@ final class TaskViewsResource extends Resource
      * Pins one view to the current user's dashboard, replacing any earlier pick; a null viewId clears it.
      *
      * @param \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutResponse|null
      */
     public function setFavorite(\Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -144,7 +144,7 @@ final class TaskViewsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'sharedWith'|'sharedWithGroups'|'owner'|'tasks'|'userStates'|'shares'|'follows'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskViewWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -158,7 +158,7 @@ final class TaskViewsResource extends Resource
      * Deletes a task view. Its tasks are kept and simply lose this membership.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -173,7 +173,7 @@ final class TaskViewsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\TaskViews\Item\PatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -188,7 +188,7 @@ final class TaskViewsResource extends Resource
      * Persists a new display order for task views.
      *
      * @param \Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function reorder(\Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -204,7 +204,7 @@ final class TaskViewsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
     public function duplicate(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

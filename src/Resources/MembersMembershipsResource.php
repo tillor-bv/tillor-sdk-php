@@ -24,7 +24,7 @@ final class MembersMembershipsResource extends Resource
      * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'userId'|'organizationId'|'permissions'|'notificationPreferences', sortDir?: 'asc'|'desc', include?: list<'organization'|'user'>, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, organizationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissions?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationPreferences?: array<string, mixed>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class MembersMembershipsResource extends Resource
      * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'userId'|'organizationId'|'permissions'|'notificationPreferences', sortDir?: 'asc'|'desc', include?: list<'organization'|'user'>, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, organizationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissions?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationPreferences?: array<string, mixed>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Organization\Memberships\MembershipsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class MembersMembershipsResource extends Resource
      * Removes a membership from the current organization. Requires organization:memberships:write.
      *
      * @param string $membershipId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\WithMembershipDeleteResponse|null
      */
     public function delete(string $membershipId, RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class MembersMembershipsResource extends Resource
      *
      * @param string $membershipId Id
      * @param \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchResponse|null
      */
     public function updatePermissions(string $membershipId, \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

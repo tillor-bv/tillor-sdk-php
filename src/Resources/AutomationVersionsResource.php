@@ -24,7 +24,7 @@ final class AutomationVersionsResource extends Resource
      * Lists earlier versions of an automation's flow, newest first, with who saved each and how many steps changed. Needs automations:read (viewing) or automations:write (changing).
      *
      * @param string $automationId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Automations\Item\Versions\Versions>|null
      */
     public function list(string $automationId, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class AutomationVersionsResource extends Resource
      *
      * @param string $automationId Id
      * @param string $versionId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\Item\Versions\Item\WithVersionGetResponse|null
      */
     public function get(string $automationId, string $versionId, RequestOptions|array|null $request = null): mixed

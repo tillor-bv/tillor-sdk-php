@@ -25,7 +25,7 @@ final class ControllerShortLinksResource extends Resource
      *
      * @param string $targetType
      * @param string $targetId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerShortLinks\Item\Item\WithTargetGetResponse|null
      */
     public function get(string $targetType, string $targetId, RequestOptions|array|null $request = null): mixed

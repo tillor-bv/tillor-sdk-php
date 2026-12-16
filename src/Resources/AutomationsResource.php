@@ -24,7 +24,7 @@ final class AutomationsResource extends Resource
      * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'enabled'|'triggerEventKey'|'triggerEventKeys'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'runs'|'taskActions'|'webhookDeliveries'|'eventLogs'|'auditLogs'>, createdById?: string|list<string>|null, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, triggerEventKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, triggerEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasRuns?: bool, hasNoRuns?: bool, hasTaskActions?: bool, hasNoTaskActions?: bool, hasWebhookDeliveries?: bool, hasNoWebhookDeliveries?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, runId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskActionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, webhookDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\Automation>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class AutomationsResource extends Resource
      * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'enabled'|'triggerEventKey'|'triggerEventKeys'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'runs'|'taskActions'|'webhookDeliveries'|'eventLogs'|'auditLogs'>, createdById?: string|list<string>|null, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, triggerEventKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, triggerEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasRuns?: bool, hasNoRuns?: bool, hasTaskActions?: bool, hasNoTaskActions?: bool, hasWebhookDeliveries?: bool, hasNoWebhookDeliveries?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, runId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskActionId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, webhookDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\Automation>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class AutomationsResource extends Resource
      * Creates an automation. It starts disabled. Needs automations:read (viewing) or automations:write (changing).
      *
      * @param \Tillor\Generated\Orgs\Item\Automations\AutomationsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Automation|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Automations\AutomationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class AutomationsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'runs'|'taskActions'|'webhookDeliveries'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Automation|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class AutomationsResource extends Resource
      * Deletes an automation and its run history. Needs automations:read (viewing) or automations:write (changing).
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -97,7 +97,7 @@ final class AutomationsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Automations\Item\AutomationPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Automation|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Automations\Item\AutomationPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -111,7 +111,7 @@ final class AutomationsResource extends Resource
      *
      * Lists Tillor API operations an automation can call, from the OpenAPI spec. Needs automations:read (viewing) or automations:write (changing).
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Automations\ApiOperations\ApiOperations>|null
      */
     public function listApiOperations(RequestOptions|array|null $request = null): mixed
@@ -126,7 +126,7 @@ final class AutomationsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'runs'|'taskActions'|'webhookDeliveries'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\Item\WebhookUrl\WebhookUrlGetResponse|null
      */
     public function getWebhookUrl(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -140,7 +140,7 @@ final class AutomationsResource extends Resource
      * Asks the Tillor team for a trigger, condition or action that automations do not offer yet. Needs automations:read (viewing) or automations:write (changing).
      *
      * @param \Tillor\Generated\Orgs\Item\Automations\StepRequests\StepRequestsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function requestStep(\Tillor\Generated\Orgs\Item\Automations\StepRequests\StepRequestsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -155,7 +155,7 @@ final class AutomationsResource extends Resource
      * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
      *
      * @param array{eventKey: string, root: string, query?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Automations\TestRecords\TestRecords>|null
      */
     public function listTestRecords(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -169,7 +169,7 @@ final class AutomationsResource extends Resource
      * Sends a request step's GET to its outside address once, so the editor can offer the fields of the answer. Nothing is stored; other methods and Tillor API requests are refused. Needs automations:write.
      *
      * @param \Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostResponse|null
      */
     public function fetchRequestSample(\Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -184,7 +184,7 @@ final class AutomationsResource extends Resource
      * Builds the data a run would start with for the chosen records, so a test run can use real data. Reads only; nothing is sent, created or changed. Needs automations:write.
      *
      * @param \Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostResponse|null
      */
     public function loadTestContext(\Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

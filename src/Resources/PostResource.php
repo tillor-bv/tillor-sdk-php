@@ -24,7 +24,7 @@ final class PostResource extends Resource
      * Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
      *
      * @param array{country?: string|null, zipCode?: string|null} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Post\RegisteredQuote\RegisteredQuoteGetResponse|null
      */
     public function getRegisteredQuote(array $query = [], RequestOptions|array|null $request = null): mixed

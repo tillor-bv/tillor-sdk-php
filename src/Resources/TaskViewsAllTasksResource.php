@@ -23,7 +23,7 @@ final class TaskViewsAllTasksResource extends Resource
      *
      * Returns the saved filter, grouping and layout of the built-in view of every task, shared by the organization.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\GetAllTasksView|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
@@ -37,7 +37,7 @@ final class TaskViewsAllTasksResource extends Resource
      * Saves the filter, grouping and layout of the built-in view of every task for the whole organization.
      *
      * @param \Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\GetAllTasksView|null
      */
     public function update(\Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed

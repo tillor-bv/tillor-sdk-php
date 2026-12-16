@@ -24,7 +24,7 @@ final class IdentityDocumentScansResource extends Resource
      * Lists identity document scans with pagination, filtering, and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'provider'|'documentKind'|'fileCount'|'customerId'|'contactId'|'matchingCustomerId'|'matchingByPersonalNumber'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>, customerId?: string|list<string>|null, contactId?: string|list<string>|null, matchingCustomerId?: string|list<string>|null, provider?: 'OSMOND'|list<'OSMOND'>|array{in?: list<'OSMOND'>, notIn?: list<'OSMOND'>}, documentKind?: 'ID_CARD'|'PASSPORT'|'DRIVER_LICENSE'|'VISA'|'RESIDENCE_PERMIT'|'TRAVEL_DOCUMENT'|'BOARDING_PASS'|'VEHICLE_REGISTRATION'|'PAYMENT_CARD'|'UNKNOWN'|list<'ID_CARD'|'UNKNOWN'>|array{in?: list<'ID_CARD'|'UNKNOWN'>, notIn?: list<'ID_CARD'|'UNKNOWN'>}, matchingByPersonalNumber?: bool, fileCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, hasMatchingCustomer?: bool, hasNoMatchingCustomer?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\IdentityDocumentScanWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class IdentityDocumentScansResource extends Resource
      * Lists identity document scans with pagination, filtering, and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'provider'|'documentKind'|'fileCount'|'customerId'|'contactId'|'matchingCustomerId'|'matchingByPersonalNumber'|'createdAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>, customerId?: string|list<string>|null, contactId?: string|list<string>|null, matchingCustomerId?: string|list<string>|null, provider?: 'OSMOND'|list<'OSMOND'>|array{in?: list<'OSMOND'>, notIn?: list<'OSMOND'>}, documentKind?: 'ID_CARD'|'PASSPORT'|'DRIVER_LICENSE'|'VISA'|'RESIDENCE_PERMIT'|'TRAVEL_DOCUMENT'|'BOARDING_PASS'|'VEHICLE_REGISTRATION'|'PAYMENT_CARD'|'UNKNOWN'|list<'ID_CARD'|'UNKNOWN'>|array{in?: list<'ID_CARD'|'UNKNOWN'>, notIn?: list<'ID_CARD'|'UNKNOWN'>}, matchingByPersonalNumber?: bool, fileCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool, hasContact?: bool, hasNoContact?: bool, hasMatchingCustomer?: bool, hasNoMatchingCustomer?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\IdentityDocumentScanWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class IdentityDocumentScansResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\IdentityDocumentScanWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class IdentityDocumentScansResource extends Resource
      * Permanently deletes an identity document scan and its encrypted files from storage.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class IdentityDocumentScansResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function download(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -97,7 +97,7 @@ final class IdentityDocumentScansResource extends Resource
      *
      * @param string $id Id
      * @param string $kind
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getRaster(string $id, string $kind, RequestOptions|array|null $request = null): mixed
@@ -112,7 +112,7 @@ final class IdentityDocumentScansResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'contact'|'matchingCustomer'|'printQueueJobs'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getPdf(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -126,7 +126,7 @@ final class IdentityDocumentScansResource extends Resource
      * Queues the identity document scan PDF for the organization's A4 printer.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\PrintPdf\PrintPdfPostResponse|null
      */
     public function printPdf(string $id, RequestOptions|array|null $request = null): mixed
@@ -140,7 +140,7 @@ final class IdentityDocumentScansResource extends Resource
      * Re-syncs the scan's suggested customer (`matchingCustomerId`) and returns contact link hints (exact national register and/or exact name). Customer suggestions are persisted on the scan row.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\NameMatchSuggestions\NameMatchSuggestionsGetResponse|null
      */
     public function getNameMatchSuggestions(string $id, RequestOptions|array|null $request = null): mixed
@@ -155,7 +155,7 @@ final class IdentityDocumentScansResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostResponse|null
      */
     public function assignToCustomer(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -171,7 +171,7 @@ final class IdentityDocumentScansResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostResponse|null
      */
     public function assignToContact(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -186,7 +186,7 @@ final class IdentityDocumentScansResource extends Resource
      * Creates a customer from MRZ-derived scan fields, applies extra fields where possible, and links the scan. Returns 400 if the scan is already linked or has no given name.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
     public function createCustomer(string $id, RequestOptions|array|null $request = null): mixed
@@ -201,7 +201,7 @@ final class IdentityDocumentScansResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
     public function createContact(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -216,7 +216,7 @@ final class IdentityDocumentScansResource extends Resource
      * Removes the customer and contact link from an identity document scan. The scan itself is not deleted.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Unlink\UnlinkPostResponse|null
      */
     public function unlink(string $id, RequestOptions|array|null $request = null): mixed

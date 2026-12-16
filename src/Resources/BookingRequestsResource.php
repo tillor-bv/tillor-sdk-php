@@ -24,7 +24,7 @@ final class BookingRequestsResource extends Resource
      * Reservations that came in through the website, newest first; filter by status to see open requests.
      *
      * @param array{status?: 'REQUESTED'|'PENDING_PAYMENT'|'BOOKED'|'CHECKED_IN'|'CHECKED_OUT'|'CANCELED', limit?: int} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Requests\RequestsGetResponse|null
      */
     public function list(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class BookingRequestsResource extends Resource
      * Accepts a requested stay: the terrain is checked again, the reservation is booked and the guest gets a confirmation.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function confirm(string $id, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class BookingRequestsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclinePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function decline(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class BookingRequestsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclinePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
     public function declineCancellation(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

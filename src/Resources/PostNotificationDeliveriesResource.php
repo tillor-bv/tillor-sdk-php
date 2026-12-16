@@ -24,7 +24,7 @@ final class PostNotificationDeliveriesResource extends Resource
      * Returns a signed preview URL for the immutable PDF snapshot that was sent by post.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PostNotificationDeliveries\Item\PdfPreview\PdfPreviewGetResponse|null
      */
     public function getPdfPreview(string $id, RequestOptions|array|null $request = null): mixed

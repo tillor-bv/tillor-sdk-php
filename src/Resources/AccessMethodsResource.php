@@ -27,7 +27,7 @@ final class AccessMethodsResource extends Resource
      * Lists all access methods with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'customerId'|'type'|'value'|'status'|'brand'|'color'|'model'|'periodFrom'|'periodTo'|'comments'|'reservationId'|'doNotAutoExtend'|'autoConvertToLpr'|'metadata'|'customFields'|'lastSyncedAt'|'lastAccessLogEntryId'|'lastAccessLogAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'reservation'|'lastAccessLogEntry'|'accessLogEntries'|'operations'|'walletPasses'|'printQueueJobs'|'vehiclePresences'|'eventLogs'|'auditLogs'|'cardLabel'>, reservationId?: string|list<string>|null, lastAccessLogEntryId?: string|list<string>|null, type?: 'NFC'|'QR_CODE'|'LPR'|'PIN_CODE'|list<'NFC'|'PIN_CODE'>|array{in?: list<'NFC'|'PIN_CODE'>, notIn?: list<'NFC'|'PIN_CODE'>}, status?: 'BLOCKED'|'INACTIVE'|'SOFT_BLOCKED'|'ACTIVE'|list<'BLOCKED'|'ACTIVE'>|array{in?: list<'BLOCKED'|'ACTIVE'>, notIn?: list<'BLOCKED'|'ACTIVE'>}, doNotAutoExtend?: bool, autoConvertToLpr?: bool, periodFrom?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, periodTo?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastSyncedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastAccessLogAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, value?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, brand?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, model?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, comments?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, customFields?: array<string, mixed>, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasOperations?: bool, hasNoOperations?: bool, hasWalletPasses?: bool, hasNoWalletPasses?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, operationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, walletPassId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReservation?: bool, hasNoReservation?: bool, hasLastAccessLogEntry?: bool, hasNoLastAccessLogEntry?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AccessMethodWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -41,7 +41,7 @@ final class AccessMethodsResource extends Resource
      * Lists all access methods with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'customerId'|'type'|'value'|'status'|'brand'|'color'|'model'|'periodFrom'|'periodTo'|'comments'|'reservationId'|'doNotAutoExtend'|'autoConvertToLpr'|'metadata'|'customFields'|'lastSyncedAt'|'lastAccessLogEntryId'|'lastAccessLogAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'reservation'|'lastAccessLogEntry'|'accessLogEntries'|'operations'|'walletPasses'|'printQueueJobs'|'vehiclePresences'|'eventLogs'|'auditLogs'|'cardLabel'>, reservationId?: string|list<string>|null, lastAccessLogEntryId?: string|list<string>|null, type?: 'NFC'|'QR_CODE'|'LPR'|'PIN_CODE'|list<'NFC'|'PIN_CODE'>|array{in?: list<'NFC'|'PIN_CODE'>, notIn?: list<'NFC'|'PIN_CODE'>}, status?: 'BLOCKED'|'INACTIVE'|'SOFT_BLOCKED'|'ACTIVE'|list<'BLOCKED'|'ACTIVE'>|array{in?: list<'BLOCKED'|'ACTIVE'>, notIn?: list<'BLOCKED'|'ACTIVE'>}, doNotAutoExtend?: bool, autoConvertToLpr?: bool, periodFrom?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, periodTo?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastSyncedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastAccessLogAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, value?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, brand?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, color?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, model?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, comments?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, metadata?: array<string, mixed>, customFields?: array<string, mixed>, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasOperations?: bool, hasNoOperations?: bool, hasWalletPasses?: bool, hasNoWalletPasses?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, operationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, walletPassId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasReservation?: bool, hasNoReservation?: bool, hasLastAccessLogEntry?: bool, hasNoLastAccessLogEntry?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AccessMethodWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -55,7 +55,7 @@ final class AccessMethodsResource extends Resource
      * Adds one or more access methods. For QR_CODE, optional quantity creates multiple distinct QR methods with generated values; optional printThermalOnCreate queues a thermal ticket print per created QR.
      *
      * @param \Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostResponse|null
      */
     public function create(\Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -71,7 +71,7 @@ final class AccessMethodsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'reservation'|'lastAccessLogEntry'|'accessLogEntries'|'operations'|'walletPasses'|'printQueueJobs'|'vehiclePresences'|'eventLogs'|'auditLogs'|'cardLabel'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessMethodWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -86,7 +86,7 @@ final class AccessMethodsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\AccessMethods\Item\AccessMethodsPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessMethod|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\AccessMethods\Item\AccessMethodsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -101,7 +101,7 @@ final class AccessMethodsResource extends Resource
      * Deletes an access method
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -115,7 +115,7 @@ final class AccessMethodsResource extends Resource
      * Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
      *
      * @param array{includeValue?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\UnusedNfcTags\UnusedNfcTagsGetResponse|null
      */
     public function listUnusedNfcTags(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -129,7 +129,7 @@ final class AccessMethodsResource extends Resource
      * Deletes multiple access methods by id (maximum 100)
      *
      * @param \Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeletePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeletePostResponse|null
      */
     public function deleteMany(\Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeletePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -144,7 +144,7 @@ final class AccessMethodsResource extends Resource
      * Returns base64 PNG of the QR code for a QR_CODE access method
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\Item\QrCodeImage\QrCodeImageGetResponse|null
      */
     public function getQrCodeImage(string $id, RequestOptions|array|null $request = null): mixed
@@ -159,7 +159,7 @@ final class AccessMethodsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationPostResponse|null
      */
     public function sendNotification(string $id, \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -174,7 +174,7 @@ final class AccessMethodsResource extends Resource
      * Queues a QR code for printing as a thermal entrance ticket
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\Item\PrintQrLabel\PrintQrLabelPostResponse|null
      */
     public function printQrCodeLabel(string $id, RequestOptions|array|null $request = null): mixed
@@ -188,7 +188,7 @@ final class AccessMethodsResource extends Resource
      * For NFC/QR, queues remove+add whitelist operations on matching controllers and pings the connector. For LPR, queues empty-command operations on LPR controllers when present, otherwise one controller-less history op (connector ACK), and pings the connector to refetch access methods.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\Item\SyncConnector\SyncConnectorPostResponse|null
      */
     public function sync(string $id, RequestOptions|array|null $request = null): mixed
@@ -202,7 +202,7 @@ final class AccessMethodsResource extends Resource
      * Imports access methods from an Excel export file (e.g. Camping Vlasaard export). Matches customers by the '#' column (customer displayId).
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\ImportFromAccessExport\ImportFromAccessExportPostResponse|null
      */
     public function importFromAccessExport(array $body, RequestOptions|array|null $request = null): mixed
@@ -217,7 +217,7 @@ final class AccessMethodsResource extends Resource
      * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
     public function createPersonalUrl(string $id, RequestOptions|array|null $request = null): mixed

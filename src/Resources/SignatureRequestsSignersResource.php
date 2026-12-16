@@ -24,7 +24,7 @@ final class SignatureRequestsSignersResource extends Resource
      * Sends the signer whose turn it is a new signing link; the previous link stops working.
      *
      * @param string $signerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function remind(string $signerId, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class SignatureRequestsSignersResource extends Resource
      *
      * @param string $signerId Id
      * @param \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function sendToTablet(string $signerId, \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class SignatureRequestsSignersResource extends Resource
      * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
      *
      * @param string $signerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\TabletSession\TabletSessionPostResponse|null
      */
     public function startTabletSession(string $signerId, RequestOptions|array|null $request = null): mixed

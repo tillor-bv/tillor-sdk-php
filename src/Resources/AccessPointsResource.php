@@ -24,7 +24,7 @@ final class AccessPointsResource extends Resource
      * Opens an access point by ID
      *
      * @param string $accessPointId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessPoints\Item\Open\OpenPostResponse|null
      */
     public function open(string $accessPointId, RequestOptions|array|null $request = null): mixed
@@ -38,7 +38,7 @@ final class AccessPointsResource extends Resource
      * Closes an access point by ID (optional closeConfig required for CONNECTOR)
      *
      * @param string $accessPointId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessPoints\Item\Close\ClosePostResponse|null
      */
     public function close(string $accessPointId, RequestOptions|array|null $request = null): mixed
@@ -52,7 +52,7 @@ final class AccessPointsResource extends Resource
      * Lists all access points with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'type'|'actuatorType'|'isActive'|'description'|'physicalState'|'physicalStateChangedAt'|'lastLprHeartbeatAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessLogEntries'|'accessControllerLinks'|'vehiclePresences'|'stateEvents'|'eventLogs'|'auditLogs'>, type?: 'ENTRANCE'|'EXIT'|list<'ENTRANCE'|'EXIT'>|array{in?: list<'ENTRANCE'|'EXIT'>, notIn?: list<'ENTRANCE'|'EXIT'>}, actuatorType?: 'CONNECTOR'|'SHELLY'|'UNIFI'|list<'CONNECTOR'|'UNIFI'>|array{in?: list<'CONNECTOR'|'UNIFI'>, notIn?: list<'CONNECTOR'|'UNIFI'>}, physicalState?: 'OPEN'|'CLOSED'|'MOVING'|'UNKNOWN'|list<'OPEN'|'UNKNOWN'>|array{in?: list<'OPEN'|'UNKNOWN'>, notIn?: list<'OPEN'|'UNKNOWN'>}, isActive?: bool, physicalStateChangedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastLprHeartbeatAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasAccessControllerLinks?: bool, hasNoAccessControllerLinks?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasStateEvents?: bool, hasNoStateEvents?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessControllerLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, stateEventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\AccessPointWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -66,7 +66,7 @@ final class AccessPointsResource extends Resource
      * Lists all access points with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'type'|'actuatorType'|'isActive'|'description'|'physicalState'|'physicalStateChangedAt'|'lastLprHeartbeatAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'accessLogEntries'|'accessControllerLinks'|'vehiclePresences'|'stateEvents'|'eventLogs'|'auditLogs'>, type?: 'ENTRANCE'|'EXIT'|list<'ENTRANCE'|'EXIT'>|array{in?: list<'ENTRANCE'|'EXIT'>, notIn?: list<'ENTRANCE'|'EXIT'>}, actuatorType?: 'CONNECTOR'|'SHELLY'|'UNIFI'|list<'CONNECTOR'|'UNIFI'>|array{in?: list<'CONNECTOR'|'UNIFI'>, notIn?: list<'CONNECTOR'|'UNIFI'>}, physicalState?: 'OPEN'|'CLOSED'|'MOVING'|'UNKNOWN'|list<'OPEN'|'UNKNOWN'>|array{in?: list<'OPEN'|'UNKNOWN'>, notIn?: list<'OPEN'|'UNKNOWN'>}, isActive?: bool, physicalStateChangedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, lastLprHeartbeatAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasAccessLogEntries?: bool, hasNoAccessLogEntries?: bool, hasAccessControllerLinks?: bool, hasNoAccessControllerLinks?: bool, hasVehiclePresences?: bool, hasNoVehiclePresences?: bool, hasStateEvents?: bool, hasNoStateEvents?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, accessLogEntryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, accessControllerLinkId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, vehiclePresenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, stateEventId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\AccessPointWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -80,7 +80,7 @@ final class AccessPointsResource extends Resource
      * Creates a new access point
      *
      * @param \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPoint|null
      */
     public function create(\Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -94,7 +94,7 @@ final class AccessPointsResource extends Resource
      *
      * Returns the cloud console id and access-point camera mapping used to open Protect timelapse links.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessPoints\UnifiProtectPlayback\UnifiProtectPlaybackGetResponse|null
      */
     public function getUnifiProtectPlaybackContext(RequestOptions|array|null $request = null): mixed
@@ -109,7 +109,7 @@ final class AccessPointsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'accessLogEntries'|'accessControllerLinks'|'vehiclePresences'|'stateEvents'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPointWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -124,7 +124,7 @@ final class AccessPointsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPoint|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -139,7 +139,7 @@ final class AccessPointsResource extends Resource
      * Deletes an access point
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPoint|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed

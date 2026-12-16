@@ -24,7 +24,7 @@ final class TerrainsResource extends Resource
      * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'bookable'|'createdAt'|'updatedAt'|'geoJson'|'surfaceArea'|'metadata'|'customFields'|'calculatedTariff'|'terrainTypeId', sortDir?: 'asc'|'desc', include?: list<'terrainType'|'reservations'|'meters'|'meterCabinets'|'thermostats'|'occupations'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'>, terrainTypeId?: string|list<string>|null, bookable?: bool, surfaceArea?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, geoJson?: array<string, mixed>, metadata?: array<string, mixed>, customFields?: array<string, mixed>, calculatedTariff?: array<string, mixed>, hasReservations?: bool, hasNoReservations?: bool, hasMeters?: bool, hasNoMeters?: bool, hasMeterCabinets?: bool, hasNoMeterCabinets?: bool, hasThermostats?: bool, hasNoThermostats?: bool, hasOccupations?: bool, hasNoOccupations?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterCabinetId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, thermostatId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrainType?: bool, hasNoTerrainType?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\Terrains\TerrainsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class TerrainsResource extends Resource
      * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'description'|'bookable'|'createdAt'|'updatedAt'|'geoJson'|'surfaceArea'|'metadata'|'customFields'|'calculatedTariff'|'terrainTypeId', sortDir?: 'asc'|'desc', include?: list<'terrainType'|'reservations'|'meters'|'meterCabinets'|'thermostats'|'occupations'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'>, terrainTypeId?: string|list<string>|null, bookable?: bool, surfaceArea?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, description?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, geoJson?: array<string, mixed>, metadata?: array<string, mixed>, customFields?: array<string, mixed>, calculatedTariff?: array<string, mixed>, hasReservations?: bool, hasNoReservations?: bool, hasMeters?: bool, hasNoMeters?: bool, hasMeterCabinets?: bool, hasNoMeterCabinets?: bool, hasThermostats?: bool, hasNoThermostats?: bool, hasOccupations?: bool, hasNoOccupations?: bool, hasComments?: bool, hasNoComments?: bool, hasTasks?: bool, hasNoTasks?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, reservationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, meterCabinetId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, thermostatId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, occupationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, commentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTerrainType?: bool, hasNoTerrainType?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\Terrains\TerrainsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class TerrainsResource extends Resource
      * Creates a new terrain with the provided data.
      *
      * @param \Tillor\Generated\Orgs\Item\Terrains\TerrainsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Terrains\TerrainsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class TerrainsResource extends Resource
      * Lists terrains without occupation and without an active reservation that overlaps the stay. The stay is checkIn to checkOut (open-ended without checkOut); without checkIn it is tonight, today to tomorrow. Set includeOccupied=true to also return occupied terrains, includeReserved=true to ignore reservations, and bookable=true to limit to bookable terrains only.
      *
      * @param array{checkIn?: string|\DateTimeInterface, checkOut?: string|\DateTimeInterface|null, excludeReservationId?: string, includeOccupied?: bool, includeReserved?: bool, bookable?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Terrain>|null
      */
     public function listAvailable(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class TerrainsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'terrainType'|'reservations'|'meters'|'meterCabinets'|'thermostats'|'occupations'|'comments'|'tasks'|'eventLogs'|'auditLogs'|'occupation'|'customer'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsGetResponse|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -97,7 +97,7 @@ final class TerrainsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
     public function replace(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -112,7 +112,7 @@ final class TerrainsResource extends Resource
      * Deletes a terrain by ID. Occupations must be removed first. Reservations keep their stay history and lose the preferred-terrain link.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -127,7 +127,7 @@ final class TerrainsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -141,7 +141,7 @@ final class TerrainsResource extends Resource
      *
      * Generates an XLSX export of all terrains with their details.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function export(RequestOptions|array|null $request = null): mixed
@@ -155,7 +155,7 @@ final class TerrainsResource extends Resource
      * Builds an A4 PDF from a posted map image, then a table of the terrains shown on that map.
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function exportMapPdf(array $body, RequestOptions|array|null $request = null): mixed
@@ -170,7 +170,7 @@ final class TerrainsResource extends Resource
      * Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ImportMeters|null
      */
     public function import(array $body, RequestOptions|array|null $request = null): mixed

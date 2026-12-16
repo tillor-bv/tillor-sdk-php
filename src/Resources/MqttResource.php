@@ -27,7 +27,7 @@ final class MqttResource extends Resource
      * Generates JWT credentials for MQTT client connections. Tokens allow publish and subscribe under tillor/{env}/{orgId}/integration/# (or a narrower topic prefix). A clientId of your own must start with tillor-{orgId}-.
      *
      * @param \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostResponse|null
      */
     public function createCredentials(\Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

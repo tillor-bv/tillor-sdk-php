@@ -24,7 +24,7 @@ final class HolidaysResource extends Resource
      * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
      *
      * @param array{validFrom: string, validTo: string, kind?: 'school'|'public', countryIsoCode?: string, languageIsoCode?: string, subdivisionCode?: string, groupCode?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Holidays\HolidaysGetResponse|null
      */
     public function list(array $query = [], RequestOptions|array|null $request = null): mixed

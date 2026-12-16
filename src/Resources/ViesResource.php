@@ -24,7 +24,7 @@ final class ViesResource extends Resource
      * Validates a VAT number using the VIES system.
      *
      * @param \Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostResponse|null
      */
     public function validateVatNumber(\Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

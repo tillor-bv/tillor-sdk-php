@@ -28,7 +28,7 @@ final class IdentityDocumentReaderResource extends Resource
      *
      * Returns the organization's ID-card reader certificate authority (fingerprint and validity), the last secure handshake a reader made with the connector, and whether the unencrypted reader port is still open.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection\ConnectionGetResponse|null
      */
     public function getConnection(RequestOptions|array|null $request = null): mixed
@@ -41,7 +41,7 @@ final class IdentityDocumentReaderResource extends Resource
      *
      * Creates a new reader certificate authority. Every certificate the old one issued stops working: the connector fetches a new server certificate on its next heartbeat, and every reader needs a new client certificate.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Authority\Replace\ReplacePostResponse|null
      */
     public function replaceAuthority(RequestOptions|array|null $request = null): mixed

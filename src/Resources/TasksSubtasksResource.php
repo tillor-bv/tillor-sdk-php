@@ -25,7 +25,7 @@ final class TasksSubtasksResource extends Resource
      *
      * @param string $parentId Id
      * @param \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function reorder(string $parentId, \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

@@ -24,7 +24,7 @@ final class NfcTagsPosTopUpsResource extends Resource
      * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcPosTopUpState|null
      */
     public function create(\Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class NfcTagsPosTopUpsResource extends Resource
      * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
      *
      * @param string $topupId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcPosTopUpState|null
      */
     public function get(string $topupId, RequestOptions|array|null $request = null): mixed
@@ -53,7 +53,7 @@ final class NfcTagsPosTopUpsResource extends Resource
      * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
      *
      * @param string $topupId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcPosTopUpState|null
      */
     public function cancel(string $topupId, RequestOptions|array|null $request = null): mixed

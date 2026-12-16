@@ -24,7 +24,7 @@ final class PrintQueueResource extends Resource
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'type'|'referenceId'|'status'|'invoiceId'|'paymentReportId'|'accessMethodId'|'identityDocumentScanId'|'taskId'|'documentId'|'pdfUrl'|'scheduledAt'|'attemptCount'|'lastError'|'claimedAt'|'finishedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'paymentReport'|'accessMethod'|'identityDocumentScan'|'task'|'document'>, invoiceId?: string|list<string>|null, paymentReportId?: string|list<string>|null, accessMethodId?: string|list<string>|null, identityDocumentScanId?: string|list<string>|null, taskId?: string|list<string>|null, documentId?: string|list<string>|null, type?: 'INVOICE_A4'|'INVOICE_POS'|'PAYMENT_REPORT'|'IDENTITY_DOCUMENT_SCAN'|'ACCESS_METHOD_POS'|'TASK_A4'|'TASK_POS'|'DOCUMENT_A4'|list<'INVOICE_A4'|'DOCUMENT_A4'>|array{in?: list<'INVOICE_A4'|'DOCUMENT_A4'>, notIn?: list<'INVOICE_A4'|'DOCUMENT_A4'>}, status?: 'PENDING'|'SCHEDULED'|'PROCESSING'|'COMPLETED'|'FAILED'|'CANCELLED'|list<'PENDING'|'CANCELLED'>|array{in?: list<'PENDING'|'CANCELLED'>, notIn?: list<'PENDING'|'CANCELLED'>}, attemptCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, scheduledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, claimedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, finishedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, referenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, pdfUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastError?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasIdentityDocumentScan?: bool, hasNoIdentityDocumentScan?: bool, hasTask?: bool, hasNoTask?: bool, hasDocument?: bool, hasNoDocument?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PrintQueueJobWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class PrintQueueResource extends Resource
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'type'|'referenceId'|'status'|'invoiceId'|'paymentReportId'|'accessMethodId'|'identityDocumentScanId'|'taskId'|'documentId'|'pdfUrl'|'scheduledAt'|'attemptCount'|'lastError'|'claimedAt'|'finishedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'invoice'|'paymentReport'|'accessMethod'|'identityDocumentScan'|'task'|'document'>, invoiceId?: string|list<string>|null, paymentReportId?: string|list<string>|null, accessMethodId?: string|list<string>|null, identityDocumentScanId?: string|list<string>|null, taskId?: string|list<string>|null, documentId?: string|list<string>|null, type?: 'INVOICE_A4'|'INVOICE_POS'|'PAYMENT_REPORT'|'IDENTITY_DOCUMENT_SCAN'|'ACCESS_METHOD_POS'|'TASK_A4'|'TASK_POS'|'DOCUMENT_A4'|list<'INVOICE_A4'|'DOCUMENT_A4'>|array{in?: list<'INVOICE_A4'|'DOCUMENT_A4'>, notIn?: list<'INVOICE_A4'|'DOCUMENT_A4'>}, status?: 'PENDING'|'SCHEDULED'|'PROCESSING'|'COMPLETED'|'FAILED'|'CANCELLED'|list<'PENDING'|'CANCELLED'>|array{in?: list<'PENDING'|'CANCELLED'>, notIn?: list<'PENDING'|'CANCELLED'>}, attemptCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, scheduledAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, claimedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, finishedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, referenceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, pdfUrl?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, lastError?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasInvoice?: bool, hasNoInvoice?: bool, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasAccessMethod?: bool, hasNoAccessMethod?: bool, hasIdentityDocumentScan?: bool, hasNoIdentityDocumentScan?: bool, hasTask?: bool, hasNoTask?: bool, hasDocument?: bool, hasNoDocument?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PrintQueueJobWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -51,7 +51,7 @@ final class PrintQueueResource extends Resource
      *
      * Returns whether printing is paused for the organization, and until when. While paused, instant and delayed print jobs stay queued and are not processed.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PrintQueue\Control\ControlGetResponse|null
      */
     public function getControl(RequestOptions|array|null $request = null): mixed
@@ -65,7 +65,7 @@ final class PrintQueueResource extends Resource
      * Pauses printing for a duration (15m, 1h, 4h, 6h, 1d, or until resumed) or resumes it. Jobs keep queueing while paused. Timed pauses schedule a flush when they expire; resuming flushes due jobs immediately.
      *
      * @param \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostResponse|null
      */
     public function setPaused(\Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -81,7 +81,7 @@ final class PrintQueueResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'invoice'|'paymentReport'|'accessMethod'|'identityDocumentScan'|'task'|'document'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PrintQueueJobWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -95,7 +95,7 @@ final class PrintQueueResource extends Resource
      * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PrintQueueJobWithRelationsForCancel|null
      */
     public function retry(string $id, RequestOptions|array|null $request = null): mixed
@@ -109,7 +109,7 @@ final class PrintQueueResource extends Resource
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PrintQueueJobWithRelationsForCancel|null
      */
     public function cancel(string $id, RequestOptions|array|null $request = null): mixed
@@ -123,7 +123,7 @@ final class PrintQueueResource extends Resource
      * Promotes all scheduled print queue jobs to pending (due now), then schedules an immediate background run to process pending and due jobs for the organization. No-ops while printing is paused.
      *
      * @param \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostResponse|null
      */
     public function flush(\Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

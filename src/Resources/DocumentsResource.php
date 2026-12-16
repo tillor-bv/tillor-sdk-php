@@ -24,7 +24,7 @@ final class DocumentsResource extends Resource
      * Lists documents with pagination, filtering, and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'customerId'|'name'|'status'|'userMetadata'|'customFields'|'externalId'|'source'|'key'|'previewKey'|'storageClass'|'versionId'|'contentType'|'size'|'etag'|'sha256'|'filename'|'extension'|'createdAt'|'updatedAt'|'metadata', sortDir?: 'asc'|'desc', include?: list<'customer'|'mandateAgreement'|'signatureRequestSources'|'signatureRequestSigned'|'eventLogs'|'auditLogs'|'printQueueJobs'>, customerId?: string|list<string>|null, externalId?: string|list<string>|null, versionId?: string|list<string>|null, status?: 'ACTIVE'|'ARCHIVED'|list<'ACTIVE'|'ARCHIVED'>|array{in?: list<'ACTIVE'|'ARCHIVED'>, notIn?: list<'ACTIVE'|'ARCHIVED'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, source?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, previewKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, storageClass?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, contentType?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, size?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, etag?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, filename?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, extension?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userMetadata?: array<string, mixed>, customFields?: array<string, mixed>, metadata?: array<string, mixed>, hasSignatureRequestSources?: bool, hasNoSignatureRequestSources?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, signatureRequestSourceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\DocumentWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class DocumentsResource extends Resource
      * Lists documents with pagination, filtering, and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'customerId'|'name'|'status'|'userMetadata'|'customFields'|'externalId'|'source'|'key'|'previewKey'|'storageClass'|'versionId'|'contentType'|'size'|'etag'|'sha256'|'filename'|'extension'|'createdAt'|'updatedAt'|'metadata', sortDir?: 'asc'|'desc', include?: list<'customer'|'mandateAgreement'|'signatureRequestSources'|'signatureRequestSigned'|'eventLogs'|'auditLogs'|'printQueueJobs'>, customerId?: string|list<string>|null, externalId?: string|list<string>|null, versionId?: string|list<string>|null, status?: 'ACTIVE'|'ARCHIVED'|list<'ACTIVE'|'ARCHIVED'>|array{in?: list<'ACTIVE'|'ARCHIVED'>, notIn?: list<'ACTIVE'|'ARCHIVED'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, source?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, key?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, previewKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, storageClass?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, contentType?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, size?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, etag?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, filename?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, extension?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userMetadata?: array<string, mixed>, customFields?: array<string, mixed>, metadata?: array<string, mixed>, hasSignatureRequestSources?: bool, hasNoSignatureRequestSources?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, hasPrintQueueJobs?: bool, hasNoPrintQueueJobs?: bool, signatureRequestSourceId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, printQueueJobId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasCustomer?: bool, hasNoCustomer?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\DocumentWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class DocumentsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'customer'|'mandateAgreement'|'signatureRequestSources'|'signatureRequestSigned'|'eventLogs'|'auditLogs'|'printQueueJobs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DocumentWithRelations|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -68,7 +68,7 @@ final class DocumentsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Documents\Item\DocumentPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Documents\Item\DocumentPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -83,7 +83,7 @@ final class DocumentsResource extends Resource
      * Deletes a document by its ID.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -98,7 +98,7 @@ final class DocumentsResource extends Resource
      *
      * @param string $documentId Id
      * @param array{iframe?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface The file the API redirects to. Credentials are not sent to its host.
      */
     public function getPdf(string $documentId, array $query = [], RequestOptions|array|null $request = null): \Psr\Http\Message\StreamInterface
@@ -112,7 +112,7 @@ final class DocumentsResource extends Resource
      * Retrieves the original document file for download.
      *
      * @param string $documentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface The file the API redirects to. Credentials are not sent to its host.
      */
     public function download(string $documentId, RequestOptions|array|null $request = null): \Psr\Http\Message\StreamInterface
@@ -126,7 +126,7 @@ final class DocumentsResource extends Resource
      * Returns how to show the document in a browser (image or PDF rendition). Starts PDF generation when a rendition is missing; poll while the status is `generating`.
      *
      * @param string $documentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Documents\Item\Preview\PreviewPostResponse|null
      */
     public function ensurePreview(string $documentId, RequestOptions|array|null $request = null): mixed
@@ -140,7 +140,7 @@ final class DocumentsResource extends Resource
      * Archives a document so it is hidden from active document lists.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
     public function archive(string $id, RequestOptions|array|null $request = null): mixed
@@ -154,7 +154,7 @@ final class DocumentsResource extends Resource
      * Restores an archived document to the active document lists.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
     public function unarchive(string $id, RequestOptions|array|null $request = null): mixed
@@ -168,7 +168,7 @@ final class DocumentsResource extends Resource
      * Uploads a new document.
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
     public function upload(array $body, RequestOptions|array|null $request = null): mixed
@@ -183,7 +183,7 @@ final class DocumentsResource extends Resource
      * Recreates a deleted document from its temp-folder copy (tempKey from the deletion notification).
      *
      * @param \Tillor\Generated\Orgs\Item\Documents\RestoreFromTemp\RestoreFromTempPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
     public function restoreFromTemp(\Tillor\Generated\Orgs\Item\Documents\RestoreFromTemp\RestoreFromTempPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

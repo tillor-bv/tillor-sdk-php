@@ -24,7 +24,7 @@ final class BookingRatesResource extends Resource
      * Adds a seasonal price per night for an accommodation type.
      *
      * @param \Tillor\Generated\Orgs\Item\Booking\Rates\RatesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BookingRateWithType|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Booking\Rates\RatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class BookingRatesResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BookingRateWithType|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class BookingRatesResource extends Resource
      * Removes a seasonal rate.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BookingRateWithType|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed

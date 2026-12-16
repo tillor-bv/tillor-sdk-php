@@ -26,7 +26,7 @@ final class OrganizationSettingsResource extends Resource
      *
      * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class OrganizationSettingsResource extends Resource
      * Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
      *
      * @param \Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
     public function update(\Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class OrganizationSettingsResource extends Resource
      *
      * Returns the feature flags enabled for the current organization. Available to every organization member; flags are managed by Tillor super-admins.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\FeatureFlags\FeatureFlagsGetResponse|null
      */
     public function getFeatureFlags(RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class OrganizationSettingsResource extends Resource
      *
      * Returns the VAT percentages products and invoice lines of the current organization may use. Available to every organization member, since product forms need them; they are edited through PATCH /organization-settings.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<float>|null
      */
     public function getValidTaxPercentages(RequestOptions|array|null $request = null): mixed
@@ -80,7 +80,7 @@ final class OrganizationSettingsResource extends Resource
      *
      * Returns the TypeScript formula that calculates a terrain's annual tariff. Available to every organization member, since occupation prices derive from it; it is edited through PATCH /organization-settings.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\TerrainTariffFormula\TerrainTariffFormulaGetResponse|null
      */
     public function getTerrainTariffFormula(RequestOptions|array|null $request = null): mixed
@@ -94,7 +94,7 @@ final class OrganizationSettingsResource extends Resource
      * Resolves published opening hours for one civil date (`date`) or an inclusive range (`from` and `to`, max 366 days). Omit the dates to use today in the organization timezone. Exceptions override seasonal periods, which override the regular weekly hours. Public holidays overlapping the range are included (`holidays` and `items[].holiday`). Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
      *
      * @param array{date?: string, from?: string, to?: string, languageIsoCode?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\OpeningHoursGetResponse|null
      */
     public function listOpeningHours(array $query = [], RequestOptions|array|null $request = null): mixed
@@ -108,7 +108,7 @@ final class OrganizationSettingsResource extends Resource
      * Everything a website needs to show opening hours: the regular week and every seasonal period as weekly schedules (`schedules`, the one that applies today marked `current`), and the dates from today through the next six days that deviate from their weekly schedule (`upcoming`): an exception that changes the hours, or a public holiday the park is open on. An exception that matches the normal hours, such as closed on an already closed Sunday, is not listed. Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
      *
      * @param array{languageIsoCode?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\Overview\OverviewGetResponse|null
      */
     public function getOpeningHoursOverview(array $query = [], RequestOptions|array|null $request = null): mixed

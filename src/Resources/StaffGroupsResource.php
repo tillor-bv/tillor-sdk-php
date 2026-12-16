@@ -24,7 +24,7 @@ final class StaffGroupsResource extends Resource
      * Lists colleague groups and their members.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'permissionOverrides'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'members'|'tasks'|'sharedTaskViews'|'directoryGroup'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissionOverrides?: array<string, mixed>, hasMembers?: bool, hasNoMembers?: bool, hasTasks?: bool, hasNoTasks?: bool, hasSharedTaskViews?: bool, hasNoSharedTaskViews?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, memberId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedTaskViewId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsGetResponse_items>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class StaffGroupsResource extends Resource
      * Lists colleague groups and their members.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'name'|'permissionOverrides'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'members'|'tasks'|'sharedTaskViews'|'directoryGroup'|'eventLogs'|'auditLogs'>, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, name?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissionOverrides?: array<string, mixed>, hasMembers?: bool, hasNoMembers?: bool, hasTasks?: bool, hasNoTasks?: bool, hasSharedTaskViews?: bool, hasNoSharedTaskViews?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, memberId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sharedTaskViewId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsGetResponse_items>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -52,7 +52,7 @@ final class StaffGroupsResource extends Resource
      * Creates a colleague group.
      *
      * @param \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\StaffGroupWithMembers|null
      */
     public function create(\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class StaffGroupsResource extends Resource
      * Deletes a colleague group. Tasks keep their other assignees.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -82,7 +82,7 @@ final class StaffGroupsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\StaffGroupWithMembers|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed

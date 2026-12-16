@@ -79,6 +79,17 @@ switch ($scenario) {
             $json(200, ['items' => [], 'meta' => $meta(1, 1)]);
         }
         break;
+    case 'parallel':
+        // Each request notes when it started and ended, so a test can tell whether they overlapped.
+        $started = microtime(true);
+        usleep(300_000);
+        file_put_contents("{$dir}/timings.jsonl", json_encode(['path' => $path, 'start' => $started, 'end' => microtime(true)]) . "\n", FILE_APPEND | LOCK_EX);
+        if (str_ends_with($path, '/pg_conflict')) {
+            $error(409, 'CONFLICT', 'Group is assigned', ['domainCode' => 'PAYMENT_GROUP_ASSIGNED']);
+        } else {
+            $json(200, ['id' => basename($path)]);
+        }
+        break;
     case 'slow':
         usleep(1_500_000);
         $json(200, ['id' => 'pg_1']);

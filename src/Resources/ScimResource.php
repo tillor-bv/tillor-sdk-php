@@ -26,7 +26,7 @@ final class ScimResource extends Resource
      *
      * The tenant URL and the Entra groups waiting to be mapped onto staff groups.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\ScimGetResponse|null
      */
     public function getProvisioning(RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class ScimResource extends Resource
      *
      * Replaces the bearer token Entra uses. The new token is returned once.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Token\TokenPostResponse|null
      */
     public function rotateToken(RequestOptions|array|null $request = null): mixed
@@ -54,7 +54,7 @@ final class ScimResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchResponse|null
      */
     public function setDirectoryGroupMapping(string $id, \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class ScimResource extends Resource
      * Group type, mail and Teams flag per Entra object id, read from Microsoft Graph by the guided setup.
      *
      * @param \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostResponse|null
      */
     public function setDirectoryGroupDetails(\Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

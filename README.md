@@ -12,6 +12,15 @@ composer require tillor/tillor-php
 
 PHP 8.2 or newer.
 
+The generated code runs on [Kiota](https://github.com/microsoft/kiota-abstractions-php), which
+requires `php-http/promise` 1.2.x. An app that has 1.3.x locked (it comes with `php-http/guzzle7-adapter`
+and other HTTPlug packages) gets a conflict from a plain `composer require`; let Composer move it to
+1.2.x, which has the same runtime code:
+
+```bash
+composer require tillor/tillor-php --with-all-dependencies
+```
+
 ## Quick start
 
 ```php
@@ -22,6 +31,16 @@ foreach ($page as $customer) echo $customer->getId(), PHP_EOL;
 
 `organization` takes the organization's id or its slug. Request bodies are plain arrays (or the
 generated model); responses are the generated models with getters.
+
+A plain array is sent as you wrote it, JSON-encoded as is: a field you leave out is not sent (the API
+applies its own default), keys keep their order and `25.0` stays `25.0`. Dates in it are sent as UTC
+(`2026-07-01T08:00:00.000Z`) and enums as their value. A generated model instance is sent as the model
+serializes, including the defaults its constructor sets:
+
+```php
+$tillor->accessMethods->create(['type' => 'QR', 'value' => 'QR-1']);
+// {"type":"QR","value":"QR-1"}
+```
 
 `baseUrl` is the API root, the part of the URL before `/orgs/...`. It defaults to
 `https://api.tillor.eu`; `https://tillor.eu/api` works too. For any other host (staging, a local
@@ -105,6 +124,42 @@ describe a validation error; `traceId` is what Tillor support asks for. Network 
 timeouts throw `TillorConnectionException` (`timedOut`), setup mistakes
 `TillorConfigurationException`.
 
+## Concurrent calls
+
+`concurrently()` runs calls side by side, like Laravel's `Http::pool`, and returns their results under
+the same keys. Each callable makes ordinary SDK calls; while one waits on the network the others send
+theirs. Errors, retries, hooks and pagination behave as for a single call.
+
+```php
+$changes = $tillor->concurrently(array_combine($productIds, array_map(
+    fn (string $id) => fn () => $tillor->productPriceChanges->list($id, ['timeout' => 8]),
+    $productIds,
+)));
+// ['prod_1' => [...], 'prod_2' => [...], ...]
+
+['customer' => $customer, 'invoices' => $invoices] = $tillor->concurrently([
+    'customer' => fn () => $tillor->customers->get($customerId),
+    'invoices' => fn () => $tillor->invoices->iterate(['customerId' => $customerId])->toArray(),
+], limit: 5);
+```
+
+At most `limit` calls (default 10) run at once. When a callable throws, the others still finish and then
+the first exception (in the order of the array) is thrown. To keep a failure as a result instead, catch
+inside the callable:
+
+```php
+$results = $tillor->concurrently(array_map(fn (string $id) => function () use ($tillor, $id) {
+    try {
+        return $tillor->products->get($id);
+    } catch (\Tillor\TillorException $e) {
+        return $e;
+    }
+}, $ids));
+```
+
+Calls run in PHP fibers on Guzzle's curl multi handler. With a custom `handler` that answers
+synchronously, the calls still work but one after the other.
+
 ## Files
 
 ```php
@@ -118,12 +173,16 @@ $tillor->documents->upload([
 
 GET, HEAD, PUT and DELETE are retried on 429, 500, 502, 503, 504 and network errors, with
 exponential backoff and full jitter; `Retry-After` is honoured up to 60 s. Defaults: 3 retries,
-30 s per attempt.
+30 s per attempt. `connectTimeout` limits how long one attempt may take to connect (unset, the HTTP
+handler's own limit applies); a connection that is not made in time is a `TillorConnectionException`
+with `timedOut`, retried like other network errors. Both also go per call:
+`['timeout' => 5, 'connectTimeout' => 1]` or `new RequestOptions(connectTimeout: 1)`.
 
 ```php
 $tillor = new \Tillor\Tillor([
     'apiKey' => $key,
     'timeout' => 10,
+    'connectTimeout' => 2,
     'retry' => ['maxRetries' => 5],
     'hooks' => ['onRetry' => fn (array $e) => $logger->warning('retry', $e)],
 ]);
@@ -135,7 +194,8 @@ $tillor->payments->create($body, ['idempotencyKey' => bin2hex(random_bytes(16))]
 An operation the API answers with a redirect (a document's PDF or download) follows it and returns
 the file: `$pdf = $tillor->documents->getPdf($documentId); // StreamInterface`. Credentials and your extra headers go only to the API's own host, never to the host a
 redirect points at (signed download URLs). An operation whose redirect leads to a page meant for a browser (marked `x-tillor-sdk.redirect: "location"` in the spec) is not followed: it returns the URL the redirect points at, as a string. An enum value this version does not know yet reads as `null`
-instead of failing the whole response.
+instead of failing the whole response. An answer whose body the SDK cannot read (no `Content-Type` and
+not JSON) throws `TillorApiException`; a JSON body without a `Content-Type` is read as JSON.
 
 ## How this SDK is made
 

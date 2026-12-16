@@ -24,7 +24,7 @@ final class IdentityDocumentReaderCertificatesResource extends Resource
      * Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
      *
      * @param \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function create(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed

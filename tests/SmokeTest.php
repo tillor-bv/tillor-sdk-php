@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Tillor\Tests;
 
+use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\Test;
+use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\TestCase;
 use Tillor\AccessToken;
 use Tillor\FileInput;
@@ -34,10 +37,11 @@ final class SmokeTest extends TestCase
             [0 => ['pipe', 'r'], 1 => ['file', self::$dir . '/server.log', 'a'], 2 => ['file', self::$dir . '/server.log', 'a']],
             $pipes,
             null,
-            ['TILLOR_MOCK_DIR' => self::$dir, 'PHP_CLI_SERVER_WORKERS' => '1'],
+            ['TILLOR_MOCK_DIR' => self::$dir, 'PHP_CLI_SERVER_WORKERS' => '6'],
         );
         for ($i = 0; $i < 100; $i++) {
-            if (@fsockopen('127.0.0.1', $port)) {
+            if ($probe = @fsockopen('127.0.0.1', $port)) {
+                fclose($probe);
                 return;
             }
             usleep(50_000);
@@ -57,6 +61,7 @@ final class SmokeTest extends TestCase
         file_put_contents(self::$dir . '/scenario', $name);
         @unlink(self::$dir . '/seen.jsonl');
         @unlink(self::$dir . '/calls');
+        @unlink(self::$dir . '/timings.jsonl');
     }
 
     /** @return list<array{method: string, path: string, query: string, headers: array<string, string>, body: string}> */
@@ -461,6 +466,199 @@ final class SmokeTest extends TestCase
             $this->client(['apiKey' => 'k', 'organization' => 'o', 'baseUrl' => $base])->paymentGroups->get('pg_9');
         }
         $this->assertSame(['/api/orgs/o/payment-groups/pg_9', '/api/orgs/o/payment-groups/pg_9'], array_column($this->seen(), 'path'));
+    }
+
+    #[Test]
+    public function sendsAPlainArrayBodyAsTheCallerWroteIt(): void
+    {
+        $this->scenario('echo');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        $tillor->accessMethods->create([
+            'value' => 'QR-1',
+            'type' => 'QR',
+            'customFields' => ['deposit' => 25.0],
+            'periodFrom' => new \DateTimeImmutable('2026-07-01T10:00:00+02:00'),
+        ]);
+        // No schema defaults (autoConvertToLpr, doNotAutoExtend, quantity, status), same order, 25.0 kept.
+        $this->assertSame(
+            '{"value":"QR-1","type":"QR","customFields":{"deposit":25.0},"periodFrom":"2026-07-01T08:00:00.000Z"}',
+            $this->seen()[0]['body'],
+        );
+        $this->assertSame('application/json', $this->seen()[0]['headers']['content-type']);
+
+        $this->scenario('echo');
+        $tillor->paymentGroups->create([]);
+        $this->assertSame('{}', $this->seen()[0]['body']);
+
+        $this->scenario('echo');
+        $model = new \Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostRequestBody();
+        $model->setValue('QR-2');
+        $tillor->accessMethods->create($model);
+        $sent = json_decode($this->seen()[0]['body'], true);
+        $this->assertSame('QR-2', $sent['value']);
+        $this->assertFalse($sent['autoConvertToLpr'], 'a model instance still serializes as the model');
+    }
+
+    #[Test]
+    public function passesTheConnectTimeoutFromTheClientAndPerRequest(): void
+    {
+        $seen = [];
+        $handler = function (RequestInterface $request, array $options) use (&$seen) {
+            $seen[] = $options;
+            return Create::promiseFor(new Response(200, ['Content-Type' => 'application/json'], '{"id":"pg_1"}'));
+        };
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o', 'handler' => $handler, 'timeout' => 9, 'connectTimeout' => 2.5]);
+        $tillor->paymentGroups->get('pg_1');
+        $tillor->paymentGroups->get('pg_1', [], ['connectTimeout' => 0.5]);
+        $tillor->paymentGroups->get('pg_1', [], new \Tillor\RequestOptions(connectTimeout: 1));
+        $this->assertSame([2.5, 0.5, 1.0], array_column($seen, 'connect_timeout'));
+        $this->assertSame([9.0, 9.0, 9.0], array_column($seen, 'timeout'));
+
+        $seen = [];
+        $this->client(['apiKey' => 'k', 'organization' => 'o', 'handler' => $handler])->paymentGroups->get('pg_1');
+        $this->assertArrayNotHasKey('connect_timeout', $seen[0]);
+    }
+
+    #[Test]
+    public function readsAJsonBodyThatCameWithoutAContentType(): void
+    {
+        $group = $this->client(['apiKey' => 'k', 'organization' => 'o', 'handler' => fn () => Create::promiseFor(new Response(200, [], '{"id":"pg_7"}'))])
+            ->paymentGroups->get('pg_7');
+        $this->assertSame('pg_7', $group?->getId());
+    }
+
+    #[Test]
+    public function throwsInsteadOfReturningNullForABodyItCannotRead(): void
+    {
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o', 'handler' => fn () => Create::promiseFor(new Response(200, [], 'OK, saved'))]);
+        try {
+            $tillor->paymentGroups->get('pg_7');
+            $this->fail('no exception');
+        } catch (TillorApiException $e) {
+            $this->assertSame(200, $e->statusCode);
+            $this->assertSame('o', $e->organizationId);
+            $this->assertStringContainsString('no Content-Type', $e->getMessage());
+            $this->assertStringContainsString('OK, saved', $e->getMessage());
+        }
+    }
+
+    #[Test]
+    public function readsAResponseBodyAHandlerHasAlreadyRead(): void
+    {
+        $handler = function () {
+            $response = new Response(200, ['Content-Type' => 'application/json'], '{"id":"pg_8"}');
+            $response->getBody()->getContents();
+            return Create::promiseFor($response);
+        };
+        $this->assertSame('pg_8', $this->client(['apiKey' => 'k', 'organization' => 'o', 'handler' => $handler])->paymentGroups->get('pg_8')?->getId());
+
+        $stream = \GuzzleHttp\Psr7\Utils::streamFor('{"id":"pg_9"}');
+        $stream->getContents();
+        $node = (new \Tillor\Internal\JsonParseNodeFactory())->getRootParseNode('application/json', $stream);
+        $this->assertSame('pg_9', $node->getChildNode('id')?->getStringValue());
+    }
+
+    #[Test]
+    public function runsCallsConcurrentlyAndKeepsTheirKeys(): void
+    {
+        $this->scenario('parallel');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        $other = $tillor->organization('org_2');
+        $results = $tillor->concurrently([
+            'a' => fn () => $tillor->paymentGroups->get('pg_a')?->getId(),
+            'b' => fn () => $tillor->paymentGroups->get('pg_b')?->getId(),
+            7 => fn () => $other->paymentGroups->get('pg_c')?->getId(),
+            'd' => fn () => $tillor->paymentGroups->get('pg_d')?->getId(),
+        ]);
+        $this->assertSame(['a' => 'pg_a', 'b' => 'pg_b', 7 => 'pg_c', 'd' => 'pg_d'], $results);
+        $timings = array_map(fn ($l) => json_decode($l, true), file(self::$dir . '/timings.jsonl', FILE_IGNORE_NEW_LINES));
+        $this->assertCount(4, $timings);
+        // php -S does not always hand every connection to a free worker, so count overlap rather than demand all four.
+        $this->assertGreaterThanOrEqual(2, self::peakOverlap($timings), 'requests were in flight at the same time');
+        $this->assertContains('/orgs/org_2/payment-groups/pg_c', array_column($timings, 'path'));
+
+        // The same client still makes ordinary blocking calls afterwards.
+        $this->scenario('get');
+        $this->assertSame('pg_9', $tillor->paymentGroups->get('pg_9')?->getId());
+    }
+
+    #[Test]
+    public function limitsHowManyCallsRunAtOnce(): void
+    {
+        $this->scenario('parallel');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        $calls = [];
+        foreach (['pg_1', 'pg_2', 'pg_3', 'pg_4'] as $id) {
+            $calls[$id] = fn () => $tillor->paymentGroups->get($id)?->getId();
+        }
+        $this->assertSame(['pg_1' => 'pg_1', 'pg_2' => 'pg_2', 'pg_3' => 'pg_3', 'pg_4' => 'pg_4'], $tillor->concurrently($calls, 2));
+        $timings = array_map(fn ($l) => json_decode($l, true), file(self::$dir . '/timings.jsonl', FILE_IGNORE_NEW_LINES));
+        $this->assertLessThanOrEqual(2, self::peakOverlap($timings));
+    }
+
+    #[Test]
+    public function acceptsNewerKiotaReleasesInsteadOfPinningOne(): void
+    {
+        // An exact pin locks every app on one Kiota build and the dependencies it pins.
+        $require = json_decode((string) file_get_contents(__DIR__ . '/../composer.json'), true)['require'];
+        $this->assertMatchesRegularExpression('/^\^2\.\d+(\.\d+)?$/', $require['microsoft/kiota-bundle']);
+        $this->assertArrayNotHasKey('php-http/promise', $require);
+    }
+
+    /** @param list<array{start: float, end: float}> $timings The most requests the server was handling at one moment. */
+    private static function peakOverlap(array $timings): int
+    {
+        return max(array_map(fn ($t) => count(array_filter($timings, fn ($o) => $o['start'] <= $t['start'] && $o['end'] > $t['start'])), $timings));
+    }
+
+    #[Test]
+    public function mapsErrorsInsideConcurrentlyAndLetsTheOtherCallsFinish(): void
+    {
+        $this->scenario('parallel');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
+        $finished = [];
+        try {
+            $tillor->concurrently([
+                'ok' => function () use ($tillor, &$finished) {
+                    $finished[] = $tillor->paymentGroups->get('pg_ok')?->getId();
+                },
+                'refused' => fn () => $tillor->paymentGroups->get('pg_conflict'),
+                'caught' => function () use ($tillor, &$finished) {
+                    try {
+                        $tillor->paymentGroups->get('pg_conflict');
+                    } catch (TillorApiException $e) {
+                        $finished[] = $e->domainCode;
+                    }
+                },
+            ]);
+            $this->fail('no exception');
+        } catch (TillorApiException $e) {
+            $this->assertSame(409, $e->statusCode);
+            $this->assertSame('PAYMENT_GROUP_ASSIGNED', $e->domainCode);
+            $this->assertSame('o', $e->organizationId);
+        }
+        sort($finished);
+        $this->assertSame(['PAYMENT_GROUP_ASSIGNED', 'pg_ok'], $finished);
+    }
+
+    #[Test]
+    public function retriesInsideConcurrentlyWithoutHoldingUpTheOtherCalls(): void
+    {
+        $this->scenario('down');
+        $retries = [];
+        // The default sleep: inside concurrently() the backoff waits without blocking.
+        $tillor = new Tillor(['baseUrl' => self::$baseUrl, 'apiKey' => 'k', 'organization' => 'o', 'retry' => ['maxRetries' => 2, 'baseDelay' => 0.01, 'maxDelay' => 0.02],
+            'hooks' => ['onRetry' => function ($e) use (&$retries) {
+                $retries[] = $e['reason'];
+            }]]);
+        try {
+            $tillor->concurrently(['a' => fn () => $tillor->paymentGroups->get('pg_1'), 'b' => fn () => $tillor->paymentGroups->get('pg_2')]);
+            $this->fail('no exception');
+        } catch (TillorApiException $e) {
+            $this->assertSame(503, $e->statusCode);
+        }
+        $this->assertSame(['HTTP 503', 'HTTP 503', 'HTTP 503', 'HTTP 503'], $retries);
+        $this->assertCount(6, $this->seen());
     }
 }
 

@@ -24,12 +24,14 @@ final class TillorMiddleware
     private readonly TokenCache $tokens;
 
     /**
+     * @param float|null $connectTimeout Seconds to connect per attempt; null leaves it to the HTTP handler.
      * @param array{maxRetries: int, baseDelay: float, maxDelay: float, maxRetryAfter: float} $retry Seconds.
      * @param array<string, callable> $hooks onRequest, onResponse, onRetry, onError; each gets an array event.
      * @param (\Closure(float): void) $sleep
      */
     public function __construct(
         private readonly float $timeout,
+        private readonly ?float $connectTimeout,
         private readonly array $retry,
         private readonly string $userAgent,
         private readonly array $hooks,
@@ -61,6 +63,12 @@ final class TillorMiddleware
         $organizationId = $ctx?->organizationId;
         $maxRetries = $ctx?->retryable ? ($ctx->maxRetries ?? $this->retry['maxRetries']) : 0;
         $timeout = $ctx?->timeout ?? $this->timeout;
+        $connectTimeout = $ctx?->connectTimeout ?? $this->connectTimeout;
+        $sendOptions = ['timeout' => $timeout] + ($connectTimeout !== null ? ['connect_timeout' => $connectTimeout] : []) + $options;
+        if (Concurrency::inCall()) {
+            // Guzzle sends a synchronous request on its blocking handler; inside concurrently() it goes to the multi handler.
+            unset($sendOptions['synchronous']);
+        }
         $refreshed = false;
         // Credentials and caller headers go to the API only, never to a host a redirect points at.
         $trusted = self::origin($request->getUri()) === $this->apiOrigin;
@@ -84,7 +92,7 @@ final class TillorMiddleware
             $this->hook('onRequest', $event);
             $started = microtime(true);
             try {
-                $response = $handler($req, ['timeout' => $timeout] + $options)->wait();
+                $response = Concurrency::wait($handler($req, $sendOptions));
             } catch (TillorException $e) {
                 throw $e;
             } catch (TransferException $e) {
@@ -96,7 +104,7 @@ final class TillorMiddleware
                     continue;
                 }
                 $this->hook('onError', $event + ['error' => $e]);
-                $reason = $timedOut ? sprintf('timed out after %s s', $timeout) : $e->getMessage();
+                $reason = !$timedOut ? $e->getMessage() : ($connectTimeout !== null && $this->isConnectTimeout($e) ? sprintf('could not connect within %s s', $connectTimeout) : sprintf('timed out after %s s', $timeout));
                 throw new TillorConnectionException("{$method} {$url}: {$reason}", $organizationId, $timedOut, $e);
             }
             $status = $response->getStatusCode();
@@ -110,15 +118,54 @@ final class TillorMiddleware
             if (in_array($status, self::RETRY_STATUS, true) && $attempt < $maxRetries) {
                 $retryAfter = RetryAfter::parse($response->hasHeader('Retry-After') ? $response->getHeaderLine('Retry-After') : null);
                 if ($retryAfter !== null && $retryAfter > $this->retry['maxRetryAfter']) {
-                    return $response;
+                    return $this->finish($response, $trusted, $ctx);
                 }
                 $delay = $retryAfter ?? $this->backoff($attempt);
                 $this->hook('onRetry', $event + ['delay' => $delay, 'reason' => "HTTP {$status}"]);
                 ($this->sleep)($delay);
                 continue;
             }
-            return $response;
+            return $this->finish($response, $trusted, $ctx);
         }
+    }
+
+    /**
+     * Hands Kiota a body it can read: from the start (a handler may have read it already) and, when the API
+     * left out the Content-Type of a JSON body, labelled as JSON. Kiota returns null for a body without a
+     * Content-Type; TillorRequestAdapter refuses a body that is still unlabelled.
+     */
+    private function finish(ResponseInterface $response, bool $trusted, ?RequestContext $ctx): ResponseInterface
+    {
+        $body = $response->getBody();
+        if ($body->isSeekable()) {
+            $body->rewind();
+        }
+        if ($trusted && !$response->hasHeader('Content-Type') && $body->getSize() !== 0) {
+            $contents = $body->getContents();
+            $response = $response->withBody(\GuzzleHttp\Psr7\Utils::streamFor($contents));
+            if ($contents !== '' && self::isJson($contents)) {
+                $response = $response->withHeader('Content-Type', 'application/json');
+            }
+        }
+        if ($ctx !== null && $trusted) {
+            $ctx->response = $response;
+        }
+        return $response;
+    }
+
+    private static function isJson(string $text): bool
+    {
+        try {
+            json_decode($text, false, 512, JSON_THROW_ON_ERROR);
+            return true;
+        } catch (\JsonException) {
+            return false;
+        }
+    }
+
+    private function isConnectTimeout(TransferException $e): bool
+    {
+        return stripos($e->getMessage(), 'Operation timed out') === false;
     }
 
     private function authenticate(RequestInterface $request, RequestContext $ctx, bool $forceRefresh): RequestInterface

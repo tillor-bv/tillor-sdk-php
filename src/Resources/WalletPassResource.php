@@ -26,7 +26,7 @@ final class WalletPassResource extends Resource
      *
      * Returns which wallet pass providers are configured for this environment (Apple Wallet today; Google Wallet when enabled).
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\Status\StatusGetResponse|null
      */
     public function getStatus(RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class WalletPassResource extends Resource
      *
      * Public PNG logo for Google Wallet passes (org mark on theme background). Fetched by Google when a pass is saved.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getGoogleBrandingLogo(RequestOptions|array|null $request = null): mixed
@@ -52,7 +52,7 @@ final class WalletPassResource extends Resource
      *
      * Public wide gradient banner for Google Wallet passes, matching the Apple Wallet background theme.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getGoogleBrandingHero(RequestOptions|array|null $request = null): mixed
@@ -65,7 +65,7 @@ final class WalletPassResource extends Resource
      *
      * Public 1032×812 hero for virtual NFC tag passes: the organization's Wallet pass background, else the theme gradient. Fetched by Google when a pass is saved or updated.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function getGoogleWalletNfcTagPassBrandingHero(RequestOptions|array|null $request = null): mixed

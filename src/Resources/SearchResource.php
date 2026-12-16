@@ -24,7 +24,7 @@ final class SearchResource extends Resource
      * Searches across multiple resources.
      *
      * @param array{indexes?: list<'customer'|'invoice'|'occupation'|'paymentReport'|'reservation'|'voipcall'|'terrain'|'meter'|'task'|'nfcTag'>, query: string, skip?: int|float, limit?: int|float, limits?: array<string, int|float>, data?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Search\SearchGetResponse|null
      */
     public function search(array $query = [], RequestOptions|array|null $request = null): mixed

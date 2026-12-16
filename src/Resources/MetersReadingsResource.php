@@ -25,7 +25,7 @@ final class MetersReadingsResource extends Resource
      *
      * @param string $meterId Id
      * @param array{start?: string|\DateTimeInterface, end?: string|\DateTimeInterface, targetDate?: string|\DateTimeInterface, includeClosestFallback?: bool, raw?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Meters\Item\Readings\Readings>|null
      */
     public function list(string $meterId, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class MetersReadingsResource extends Resource
      *
      * @param string $meterId Id
      * @param \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MeterWithLastReading|null
      */
     public function create(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class MetersReadingsResource extends Resource
      * Deletes a reading for a meter.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MeterReading|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed
@@ -69,7 +69,7 @@ final class MetersReadingsResource extends Resource
      * Gets the last reading for a meter.
      *
      * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Meters\Item\Readings\Last\LastGetResponse|null
      */
     public function getLast(string $meterId, RequestOptions|array|null $request = null): mixed

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (2026-12-16)
+
+- `$tillor->concurrently([...callables], limit: 10)` runs SDK calls side by side (a replacement for Laravel's `Http::pool`) and returns their results under the same keys. Errors map to `TillorApiException` / `TillorConnectionException` and retries back off as for a single call; a retry's wait no longer holds up the other calls.
+- `connectTimeout` (seconds per attempt), as a client option and per call next to `timeout`.
+- Fix: a plain-array request body is sent as written. It went through the generated model, which added the schema defaults the caller left out (`accessMethods->create()` also sent `autoConvertToLpr`, `doNotAutoExtend`, `quantity`, `status`, ...), reordered keys and wrote `25.0` as `25`. A model instance is still sent as the model serializes.
+- Fix: a JSON body without a `Content-Type` is read as JSON instead of returning `null`; a body that is neither labelled nor JSON throws `TillorApiException`.
+- Fix: a response body a handler already read is read from the start instead of failing with "$rawResponse cannot be empty".
+- `microsoft/kiota-bundle` is required as `^2.3.1` instead of exactly `2.3.1`. Kiota itself still requires `php-http/promise` 1.2.x: an app with 1.3.x locked installs with `composer require tillor/tillor-php --with-all-dependencies` (see the README).
+
 ## 0.5.0 (2026-12-16)
 
 - Sync with API spec 51932578898f (info.version 1.0.0).

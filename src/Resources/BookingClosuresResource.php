@@ -24,7 +24,7 @@ final class BookingClosuresResource extends Resource
      * Blocks online bookings for a period, for one accommodation type or the whole park.
      *
      * @param \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostResponse|null
      */
     public function create(\Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -40,7 +40,7 @@ final class BookingClosuresResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutResponse|null
      */
     public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -55,7 +55,7 @@ final class BookingClosuresResource extends Resource
      * Removes a closure.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresDeleteResponse|null
      */
     public function delete(string $id, RequestOptions|array|null $request = null): mixed

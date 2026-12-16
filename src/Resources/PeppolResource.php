@@ -24,7 +24,7 @@ final class PeppolResource extends Resource
      * Search Peppol recipients. Backend uses PEPPOL_DIRECTORY_PROVIDER (recommand | eu): Recommand search-peppol-directory API or official EU directory.
      *
      * @param \Tillor\Generated\Orgs\Item\Peppol\Directory\Lookup\LookupPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PeppolDirectoryResponse|null
      */
     public function lookupDirectory(\Tillor\Generated\Orgs\Item\Peppol\Directory\Lookup\LookupPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -39,7 +39,7 @@ final class PeppolResource extends Resource
      * Directory lookup by customer VAT (sanitized; FR VAT check digits stripped to SIREN). Provider is selected via PEPPOL_DIRECTORY_PROVIDER.
      *
      * @param array{customerId: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PeppolDirectoryResponse|null
      */
     public function lookupDirectoryByCustomer(array $query = [], RequestOptions|array|null $request = null): mixed

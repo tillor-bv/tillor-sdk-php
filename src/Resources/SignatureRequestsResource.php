@@ -27,7 +27,7 @@ final class SignatureRequestsResource extends Resource
      * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'title'|'message'|'status'|'customerId'|'sourceDocumentId'|'sourceKey'|'sourceSha256'|'pageCount'|'signedDocumentId'|'signedSha256'|'stampedSha256'|'sealFingerprint'|'timestampedAt'|'timestampAuthority'|'expiresAt'|'reminderAfterDays'|'sentAt'|'completedAt'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'sourceDocument'|'signedDocument'|'signers'|'fields'|'eventLogs'|'auditLogs'>, signedDocumentId?: string|list<string>|null, createdById?: string|list<string>|null, status?: 'DRAFT'|'IN_PROGRESS'|'COMPLETED'|'DECLINED'|'CANCELED'|'EXPIRED'|list<'DRAFT'|'EXPIRED'>|array{in?: list<'DRAFT'|'EXPIRED'>, notIn?: list<'DRAFT'|'EXPIRED'>}, pageCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, reminderAfterDays?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, timestampedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, expiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, completedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, title?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, message?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sourceDocumentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sourceKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sourceSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signedSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, stampedSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sealFingerprint?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, timestampAuthority?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasSigners?: bool, hasNoSigners?: bool, hasFields?: bool, hasNoFields?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, signerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, fieldId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasSignedDocument?: bool, hasNoSignedDocument?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\SignatureRequestWithRelations>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -41,7 +41,7 @@ final class SignatureRequestsResource extends Resource
      * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'title'|'message'|'status'|'customerId'|'sourceDocumentId'|'sourceKey'|'sourceSha256'|'pageCount'|'signedDocumentId'|'signedSha256'|'stampedSha256'|'sealFingerprint'|'timestampedAt'|'timestampAuthority'|'expiresAt'|'reminderAfterDays'|'sentAt'|'completedAt'|'createdById'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'customer'|'sourceDocument'|'signedDocument'|'signers'|'fields'|'eventLogs'|'auditLogs'>, signedDocumentId?: string|list<string>|null, createdById?: string|list<string>|null, status?: 'DRAFT'|'IN_PROGRESS'|'COMPLETED'|'DECLINED'|'CANCELED'|'EXPIRED'|list<'DRAFT'|'EXPIRED'>|array{in?: list<'DRAFT'|'EXPIRED'>, notIn?: list<'DRAFT'|'EXPIRED'>}, pageCount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, reminderAfterDays?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, timestampedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, expiresAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, completedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, title?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, message?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, customerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sourceDocumentId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sourceKey?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sourceSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, signedSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, stampedSha256?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, sealFingerprint?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, timestampAuthority?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasSigners?: bool, hasNoSigners?: bool, hasFields?: bool, hasNoFields?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, signerId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, fieldId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasSignedDocument?: bool, hasNoSignedDocument?: bool, search?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\SignatureRequestWithRelations>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -55,7 +55,7 @@ final class SignatureRequestsResource extends Resource
      * Starts a draft signature request for a customer from an uploaded PDF (stored on the customer) or from one of the customer's PDF documents.
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
     public function create(array $body, RequestOptions|array|null $request = null): mixed
@@ -71,7 +71,7 @@ final class SignatureRequestsResource extends Resource
      *
      * @param string $requestId Id
      * @param array{include?: list<'customer'|'sourceDocument'|'signedDocument'|'signers'|'fields'|'eventLogs'|'auditLogs'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequestWithRelations|null
      */
     public function get(string $requestId, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -85,7 +85,7 @@ final class SignatureRequestsResource extends Resource
      * Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.
      *
      * @param string $requestId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
     public function delete(string $requestId, RequestOptions|array|null $request = null): mixed
@@ -100,7 +100,7 @@ final class SignatureRequestsResource extends Resource
      *
      * @param string $requestId Id
      * @param \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequestWithCustomerAndFieldsAndSigners|null
      */
     public function update(string $requestId, \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
@@ -115,7 +115,7 @@ final class SignatureRequestsResource extends Resource
      * Sends a draft: the first signer gets their signing link, the next ones follow in order as each signs.
      *
      * @param string $requestId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
     public function send(string $requestId, RequestOptions|array|null $request = null): mixed
@@ -129,7 +129,7 @@ final class SignatureRequestsResource extends Resource
      * Takes a sent request back to the editor while nobody signed, or when the only signature is the current user's own. Every signer starts over and links already sent stop working.
      *
      * @param string $requestId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
     public function revertToDraft(string $requestId, RequestOptions|array|null $request = null): mixed
@@ -143,7 +143,7 @@ final class SignatureRequestsResource extends Resource
      * Withdraws a request that has not completed; its signing links stop working.
      *
      * @param string $requestId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
     public function cancel(string $requestId, RequestOptions|array|null $request = null): mixed

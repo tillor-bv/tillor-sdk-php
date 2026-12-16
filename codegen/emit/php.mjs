@@ -247,7 +247,7 @@ export function emit({ ops, spec, root, target }) {
         ...op.pathParams.map((p) => `@param string $${safeVar(p)}${p === "id" || /Id$/.test(p) ? " Id" : ""}`),
         ...(bodyType ? [`@param ${multipart ? "array<string, mixed>" : binaryBody ? "string|resource|\\Psr\\Http\\Message\\StreamInterface" : `\\${k.body}|array<string, mixed>`} $body${multipart ? " Fields; files as \\Tillor\\FileInput" : ""}`] : []),
         ...(hasQuery ? [`@param ${queryShape(op)} $query`, ...op.queryParams.filter((q) => q.description).map((q) => `       ${q.name}: ${q.description.replace(/\s+/g, " ").replace(/\*\//g, "*\\/")}`)] : []),
-        `@param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request`,
+        `@param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request`,
       ];
       const pre = payload ? [`        $payload = ${payload};`] : [];
       const names = methodNames(op);

@@ -24,7 +24,7 @@ final class PushNotificationDeliveriesResource extends Resource
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'userId'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class PushNotificationDeliveriesResource extends Resource
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'notificationDeliveryId'|'status'|'userId'|'createdAt'|'updatedAt'|'sentAt', sortDir?: 'asc'|'desc', include?: list<'notificationDelivery'>, status?: 'PENDING'|'DELAYED'|'SENT'|'FAILED'|'SKIPPED'|'BOUNCED'|'COMPLAINED'|list<'PENDING'|'COMPLAINED'>|array{in?: list<'PENDING'|'COMPLAINED'>, notIn?: list<'PENDING'|'COMPLAINED'>}, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, sentAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, notificationDeliveryId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class PushNotificationDeliveriesResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'notificationDelivery'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -67,7 +67,7 @@ final class PushNotificationDeliveriesResource extends Resource
      * Sends a new push attempt to the original recipient's current subscriptions.
      *
      * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\Resend\ResendPostResponse|null
      */
     public function resend(string $id, RequestOptions|array|null $request = null): mixed

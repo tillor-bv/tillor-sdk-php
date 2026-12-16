@@ -24,7 +24,7 @@ final class BankTransactionsResource extends Resource
      * Lists bank account transactions with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'accountId'|'currency'|'amount'|'fee'|'executionDate'|'createdAt'|'updatedAt'|'valueDate'|'paymentReportId'|'paymentId', sortDir?: 'asc'|'desc', include?: list<'paymentReport'|'payment'|'tasks'>, externalId?: string|list<string>|null, creditorId?: string|list<string>|null, endToEndId?: string|list<string>|null, mandateId?: string|list<string>|null, paymentReportId?: string|list<string>|null, paymentId?: string|list<string>|null, amount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, fee?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, executionDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, valueDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, accountId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTasks?: bool, hasNoTasks?: bool, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasPayment?: bool, hasNoPayment?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
@@ -38,7 +38,7 @@ final class BankTransactionsResource extends Resource
      * Lists bank account transactions with filtering, sorting, and pagination
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'externalId'|'accountId'|'currency'|'amount'|'fee'|'executionDate'|'createdAt'|'updatedAt'|'valueDate'|'paymentReportId'|'paymentId', sortDir?: 'asc'|'desc', include?: list<'paymentReport'|'payment'|'tasks'>, externalId?: string|list<string>|null, creditorId?: string|list<string>|null, endToEndId?: string|list<string>|null, mandateId?: string|list<string>|null, paymentReportId?: string|list<string>|null, paymentId?: string|list<string>|null, amount?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, fee?: int|float|array{or: list<array{min?: int|float, max?: int|float, eq?: int|float}>}|array{min?: int|float}, executionDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, valueDate?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, accountId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, currency?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasTasks?: bool, hasNoTasks?: bool, taskId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasPaymentReport?: bool, hasNoPaymentReport?: bool, hasPayment?: bool, hasNoPayment?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
@@ -53,7 +53,7 @@ final class BankTransactionsResource extends Resource
      *
      * @param string $id Id
      * @param array{include?: list<'paymentReport'|'payment'|'tasks'>} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks|null
      */
     public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
@@ -66,7 +66,7 @@ final class BankTransactionsResource extends Resource
      *
      * Starts a background run that requests a fresh bank synchronization for all linked accounts and imports the transactions into Tillor. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\BankTransactions\Sync\SyncPostResponse|null
      */
     public function sync(RequestOptions|array|null $request = null): mixed
@@ -81,7 +81,7 @@ final class BankTransactionsResource extends Resource
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostResponse|null
      */
     public function assignToInvoice(string $id, \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
