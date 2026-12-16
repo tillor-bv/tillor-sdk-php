@@ -35,6 +35,7 @@ use Tillor\Internal\Resource;
  * @property-read ScimResource $scim The scim resource.
  * @property-read NfcTagsResource $nfcTags The nfcTags resource.
  * @property-read CustomerNfcTagsResource $customerNfcTags The customerNfcTags resource.
+ * @property-read NfcTagTopUpResource $nfcTagTopUp The nfcTagTopUp resource.
  * @property-read NfcTagTransactionsResource $nfcTagTransactions The nfcTagTransactions resource.
  * @property-read NativeDevicesResource $nativeDevices The nativeDevices resource.
  * @property-read NativeDeviceSoundsResource $nativeDeviceSounds The nativeDeviceSounds resource.
@@ -149,6 +150,7 @@ abstract class TillorResources extends Resource
         'scim' => ScimResource::class,
         'nfcTags' => NfcTagsResource::class,
         'customerNfcTags' => CustomerNfcTagsResource::class,
+        'nfcTagTopUp' => NfcTagTopUpResource::class,
         'nfcTagTransactions' => NfcTagTransactionsResource::class,
         'nativeDevices' => NativeDevicesResource::class,
         'nativeDeviceSounds' => NativeDeviceSoundsResource::class,

@@ -2,37 +2,65 @@
 
 namespace Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes TopUpPostResponseMember1, TopUpPostResponseMember2
-*/
-class TopUpPostResponse implements ComposedTypeWrapper, Parsable 
+class TopUpPostResponse implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var TopUpPostResponseMember1|null $topUpPostResponseMember1 Composed type representation for type TopUpPostResponseMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?TopUpPostResponseMember1 $topUpPostResponseMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var TopUpPostResponseMember2|null $topUpPostResponseMember2 Composed type representation for type TopUpPostResponseMember2
+     * @var string|null $mobileAppUrl The mobileAppUrl property
     */
-    private ?TopUpPostResponseMember2 $topUpPostResponseMember2 = null;
+    private ?string $mobileAppUrl = null;
     
+    /**
+     * @var string|null $paymentId The paymentId property
+    */
+    private ?string $paymentId = null;
+    
+    /**
+     * @var string|null $paymentUrl The paymentUrl property
+    */
+    private ?string $paymentUrl = null;
+    
+    /**
+     * @var TopUpPostResponse_qrCode|null $qrCode The qrCode property
+    */
+    private ?TopUpPostResponse_qrCode $qrCode = null;
+    
+    /**
+     * @var string|null $returnUrl The returnUrl property
+    */
+    private ?string $returnUrl = null;
+    
+    /**
+     * Instantiates a new TopUpPostResponse and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return TopUpPostResponse
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): TopUpPostResponse {
-        $result = new TopUpPostResponse();
-        $result->setTopUpPostResponseMember1(new TopUpPostResponseMember1());
-        $result->setTopUpPostResponseMember2(new TopUpPostResponseMember2());
-        return $result;
+        return new TopUpPostResponse();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +68,54 @@ class TopUpPostResponse implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getTopUpPostResponseMember1() !== null || $this->getTopUpPostResponseMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getTopUpPostResponseMember1(), $this->getTopUpPostResponseMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'mobileAppUrl' => fn(ParseNode $n) => $o->setMobileAppUrl($n->getStringValue()),
+            'paymentId' => fn(ParseNode $n) => $o->setPaymentId($n->getStringValue()),
+            'paymentUrl' => fn(ParseNode $n) => $o->setPaymentUrl($n->getStringValue()),
+            'qrCode' => fn(ParseNode $n) => $o->setQrCode($n->getObjectValue([TopUpPostResponse_qrCode::class, 'createFromDiscriminatorValue'])),
+            'returnUrl' => fn(ParseNode $n) => $o->setReturnUrl($n->getStringValue()),
+        ];
     }
 
     /**
-     * Gets the topUpPostResponseMember1 property value. Composed type representation for type TopUpPostResponseMember1
-     * @return TopUpPostResponseMember1|null
+     * Gets the mobileAppUrl property value. The mobileAppUrl property
+     * @return string|null
     */
-    public function getTopUpPostResponseMember1(): ?TopUpPostResponseMember1 {
-        return $this->topUpPostResponseMember1;
+    public function getMobileAppUrl(): ?string {
+        return $this->mobileAppUrl;
     }
 
     /**
-     * Gets the topUpPostResponseMember2 property value. Composed type representation for type TopUpPostResponseMember2
-     * @return TopUpPostResponseMember2|null
+     * Gets the paymentId property value. The paymentId property
+     * @return string|null
     */
-    public function getTopUpPostResponseMember2(): ?TopUpPostResponseMember2 {
-        return $this->topUpPostResponseMember2;
+    public function getPaymentId(): ?string {
+        return $this->paymentId;
+    }
+
+    /**
+     * Gets the paymentUrl property value. The paymentUrl property
+     * @return string|null
+    */
+    public function getPaymentUrl(): ?string {
+        return $this->paymentUrl;
+    }
+
+    /**
+     * Gets the qrCode property value. The qrCode property
+     * @return TopUpPostResponse_qrCode|null
+    */
+    public function getQrCode(): ?TopUpPostResponse_qrCode {
+        return $this->qrCode;
+    }
+
+    /**
+     * Gets the returnUrl property value. The returnUrl property
+     * @return string|null
+    */
+    public function getReturnUrl(): ?string {
+        return $this->returnUrl;
     }
 
     /**
@@ -67,23 +123,60 @@ class TopUpPostResponse implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getTopUpPostResponseMember1(), $this->getTopUpPostResponseMember2());
+        $writer->writeStringValue('mobileAppUrl', $this->getMobileAppUrl());
+        $writer->writeStringValue('paymentId', $this->getPaymentId());
+        $writer->writeStringValue('paymentUrl', $this->getPaymentUrl());
+        $writer->writeObjectValue('qrCode', $this->getQrCode());
+        $writer->writeStringValue('returnUrl', $this->getReturnUrl());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the topUpPostResponseMember1 property value. Composed type representation for type TopUpPostResponseMember1
-     * @param TopUpPostResponseMember1|null $value Value to set for the topUpPostResponseMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setTopUpPostResponseMember1(?TopUpPostResponseMember1 $value): void {
-        $this->topUpPostResponseMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the topUpPostResponseMember2 property value. Composed type representation for type TopUpPostResponseMember2
-     * @param TopUpPostResponseMember2|null $value Value to set for the topUpPostResponseMember2 property.
+     * Sets the mobileAppUrl property value. The mobileAppUrl property
+     * @param string|null $value Value to set for the mobileAppUrl property.
     */
-    public function setTopUpPostResponseMember2(?TopUpPostResponseMember2 $value): void {
-        $this->topUpPostResponseMember2 = $value;
+    public function setMobileAppUrl(?string $value): void {
+        $this->mobileAppUrl = $value;
+    }
+
+    /**
+     * Sets the paymentId property value. The paymentId property
+     * @param string|null $value Value to set for the paymentId property.
+    */
+    public function setPaymentId(?string $value): void {
+        $this->paymentId = $value;
+    }
+
+    /**
+     * Sets the paymentUrl property value. The paymentUrl property
+     * @param string|null $value Value to set for the paymentUrl property.
+    */
+    public function setPaymentUrl(?string $value): void {
+        $this->paymentUrl = $value;
+    }
+
+    /**
+     * Sets the qrCode property value. The qrCode property
+     * @param TopUpPostResponse_qrCode|null $value Value to set for the qrCode property.
+    */
+    public function setQrCode(?TopUpPostResponse_qrCode $value): void {
+        $this->qrCode = $value;
+    }
+
+    /**
+     * Sets the returnUrl property value. The returnUrl property
+     * @param string|null $value Value to set for the returnUrl property.
+    */
+    public function setReturnUrl(?string $value): void {
+        $this->returnUrl = $value;
     }
 
 }

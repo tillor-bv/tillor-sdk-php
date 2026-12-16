@@ -1,14 +1,13 @@
 <?php
 
-namespace Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp;
+namespace Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\Item;
 
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
-use Tillor\Generated\Models\InvoiceWithItems;
 
-class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable 
+class WithPaymentGetResponse implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -16,17 +15,12 @@ class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var InvoiceWithItems|null $invoice The invoice property
+     * @var WithPaymentGetResponse_state|null $state The state property
     */
-    private ?InvoiceWithItems $invoice = null;
+    private ?WithPaymentGetResponse_state $state = null;
     
     /**
-     * @var string|null $paymentLink The paymentLink property
-    */
-    private ?string $paymentLink = null;
-    
-    /**
-     * Instantiates a new TopUpPostResponseMember2 and sets the default values.
+     * Instantiates a new WithPaymentGetResponse and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -35,10 +29,10 @@ class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return TopUpPostResponseMember2
+     * @return WithPaymentGetResponse
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): TopUpPostResponseMember2 {
-        return new TopUpPostResponseMember2();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): WithPaymentGetResponse {
+        return new WithPaymentGetResponse();
     }
 
     /**
@@ -56,25 +50,16 @@ class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'invoice' => fn(ParseNode $n) => $o->setInvoice($n->getObjectValue([InvoiceWithItems::class, 'createFromDiscriminatorValue'])),
-            'paymentLink' => fn(ParseNode $n) => $o->setPaymentLink($n->getStringValue()),
+            'state' => fn(ParseNode $n) => $o->setState($n->getEnumValue(WithPaymentGetResponse_state::class)),
         ];
     }
 
     /**
-     * Gets the invoice property value. The invoice property
-     * @return InvoiceWithItems|null
+     * Gets the state property value. The state property
+     * @return WithPaymentGetResponse_state|null
     */
-    public function getInvoice(): ?InvoiceWithItems {
-        return $this->invoice;
-    }
-
-    /**
-     * Gets the paymentLink property value. The paymentLink property
-     * @return string|null
-    */
-    public function getPaymentLink(): ?string {
-        return $this->paymentLink;
+    public function getState(): ?WithPaymentGetResponse_state {
+        return $this->state;
     }
 
     /**
@@ -82,8 +67,7 @@ class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('invoice', $this->getInvoice());
-        $writer->writeStringValue('paymentLink', $this->getPaymentLink());
+        $writer->writeEnumValue('state', $this->getState());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -96,19 +80,11 @@ class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the invoice property value. The invoice property
-     * @param InvoiceWithItems|null $value Value to set for the invoice property.
+     * Sets the state property value. The state property
+     * @param WithPaymentGetResponse_state|null $value Value to set for the state property.
     */
-    public function setInvoice(?InvoiceWithItems $value): void {
-        $this->invoice = $value;
-    }
-
-    /**
-     * Sets the paymentLink property value. The paymentLink property
-     * @param string|null $value Value to set for the paymentLink property.
-    */
-    public function setPaymentLink(?string $value): void {
-        $this->paymentLink = $value;
+    public function setState(?WithPaymentGetResponse_state $value): void {
+        $this->state = $value;
     }
 
 }

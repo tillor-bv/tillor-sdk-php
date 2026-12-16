@@ -322,22 +322,6 @@ final class NfcTagsResource extends Resource
     }
 
     /**
-     * Create Top-up Invoice
-     *
-     * Creates an invoice for topping up an NFC tag.
-     *
-     * @param string $nfcTagId Id
-     * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostResponse|null
-     */
-    public function createTopUpInvoice(string $nfcTagId, \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody::class);
-        return $this->ctx->send(new Operation('nfcTags.createTopUpInvoice', 'POST', true, false, ['%2Did'], 'organizationId', []), [$nfcTagId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\TopUp\\TopUpRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
      * Set NFC Tag Block Status
      *
      * Sets whether an NFC tag is blocked or unblocked.

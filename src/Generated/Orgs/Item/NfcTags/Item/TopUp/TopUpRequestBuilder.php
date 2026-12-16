@@ -12,12 +12,24 @@ use Tillor\Generated\Models\ConflictError;
 use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
 use Tillor\Generated\Models\UnprocessableContentError;
+use Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\Item\WithPaymentItemRequestBuilder;
 
 /**
  * Builds and executes requests for operations under /orgs/{organizationId}/nfc-tags/{-id}/top-up
 */
 class TopUpRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * Gets an item from the Tillor/Generated.orgs.item.nfcTags.item.topUp.item collection
+     * @param string $paymentId Unique identifier of the item
+     * @return WithPaymentItemRequestBuilder
+    */
+    public function byPaymentId(string $paymentId): WithPaymentItemRequestBuilder {
+        $urlTplParams = $this->pathParameters;
+        $urlTplParams['paymentId'] = $paymentId;
+        return new WithPaymentItemRequestBuilder($urlTplParams, $this->requestAdapter);
+    }
+
     /**
      * Instantiates a new TopUpRequestBuilder and sets the default values.
      * @param array<string, mixed>|string $pathParametersOrRawUrl Path parameters for the request or a String representing the raw URL.
@@ -33,7 +45,7 @@ class TopUpRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates an invoice for topping up an NFC tag.
+     * Creates the online payment for a top-up of an NFC tag, for whoever holds the tag's verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.
      * @param TopUpPostRequestBody $body The request body
      * @param TopUpRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<TopUpPostResponse|null>
@@ -58,7 +70,7 @@ class TopUpRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates an invoice for topping up an NFC tag.
+     * Creates the online payment for a top-up of an NFC tag, for whoever holds the tag's verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.
      * @param TopUpPostRequestBody $body The request body
      * @param TopUpRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

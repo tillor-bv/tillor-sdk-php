@@ -437,7 +437,7 @@ final class InvoicesResource extends Resource
     /**
      * Create Payment Link
      *
-     * Creates a payment link for an invoice.
+     * Returns the link to the invoice's payment page, where the customer picks a method in Tillor's checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      *
      * @param string $invoiceId Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\PaymentLink\PaymentLinkPostRequestBody|array<string, mixed> $body

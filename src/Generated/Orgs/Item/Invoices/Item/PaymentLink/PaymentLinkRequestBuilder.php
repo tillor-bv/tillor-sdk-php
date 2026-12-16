@@ -33,7 +33,7 @@ class PaymentLinkRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates a payment link for an invoice.
+     * Returns the link to the invoice's payment page, where the customer picks a method in Tillor's checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      * @param PaymentLinkPostRequestBody $body The request body
      * @param PaymentLinkRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<string|null>
@@ -60,7 +60,7 @@ class PaymentLinkRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates a payment link for an invoice.
+     * Returns the link to the invoice's payment page, where the customer picks a method in Tillor's checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      * @param PaymentLinkPostRequestBody $body The request body
      * @param PaymentLinkRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026-12-16)
+
+- Sync with API spec 235cabddd10b (info.version 1.0.0).
+- Breaking: 6 change(s) found by oasdiff and in the SDK names, e.g. POST /orgs/{organizationId}/invoices/{invoiceId}/payment-link: the `amount` request property's exclusiveMinimum was set to `0.00`.
+- Added: GET /orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up/{paymentId}.
+
 ## 0.6.0 (2026-12-16)
 
 - `$tillor->concurrently([...callables], limit: 10)` runs SDK calls side by side (a replacement for Laravel's `Http::pool`) and returns their results under the same keys. Errors map to `TillorApiException` / `TillorConnectionException` and retries back off as for a single call; a retry's wait no longer holds up the other calls.

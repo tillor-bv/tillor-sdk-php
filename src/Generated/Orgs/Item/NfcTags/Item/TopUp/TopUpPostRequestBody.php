@@ -20,6 +20,16 @@ class TopUpPostRequestBody implements AdditionalDataHolder, Parsable
     private ?float $amount = null;
     
     /**
+     * @var TopUpPostRequestBody_method|null $method The method property
+    */
+    private ?TopUpPostRequestBody_method $method = null;
+    
+    /**
+     * @var string|null $topupId The topupId property
+    */
+    private ?string $topupId = null;
+    
+    /**
      * @var string|null $verificationCode The verificationCode property
     */
     private ?string $verificationCode = null;
@@ -64,8 +74,26 @@ class TopUpPostRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'amount' => fn(ParseNode $n) => $o->setAmount($n->getFloatValue()),
+            'method' => fn(ParseNode $n) => $o->setMethod($n->getEnumValue(TopUpPostRequestBody_method::class)),
+            'topupId' => fn(ParseNode $n) => $o->setTopupId($n->getStringValue()),
             'verificationCode' => fn(ParseNode $n) => $o->setVerificationCode($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the method property value. The method property
+     * @return TopUpPostRequestBody_method|null
+    */
+    public function getMethod(): ?TopUpPostRequestBody_method {
+        return $this->method;
+    }
+
+    /**
+     * Gets the topupId property value. The topupId property
+     * @return string|null
+    */
+    public function getTopupId(): ?string {
+        return $this->topupId;
     }
 
     /**
@@ -82,6 +110,8 @@ class TopUpPostRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('amount', $this->getAmount());
+        $writer->writeEnumValue('method', $this->getMethod());
+        $writer->writeStringValue('topupId', $this->getTopupId());
         $writer->writeStringValue('verificationCode', $this->getVerificationCode());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -100,6 +130,22 @@ class TopUpPostRequestBody implements AdditionalDataHolder, Parsable
     */
     public function setAmount(?float $value): void {
         $this->amount = $value;
+    }
+
+    /**
+     * Sets the method property value. The method property
+     * @param TopUpPostRequestBody_method|null $value Value to set for the method property.
+    */
+    public function setMethod(?TopUpPostRequestBody_method $value): void {
+        $this->method = $value;
+    }
+
+    /**
+     * Sets the topupId property value. The topupId property
+     * @param string|null $value Value to set for the topupId property.
+    */
+    public function setTopupId(?string $value): void {
+        $this->topupId = $value;
     }
 
     /**
