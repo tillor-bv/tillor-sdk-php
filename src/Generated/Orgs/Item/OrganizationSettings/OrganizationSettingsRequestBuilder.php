@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Tillor\Generated\Models\ConflictError;
-use Tillor\Generated\Models\GetOrganizationSettings;
+use Tillor\Generated\Models\DeleteWalletPassBackground;
 use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
 use Tillor\Generated\Models\UnprocessableContentError;
@@ -76,7 +76,7 @@ class OrganizationSettingsRequestBuilder extends BaseRequestBuilder
     /**
      * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
      * @param OrganizationSettingsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<GetOrganizationSettings|null>
+     * @return Promise<DeleteWalletPassBackground|null>
      * @throws Exception
     */
     public function get(?OrganizationSettingsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
@@ -94,14 +94,14 @@ class OrganizationSettingsRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [GetOrganizationSettings::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [DeleteWalletPassBackground::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
      * Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
      * @param OrganizationSettingsPatchRequestBody $body The request body
      * @param OrganizationSettingsRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<GetOrganizationSettings|null>
+     * @return Promise<DeleteWalletPassBackground|null>
      * @throws Exception
     */
     public function patch(OrganizationSettingsPatchRequestBody $body, ?OrganizationSettingsRequestBuilderPatchRequestConfiguration $requestConfiguration = null): Promise {
@@ -119,7 +119,7 @@ class OrganizationSettingsRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [GetOrganizationSettings::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [DeleteWalletPassBackground::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

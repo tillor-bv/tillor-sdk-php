@@ -10,7 +10,7 @@ use Microsoft\Kiota\Abstractions\MultiPartBody;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Tillor\Generated\Models\ConflictError;
-use Tillor\Generated\Models\ImportXlsx;
+use Tillor\Generated\Models\ImportMeters;
 use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
 use Tillor\Generated\Models\UnprocessableContentError;
@@ -38,7 +38,7 @@ class ImportRequestBuilder extends BaseRequestBuilder
      * Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.
      * @param MultiPartBody $body The request body
      * @param ImportRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<ImportXlsx|null>
+     * @return Promise<ImportMeters|null>
      * @throws Exception
     */
     public function post(MultiPartBody $body, ?ImportRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -56,7 +56,7 @@ class ImportRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [ImportXlsx::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [ImportMeters::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

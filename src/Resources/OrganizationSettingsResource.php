@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The organizationSettings resource.
+ *
+ * @property-read OrganizationSettingsWalletPassBackgroundResource $walletPassBackground The walletPassBackground resource.
  */
 final class OrganizationSettingsResource extends Resource
 {
     protected const CHILDREN = [
+        'walletPassBackground' => OrganizationSettingsWalletPassBackgroundResource::class,
     ];
 
     /**
@@ -24,7 +27,7 @@ final class OrganizationSettingsResource extends Resource
      * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
      *
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\GetOrganizationSettings|null
+     * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
     public function get(RequestOptions|array|null $request = null): mixed
     {
@@ -38,7 +41,7 @@ final class OrganizationSettingsResource extends Resource
      *
      * @param \Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsPatchRequestBody|array<string, mixed> $body
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\GetOrganizationSettings|null
+     * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
     public function update(\Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
@@ -54,9 +57,9 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\FeatureFlags\FeatureFlagsGetResponse|null
      */
-    public function getOrganizationFeatureFlags(RequestOptions|array|null $request = null): mixed
+    public function getFeatureFlags(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('organizationSettings.getOrganizationFeatureFlags', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\FeatureFlags\FeatureFlagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\FeatureFlags\\FeatureFlagsRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('organizationSettings.getFeatureFlags', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\FeatureFlags\FeatureFlagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\FeatureFlags\\FeatureFlagsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -111,61 +114,5 @@ final class OrganizationSettingsResource extends Resource
     public function getOpeningHoursOverview(array $query = [], RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('organizationSettings.getOpeningHoursOverview', 'GET', true, true, [], 'organizationId', ['languageIsoCode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\Overview\OverviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\OpeningHours\\Overview\\OverviewRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Wallet pass background status
-     *
-     * Returns whether a custom Apple Wallet Poster Generic background is configured.
-     *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundGetResponse|null
-     */
-    public function getWalletPassBackgroundStatus(RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('organizationSettings.getWalletPassBackgroundStatus', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\WalletPassBackgroundRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Upload wallet pass background
-     *
-     * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× @3x master before storage.
-     *
-     * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\GetOrganizationSettings|null
-     */
-    public function uploadWalletPassBackground(array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('organizationSettings.uploadWalletPassBackground', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\WalletPassBackgroundRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Remove wallet pass background
-     *
-     * Removes the custom Apple Wallet background and restores the default gradient.
-     *
-     * @param \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\GetOrganizationSettings|null
-     */
-    public function removeWalletPassBackground(\Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody::class);
-        return $this->ctx->send(new Operation('organizationSettings.removeWalletPassBackground', 'DELETE', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\WalletPassBackgroundRequestBuilderDeleteRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Wallet pass background preview
-     *
-     * Returns the uploaded Apple Wallet background image for settings preview.
-     *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function getWalletPassBackgroundPreview(RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('organizationSettings.getWalletPassBackgroundPreview', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\Preview\\PreviewRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

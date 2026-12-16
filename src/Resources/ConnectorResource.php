@@ -56,9 +56,9 @@ final class ConnectorResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostResponse|null
      */
-    public function requestResetCache(\Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function resetCache(\Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCachePostRequestBody::class);
-        return $this->ctx->send(new Operation('connector.requestResetCache', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCacheRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\ResetCache\\ResetCacheRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('connector.resetCache', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connector\ResetCache\ResetCacheRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Connector\\ResetCache\\ResetCacheRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The reservationGroups resource.
+ *
+ * @property-read ReservationGroupsStaysResource $stays The stays resource.
  */
 final class ReservationGroupsResource extends Resource
 {
     protected const CHILDREN = [
+        'stays' => ReservationGroupsStaysResource::class,
     ];
 
     /**

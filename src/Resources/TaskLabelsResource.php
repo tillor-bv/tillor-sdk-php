@@ -27,9 +27,9 @@ final class TaskLabelsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsGetResponse_items>
      */
-    public function listLabels(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
+    public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('taskLabels.listLabels', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'targetDays' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'color' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->page(new Operation('taskLabels.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'targetDays' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'color' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -41,9 +41,9 @@ final class TaskLabelsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsGetResponse_items>
      */
-    public function iterateLabels(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
+    public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('taskLabels.listLabels', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'targetDays' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'color' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->iterate(new Operation('taskLabels.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'targetDays' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'description' => false, 'color' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'taskId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -55,10 +55,10 @@ final class TaskLabelsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsPostResponse|null
      */
-    public function createLabel(\Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsPostRequestBody::class);
-        return $this->ctx->send(new Operation('taskLabels.createLabel', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('taskLabels.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\TaskLabelsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -70,9 +70,9 @@ final class TaskLabelsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsGetResponse|null
      */
-    public function getLabel(string $id, RequestOptions|array|null $request = null): mixed
+    public function get(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskLabels.getLabel', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('taskLabels.get', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -84,9 +84,9 @@ final class TaskLabelsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsDeleteResponse|null
      */
-    public function deleteLabel(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('taskLabels.deleteLabel', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderDeleteRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('taskLabels.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -99,9 +99,9 @@ final class TaskLabelsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsPatchResponse|null
      */
-    public function updateLabel(string $id, \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('taskLabels.updateLabel', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderPatchRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('taskLabels.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskLabels\Item\TaskLabelsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskLabels\\Item\\TaskLabelsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

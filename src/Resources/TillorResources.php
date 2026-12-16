@@ -14,7 +14,6 @@ use Tillor\Internal\Resource;
  * @property-read OrganizationsResource $organizations The organizations resource.
  * @property-read OrgsResource $orgs The orgs resource.
  * @property-read OrganizationProfileResource $organizationProfile The organizationProfile resource.
- * @property-read OrganizationUsersResource $organizationUsers The organizationUsers resource.
  * @property-read AccountResource $account The account resource.
  * @property-read StorageResource $storage The storage resource.
  * @property-read ApiKeysResource $apiKeys The apiKeys resource.
@@ -36,7 +35,6 @@ use Tillor\Internal\Resource;
  * @property-read ScimResource $scim The scim resource.
  * @property-read NfcTagsResource $nfcTags The nfcTags resource.
  * @property-read CustomerNfcTagsResource $customerNfcTags The customerNfcTags resource.
- * @property-read NfcTagAssignResource $nfcTagAssign The nfcTagAssign resource.
  * @property-read NfcTagTransactionsResource $nfcTagTransactions The nfcTagTransactions resource.
  * @property-read NativeDevicesResource $nativeDevices The nativeDevices resource.
  * @property-read NativeDeviceSoundsResource $nativeDeviceSounds The nativeDeviceSounds resource.
@@ -52,10 +50,8 @@ use Tillor\Internal\Resource;
  * @property-read LedgerOpeningBalancesResource $ledgerOpeningBalances The ledgerOpeningBalances resource.
  * @property-read PeppolResource $peppol The peppol resource.
  * @property-read MetersResource $meters The meters resource.
- * @property-read MeterAssignResource $meterAssign The meterAssign resource.
  * @property-read IntegrationAlarmsResource $integrationAlarms The integrationAlarms resource.
  * @property-read ConsumptionResource $consumption The consumption resource.
- * @property-read CustomerMetersResource $customerMeters The customerMeters resource.
  * @property-read OccupationsResource $occupations The occupations resource.
  * @property-read ControllersResource $controllers The controllers resource.
  * @property-read ControllerGroupsResource $controllerGroups The controllerGroups resource.
@@ -73,7 +69,6 @@ use Tillor\Internal\Resource;
  * @property-read ReservationGuestSegmentsResource $reservationGuestSegments The reservationGuestSegments resource.
  * @property-read ReservationExtrasResource $reservationExtras The reservationExtras resource.
  * @property-read ReservationGroupsResource $reservationGroups The reservationGroups resource.
- * @property-read ReservationGroupStaysResource $reservationGroupStays The reservationGroupStays resource.
  * @property-read HolidaysResource $holidays The holidays resource.
  * @property-read BookingResource $booking The booking resource.
  * @property-read WeatherResource $weather The weather resource.
@@ -93,7 +88,6 @@ use Tillor\Internal\Resource;
  * @property-read ConnectorsResource $connectors The connectors resource.
  * @property-read ConnectorResource $connector The connector resource.
  * @property-read IdentityDocumentScansResource $identityDocumentScans The identityDocumentScans resource.
- * @property-read IdentityDocumentScanRasterResource $identityDocumentScanRaster The identityDocumentScanRaster resource.
  * @property-read IdentityDocumentReaderResource $identityDocumentReader The identityDocumentReader resource.
  * @property-read AccessLogsResource $accessLogs The accessLogs resource.
  * @property-read AccessPointsResource $accessPoints The accessPoints resource.
@@ -122,7 +116,6 @@ use Tillor\Internal\Resource;
  * @property-read NotificationsResource $notifications The notifications resource.
  * @property-read NotificationInboxResource $notificationInbox The notificationInbox resource.
  * @property-read EmailNotificationDeliveriesResource $emailNotificationDeliveries The emailNotificationDeliveries resource.
- * @property-read EmailNotificationDeliveryAttachmentsResource $emailNotificationDeliveryAttachments The emailNotificationDeliveryAttachments resource.
  * @property-read SmsNotificationDeliveriesResource $smsNotificationDeliveries The smsNotificationDeliveries resource.
  * @property-read WhatsappNotificationDeliveriesResource $whatsappNotificationDeliveries The whatsappNotificationDeliveries resource.
  * @property-read PushNotificationDeliveriesResource $pushNotificationDeliveries The pushNotificationDeliveries resource.
@@ -135,7 +128,6 @@ abstract class TillorResources extends Resource
         'organizations' => OrganizationsResource::class,
         'orgs' => OrgsResource::class,
         'organizationProfile' => OrganizationProfileResource::class,
-        'organizationUsers' => OrganizationUsersResource::class,
         'account' => AccountResource::class,
         'storage' => StorageResource::class,
         'apiKeys' => ApiKeysResource::class,
@@ -157,7 +149,6 @@ abstract class TillorResources extends Resource
         'scim' => ScimResource::class,
         'nfcTags' => NfcTagsResource::class,
         'customerNfcTags' => CustomerNfcTagsResource::class,
-        'nfcTagAssign' => NfcTagAssignResource::class,
         'nfcTagTransactions' => NfcTagTransactionsResource::class,
         'nativeDevices' => NativeDevicesResource::class,
         'nativeDeviceSounds' => NativeDeviceSoundsResource::class,
@@ -173,10 +164,8 @@ abstract class TillorResources extends Resource
         'ledgerOpeningBalances' => LedgerOpeningBalancesResource::class,
         'peppol' => PeppolResource::class,
         'meters' => MetersResource::class,
-        'meterAssign' => MeterAssignResource::class,
         'integrationAlarms' => IntegrationAlarmsResource::class,
         'consumption' => ConsumptionResource::class,
-        'customerMeters' => CustomerMetersResource::class,
         'occupations' => OccupationsResource::class,
         'controllers' => ControllersResource::class,
         'controllerGroups' => ControllerGroupsResource::class,
@@ -194,7 +183,6 @@ abstract class TillorResources extends Resource
         'reservationGuestSegments' => ReservationGuestSegmentsResource::class,
         'reservationExtras' => ReservationExtrasResource::class,
         'reservationGroups' => ReservationGroupsResource::class,
-        'reservationGroupStays' => ReservationGroupStaysResource::class,
         'holidays' => HolidaysResource::class,
         'booking' => BookingResource::class,
         'weather' => WeatherResource::class,
@@ -214,7 +202,6 @@ abstract class TillorResources extends Resource
         'connectors' => ConnectorsResource::class,
         'connector' => ConnectorResource::class,
         'identityDocumentScans' => IdentityDocumentScansResource::class,
-        'identityDocumentScanRaster' => IdentityDocumentScanRasterResource::class,
         'identityDocumentReader' => IdentityDocumentReaderResource::class,
         'accessLogs' => AccessLogsResource::class,
         'accessPoints' => AccessPointsResource::class,
@@ -243,7 +230,6 @@ abstract class TillorResources extends Resource
         'notifications' => NotificationsResource::class,
         'notificationInbox' => NotificationInboxResource::class,
         'emailNotificationDeliveries' => EmailNotificationDeliveriesResource::class,
-        'emailNotificationDeliveryAttachments' => EmailNotificationDeliveryAttachmentsResource::class,
         'smsNotificationDeliveries' => SmsNotificationDeliveriesResource::class,
         'whatsappNotificationDeliveries' => WhatsappNotificationDeliveriesResource::class,
         'pushNotificationDeliveries' => PushNotificationDeliveriesResource::class,

@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The accessMethods resource.
+ *
+ * @property-read AccessMethodsWalletPassResource $walletPass The walletPass resource.
  */
 final class AccessMethodsResource extends Resource
 {
     protected const CHILDREN = [
+        'walletPass' => AccessMethodsWalletPassResource::class,
     ];
 
     /**
@@ -55,10 +58,10 @@ final class AccessMethodsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostResponse|null
      */
-    public function add(\Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsPostRequestBody::class);
-        return $this->ctx->send(new Operation('accessMethods.add', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\AccessMethodsRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('accessMethods.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\AccessMethodsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\AccessMethodsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -101,9 +104,9 @@ final class AccessMethodsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function deleteAccessMethod(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessMethods.deleteAccessMethod', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderDeleteRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('accessMethods.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -129,10 +132,10 @@ final class AccessMethodsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeletePostResponse|null
      */
-    public function deleteAccessMethods(\Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeletePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function deleteMany(\Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeletePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeletePostRequestBody::class);
-        return $this->ctx->send(new Operation('accessMethods.deleteAccessMethods', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeleteRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\BulkDelete\\BulkDeleteRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('accessMethods.deleteMany', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\BulkDelete\BulkDeleteRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\BulkDelete\\BulkDeleteRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -159,10 +162,10 @@ final class AccessMethodsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationPostResponse|null
      */
-    public function sendQrNotification(string $id, \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function sendNotification(string $id, \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationPostRequestBody::class);
-        return $this->ctx->send(new Operation('accessMethods.sendQrNotification', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\Item\\SendNotification\\SendNotificationRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('accessMethods.sendNotification', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\Item\SendNotification\SendNotificationRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\Item\\SendNotification\\SendNotificationRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -188,9 +191,9 @@ final class AccessMethodsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessMethods\Item\SyncConnector\SyncConnectorPostResponse|null
      */
-    public function syncWithConnector(string $id, RequestOptions|array|null $request = null): mixed
+    public function sync(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('accessMethods.syncWithConnector', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\Item\SyncConnector\SyncConnectorRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\Item\\SyncConnector\\SyncConnectorRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('accessMethods.sync', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\Item\SyncConnector\SyncConnectorRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\Item\\SyncConnector\\SyncConnectorRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -206,5 +209,19 @@ final class AccessMethodsResource extends Resource
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('accessMethods.importFromAccessExport', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessMethods\ImportFromAccessExport\ImportFromAccessExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessMethods\\ImportFromAccessExport\\ImportFromAccessExportRequestBuilderPostRequestConfiguration', [], $request);
+    }
+
+    /**
+     * Generate personal access URL
+     *
+     * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
+     *
+     * @param string $id Id
+     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return string|null
+     */
+    public function createPersonalUrl(string $id, RequestOptions|array|null $request = null): mixed
+    {
+        return $this->ctx->send(new Operation('accessMethods.createPersonalUrl', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\PersonalUrl\PersonalUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\PersonalUrl\\PersonalUrlRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

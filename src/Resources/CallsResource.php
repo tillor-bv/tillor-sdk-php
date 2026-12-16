@@ -27,9 +27,9 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\VoipCallWithRelations>
      */
-    public function listVoip(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
+    public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('calls.listVoip', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'customerId' => false, 'contactId' => false, 'currentTranscriptionId' => false, 'state' => false, 'direction' => false, 'recordingStatus' => false, 'duration' => false, 'createdAt' => true, 'updatedAt' => true, 'externalId' => false, 'to' => false, 'from' => false, 'maybeCallerName' => false, 'hasLogs' => false, 'hasNoLogs' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasTranscriptions' => false, 'hasNoTranscriptions' => false, 'logId' => false, 'taskId' => false, 'transcriptionId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'hasCurrentTranscription' => false, 'hasNoCurrentTranscription' => false, 'search' => false, 'phoneNumber' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\CallsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->page(new Operation('calls.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'customerId' => false, 'contactId' => false, 'currentTranscriptionId' => false, 'state' => false, 'direction' => false, 'recordingStatus' => false, 'duration' => false, 'createdAt' => true, 'updatedAt' => true, 'externalId' => false, 'to' => false, 'from' => false, 'maybeCallerName' => false, 'hasLogs' => false, 'hasNoLogs' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasTranscriptions' => false, 'hasNoTranscriptions' => false, 'logId' => false, 'taskId' => false, 'transcriptionId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'hasCurrentTranscription' => false, 'hasNoCurrentTranscription' => false, 'search' => false, 'phoneNumber' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\CallsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -41,9 +41,9 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\VoipCallWithRelations>
      */
-    public function iterateVoip(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
+    public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('calls.listVoip', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'customerId' => false, 'contactId' => false, 'currentTranscriptionId' => false, 'state' => false, 'direction' => false, 'recordingStatus' => false, 'duration' => false, 'createdAt' => true, 'updatedAt' => true, 'externalId' => false, 'to' => false, 'from' => false, 'maybeCallerName' => false, 'hasLogs' => false, 'hasNoLogs' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasTranscriptions' => false, 'hasNoTranscriptions' => false, 'logId' => false, 'taskId' => false, 'transcriptionId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'hasCurrentTranscription' => false, 'hasNoCurrentTranscription' => false, 'search' => false, 'phoneNumber' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\CallsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->iterate(new Operation('calls.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'customerId' => false, 'contactId' => false, 'currentTranscriptionId' => false, 'state' => false, 'direction' => false, 'recordingStatus' => false, 'duration' => false, 'createdAt' => true, 'updatedAt' => true, 'externalId' => false, 'to' => false, 'from' => false, 'maybeCallerName' => false, 'hasLogs' => false, 'hasNoLogs' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasTranscriptions' => false, 'hasNoTranscriptions' => false, 'logId' => false, 'taskId' => false, 'transcriptionId' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasContact' => false, 'hasNoContact' => false, 'hasCurrentTranscription' => false, 'hasNoCurrentTranscription' => false, 'search' => false, 'phoneNumber' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\CallsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -55,10 +55,10 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function initiate(\Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody::class);
-        return $this->ctx->send(new Operation('calls.initiate', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\CallsRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('calls.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\CallsRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -71,9 +71,9 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\VoipCallWithRelations|null
      */
-    public function getVoip(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('calls.getVoip', 'GET', true, true, ['call%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\CallItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\CallItemRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->send(new Operation('calls.get', 'GET', true, true, ['call%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\CallItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\CallItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -113,9 +113,9 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function downloadRecording(string $callId, RequestOptions|array|null $request = null): mixed
+    public function getRecording(string $callId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('calls.downloadRecording', 'GET', true, true, ['call%2Did'], 'organizationId', []), [$callId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\Recording\RecordingRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\Recording\\RecordingRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('calls.getRecording', 'GET', true, true, ['call%2Did'], 'organizationId', []), [$callId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\Recording\RecordingRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\Recording\\RecordingRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**

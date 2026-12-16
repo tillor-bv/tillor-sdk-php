@@ -117,9 +117,9 @@ final class OccupationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainGetResponse|null
      */
-    public function getByTerrainId(string $terrainId, RequestOptions|array|null $request = null): mixed
+    public function getByTerrain(string $terrainId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('occupations.getByTerrainId', 'GET', true, true, ['terrainId'], 'organizationId', []), [$terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Terrains\\Item\\WithTerrainItemRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('occupations.getByTerrain', 'GET', true, true, ['terrainId'], 'organizationId', []), [$terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Terrains\\Item\\WithTerrainItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**

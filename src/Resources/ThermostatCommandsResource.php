@@ -47,35 +47,4 @@ final class ThermostatCommandsResource extends Resource
     {
         return $this->ctx->iterate(new Operation('thermostatCommands.list', 'GET', true, true, ['id'], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'createdById' => false, 'kind' => false, 'status' => false, 'evidence' => false, 'attempts' => false, 'nextAttemptAt' => true, 'firstSentAt' => true, 'lastSentAt' => true, 'createdAt' => true, 'finishedAt' => true, 'settingKey' => false, 'type' => false, 'payload' => false, 'lastError' => false, 'parameters' => true]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\Commands\\CommandsRequestBuilderGetRequestConfiguration', $query, $request);
     }
-
-    /**
-     * Send Thermostat Command
-     *
-     * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
-     *
-     * @param string $id Id
-     * @param \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Models\ThermostatCommand>|null
-     */
-    public function send(string $id, \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsPostRequestBody::class);
-        return $this->ctx->send(new Operation('thermostatCommands.send', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\Commands\\CommandsRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Discard Thermostat Command
-     *
-     * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
-     *
-     * @param string $id Id
-     * @param string $commandId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\ThermostatCommand|null
-     */
-    public function cancel(string $id, string $commandId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('thermostatCommands.cancel', 'POST', true, false, ['id', 'commandId'], 'organizationId', []), [$id, $commandId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\Commands\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
-    }
 }

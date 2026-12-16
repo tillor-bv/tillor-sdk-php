@@ -60,4 +60,19 @@ final class EmailNotificationDeliveriesResource extends Resource
     {
         return $this->ctx->send(new Operation('emailNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\EmailNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\EmailNotificationDeliveries\\Item\\EmailNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
+
+    /**
+     * Get Email Notification Delivery Attachment URL
+     *
+     * Returns a short-lived download URL for an attachment of a sent email. Links to stored files are signed again on every call, so they keep working after the link in the email expired.
+     *
+     * @param string $id Id
+     * @param string $index
+     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\Attachments\Item\Url\UrlGetResponse|null
+     */
+    public function getAttachmentUrl(string $id, string $index, RequestOptions|array|null $request = null): mixed
+    {
+        return $this->ctx->send(new Operation('emailNotificationDeliveries.getAttachmentUrl', 'GET', true, true, ['id', 'index'], 'organizationId', []), [$id, $index], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\Attachments\Item\Url\UrlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\EmailNotificationDeliveries\\Item\\Attachments\\Item\\Url\\UrlRequestBuilderGetRequestConfiguration', [], $request);
+    }
 }

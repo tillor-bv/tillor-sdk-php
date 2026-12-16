@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Tillor\Generated\Models\ConflictError;
-use Tillor\Generated\Models\PrintQueueJobWithRelationsForCancelPrintQueueJob;
+use Tillor\Generated\Models\PrintQueueJobWithRelationsForCancel;
 use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
 use Tillor\Generated\Models\UnprocessableContentError;
@@ -36,7 +36,7 @@ class RetryRequestBuilder extends BaseRequestBuilder
     /**
      * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
      * @param RetryRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<PrintQueueJobWithRelationsForCancelPrintQueueJob|null>
+     * @return Promise<PrintQueueJobWithRelationsForCancel|null>
      * @throws Exception
     */
     public function post(?RetryRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -54,7 +54,7 @@ class RetryRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [PrintQueueJobWithRelationsForCancelPrintQueueJob::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [PrintQueueJobWithRelationsForCancel::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

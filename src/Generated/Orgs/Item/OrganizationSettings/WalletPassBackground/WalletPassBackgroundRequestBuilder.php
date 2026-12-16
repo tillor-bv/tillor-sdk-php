@@ -10,7 +10,7 @@ use Microsoft\Kiota\Abstractions\MultiPartBody;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Tillor\Generated\Models\ConflictError;
-use Tillor\Generated\Models\GetOrganizationSettings;
+use Tillor\Generated\Models\DeleteWalletPassBackground;
 use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
 use Tillor\Generated\Models\UnprocessableContentError;
@@ -46,7 +46,7 @@ class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder
      * Removes the custom Apple Wallet background and restores the default gradient.
      * @param WalletPassBackgroundDeleteRequestBody $body The request body
      * @param WalletPassBackgroundRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<GetOrganizationSettings|null>
+     * @return Promise<DeleteWalletPassBackground|null>
      * @throws Exception
     */
     public function delete(WalletPassBackgroundDeleteRequestBody $body, ?WalletPassBackgroundRequestBuilderDeleteRequestConfiguration $requestConfiguration = null): Promise {
@@ -64,7 +64,7 @@ class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [GetOrganizationSettings::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [DeleteWalletPassBackground::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -95,7 +95,7 @@ class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder
      * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× @3x master before storage.
      * @param MultiPartBody $body The request body
      * @param WalletPassBackgroundRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<GetOrganizationSettings|null>
+     * @return Promise<DeleteWalletPassBackground|null>
      * @throws Exception
     */
     public function post(MultiPartBody $body, ?WalletPassBackgroundRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -113,7 +113,7 @@ class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [GetOrganizationSettings::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [DeleteWalletPassBackground::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

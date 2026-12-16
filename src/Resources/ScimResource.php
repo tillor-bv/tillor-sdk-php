@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The scim resource.
+ *
+ * @property-read ScimSetupResource $setup The setup resource.
  */
 final class ScimResource extends Resource
 {
     protected const CHILDREN = [
+        'setup' => ScimSetupResource::class,
     ];
 
     /**
@@ -73,33 +76,5 @@ final class ScimResource extends Resource
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody::class);
         return $this->ctx->send(new Operation('scim.setDirectoryGroupDetails', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Groups\\Details\\DetailsRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Latest guided Entra setup run
-     *
-     * The last setup run while it runs and for an hour after it finished, with a read-only token to follow it. Null when there is none.
-     *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\Scim\Setup\SetupGetResponse|null
-     */
-    public function getEntraSetupRun(RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('scim.getEntraSetupRun', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Start the guided Entra setup
-     *
-     * Starts a background run that creates the Entra enterprise app, configures provisioning and pushes groups, with the admin's delegated Microsoft Graph token. Returns the run with a read-only token to follow it over Trigger.dev realtime.
-     *
-     * @param \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostResponse|null
-     */
-    public function startEntraSetup(\Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody::class);
-        return $this->ctx->send(new Operation('scim.startEntraSetup', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

@@ -26,9 +26,9 @@ final class MandatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethods>|null
      */
-    public function supportedMethods(RequestOptions|array|null $request = null): mixed
+    public function listSupportedMethods(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('mandates.supportedMethods', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethodsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\SupportedMethods\\SupportedMethodsRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('mandates.listSupportedMethods', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethodsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\SupportedMethods\\SupportedMethodsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**

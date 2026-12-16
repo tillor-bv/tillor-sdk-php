@@ -27,10 +27,10 @@ final class AccessControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostResponse|null
      */
-    public function clearApbListOn(\Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function clearApbList(\Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody::class);
-        return $this->ctx->send(new Operation('accessControllers.clearApbListOn', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\ClearApbList\\ClearApbListRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('accessControllers.clearApbList', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\ClearApbList\\ClearApbListRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**

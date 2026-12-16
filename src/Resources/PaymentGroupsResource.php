@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The paymentGroups resource.
+ *
+ * @property-read PaymentGroupsPaymentsResource $payments The payments resource.
  */
 final class PaymentGroupsResource extends Resource
 {
     protected const CHILDREN = [
+        'payments' => PaymentGroupsPaymentsResource::class,
     ];
 
     /**
@@ -107,38 +110,6 @@ final class PaymentGroupsResource extends Resource
     }
 
     /**
-     * Add Payments to Payment Group
-     *
-     * Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
-     *
-     * @param string $id Id
-     * @param \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\PaymentGroup|null
-     */
-    public function addPaymentsToGroup(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.addPaymentsToGroup', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Remove Payments from Payment Group
-     *
-     * Unlinks one or more payments from an OPEN payment group.
-     *
-     * @param string $id Id
-     * @param \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\PaymentGroup|null
-     */
-    public function removePaymentsFromGroup(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.removePaymentsFromGroup', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderDeleteRequestConfiguration', [], $request);
-    }
-
-    /**
      * Assign Payment Group to Invoice
      *
      * Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.
@@ -148,10 +119,10 @@ final class PaymentGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
-    public function assignGroupToInvoice(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function assignToInvoice(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoicePostRequestBody::class);
-        return $this->ctx->send(new Operation('paymentGroups.assignGroupToInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\AssignToInvoice\\AssignToInvoiceRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.assignToInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\AssignToInvoice\AssignToInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\AssignToInvoice\\AssignToInvoiceRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -163,9 +134,9 @@ final class PaymentGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
-    public function unassignGroupFromInvoice(string $id, RequestOptions|array|null $request = null): mixed
+    public function unassignFromInvoice(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentGroups.unassignGroupFromInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\UnassignFromInvoice\UnassignFromInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\UnassignFromInvoice\\UnassignFromInvoiceRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('paymentGroups.unassignFromInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\UnassignFromInvoice\UnassignFromInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\UnassignFromInvoice\\UnassignFromInvoiceRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**

@@ -98,9 +98,9 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintPostResponse|null
      */
-    public function sendToPrinter(string $id, RequestOptions|array|null $request = null): mixed
+    public function print(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.sendToPrinter', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\EscapedPrint\\PrintRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('paymentReports.print', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\EscapedPrint\\PrintRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -112,9 +112,9 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingPostResponse|null
      */
-    public function export(string $id, RequestOptions|array|null $request = null): mixed
+    public function exportToAccounting(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.export', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('paymentReports.exportToAccounting', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -126,9 +126,9 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function downloadMonthlyExport(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getMonthlyExport(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('paymentReports.downloadMonthlyExport', 'GET', true, true, [], 'organizationId', ['year' => false, 'month' => false, 'period' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Export\Monthly\MonthlyRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Export\\Monthly\\MonthlyRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->send(new Operation('paymentReports.getMonthlyExport', 'GET', true, true, [], 'organizationId', ['year' => false, 'month' => false, 'period' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Export\Monthly\MonthlyRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Export\\Monthly\\MonthlyRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**

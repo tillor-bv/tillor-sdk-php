@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The signatureRequests resource.
+ *
+ * @property-read SignatureRequestsSignersResource $signers The signers resource.
  */
 final class SignatureRequestsResource extends Resource
 {
     protected const CHILDREN = [
+        'signers' => SignatureRequestsSignersResource::class,
     ];
 
     /**
@@ -85,9 +88,9 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function deleteDraft(string $requestId, RequestOptions|array|null $request = null): mixed
+    public function delete(string $requestId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('signatureRequests.deleteDraft', 'DELETE', true, true, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\WithRequestItemRequestBuilderDeleteRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('signatureRequests.delete', 'DELETE', true, true, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\WithRequestItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**
@@ -100,10 +103,10 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequestWithCustomerAndFieldsAndSigners|null
      */
-    public function updateDraft(string $requestId, \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $requestId, \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody::class);
-        return $this->ctx->send(new Operation('signatureRequests.updateDraft', 'PATCH', true, false, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\WithRequestItemRequestBuilderPatchRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('signatureRequests.update', 'PATCH', true, false, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\WithRequestItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 
     /**
@@ -146,49 +149,5 @@ final class SignatureRequestsResource extends Resource
     public function cancel(string $requestId, RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('signatureRequests.cancel', 'POST', true, false, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Remind Signer
-     *
-     * Sends the signer whose turn it is a new signing link; the previous link stops working.
-     *
-     * @param string $signerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function remindSigner(string $signerId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('signatureRequests.remindSigner', 'POST', true, false, ['signerId'], 'organizationId', []), [$signerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\Remind\RemindRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Signers\\Item\\Remind\\RemindRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Send Signer to Tablet
-     *
-     * Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
-     *
-     * @param string $signerId Id
-     * @param \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function sendSignerToTablet(string $signerId, \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody::class);
-        return $this->ctx->send(new Operation('signatureRequests.sendSignerToTablet', 'POST', true, false, ['signerId'], 'organizationId', []), [$signerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Signers\\Item\\SendToTablet\\SendToTabletRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Start Tablet Signing Session
-     *
-     * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
-     *
-     * @param string $signerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\TabletSession\TabletSessionPostResponse|null
-     */
-    public function startTabletSigningSession(string $signerId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('signatureRequests.startTabletSigningSession', 'POST', true, false, ['signerId'], 'organizationId', []), [$signerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\TabletSession\TabletSessionRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Signers\\Item\\TabletSession\\TabletSessionRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

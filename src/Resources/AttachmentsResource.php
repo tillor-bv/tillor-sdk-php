@@ -115,10 +115,10 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostResponse|null
      */
-    public function addLink(\Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function createLink(\Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody::class);
-        return $this->ctx->send(new Operation('attachments.addLink', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Link\LinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Link\\LinkRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('attachments.createLink', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Link\LinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Link\\LinkRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**

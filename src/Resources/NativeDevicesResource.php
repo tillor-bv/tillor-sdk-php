@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The nativeDevices resource.
+ *
+ * @property-read NativeDevicesSlidesResource $slides The slides resource.
  */
 final class NativeDevicesResource extends Resource
 {
     protected const CHILDREN = [
+        'slides' => NativeDevicesSlidesResource::class,
     ];
 
     /**
@@ -87,21 +90,6 @@ final class NativeDevicesResource extends Resource
     public function getScreenshot(string $id, RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('nativeDevices.getScreenshot', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\Screenshot\ScreenshotRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\Screenshot\\ScreenshotRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Upload a slideshow photo
-     *
-     * Stores a photo (JPEG, PNG or WebP; kept as WebP) and returns the public path to use as a slide in a device's slideshow.
-     *
-     * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\NativeDevices\Slides\SlidesPostResponse|null
-     */
-    public function uploadSlide(array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('nativeDevices.uploadSlide', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Slides\SlidesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Slides\\SlidesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**

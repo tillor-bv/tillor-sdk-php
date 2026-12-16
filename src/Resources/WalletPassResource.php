@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The walletPass resource.
+ *
+ * @property-read WalletPassGuestResource $guest The guest resource.
  */
 final class WalletPassResource extends Resource
 {
     protected const CHILDREN = [
+        'guest' => WalletPassGuestResource::class,
     ];
 
     /**
@@ -29,77 +32,6 @@ final class WalletPassResource extends Resource
     public function getStatus(RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('walletPass.getStatus', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Status\\StatusRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Download QR Apple Wallet pass
-     *
-     * Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function downloadAccessMethod(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethod', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Save QR pass to Google Wallet (staff)
-     *
-     * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return string The URL the API redirects to, to open in a browser. It is not fetched.
-     */
-    public function downloadAccessMethodGoogle(string $id, RequestOptions|array|null $request = null): string
-    {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodGoogle', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->location($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Force sync QR wallet passes
-     *
-     * Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncPostResponse|null
-     */
-    public function forceSyncAccessMethod(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.forceSyncAccessMethod', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Generate personal access URL
-     *
-     * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return string|null
-     */
-    public function generateAccessMethodPersonalUrl(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.generateAccessMethodPersonalUrl', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\PersonalUrl\PersonalUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\PersonalUrl\\PersonalUrlRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Apple Wallet pass installed (public link)
-     *
-     * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
-     *
-     * @param string $id Id
-     * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledGetResponse|null
-     */
-    public function getPublicAccessMethodInstalled(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.getPublicAccessMethodInstalled', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Installed\\InstalledRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -139,106 +71,5 @@ final class WalletPassResource extends Resource
     public function getGoogleWalletNfcTagPassBrandingHero(RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('walletPass.getGoogleWalletNfcTagPassBrandingHero', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\NfcTagHeroPng\NfcTagHeroPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\NfcTagHeroPng\\NfcTagHeroPngRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Download Apple Wallet pass (public link)
-     *
-     * Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
-     *
-     * @param string $id Id
-     * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function downloadAccessMethodPublic(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodPublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Save Google Wallet pass (public link)
-     *
-     * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
-     *
-     * @param string $id Id
-     * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return string The URL the API redirects to, to open in a browser. It is not fetched.
-     */
-    public function downloadAccessMethodGooglePublic(string $id, array $query = [], RequestOptions|array|null $request = null): string
-    {
-        return $this->ctx->send(new Operation('walletPass.downloadAccessMethodGooglePublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->location($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Virtual NFC tag wallet availability
-     *
-     * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
-     *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusGetResponse|null
-     */
-    public function getNfcTagStatus(RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.getNfcTagStatus', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Status\\StatusRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Share links of a virtual NFC tag
-     *
-     * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksGetResponse|null
-     */
-    public function getNfcTagLinks(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.getNfcTagLinks', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Links\\LinksRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Wallet activity of a virtual NFC tag
-     *
-     * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityGetResponse|null
-     */
-    public function getNfcTagWalletActivity(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.getNfcTagWalletActivity', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Activity\\ActivityRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Add a virtual NFC tag to Apple Wallet (public link)
-     *
-     * Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
-     *
-     * @param string $id Id
-     * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function downloadNfcTagPublic(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('walletPass.downloadNfcTagPublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\NfcTagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\NfcTagsItemRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Save a virtual NFC tag to Google Wallet (public link)
-     *
-     * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
-     *
-     * @param string $id Id
-     * @param array{v: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return string The URL the API redirects to, to open in a browser. It is not fetched.
-     */
-    public function saveNfcTagGooglePublic(string $id, array $query = [], RequestOptions|array|null $request = null): string
-    {
-        return $this->ctx->send(new Operation('walletPass.saveNfcTagGooglePublic', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->location($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

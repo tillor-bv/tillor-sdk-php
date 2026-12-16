@@ -12,37 +12,12 @@ use Tillor\RequestOptions;
 
 /**
  * The consumption resource.
+ *
+ * @property-read ConsumptionBatchesResource $batches The batches resource.
  */
 final class ConsumptionResource extends Resource
 {
     protected const CHILDREN = [
+        'batches' => ConsumptionBatchesResource::class,
     ];
-
-    /**
-     * Mark Batch as Invoiced
-     *
-     * Marks a consumption batch as invoiced without creating an invoice.
-     *
-     * @param string $batchId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkInvoiced\MarkInvoicedPostResponse|null
-     */
-    public function markBatchAsInvoiced(string $batchId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('consumption.markBatchAsInvoiced', 'POST', true, false, ['batchId'], 'organizationId', []), [$batchId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkInvoiced\MarkInvoicedRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Consumption\\Batches\\Item\\MarkInvoiced\\MarkInvoicedRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Mark Batch as Not Invoiced
-     *
-     * Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
-     *
-     * @param string $batchId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkNotInvoiced\MarkNotInvoicedPostResponse|null
-     */
-    public function markBatchAsNotInvoiced(string $batchId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('consumption.markBatchAsNotInvoiced', 'POST', true, false, ['batchId'], 'organizationId', []), [$batchId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Consumption\Batches\Item\MarkNotInvoiced\MarkNotInvoicedRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Consumption\\Batches\\Item\\MarkNotInvoiced\\MarkNotInvoicedRequestBuilderPostRequestConfiguration', [], $request);
-    }
 }

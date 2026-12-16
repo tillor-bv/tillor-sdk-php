@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The terminals resource.
+ *
+ * @property-read TerminalsPaymentsResource $payments The payments resource.
  */
 final class TerminalsResource extends Resource
 {
     protected const CHILDREN = [
+        'payments' => TerminalsPaymentsResource::class,
     ];
 
     /**
@@ -46,20 +49,6 @@ final class TerminalsResource extends Resource
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsPostRequestBody::class);
         return $this->ctx->send(new Operation('terminals.executePayment', 'POST', true, false, ['terminalId'], 'organizationId', []), [$terminalId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Cancel Terminal Payment
-     *
-     * Cancels a terminal payment.
-     *
-     * @param string $paymentId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\Payment|null
-     */
-    public function cancelPayment(string $paymentId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('terminals.cancelPayment', 'DELETE', true, true, ['paymentId'], 'organizationId', []), [$paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\WithPaymentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Payments\\Item\\WithPaymentItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 
     /**

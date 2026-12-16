@@ -12,112 +12,20 @@ use Tillor\RequestOptions;
 
 /**
  * The tasks resource.
+ *
+ * @property-read TasksSharesResource $shares The shares resource.
+ * @property-read TasksTimeEntriesResource $timeEntries The timeEntries resource.
+ * @property-read TasksTimeTrackersResource $timeTrackers The timeTrackers resource.
+ * @property-read TasksSubtasksResource $subtasks The subtasks resource.
  */
 final class TasksResource extends Resource
 {
     protected const CHILDREN = [
+        'shares' => TasksSharesResource::class,
+        'timeEntries' => TasksTimeEntriesResource::class,
+        'timeTrackers' => TasksTimeTrackersResource::class,
+        'subtasks' => TasksSubtasksResource::class,
     ];
-
-    /**
-     * List Task Shares
-     *
-     * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
-     *
-     * @param array{viewId?: string} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Models\TaskShareLink>|null
-     */
-    public function listShares(array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('tasks.listShares', 'GET', true, true, [], 'organizationId', ['viewId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Shares\\SharesRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Create Task Share
-     *
-     * Creates a new private link, either a view-only task board or an ICS subscription. Earlier links keep working until they are invalidated.
-     *
-     * @param \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\TaskShareLink|null
-     */
-    public function createShare(\Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody::class);
-        return $this->ctx->send(new Operation('tasks.createShare', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Shares\\SharesRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Revoke Task Share
-     *
-     * Invalidates one of this user's share links. Other links are left as they are.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\TaskShareLink|null
-     */
-    public function revokeShare(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('tasks.revokeShare', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Shares\Item\Revoke\RevokeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Shares\\Item\\Revoke\\RevokeRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * List Task Time Entries
-     *
-     * Lists the time logged on a task, newest day first.
-     *
-     * @param string $taskId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Models\TaskTimeEntryWithUser>|null
-     */
-    public function listTimeEntries(string $taskId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('tasks.listTimeEntries', 'GET', true, true, ['%2Did'], 'organizationId', []), [$taskId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\TimeEntries\\TimeEntriesRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Log Time On Task
-     *
-     * Logs time the current user spent on a task on a given day.
-     *
-     * @param string $taskId Id
-     * @param \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\TaskTimeEntryWithUser|null
-     */
-    public function createTimeEntry(string $taskId, \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody::class);
-        return $this->ctx->send(new Operation('tasks.createTimeEntry', 'POST', true, false, ['%2Did'], 'organizationId', []), [$taskId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\TimeEntries\\TimeEntriesRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Delete Task Time Entry
-     *
-     * Deletes a time entry the current user logged.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\TaskTimeEntry|null
-     */
-    public function deleteTimeEntry(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('tasks.deleteTimeEntry', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\TimeEntries\Item\TimeEntriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\TimeEntries\\Item\\TimeEntriesItemRequestBuilderDeleteRequestConfiguration', [], $request);
-    }
-
-    /**
-     * List Pending Task Timers
-     *
-     * Lists in-progress timers on a task, so colleagues can see who is working.
-     *
-     * @param string $taskId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Models\TaskTimeTrackerWithUser>|null
-     */
-    public function listTimeTrackers(string $taskId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('tasks.listTimeTrackers', 'GET', true, true, ['%2Did'], 'organizationId', []), [$taskId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\TimeTrackers\TimeTrackersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\TimeTrackers\\TimeTrackersRequestBuilderGetRequestConfiguration', [], $request);
-    }
 
     /**
      * Sync Pending Task Timer
@@ -199,9 +107,9 @@ final class TasksResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\TaskWithRelations>|null
      */
-    public function listOpenEntity(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listOpen(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('tasks.listOpenEntity', 'GET', true, true, [], 'organizationId', ['customerId' => false, 'terrainId' => false, 'meterId' => false, 'invoiceId' => false, 'reservationId' => false, 'productId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Open\OpenRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Open\\OpenRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->send(new Operation('tasks.listOpen', 'GET', true, true, [], 'organizationId', ['customerId' => false, 'terrainId' => false, 'meterId' => false, 'invoiceId' => false, 'reservationId' => false, 'productId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Open\OpenRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Open\\OpenRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -231,22 +139,6 @@ final class TasksResource extends Resource
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Assigned\Reorder\ReorderPostRequestBody::class);
         return $this->ctx->send(new Operation('tasks.reorderAssigned', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Assigned\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Assigned\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Reorder Subtasks
-     *
-     * Persists the order of a task's subtasks.
-     *
-     * @param string $parentId Id
-     * @param \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function reorderSub(string $parentId, \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody::class);
-        return $this->ctx->send(new Operation('tasks.reorderSub', 'POST', true, false, ['%2Did'], 'organizationId', []), [$parentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\Subtasks\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -349,9 +241,9 @@ final class TasksResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function sendPdfToPrinter(string $id, \Tillor\Generated\Orgs\Item\Tasks\Item\PrintPdf\PrintPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function printPdf(string $id, \Tillor\Generated\Orgs\Item\Tasks\Item\PrintPdf\PrintPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Item\PrintPdf\PrintPdfPostRequestBody::class);
-        return $this->ctx->send(new Operation('tasks.sendPdfToPrinter', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('tasks.printPdf', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

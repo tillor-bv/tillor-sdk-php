@@ -158,9 +158,9 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Automations\TestRecords\TestRecords>|null
      */
-    public function searchTestRecords(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listTestRecords(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('automations.searchTestRecords', 'GET', true, true, [], 'organizationId', ['eventKey' => false, 'root' => false, 'query' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\TestRecords\TestRecordsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\TestRecords\\TestRecordsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->send(new Operation('automations.listTestRecords', 'GET', true, true, [], 'organizationId', ['eventKey' => false, 'root' => false, 'query' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\TestRecords\TestRecordsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\TestRecords\\TestRecordsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**

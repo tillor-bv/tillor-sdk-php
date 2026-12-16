@@ -129,9 +129,9 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function exportPdf(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getPdf(array $query = [], RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('comments.exportPdf', 'GET', true, true, [], 'organizationId', ['customerId' => false, 'invoiceId' => false, 'reservationId' => false, 'paymentId' => false, 'terrainId' => false, 'meterId' => false, 'paymentReportId' => false, 'taskId' => false, 'rootCommentId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Pdf\\PdfRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->send(new Operation('comments.getPdf', 'GET', true, true, [], 'organizationId', ['customerId' => false, 'invoiceId' => false, 'reservationId' => false, 'paymentId' => false, 'terrainId' => false, 'meterId' => false, 'paymentReportId' => false, 'taskId' => false, 'rootCommentId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Pdf\\PdfRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**

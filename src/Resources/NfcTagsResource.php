@@ -12,10 +12,15 @@ use Tillor\RequestOptions;
 
 /**
  * The nfcTags resource.
+ *
+ * @property-read NfcTagsPosTopUpsResource $posTopUps The posTopUps resource.
+ * @property-read NfcTagsWalletPassResource $walletPass The walletPass resource.
  */
 final class NfcTagsResource extends Resource
 {
     protected const CHILDREN = [
+        'posTopUps' => NfcTagsPosTopUpsResource::class,
+        'walletPass' => NfcTagsWalletPassResource::class,
     ];
 
     /**
@@ -85,10 +90,10 @@ final class NfcTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostResponse|null
      */
-    public function getNfcCardKey(\Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function getCardKey(\Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostRequestBody::class);
-        return $this->ctx->send(new Operation('nfcTags.getNfcCardKey', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\CardKey\\CardKeyRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('nfcTags.getCardKey', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\CardKey\\CardKeyRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -130,10 +135,10 @@ final class NfcTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTapResult|null
      */
-    public function reserveNfcTap(\Tillor\Generated\Orgs\Item\NfcTags\Tap\TapPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function reserveTap(\Tillor\Generated\Orgs\Item\NfcTags\Tap\TapPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\Tap\TapPostRequestBody::class);
-        return $this->ctx->send(new Operation('nfcTags.reserveNfcTap', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Tap\TapRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Tap\\TapRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('nfcTags.reserveTap', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Tap\TapRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Tap\\TapRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -145,10 +150,10 @@ final class NfcTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckPostResponse|null
      */
-    public function reportNfcPhysicalCheck(\Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function reportPhysicalCheck(\Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckPostRequestBody::class);
-        return $this->ctx->send(new Operation('nfcTags.reportNfcPhysicalCheck', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PhysicalCheck\\PhysicalCheckRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('nfcTags.reportPhysicalCheck', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck\PhysicalCheckRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PhysicalCheck\\PhysicalCheckRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -160,10 +165,10 @@ final class NfcTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcConfirmResult|null
      */
-    public function confirmNfcTap(\Tillor\Generated\Orgs\Item\NfcTags\Tap\Confirm\ConfirmPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function confirmTap(\Tillor\Generated\Orgs\Item\NfcTags\Tap\Confirm\ConfirmPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\Tap\Confirm\ConfirmPostRequestBody::class);
-        return $this->ctx->send(new Operation('nfcTags.confirmNfcTap', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Tap\Confirm\ConfirmRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Tap\\Confirm\\ConfirmRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('nfcTags.confirmTap', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Tap\Confirm\ConfirmRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Tap\\Confirm\\ConfirmRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -189,9 +194,9 @@ final class NfcTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
-    public function generatePersonalUrl(string $id, RequestOptions|array|null $request = null): mixed
+    public function createPersonalUrl(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nfcTags.generatePersonalUrl', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\PersonalUrl\PersonalUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\PersonalUrl\\PersonalUrlRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('nfcTags.createPersonalUrl', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\PersonalUrl\PersonalUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\PersonalUrl\\PersonalUrlRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -224,6 +229,21 @@ final class NfcTagsResource extends Resource
     }
 
     /**
+     * Assign to Customer
+     *
+     * Assigns an NFC tag to a customer.
+     *
+     * @param string $id Id
+     * @param string $customerId Id
+     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\Assign\Item\WithCustomerPostResponse|null
+     */
+    public function assignToCustomer(string $id, string $customerId, RequestOptions|array|null $request = null): mixed
+    {
+        return $this->ctx->send(new Operation('nfcTags.assignToCustomer', 'POST', true, false, ['%2Did', 'customerId'], 'organizationId', []), [$id, $customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\Assign\Item\WithCustomerItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\Assign\\Item\\WithCustomerItemRequestBuilderPostRequestConfiguration', [], $request);
+    }
+
+    /**
      * Unassign from Customer
      *
      * Removes the customer assignment from an NFC tag.
@@ -232,9 +252,9 @@ final class NfcTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\Unassign\UnassignPostResponse|null
      */
-    public function unassignFromCustomer(string $id, RequestOptions|array|null $request = null): mixed
+    public function unassign(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('nfcTags.unassignFromCustomer', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\Unassign\UnassignRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\Unassign\\UnassignRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('nfcTags.unassign', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\Unassign\UnassignRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\Unassign\\UnassignRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -302,49 +322,6 @@ final class NfcTagsResource extends Resource
     }
 
     /**
-     * Start NFC Top-up (POS)
-     *
-     * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
-     *
-     * @param \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\NfcPosTopUpState|null
-     */
-    public function createPosTopUp(\Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody::class);
-        return $this->ctx->send(new Operation('nfcTags.createPosTopUp', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PosTopUps\\PosTopUpsRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Get NFC Top-up (POS)
-     *
-     * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
-     *
-     * @param string $topupId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\NfcPosTopUpState|null
-     */
-    public function getPosTopUp(string $topupId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('nfcTags.getPosTopUp', 'GET', true, true, ['topupId'], 'organizationId', []), [$topupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\Item\WithTopupItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PosTopUps\\Item\\WithTopupItemRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Cancel NFC Top-up (POS)
-     *
-     * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
-     *
-     * @param string $topupId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\NfcPosTopUpState|null
-     */
-    public function cancelPosTopUp(string $topupId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('nfcTags.cancelPosTopUp', 'DELETE', true, true, ['topupId'], 'organizationId', []), [$topupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\Item\WithTopupItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PosTopUps\\Item\\WithTopupItemRequestBuilderDeleteRequestConfiguration', [], $request);
-    }
-
-    /**
      * Create Top-up Invoice
      *
      * Creates an invoice for topping up an NFC tag.
@@ -370,9 +347,9 @@ final class NfcTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcTag|null
      */
-    public function nfcTagSelfServiceSetBlocked(string $nfcTagId, \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function setSelfServiceBlocked(string $nfcTagId, \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedPutRequestBody::class);
-        return $this->ctx->send(new Operation('nfcTags.nfcTagSelfServiceSetBlocked', 'PUT', true, true, ['%2Did'], 'organizationId', []), [$nfcTagId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\SelfService\\Blocked\\BlockedRequestBuilderPutRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('nfcTags.setSelfServiceBlocked', 'PUT', true, true, ['%2Did'], 'organizationId', []), [$nfcTagId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\SelfService\\Blocked\\BlockedRequestBuilderPutRequestConfiguration', [], $request);
     }
 }

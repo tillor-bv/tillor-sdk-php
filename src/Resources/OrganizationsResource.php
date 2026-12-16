@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The organizations resource.
+ *
+ * @property-read OrganizationsUsersResource $users The users resource.
  */
 final class OrganizationsResource extends Resource
 {
     protected const CHILDREN = [
+        'users' => OrganizationsUsersResource::class,
     ];
 
     /**

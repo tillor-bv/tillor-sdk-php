@@ -144,9 +144,9 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function generateXlsxExport(RequestOptions|array|null $request = null): mixed
+    public function export(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('terrains.generateXlsxExport', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('terrains.export', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -171,11 +171,11 @@ final class TerrainsResource extends Resource
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\ImportXlsx|null
+     * @return \Tillor\Generated\Models\ImportMeters|null
      */
-    public function importXlsx(array $body, RequestOptions|array|null $request = null): mixed
+    public function import(array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('terrains.importXlsx', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Import\\ImportRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('terrains.import', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Import\\ImportRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

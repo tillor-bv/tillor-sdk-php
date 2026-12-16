@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The organizationProfile resource.
+ *
+ * @property-read OrganizationProfileAssetsResource $assets The assets resource.
  */
 final class OrganizationProfileResource extends Resource
 {
     protected const CHILDREN = [
+        'assets' => OrganizationProfileAssetsResource::class,
     ];
 
     /**
@@ -57,35 +60,5 @@ final class OrganizationProfileResource extends Resource
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody::class);
         return $this->ctx->send(new Operation('organizationProfile.update', 'PATCH', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\OrganizationRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\OrganizationRequestBuilderPatchRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Upload organization logo or background
-     *
-     * Uploads the organization logo (PNG, JPEG, WebP or SVG; stored as PNG) or the public-page background photo (stored as WebP). Each upload gets a new content-hashed public URL that is cached for a year.
-     *
-     * @param string $kind
-     * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindPostResponse|null
-     */
-    public function uploadAsset(string $kind, array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('organizationProfile.uploadAsset', 'POST', true, false, ['kind'], 'organizationId', []), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Remove organization logo or background
-     *
-     * Falls back to the Tillor mark (logo) or the default public-page background.
-     *
-     * @param string $kind
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindDeleteResponse|null
-     */
-    public function removeAsset(string $kind, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('organizationProfile.removeAsset', 'DELETE', true, true, ['kind'], 'organizationId', []), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

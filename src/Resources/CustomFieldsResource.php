@@ -12,116 +12,16 @@ use Tillor\RequestOptions;
 
 /**
  * The customFields resource.
+ *
+ * @property-read CustomFieldsDefinitionsResource $definitions The definitions resource.
+ * @property-read CustomFieldsEnumsResource $enums The enums resource.
  */
 final class CustomFieldsResource extends Resource
 {
     protected const CHILDREN = [
+        'definitions' => CustomFieldsDefinitionsResource::class,
+        'enums' => CustomFieldsEnumsResource::class,
     ];
-
-    /**
-     * List Custom Field Definitions
-     *
-     * Lists the organization's custom field definitions, ordered per entity by position.
-     *
-     * @param array{entity?: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'PRODUCT'|'DOCUMENT'|'RESERVATION'|'ACCESS_METHOD', scope?: 'visible'|'all'} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Definitions>|null
-     */
-    public function listDefinitions(array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('customFields.listDefinitions', 'GET', true, true, [], 'organizationId', ['entity' => false, 'scope' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\DefinitionsRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Create Custom Field Definition
-     *
-     * Adds a custom field to an entity. The key is immutable afterwards.
-     *
-     * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostResponse|null
-     */
-    public function createDefinition(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody::class);
-        return $this->ctx->send(new Operation('customFields.createDefinition', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\DefinitionsRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Delete Custom Field Definition
-     *
-     * Removes a custom field. Stored values stay in the entities' JSON but are hidden.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsDeleteResponse|null
-     */
-    public function deleteDefinition(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('customFields.deleteDefinition', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\DefinitionsItemRequestBuilderDeleteRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Update Custom Field Definition
-     *
-     * Changes label, description, required flag or configuration. The key never changes; the type changes through the convert endpoint.
-     *
-     * @param string $id Id
-     * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchResponse|null
-     */
-    public function updateDefinition(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('customFields.updateDefinition', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\DefinitionsItemRequestBuilderPatchRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Preview Custom Field Type Conversion
-     *
-     * Counts how the stored values would convert to another type, groups the values that would not, and lists the fields whose conditions read this one. Writes nothing.
-     *
-     * @param string $id Id
-     * @param array{memberPath?: string, type: 'TEXT'|'LONG_TEXT'|'NUMBER'|'CURRENCY'|'BOOLEAN'|'DATE'|'SELECT'|'MULTI_SELECT'|'REFERENCE'|'GROUP'|'LIST'|'FILE'|'JSON', enumId?: string, createEnumFromValues?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\Preview\PreviewGetResponse|null
-     */
-    public function previewDefinitionTypeConversion(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('customFields.previewDefinitionTypeConversion', 'GET', true, true, ['id'], 'organizationId', ['memberPath' => false, 'type' => false, 'enumId' => false, 'createEnumFromValues' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\Convert\\Preview\\PreviewRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Convert Custom Field Type
-     *
-     * Changes the field's type and rewrites every stored value in one transaction. Text, numbers, amounts, yes/no, dates and pick lists convert into each other; a value that does not fit refuses the change (409) unless clearUnconvertible clears it.
-     *
-     * @param string $id Id
-     * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostResponse|null
-     */
-    public function convertDefinitionType(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody::class);
-        return $this->ctx->send(new Operation('customFields.convertDefinitionType', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\Convert\\ConvertRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Reorder Custom Field Definitions
-     *
-     * Sets the display order of an entity's custom fields.
-     *
-     * @param \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\Reorder>|null
-     */
-    public function reorderDefinitions(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody::class);
-        return $this->ctx->send(new Operation('customFields.reorderDefinitions', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', [], $request);
-    }
 
     /**
      * Resolve Custom Field References
@@ -135,63 +35,5 @@ final class CustomFieldsResource extends Resource
     public function resolveReferences(array $query = [], RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('customFields.resolveReferences', 'GET', true, true, [], 'organizationId', ['target' => false, 'ids' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\References\ReferencesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\References\\ReferencesRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * List Custom Enums
-     *
-     * Lists the organization's reusable pick lists with their options.
-     *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Models\CustomEnumWithOptions>|null
-     */
-    public function listCustomEnums(RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('customFields.listCustomEnums', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\EnumsRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Create Custom Enum
-     *
-     * Creates a reusable pick list. The key and the option values are immutable.
-     *
-     * @param \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\CustomEnumWithOptions|null
-     */
-    public function createCustomEnum(\Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody::class);
-        return $this->ctx->send(new Operation('customFields.createCustomEnum', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\EnumsRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Delete Custom Enum
-     *
-     * Deletes a pick list. Refused (409) while a custom field still uses it.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsDeleteResponse|null
-     */
-    public function deleteCustomEnum(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('customFields.deleteCustomEnum', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\Item\\EnumsItemRequestBuilderDeleteRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Update Custom Enum
-     *
-     * Changes label, description and options. Options are matched by value; a value that is left out is removed.
-     *
-     * @param string $id Id
-     * @param \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\CustomEnumWithOptions|null
-     */
-    public function updateCustomEnum(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody::class);
-        return $this->ctx->send(new Operation('customFields.updateCustomEnum', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\Item\\EnumsItemRequestBuilderPatchRequestConfiguration', [], $request);
     }
 }

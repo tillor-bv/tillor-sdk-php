@@ -12,10 +12,17 @@ use Tillor\RequestOptions;
 
 /**
  * The taskViews resource.
+ *
+ * @property-read TaskViewsAllTasksResource $allTasks The allTasks resource.
+ * @property-read TaskViewsGroupsResource $groups The groups resource.
+ * @property-read TaskViewsTasksResource $tasks The tasks resource.
  */
 final class TaskViewsResource extends Resource
 {
     protected const CHILDREN = [
+        'allTasks' => TaskViewsAllTasksResource::class,
+        'groups' => TaskViewsGroupsResource::class,
+        'tasks' => TaskViewsTasksResource::class,
     ];
 
     /**
@@ -131,34 +138,6 @@ final class TaskViewsResource extends Resource
     }
 
     /**
-     * Get All Tasks View
-     *
-     * Returns the saved filter, grouping and layout of the built-in view of every task, shared by the organization.
-     *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\GetAllTasksView|null
-     */
-    public function getAllTasksView(RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('taskViews.getAllTasksView', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Save All Tasks View
-     *
-     * Saves the filter, grouping and layout of the built-in view of every task for the whole organization.
-     *
-     * @param \Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\GetAllTasksView|null
-     */
-    public function replaceAllTasksView(\Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.replaceAllTasksView', 'PUT', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderPutRequestConfiguration', [], $request);
-    }
-
-    /**
      * Get Task View
      *
      * Gets a task view by its ID.
@@ -204,20 +183,6 @@ final class TaskViewsResource extends Resource
     }
 
     /**
-     * Resolve Task View
-     *
-     * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
-     *
-     * @param array{viewId?: string, definition?: array{version?: 1, filter?: array{match?: 'all'|'any', conditions?: list<array{field: 'status'|'priority'|'assignee'|'label'|'customer'|'view'|'entity'|'dueDate'|'createdAt'|'text'|'parent'|'blocked', operator: 'in'|'notIn'|'isEmpty'|'isNotEmpty'|'contains'|'notContains'|'between'|'relative', values?: list<string>, value?: string, from?: string|\DateTimeInterface, to?: string|\DateTimeInterface, preset?: 'overdue'|'today'|'tomorrow'|'thisWeek'|'nextWeek'|'thisMonth'|'past'|'future'}>}, groupBy?: 'NONE'|'MANUAL'|'STATUS'|'PRIORITY'|'ASSIGNEE'|'LABEL'|'CUSTOMER'|'DUE_DATE', lanes?: list<array{id: string, name: string, color?: 'blue'|'sky'|'cyan'|'teal'|'emerald'|'green'|'lime'|'yellow'|'amber'|'orange'|'red'|'rose'|'pink'|'fuchsia'|'purple'|'violet'|'indigo'|'slate'|'gray'|'stone'|null}>, sortBy?: 'MANUAL'|'dueDate'|'priority'|'status'|'name'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', layout?: 'TABLE'|'BOARD'|'CALENDAR', columns?: list<'name'|'status'|'priority'|'dueDate'|'views'|'assignees'|'links'|'labels'>, showUnassigned?: bool, showCompleted?: 'all'|'none'|'1d'|'7d'|'30d'}, search?: string, poolSearch?: string, limit?: int, page?: int, groupKey?: string, includeTaskPool?: bool, dueFrom?: string|\DateTimeInterface, dueTo?: string|\DateTimeInterface} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsGetResponse|null
-     */
-    public function listTaskGroups(array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('taskViews.listTaskGroups', 'GET', true, true, [], 'organizationId', ['viewId' => false, 'definition' => true, 'search' => false, 'poolSearch' => false, 'limit' => false, 'page' => false, 'groupKey' => false, 'includeTaskPool' => false, 'dueFrom' => false, 'dueTo' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Groups\\GroupsRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
      * Reorder Task Views
      *
      * Persists a new display order for task views.
@@ -246,37 +211,5 @@ final class TaskViewsResource extends Resource
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody::class);
         return $this->ctx->send(new Operation('taskViews.duplicate', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Duplicate\\DuplicateRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Add Tasks To View
-     *
-     * Adds tasks to a manual view without changing anything else about them.
-     *
-     * @param string $viewId Id
-     * @param \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function addTasksTo(string $viewId, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksPostRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.addTasksTo', 'POST', true, false, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Tasks\\TasksRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Remove Tasks From View
-     *
-     * Removes tasks from a manual view. The tasks themselves are kept.
-     *
-     * @param string $viewId Id
-     * @param \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksDeleteRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function removeTasksFrom(string $viewId, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksDeleteRequestBody::class);
-        return $this->ctx->send(new Operation('taskViews.removeTasksFrom', 'DELETE', true, true, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Tasks\TasksRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Tasks\\TasksRequestBuilderDeleteRequestConfiguration', [], $request);
     }
 }

@@ -12,10 +12,15 @@ use Tillor\RequestOptions;
 
 /**
  * The identityDocumentReader resource.
+ *
+ * @property-read IdentityDocumentReaderCertificatesResource $certificates The certificates resource.
+ * @property-read IdentityDocumentReaderWebCertificatesResource $webCertificates The webCertificates resource.
  */
 final class IdentityDocumentReaderResource extends Resource
 {
     protected const CHILDREN = [
+        'certificates' => IdentityDocumentReaderCertificatesResource::class,
+        'webCertificates' => IdentityDocumentReaderWebCertificatesResource::class,
     ];
 
     /**
@@ -29,36 +34,6 @@ final class IdentityDocumentReaderResource extends Resource
     public function getConnection(RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('identityDocumentReader.getConnection', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection\ConnectionRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Connection\\ConnectionRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Issue an ID-card reader client certificate
-     *
-     * Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
-     *
-     * @param \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function issueCertificate(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody::class);
-        return $this->ctx->send(new Operation('identityDocumentReader.issueCertificate', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Certificates\\CertificatesRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Issue an HTTPS certificate for an ID-card reader's web interface
-     *
-     * Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `<host>.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
-     *
-     * @param \Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function issueWebCertificate(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesPostRequestBody::class);
-        return $this->ctx->send(new Operation('identityDocumentReader.issueWebCertificate', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\WebCertificates\WebCertificatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\WebCertificates\\WebCertificatesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**

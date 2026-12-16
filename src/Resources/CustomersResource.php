@@ -12,10 +12,17 @@ use Tillor\RequestOptions;
 
 /**
  * The customers resource.
+ *
+ * @property-read CustomersContactsResource $contacts The contacts resource.
+ * @property-read CustomersLedgerOpeningBalancesResource $ledgerOpeningBalances The ledgerOpeningBalances resource.
+ * @property-read CustomersMetersResource $meters The meters resource.
  */
 final class CustomersResource extends Resource
 {
     protected const CHILDREN = [
+        'contacts' => CustomersContactsResource::class,
+        'ledgerOpeningBalances' => CustomersLedgerOpeningBalancesResource::class,
+        'meters' => CustomersMetersResource::class,
     ];
 
     /**
@@ -245,9 +252,9 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function generateXlsxExport(RequestOptions|array|null $request = null): mixed
+    public function export(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('customers.generateXlsxExport', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('customers.export', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -301,23 +308,9 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\ExportToAccounting\ExportToAccountingPostResponse|null
      */
-    public function export(string $id, RequestOptions|array|null $request = null): mixed
+    public function exportToAccounting(string $id, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('customers.export', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * List Contacts
-     *
-     * Lists all contacts for a customer.
-     *
-     * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Models\Contact>|null
-     */
-    public function listContacts(string $customerId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('customers.listContacts', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Contacts\ContactsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Contacts\\ContactsRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('customers.exportToAccounting', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -372,9 +365,9 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return float|null
      */
-    public function getOustandingBalance(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getOutstandingBalance(string $customerId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('customers.getOustandingBalance', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\Balance\BalanceRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\Balance\\BalanceRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('customers.getOutstandingBalance', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\Balance\BalanceRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\Balance\\BalanceRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -404,36 +397,6 @@ final class CustomersResource extends Resource
     public function listExtendOccupationCreditSources(string $customerId, array $query = [], RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('customers.listExtendOccupationCreditSources', 'GET', true, true, ['customer%2Did'], 'organizationId', ['terrainId' => false, 'excludeInvoiceId' => false]), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\ExtendOccupationCreditSources\ExtendOccupationCreditSourcesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\ExtendOccupationCreditSources\\ExtendOccupationCreditSourcesRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * List Ledger Opening Balances
-     *
-     * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
-     *
-     * @param string $customerId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Models\CustomerLedgerOpeningBalance>|null
-     */
-    public function listLedgerOpeningBalances(string $customerId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('customers.listLedgerOpeningBalances', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\LedgerOpeningBalances\\LedgerOpeningBalancesRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Create Ledger Opening Balance
-     *
-     * Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
-     *
-     * @param string $customerId Id
-     * @param \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\CustomerLedgerOpeningBalance|null
-     */
-    public function createLedgerOpeningBalance(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody::class);
-        return $this->ctx->send(new Operation('customers.createLedgerOpeningBalance', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\LedgerOpeningBalances\\LedgerOpeningBalancesRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**

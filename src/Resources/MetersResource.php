@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The meters resource.
+ *
+ * @property-read MetersReadingsResource $readings The readings resource.
  */
 final class MetersResource extends Resource
 {
     protected const CHILDREN = [
+        'readings' => MetersReadingsResource::class,
     ];
 
     /**
@@ -158,10 +161,10 @@ final class MetersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Meter|null
      */
-    public function synchronize(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Sync\SyncPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function sync(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Sync\SyncPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Meters\Item\Sync\SyncPostRequestBody::class);
-        return $this->ctx->send(new Operation('meters.synchronize', 'POST', true, false, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('meters.sync', 'POST', true, false, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -172,9 +175,9 @@ final class MetersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function generateXlsxExport(RequestOptions|array|null $request = null): mixed
+    public function export(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('meters.generateXlsxExport', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('meters.export', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -184,12 +187,12 @@ final class MetersResource extends Resource
      *
      * @param array<string, mixed> $body Fields; files as \Tillor\FileInput
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\ImportXlsx|null
+     * @return \Tillor\Generated\Models\ImportMeters|null
      */
-    public function importXlsx(array $body, RequestOptions|array|null $request = null): mixed
+    public function import(array $body, RequestOptions|array|null $request = null): mixed
     {
         $payload = $this->ctx->multipart($body);
-        return $this->ctx->send(new Operation('meters.importXlsx', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Import\\ImportRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('meters.import', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Import\\ImportRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -238,6 +241,21 @@ final class MetersResource extends Resource
     }
 
     /**
+     * Assign Meter
+     *
+     * Assigns a meter to a terrain.
+     *
+     * @param string $meterId Id
+     * @param string $terrainId Id
+     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return \Tillor\Generated\Models\Meter|null
+     */
+    public function assignToTerrain(string $meterId, string $terrainId, RequestOptions|array|null $request = null): mixed
+    {
+        return $this->ctx->send(new Operation('meters.assignToTerrain', 'PUT', true, true, ['meterId', 'terrainId'], 'organizationId', []), [$meterId, $terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Assign\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Assign\\Item\\WithTerrainItemRequestBuilderPutRequestConfiguration', [], $request);
+    }
+
+    /**
      * Unassign Meter
      *
      * Unassigns a meter from its terrain.
@@ -274,40 +292,9 @@ final class MetersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return bool|null
      */
-    public function resetAmperageWarningNotificationCount(string $meterId, RequestOptions|array|null $request = null): mixed
+    public function resetAmperageWarnings(string $meterId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('meters.resetAmperageWarningNotificationCount', 'POST', true, false, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\AmperageWarnings\Reset\ResetRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\AmperageWarnings\\Reset\\ResetRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Get Meter Readings
-     *
-     * Gets readings for a meter within an optional date range.
-     *
-     * @param string $meterId Id
-     * @param array{start?: string|\DateTimeInterface, end?: string|\DateTimeInterface, targetDate?: string|\DateTimeInterface, includeClosestFallback?: bool, raw?: bool} $query
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Orgs\Item\Meters\Item\Readings\Readings>|null
-     */
-    public function getReadings(string $meterId, array $query = [], RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('meters.getReadings', 'GET', true, true, ['meterId'], 'organizationId', ['start' => false, 'end' => false, 'targetDate' => false, 'includeClosestFallback' => false, 'raw' => false]), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Readings\\ReadingsRequestBuilderGetRequestConfiguration', $query, $request);
-    }
-
-    /**
-     * Add Meter Readings
-     *
-     * Adds readings for a meter.
-     *
-     * @param string $meterId Id
-     * @param \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\MeterWithLastReading|null
-     */
-    public function addReading(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody::class);
-        return $this->ctx->send(new Operation('meters.addReading', 'POST', true, false, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Readings\\ReadingsRequestBuilderPostRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('meters.resetAmperageWarnings', 'POST', true, false, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\AmperageWarnings\Reset\ResetRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\AmperageWarnings\\Reset\\ResetRequestBuilderPostRequestConfiguration', [], $request);
     }
 
     /**
@@ -340,34 +327,6 @@ final class MetersResource extends Resource
     }
 
     /**
-     * Delete Meter Reading
-     *
-     * Deletes a reading for a meter.
-     *
-     * @param string $id Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Models\MeterReading|null
-     */
-    public function deleteReading(string $id, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('meters.deleteReading', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Readings\Item\ReadingsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Readings\\Item\\ReadingsItemRequestBuilderDeleteRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Get Last Meter Reading
-     *
-     * Gets the last reading for a meter.
-     *
-     * @param string $meterId Id
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Orgs\Item\Meters\Item\Readings\Last\LastGetResponse|null
-     */
-    public function getLastReading(string $meterId, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('meters.getLastReading', 'GET', true, true, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Readings\Last\LastRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Readings\\Last\\LastRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
      * Get Meter Batches
      *
      * Gets all consumption batches for a meter across all customers.
@@ -376,8 +335,8 @@ final class MetersResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Meters\Item\Batches\Batches>|null
      */
-    public function getBatchesBy(string $meterId, RequestOptions|array|null $request = null): mixed
+    public function listBatches(string $meterId, RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('meters.getBatchesBy', 'GET', true, true, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Batches\BatchesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Batches\\BatchesRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('meters.listBatches', 'GET', true, true, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Batches\BatchesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Batches\\BatchesRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

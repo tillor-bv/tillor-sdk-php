@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The nativeDeviceSounds resource.
+ *
+ * @property-read NativeDeviceSoundsFilesResource $files The files resource.
  */
 final class NativeDeviceSoundsResource extends Resource
 {
     protected const CHILDREN = [
+        'files' => NativeDeviceSoundsFilesResource::class,
     ];
 
     /**
@@ -59,19 +62,5 @@ final class NativeDeviceSoundsResource extends Resource
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('nativeDeviceSounds.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\Upload\\UploadRequestBuilderPostRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Play a replacement sound
-     *
-     * The uploaded clip for this organization. The name is a content hash, so a cached copy never has to be revalidated.
-     *
-     * @param string $file
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Psr\Http\Message\StreamInterface|null
-     */
-    public function getFile(string $file, RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('nativeDeviceSounds.getFile', 'GET', true, true, ['file'], 'organizationId', []), [$file], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Item\WithFileItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\Item\\WithFileItemRequestBuilderGetRequestConfiguration', [], $request);
     }
 }

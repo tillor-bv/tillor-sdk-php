@@ -12,10 +12,13 @@ use Tillor\RequestOptions;
 
 /**
  * The account resource.
+ *
+ * @property-read AccountSessionsResource $sessions The sessions resource.
  */
 final class AccountResource extends Resource
 {
     protected const CHILDREN = [
+        'sessions' => AccountSessionsResource::class,
     ];
 
     /**
@@ -26,9 +29,9 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Me\MeGetResponse|null
      */
-    public function me(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('account.me', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Me\MeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Me\\MeRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('account.get', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Me\MeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Me\\MeRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -69,9 +72,9 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Settings\SettingsGetResponse|null
      */
-    public function settings(RequestOptions|array|null $request = null): mixed
+    public function getSettings(RequestOptions|array|null $request = null): mixed
     {
-        return $this->ctx->send(new Operation('account.settings', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderGetRequestConfiguration', [], $request);
+        return $this->ctx->send(new Operation('account.getSettings', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderGetRequestConfiguration', [], $request);
     }
 
     /**
@@ -101,33 +104,5 @@ final class AccountResource extends Resource
     public function getUser(string $id, RequestOptions|array|null $request = null): mixed
     {
         return $this->ctx->send(new Operation('account.getUser', 'GET', false, true, ['id'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Account\User\Item\UserItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\User\\Item\\UserItemRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * List Sessions
-     *
-     * Returns all active sessions for the current user (without session tokens), including app metadata when available.
-     *
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return array<\Tillor\Generated\Account\Sessions\Sessions>|null
-     */
-    public function listSessions(RequestOptions|array|null $request = null): mixed
-    {
-        return $this->ctx->send(new Operation('account.listSessions', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Sessions\SessionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Sessions\\SessionsRequestBuilderGetRequestConfiguration', [], $request);
-    }
-
-    /**
-     * Revoke Session
-     *
-     * Deletes an active session for the current user. Does not return session tokens.
-     *
-     * @param \Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody|array<string, mixed> $body
-     * @param RequestOptions|array{timeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
-     * @return \Tillor\Generated\Account\RevokeSession\RevokeSessionPostResponse|null
-     */
-    public function revokeSession(\Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
-    {
-        $payload = $this->ctx->body($body, \Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody::class);
-        return $this->ctx->send(new Operation('account.revokeSession', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\RevokeSession\RevokeSessionRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\RevokeSession\\RevokeSessionRequestBuilderPostRequestConfiguration', [], $request);
     }
 }
