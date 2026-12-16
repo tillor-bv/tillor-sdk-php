@@ -1,0 +1,89 @@
+<?php
+
+namespace Tillor\Generated\Models;
+
+use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+/**
+ * Composed type wrapper for classes EventLogWithRelations_task_metadataMember1, EventLogWithRelations_task_metadataMember2
+*/
+class EventLogWithRelations_task_metadata implements ComposedTypeWrapper, Parsable 
+{
+    /**
+     * @var EventLogWithRelations_task_metadataMember1|null $eventLogWithRelations_task_metadataMember1 Composed type representation for type EventLogWithRelations_task_metadataMember1
+    */
+    private ?EventLogWithRelations_task_metadataMember1 $eventLogWithRelations_task_metadataMember1 = null;
+    
+    /**
+     * @var EventLogWithRelations_task_metadataMember2|null $eventLogWithRelations_task_metadataMember2 Composed type representation for type EventLogWithRelations_task_metadataMember2
+    */
+    private ?EventLogWithRelations_task_metadataMember2 $eventLogWithRelations_task_metadataMember2 = null;
+    
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return EventLogWithRelations_task_metadata
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): EventLogWithRelations_task_metadata {
+        $result = new EventLogWithRelations_task_metadata();
+        $result->setEventLogWithRelationsTaskMetadataMember1(new EventLogWithRelations_task_metadataMember1());
+        $result->setEventLogWithRelationsTaskMetadataMember2(new EventLogWithRelations_task_metadataMember2());
+        return $result;
+    }
+
+    /**
+     * Gets the EventLogWithRelations_task_metadataMember1 property value. Composed type representation for type EventLogWithRelations_task_metadataMember1
+     * @return EventLogWithRelations_task_metadataMember1|null
+    */
+    public function getEventLogWithRelationsTaskMetadataMember1(): ?EventLogWithRelations_task_metadataMember1 {
+        return $this->eventLogWithRelations_task_metadataMember1;
+    }
+
+    /**
+     * Gets the EventLogWithRelations_task_metadataMember2 property value. Composed type representation for type EventLogWithRelations_task_metadataMember2
+     * @return EventLogWithRelations_task_metadataMember2|null
+    */
+    public function getEventLogWithRelationsTaskMetadataMember2(): ?EventLogWithRelations_task_metadataMember2 {
+        return $this->eventLogWithRelations_task_metadataMember2;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        if ($this->getEventLogWithRelationsTaskMetadataMember1() !== null || $this->getEventLogWithRelationsTaskMetadataMember2() !== null) {
+            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getEventLogWithRelationsTaskMetadataMember1(), $this->getEventLogWithRelationsTaskMetadataMember2());
+        }
+        return [];
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue(null, $this->getEventLogWithRelationsTaskMetadataMember1(), $this->getEventLogWithRelationsTaskMetadataMember2());
+    }
+
+    /**
+     * Sets the EventLogWithRelations_task_metadataMember1 property value. Composed type representation for type EventLogWithRelations_task_metadataMember1
+     * @param EventLogWithRelations_task_metadataMember1|null $value Value to set for the EventLogWithRelations_task_metadataMember1 property.
+    */
+    public function setEventLogWithRelationsTaskMetadataMember1(?EventLogWithRelations_task_metadataMember1 $value): void {
+        $this->eventLogWithRelations_task_metadataMember1 = $value;
+    }
+
+    /**
+     * Sets the EventLogWithRelations_task_metadataMember2 property value. Composed type representation for type EventLogWithRelations_task_metadataMember2
+     * @param EventLogWithRelations_task_metadataMember2|null $value Value to set for the EventLogWithRelations_task_metadataMember2 property.
+    */
+    public function setEventLogWithRelationsTaskMetadataMember2(?EventLogWithRelations_task_metadataMember2 $value): void {
+        $this->eventLogWithRelations_task_metadataMember2 = $value;
+    }
+
+}

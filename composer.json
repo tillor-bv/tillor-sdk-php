@@ -1,0 +1,37 @@
+{
+    "name": "tillor/tillor-php",
+    "description": "Official PHP SDK for the Tillor API",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["tillor", "api", "sdk", "camping"],
+    "homepage": "https://tillor.eu",
+    "support": {
+        "docs": "https://docs.tillor.eu/ontwikkelaars"
+    },
+    "require": {
+        "php": ">=8.2",
+        "guzzlehttp/guzzle": "^7.8",
+        "microsoft/kiota-bundle": "2.3.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tillor\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tillor\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "generate": "node codegen/generate.mjs --lang php",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

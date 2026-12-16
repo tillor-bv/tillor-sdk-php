@@ -1,0 +1,113 @@
+<?php
+
+namespace Tillor\Generated\Orgs\Item\Payments\IngestExternal;
+
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+class IngestExternalPostResponse implements AdditionalDataHolder, Parsable 
+{
+    /**
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    */
+    private ?array $additionalData = null;
+    
+    /**
+     * @var bool|null $created The created property
+    */
+    private ?bool $created = null;
+    
+    /**
+     * @var IngestExternalPostResponse_payment|null $payment The payment property
+    */
+    private ?IngestExternalPostResponse_payment $payment = null;
+    
+    /**
+     * Instantiates a new IngestExternalPostResponse and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return IngestExternalPostResponse
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): IngestExternalPostResponse {
+        return new IngestExternalPostResponse();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the created property value. The created property
+     * @return bool|null
+    */
+    public function getCreated(): ?bool {
+        return $this->created;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return  [
+            'created' => fn(ParseNode $n) => $o->setCreated($n->getBooleanValue()),
+            'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([IngestExternalPostResponse_payment::class, 'createFromDiscriminatorValue'])),
+        ];
+    }
+
+    /**
+     * Gets the payment property value. The payment property
+     * @return IngestExternalPostResponse_payment|null
+    */
+    public function getPayment(): ?IngestExternalPostResponse_payment {
+        return $this->payment;
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeBooleanValue('created', $this->getCreated());
+        $writer->writeObjectValue('payment', $this->getPayment());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the created property value. The created property
+     * @param bool|null $value Value to set for the created property.
+    */
+    public function setCreated(?bool $value): void {
+        $this->created = $value;
+    }
+
+    /**
+     * Sets the payment property value. The payment property
+     * @param IngestExternalPostResponse_payment|null $value Value to set for the payment property.
+    */
+    public function setPayment(?IngestExternalPostResponse_payment $value): void {
+        $this->payment = $value;
+    }
+
+}

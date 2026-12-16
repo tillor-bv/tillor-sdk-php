@@ -1,0 +1,321 @@
+<?php
+
+namespace Tillor\Generated\Models;
+
+use DateTime;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+class MeterConsumptionBatch implements AdditionalDataHolder, Parsable 
+{
+    /**
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    */
+    private ?array $additionalData = null;
+    
+    /**
+     * @var bool|null $closed The closed property
+    */
+    private ?bool $closed = null;
+    
+    /**
+     * @var float|null $consumption The consumption property
+    */
+    private ?float $consumption = null;
+    
+    /**
+     * @var DateTime|null $createdAt The createdAt property
+    */
+    private ?DateTime $createdAt = null;
+    
+    /**
+     * @var string|null $customerId The customerId property
+    */
+    private ?string $customerId = null;
+    
+    /**
+     * @var string|null $endReadingId The endReadingId property
+    */
+    private ?string $endReadingId = null;
+    
+    /**
+     * @var string|null $id The id property
+    */
+    private ?string $id = null;
+    
+    /**
+     * @var bool|null $invoiced The invoiced property
+    */
+    private ?bool $invoiced = null;
+    
+    /**
+     * @var string|null $invoiceId The invoiceId property
+    */
+    private ?string $invoiceId = null;
+    
+    /**
+     * @var string|null $meterId The meterId property
+    */
+    private ?string $meterId = null;
+    
+    /**
+     * @var string|null $startReadingId The startReadingId property
+    */
+    private ?string $startReadingId = null;
+    
+    /**
+     * @var DateTime|null $updatedAt The updatedAt property
+    */
+    private ?DateTime $updatedAt = null;
+    
+    /**
+     * Instantiates a new MeterConsumptionBatch and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return MeterConsumptionBatch
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): MeterConsumptionBatch {
+        return new MeterConsumptionBatch();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the closed property value. The closed property
+     * @return bool|null
+    */
+    public function getClosed(): ?bool {
+        return $this->closed;
+    }
+
+    /**
+     * Gets the consumption property value. The consumption property
+     * @return float|null
+    */
+    public function getConsumption(): ?float {
+        return $this->consumption;
+    }
+
+    /**
+     * Gets the createdAt property value. The createdAt property
+     * @return DateTime|null
+    */
+    public function getCreatedAt(): ?DateTime {
+        return $this->createdAt;
+    }
+
+    /**
+     * Gets the customerId property value. The customerId property
+     * @return string|null
+    */
+    public function getCustomerId(): ?string {
+        return $this->customerId;
+    }
+
+    /**
+     * Gets the endReadingId property value. The endReadingId property
+     * @return string|null
+    */
+    public function getEndReadingId(): ?string {
+        return $this->endReadingId;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return  [
+            'closed' => fn(ParseNode $n) => $o->setClosed($n->getBooleanValue()),
+            'consumption' => fn(ParseNode $n) => $o->setConsumption($n->getFloatValue()),
+            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
+            'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
+            'endReadingId' => fn(ParseNode $n) => $o->setEndReadingId($n->getStringValue()),
+            'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
+            'invoiced' => fn(ParseNode $n) => $o->setInvoiced($n->getBooleanValue()),
+            'meterId' => fn(ParseNode $n) => $o->setMeterId($n->getStringValue()),
+            'startReadingId' => fn(ParseNode $n) => $o->setStartReadingId($n->getStringValue()),
+            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
+        ];
+    }
+
+    /**
+     * Gets the id property value. The id property
+     * @return string|null
+    */
+    public function getId(): ?string {
+        return $this->id;
+    }
+
+    /**
+     * Gets the invoiced property value. The invoiced property
+     * @return bool|null
+    */
+    public function getInvoiced(): ?bool {
+        return $this->invoiced;
+    }
+
+    /**
+     * Gets the invoiceId property value. The invoiceId property
+     * @return string|null
+    */
+    public function getInvoiceId(): ?string {
+        return $this->invoiceId;
+    }
+
+    /**
+     * Gets the meterId property value. The meterId property
+     * @return string|null
+    */
+    public function getMeterId(): ?string {
+        return $this->meterId;
+    }
+
+    /**
+     * Gets the startReadingId property value. The startReadingId property
+     * @return string|null
+    */
+    public function getStartReadingId(): ?string {
+        return $this->startReadingId;
+    }
+
+    /**
+     * Gets the updatedAt property value. The updatedAt property
+     * @return DateTime|null
+    */
+    public function getUpdatedAt(): ?DateTime {
+        return $this->updatedAt;
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeBooleanValue('closed', $this->getClosed());
+        $writer->writeFloatValue('consumption', $this->getConsumption());
+        $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
+        $writer->writeStringValue('customerId', $this->getCustomerId());
+        $writer->writeStringValue('endReadingId', $this->getEndReadingId());
+        $writer->writeStringValue('id', $this->getId());
+        $writer->writeBooleanValue('invoiced', $this->getInvoiced());
+        $writer->writeStringValue('invoiceId', $this->getInvoiceId());
+        $writer->writeStringValue('meterId', $this->getMeterId());
+        $writer->writeStringValue('startReadingId', $this->getStartReadingId());
+        $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the closed property value. The closed property
+     * @param bool|null $value Value to set for the closed property.
+    */
+    public function setClosed(?bool $value): void {
+        $this->closed = $value;
+    }
+
+    /**
+     * Sets the consumption property value. The consumption property
+     * @param float|null $value Value to set for the consumption property.
+    */
+    public function setConsumption(?float $value): void {
+        $this->consumption = $value;
+    }
+
+    /**
+     * Sets the createdAt property value. The createdAt property
+     * @param DateTime|null $value Value to set for the createdAt property.
+    */
+    public function setCreatedAt(?DateTime $value): void {
+        $this->createdAt = $value;
+    }
+
+    /**
+     * Sets the customerId property value. The customerId property
+     * @param string|null $value Value to set for the customerId property.
+    */
+    public function setCustomerId(?string $value): void {
+        $this->customerId = $value;
+    }
+
+    /**
+     * Sets the endReadingId property value. The endReadingId property
+     * @param string|null $value Value to set for the endReadingId property.
+    */
+    public function setEndReadingId(?string $value): void {
+        $this->endReadingId = $value;
+    }
+
+    /**
+     * Sets the id property value. The id property
+     * @param string|null $value Value to set for the id property.
+    */
+    public function setId(?string $value): void {
+        $this->id = $value;
+    }
+
+    /**
+     * Sets the invoiced property value. The invoiced property
+     * @param bool|null $value Value to set for the invoiced property.
+    */
+    public function setInvoiced(?bool $value): void {
+        $this->invoiced = $value;
+    }
+
+    /**
+     * Sets the invoiceId property value. The invoiceId property
+     * @param string|null $value Value to set for the invoiceId property.
+    */
+    public function setInvoiceId(?string $value): void {
+        $this->invoiceId = $value;
+    }
+
+    /**
+     * Sets the meterId property value. The meterId property
+     * @param string|null $value Value to set for the meterId property.
+    */
+    public function setMeterId(?string $value): void {
+        $this->meterId = $value;
+    }
+
+    /**
+     * Sets the startReadingId property value. The startReadingId property
+     * @param string|null $value Value to set for the startReadingId property.
+    */
+    public function setStartReadingId(?string $value): void {
+        $this->startReadingId = $value;
+    }
+
+    /**
+     * Sets the updatedAt property value. The updatedAt property
+     * @param DateTime|null $value Value to set for the updatedAt property.
+    */
+    public function setUpdatedAt(?DateTime $value): void {
+        $this->updatedAt = $value;
+    }
+
+}

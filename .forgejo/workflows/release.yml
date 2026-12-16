@@ -1,0 +1,58 @@
+name: 🚀 Release to Packagist
+
+# A v* tag on Forgejo releases; nothing else does. The tag must match the version in the repo
+# (codegen/version.mjs). Secrets: see README § Releasing.
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: "🚀 Release to Packagist"
+    runs-on: [tillor-runner-set]
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          coverage: none
+      - name: Setup Node.js (version check)
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Tag matches Tillor::VERSION
+        run: node codegen/version.mjs --lang php --check "$GITHUB_REF_NAME"
+      - name: Test
+        run: composer install --no-interaction --no-progress && vendor/bin/phpunit
+      - name: Wait for the GitHub mirror to carry the tag
+        run: |
+          # Packagist reads tillor-bv/tillor-sdk-php on GitHub, which the Forgejo push mirror updates.
+          for i in $(seq 1 40); do
+            if curl -fsS -o /dev/null "https://api.github.com/repos/tillor-bv/tillor-sdk-php/git/ref/tags/${GITHUB_REF_NAME}"; then
+              echo "Tag ${GITHUB_REF_NAME} is on GitHub."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::The mirror did not push ${GITHUB_REF_NAME} to GitHub within 20 minutes."
+          exit 1
+      - name: Ask Packagist to update tillor/tillor-php (optional)
+        env:
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+          PACKAGIST_USERNAME: ${{ vars.PACKAGIST_USERNAME }}
+        run: |
+          if [ -z "${PACKAGIST_TOKEN}" ] || [ -z "${PACKAGIST_USERNAME}" ]; then
+            echo "::notice::PACKAGIST_TOKEN or PACKAGIST_USERNAME not set; Packagist picks the tag up from GitHub on its own."
+            exit 0
+          fi
+          curl -fsS -X POST -H "Content-Type: application/json" \
+            "https://packagist.org/api/update-package?username=${PACKAGIST_USERNAME}&apiToken=${PACKAGIST_TOKEN}" \
+            -d '{"repository":{"url":"https://github.com/tillor-bv/tillor-sdk-php"}}'

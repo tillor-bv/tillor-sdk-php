@@ -1,0 +1,177 @@
+<?php
+
+namespace Tillor\Generated\Orgs\Item\Terrains;
+
+use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+/**
+ * Composed type wrapper for classes TerrainsPostRequestBody_geoJsonMember1_geometriesMember1, TerrainsPostRequestBody_geoJsonMember1_geometriesMember2, TerrainsPostRequestBody_geoJsonMember1_geometriesMember3, TerrainsPostRequestBody_geoJsonMember1_geometriesMember4, TerrainsPostRequestBody_geoJsonMember1_geometriesMember5, TerrainsPostRequestBody_geoJsonMember1_geometriesMember6
+*/
+class TerrainsPostRequestBody_geoJsonMember1_geometries implements ComposedTypeWrapper, Parsable 
+{
+    /**
+     * @var TerrainsPostRequestBody_geoJsonMember1_geometriesMember1|null $terrainsPostRequestBody_geoJsonMember1_geometriesMember1 Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember1
+    */
+    private ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember1 $terrainsPostRequestBody_geoJsonMember1_geometriesMember1 = null;
+    
+    /**
+     * @var TerrainsPostRequestBody_geoJsonMember1_geometriesMember2|null $terrainsPostRequestBody_geoJsonMember1_geometriesMember2 Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember2
+    */
+    private ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember2 $terrainsPostRequestBody_geoJsonMember1_geometriesMember2 = null;
+    
+    /**
+     * @var TerrainsPostRequestBody_geoJsonMember1_geometriesMember3|null $terrainsPostRequestBody_geoJsonMember1_geometriesMember3 Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember3
+    */
+    private ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember3 $terrainsPostRequestBody_geoJsonMember1_geometriesMember3 = null;
+    
+    /**
+     * @var TerrainsPostRequestBody_geoJsonMember1_geometriesMember4|null $terrainsPostRequestBody_geoJsonMember1_geometriesMember4 Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember4
+    */
+    private ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember4 $terrainsPostRequestBody_geoJsonMember1_geometriesMember4 = null;
+    
+    /**
+     * @var TerrainsPostRequestBody_geoJsonMember1_geometriesMember5|null $terrainsPostRequestBody_geoJsonMember1_geometriesMember5 Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember5
+    */
+    private ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember5 $terrainsPostRequestBody_geoJsonMember1_geometriesMember5 = null;
+    
+    /**
+     * @var TerrainsPostRequestBody_geoJsonMember1_geometriesMember6|null $terrainsPostRequestBody_geoJsonMember1_geometriesMember6 Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember6
+    */
+    private ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember6 $terrainsPostRequestBody_geoJsonMember1_geometriesMember6 = null;
+    
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return TerrainsPostRequestBody_geoJsonMember1_geometries
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): TerrainsPostRequestBody_geoJsonMember1_geometries {
+        $result = new TerrainsPostRequestBody_geoJsonMember1_geometries();
+        $result->setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember1(new TerrainsPostRequestBody_geoJsonMember1_geometriesMember1());
+        $result->setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember2(new TerrainsPostRequestBody_geoJsonMember1_geometriesMember2());
+        $result->setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember3(new TerrainsPostRequestBody_geoJsonMember1_geometriesMember3());
+        $result->setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember4(new TerrainsPostRequestBody_geoJsonMember1_geometriesMember4());
+        $result->setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember5(new TerrainsPostRequestBody_geoJsonMember1_geometriesMember5());
+        $result->setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember6(new TerrainsPostRequestBody_geoJsonMember1_geometriesMember6());
+        return $result;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        if ($this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember1() !== null || $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember2() !== null || $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember3() !== null || $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember4() !== null || $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember5() !== null || $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember6() !== null) {
+            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember1(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember2(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember3(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember4(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember5(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember6());
+        }
+        return [];
+    }
+
+    /**
+     * Gets the terrainsPostRequestBody_geoJsonMember1_geometriesMember1 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember1
+     * @return TerrainsPostRequestBody_geoJsonMember1_geometriesMember1|null
+    */
+    public function getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember1(): ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember1 {
+        return $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember1;
+    }
+
+    /**
+     * Gets the terrainsPostRequestBody_geoJsonMember1_geometriesMember2 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember2
+     * @return TerrainsPostRequestBody_geoJsonMember1_geometriesMember2|null
+    */
+    public function getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember2(): ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember2 {
+        return $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember2;
+    }
+
+    /**
+     * Gets the terrainsPostRequestBody_geoJsonMember1_geometriesMember3 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember3
+     * @return TerrainsPostRequestBody_geoJsonMember1_geometriesMember3|null
+    */
+    public function getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember3(): ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember3 {
+        return $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember3;
+    }
+
+    /**
+     * Gets the terrainsPostRequestBody_geoJsonMember1_geometriesMember4 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember4
+     * @return TerrainsPostRequestBody_geoJsonMember1_geometriesMember4|null
+    */
+    public function getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember4(): ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember4 {
+        return $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember4;
+    }
+
+    /**
+     * Gets the terrainsPostRequestBody_geoJsonMember1_geometriesMember5 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember5
+     * @return TerrainsPostRequestBody_geoJsonMember1_geometriesMember5|null
+    */
+    public function getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember5(): ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember5 {
+        return $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember5;
+    }
+
+    /**
+     * Gets the terrainsPostRequestBody_geoJsonMember1_geometriesMember6 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember6
+     * @return TerrainsPostRequestBody_geoJsonMember1_geometriesMember6|null
+    */
+    public function getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember6(): ?TerrainsPostRequestBody_geoJsonMember1_geometriesMember6 {
+        return $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember6;
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue(null, $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember1(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember2(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember3(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember4(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember5(), $this->getTerrainsPostRequestBodyGeoJsonMember1GeometriesMember6());
+    }
+
+    /**
+     * Sets the terrainsPostRequestBody_geoJsonMember1_geometriesMember1 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember1
+     * @param TerrainsPostRequestBody_geoJsonMember1_geometriesMember1|null $value Value to set for the terrainsPostRequestBody_geoJsonMember1_geometriesMember1 property.
+    */
+    public function setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember1(?TerrainsPostRequestBody_geoJsonMember1_geometriesMember1 $value): void {
+        $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember1 = $value;
+    }
+
+    /**
+     * Sets the terrainsPostRequestBody_geoJsonMember1_geometriesMember2 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember2
+     * @param TerrainsPostRequestBody_geoJsonMember1_geometriesMember2|null $value Value to set for the terrainsPostRequestBody_geoJsonMember1_geometriesMember2 property.
+    */
+    public function setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember2(?TerrainsPostRequestBody_geoJsonMember1_geometriesMember2 $value): void {
+        $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember2 = $value;
+    }
+
+    /**
+     * Sets the terrainsPostRequestBody_geoJsonMember1_geometriesMember3 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember3
+     * @param TerrainsPostRequestBody_geoJsonMember1_geometriesMember3|null $value Value to set for the terrainsPostRequestBody_geoJsonMember1_geometriesMember3 property.
+    */
+    public function setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember3(?TerrainsPostRequestBody_geoJsonMember1_geometriesMember3 $value): void {
+        $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember3 = $value;
+    }
+
+    /**
+     * Sets the terrainsPostRequestBody_geoJsonMember1_geometriesMember4 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember4
+     * @param TerrainsPostRequestBody_geoJsonMember1_geometriesMember4|null $value Value to set for the terrainsPostRequestBody_geoJsonMember1_geometriesMember4 property.
+    */
+    public function setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember4(?TerrainsPostRequestBody_geoJsonMember1_geometriesMember4 $value): void {
+        $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember4 = $value;
+    }
+
+    /**
+     * Sets the terrainsPostRequestBody_geoJsonMember1_geometriesMember5 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember5
+     * @param TerrainsPostRequestBody_geoJsonMember1_geometriesMember5|null $value Value to set for the terrainsPostRequestBody_geoJsonMember1_geometriesMember5 property.
+    */
+    public function setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember5(?TerrainsPostRequestBody_geoJsonMember1_geometriesMember5 $value): void {
+        $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember5 = $value;
+    }
+
+    /**
+     * Sets the terrainsPostRequestBody_geoJsonMember1_geometriesMember6 property value. Composed type representation for type TerrainsPostRequestBody_geoJsonMember1_geometriesMember6
+     * @param TerrainsPostRequestBody_geoJsonMember1_geometriesMember6|null $value Value to set for the terrainsPostRequestBody_geoJsonMember1_geometriesMember6 property.
+    */
+    public function setTerrainsPostRequestBodyGeoJsonMember1GeometriesMember6(?TerrainsPostRequestBody_geoJsonMember1_geometriesMember6 $value): void {
+        $this->terrainsPostRequestBody_geoJsonMember1_geometriesMember6 = $value;
+    }
+
+}

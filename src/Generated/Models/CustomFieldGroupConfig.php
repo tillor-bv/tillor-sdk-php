@@ -1,0 +1,182 @@
+<?php
+
+namespace Tillor\Generated\Models;
+
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+class CustomFieldGroupConfig implements AdditionalDataHolder, Parsable 
+{
+    /**
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    */
+    private ?array $additionalData = null;
+    
+    /**
+     * @var float|null $columns The columns property
+    */
+    private ?float $columns = null;
+    
+    /**
+     * @var CustomFieldGroupConfig_display|null $display The display property
+    */
+    private ?CustomFieldGroupConfig_display $display = null;
+    
+    /**
+     * @var CustomFieldGroupConfig_overflow|null $overflow The overflow property
+    */
+    private ?CustomFieldGroupConfig_overflow $overflow = null;
+    
+    /**
+     * @var bool|null $separator The separator property
+    */
+    private ?bool $separator = null;
+    
+    /**
+     * @var bool|null $showTitle The showTitle property
+    */
+    private ?bool $showTitle = null;
+    
+    /**
+     * Instantiates a new CustomFieldGroupConfig and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return CustomFieldGroupConfig
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): CustomFieldGroupConfig {
+        return new CustomFieldGroupConfig();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the columns property value. The columns property
+     * @return float|null
+    */
+    public function getColumns(): ?float {
+        return $this->columns;
+    }
+
+    /**
+     * Gets the display property value. The display property
+     * @return CustomFieldGroupConfig_display|null
+    */
+    public function getDisplay(): ?CustomFieldGroupConfig_display {
+        return $this->display;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return  [
+            'columns' => fn(ParseNode $n) => $o->setColumns($n->getFloatValue()),
+            'display' => fn(ParseNode $n) => $o->setDisplay($n->getEnumValue(CustomFieldGroupConfig_display::class)),
+            'overflow' => fn(ParseNode $n) => $o->setOverflow($n->getEnumValue(CustomFieldGroupConfig_overflow::class)),
+            'separator' => fn(ParseNode $n) => $o->setSeparator($n->getBooleanValue()),
+            'showTitle' => fn(ParseNode $n) => $o->setShowTitle($n->getBooleanValue()),
+        ];
+    }
+
+    /**
+     * Gets the overflow property value. The overflow property
+     * @return CustomFieldGroupConfig_overflow|null
+    */
+    public function getOverflow(): ?CustomFieldGroupConfig_overflow {
+        return $this->overflow;
+    }
+
+    /**
+     * Gets the separator property value. The separator property
+     * @return bool|null
+    */
+    public function getSeparator(): ?bool {
+        return $this->separator;
+    }
+
+    /**
+     * Gets the showTitle property value. The showTitle property
+     * @return bool|null
+    */
+    public function getShowTitle(): ?bool {
+        return $this->showTitle;
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeFloatValue('columns', $this->getColumns());
+        $writer->writeEnumValue('display', $this->getDisplay());
+        $writer->writeEnumValue('overflow', $this->getOverflow());
+        $writer->writeBooleanValue('separator', $this->getSeparator());
+        $writer->writeBooleanValue('showTitle', $this->getShowTitle());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the columns property value. The columns property
+     * @param float|null $value Value to set for the columns property.
+    */
+    public function setColumns(?float $value): void {
+        $this->columns = $value;
+    }
+
+    /**
+     * Sets the display property value. The display property
+     * @param CustomFieldGroupConfig_display|null $value Value to set for the display property.
+    */
+    public function setDisplay(?CustomFieldGroupConfig_display $value): void {
+        $this->display = $value;
+    }
+
+    /**
+     * Sets the overflow property value. The overflow property
+     * @param CustomFieldGroupConfig_overflow|null $value Value to set for the overflow property.
+    */
+    public function setOverflow(?CustomFieldGroupConfig_overflow $value): void {
+        $this->overflow = $value;
+    }
+
+    /**
+     * Sets the separator property value. The separator property
+     * @param bool|null $value Value to set for the separator property.
+    */
+    public function setSeparator(?bool $value): void {
+        $this->separator = $value;
+    }
+
+    /**
+     * Sets the showTitle property value. The showTitle property
+     * @param bool|null $value Value to set for the showTitle property.
+    */
+    public function setShowTitle(?bool $value): void {
+        $this->showTitle = $value;
+    }
+
+}

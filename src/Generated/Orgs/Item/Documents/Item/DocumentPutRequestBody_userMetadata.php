@@ -1,0 +1,205 @@
+<?php
+
+namespace Tillor\Generated\Orgs\Item\Documents\Item;
+
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+class DocumentPutRequestBody_userMetadata implements AdditionalDataHolder, Parsable 
+{
+    /**
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    */
+    private ?array $additionalData = null;
+    
+    /**
+     * @var string|null $aiSuggestedCustomerId The aiSuggestedCustomerId property
+    */
+    private ?string $aiSuggestedCustomerId = null;
+    
+    /**
+     * @var float|null $aiSuggestedCustomerSimilarity The aiSuggestedCustomerSimilarity property
+    */
+    private ?float $aiSuggestedCustomerSimilarity = null;
+    
+    /**
+     * @var DocumentPutRequestBody_userMetadata_aiSuggestedInsuranceExpirationDate|null $aiSuggestedInsuranceExpirationDate The aiSuggestedInsuranceExpirationDate property
+    */
+    private ?DocumentPutRequestBody_userMetadata_aiSuggestedInsuranceExpirationDate $aiSuggestedInsuranceExpirationDate = null;
+    
+    /**
+     * @var string|null $comments The comments property
+    */
+    private ?string $comments = null;
+    
+    /**
+     * @var string|null $documentType The documentType property
+    */
+    private ?string $documentType = null;
+    
+    /**
+     * @var DocumentPutRequestBody_userMetadata_insuranceExpiryDate|null $insuranceExpiryDate The insuranceExpiryDate property
+    */
+    private ?DocumentPutRequestBody_userMetadata_insuranceExpiryDate $insuranceExpiryDate = null;
+    
+    /**
+     * Instantiates a new DocumentPutRequestBody_userMetadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return DocumentPutRequestBody_userMetadata
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): DocumentPutRequestBody_userMetadata {
+        return new DocumentPutRequestBody_userMetadata();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the aiSuggestedCustomerId property value. The aiSuggestedCustomerId property
+     * @return string|null
+    */
+    public function getAiSuggestedCustomerId(): ?string {
+        return $this->aiSuggestedCustomerId;
+    }
+
+    /**
+     * Gets the aiSuggestedCustomerSimilarity property value. The aiSuggestedCustomerSimilarity property
+     * @return float|null
+    */
+    public function getAiSuggestedCustomerSimilarity(): ?float {
+        return $this->aiSuggestedCustomerSimilarity;
+    }
+
+    /**
+     * Gets the aiSuggestedInsuranceExpirationDate property value. The aiSuggestedInsuranceExpirationDate property
+     * @return DocumentPutRequestBody_userMetadata_aiSuggestedInsuranceExpirationDate|null
+    */
+    public function getAiSuggestedInsuranceExpirationDate(): ?DocumentPutRequestBody_userMetadata_aiSuggestedInsuranceExpirationDate {
+        return $this->aiSuggestedInsuranceExpirationDate;
+    }
+
+    /**
+     * Gets the comments property value. The comments property
+     * @return string|null
+    */
+    public function getComments(): ?string {
+        return $this->comments;
+    }
+
+    /**
+     * Gets the documentType property value. The documentType property
+     * @return string|null
+    */
+    public function getDocumentType(): ?string {
+        return $this->documentType;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return  [
+            'aiSuggestedCustomerId' => fn(ParseNode $n) => $o->setAiSuggestedCustomerId($n->getStringValue()),
+            'aiSuggestedCustomerSimilarity' => fn(ParseNode $n) => $o->setAiSuggestedCustomerSimilarity($n->getFloatValue()),
+            'aiSuggestedInsuranceExpirationDate' => fn(ParseNode $n) => $o->setAiSuggestedInsuranceExpirationDate($n->getObjectValue([DocumentPutRequestBody_userMetadata_aiSuggestedInsuranceExpirationDate::class, 'createFromDiscriminatorValue'])),
+            'comments' => fn(ParseNode $n) => $o->setComments($n->getStringValue()),
+            'documentType' => fn(ParseNode $n) => $o->setDocumentType($n->getStringValue()),
+            'insuranceExpiryDate' => fn(ParseNode $n) => $o->setInsuranceExpiryDate($n->getObjectValue([DocumentPutRequestBody_userMetadata_insuranceExpiryDate::class, 'createFromDiscriminatorValue'])),
+        ];
+    }
+
+    /**
+     * Gets the insuranceExpiryDate property value. The insuranceExpiryDate property
+     * @return DocumentPutRequestBody_userMetadata_insuranceExpiryDate|null
+    */
+    public function getInsuranceExpiryDate(): ?DocumentPutRequestBody_userMetadata_insuranceExpiryDate {
+        return $this->insuranceExpiryDate;
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('aiSuggestedCustomerId', $this->getAiSuggestedCustomerId());
+        $writer->writeFloatValue('aiSuggestedCustomerSimilarity', $this->getAiSuggestedCustomerSimilarity());
+        $writer->writeObjectValue('aiSuggestedInsuranceExpirationDate', $this->getAiSuggestedInsuranceExpirationDate());
+        $writer->writeStringValue('comments', $this->getComments());
+        $writer->writeStringValue('documentType', $this->getDocumentType());
+        $writer->writeObjectValue('insuranceExpiryDate', $this->getInsuranceExpiryDate());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the aiSuggestedCustomerId property value. The aiSuggestedCustomerId property
+     * @param string|null $value Value to set for the aiSuggestedCustomerId property.
+    */
+    public function setAiSuggestedCustomerId(?string $value): void {
+        $this->aiSuggestedCustomerId = $value;
+    }
+
+    /**
+     * Sets the aiSuggestedCustomerSimilarity property value. The aiSuggestedCustomerSimilarity property
+     * @param float|null $value Value to set for the aiSuggestedCustomerSimilarity property.
+    */
+    public function setAiSuggestedCustomerSimilarity(?float $value): void {
+        $this->aiSuggestedCustomerSimilarity = $value;
+    }
+
+    /**
+     * Sets the aiSuggestedInsuranceExpirationDate property value. The aiSuggestedInsuranceExpirationDate property
+     * @param DocumentPutRequestBody_userMetadata_aiSuggestedInsuranceExpirationDate|null $value Value to set for the aiSuggestedInsuranceExpirationDate property.
+    */
+    public function setAiSuggestedInsuranceExpirationDate(?DocumentPutRequestBody_userMetadata_aiSuggestedInsuranceExpirationDate $value): void {
+        $this->aiSuggestedInsuranceExpirationDate = $value;
+    }
+
+    /**
+     * Sets the comments property value. The comments property
+     * @param string|null $value Value to set for the comments property.
+    */
+    public function setComments(?string $value): void {
+        $this->comments = $value;
+    }
+
+    /**
+     * Sets the documentType property value. The documentType property
+     * @param string|null $value Value to set for the documentType property.
+    */
+    public function setDocumentType(?string $value): void {
+        $this->documentType = $value;
+    }
+
+    /**
+     * Sets the insuranceExpiryDate property value. The insuranceExpiryDate property
+     * @param DocumentPutRequestBody_userMetadata_insuranceExpiryDate|null $value Value to set for the insuranceExpiryDate property.
+    */
+    public function setInsuranceExpiryDate(?DocumentPutRequestBody_userMetadata_insuranceExpiryDate $value): void {
+        $this->insuranceExpiryDate = $value;
+    }
+
+}

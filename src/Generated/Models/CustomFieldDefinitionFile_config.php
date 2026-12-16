@@ -1,0 +1,213 @@
+<?php
+
+namespace Tillor\Generated\Models;
+
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
+
+class CustomFieldDefinitionFile_config implements AdditionalDataHolder, Parsable 
+{
+    /**
+     * @var array<string>|null $accept The accept property
+    */
+    private ?array $accept = null;
+    
+    /**
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    */
+    private ?array $additionalData = null;
+    
+    /**
+     * @var string|null $errorMessage The errorMessage property
+    */
+    private ?string $errorMessage = null;
+    
+    /**
+     * @var float|null $maxFiles The maxFiles property
+    */
+    private ?float $maxFiles = null;
+    
+    /**
+     * @var float|null $maxSizeMb The maxSizeMb property
+    */
+    private ?float $maxSizeMb = null;
+    
+    /**
+     * @var float|null $minFiles The minFiles property
+    */
+    private ?float $minFiles = null;
+    
+    /**
+     * @var bool|null $multiple The multiple property
+    */
+    private ?bool $multiple = null;
+    
+    /**
+     * Instantiates a new CustomFieldDefinitionFile_config and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return CustomFieldDefinitionFile_config
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): CustomFieldDefinitionFile_config {
+        return new CustomFieldDefinitionFile_config();
+    }
+
+    /**
+     * Gets the accept property value. The accept property
+     * @return array<string>|null
+    */
+    public function getAccept(): ?array {
+        return $this->accept;
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the errorMessage property value. The errorMessage property
+     * @return string|null
+    */
+    public function getErrorMessage(): ?string {
+        return $this->errorMessage;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return  [
+            'accept' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setAccept($val);
+            },
+            'errorMessage' => fn(ParseNode $n) => $o->setErrorMessage($n->getStringValue()),
+            'maxFiles' => fn(ParseNode $n) => $o->setMaxFiles($n->getFloatValue()),
+            'maxSizeMb' => fn(ParseNode $n) => $o->setMaxSizeMb($n->getFloatValue()),
+            'minFiles' => fn(ParseNode $n) => $o->setMinFiles($n->getFloatValue()),
+            'multiple' => fn(ParseNode $n) => $o->setMultiple($n->getBooleanValue()),
+        ];
+    }
+
+    /**
+     * Gets the maxFiles property value. The maxFiles property
+     * @return float|null
+    */
+    public function getMaxFiles(): ?float {
+        return $this->maxFiles;
+    }
+
+    /**
+     * Gets the maxSizeMb property value. The maxSizeMb property
+     * @return float|null
+    */
+    public function getMaxSizeMb(): ?float {
+        return $this->maxSizeMb;
+    }
+
+    /**
+     * Gets the minFiles property value. The minFiles property
+     * @return float|null
+    */
+    public function getMinFiles(): ?float {
+        return $this->minFiles;
+    }
+
+    /**
+     * Gets the multiple property value. The multiple property
+     * @return bool|null
+    */
+    public function getMultiple(): ?bool {
+        return $this->multiple;
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeCollectionOfPrimitiveValues('accept', $this->getAccept());
+        $writer->writeStringValue('errorMessage', $this->getErrorMessage());
+        $writer->writeFloatValue('maxFiles', $this->getMaxFiles());
+        $writer->writeFloatValue('maxSizeMb', $this->getMaxSizeMb());
+        $writer->writeFloatValue('minFiles', $this->getMinFiles());
+        $writer->writeBooleanValue('multiple', $this->getMultiple());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the accept property value. The accept property
+     * @param array<string>|null $value Value to set for the accept property.
+    */
+    public function setAccept(?array $value): void {
+        $this->accept = $value;
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the errorMessage property value. The errorMessage property
+     * @param string|null $value Value to set for the errorMessage property.
+    */
+    public function setErrorMessage(?string $value): void {
+        $this->errorMessage = $value;
+    }
+
+    /**
+     * Sets the maxFiles property value. The maxFiles property
+     * @param float|null $value Value to set for the maxFiles property.
+    */
+    public function setMaxFiles(?float $value): void {
+        $this->maxFiles = $value;
+    }
+
+    /**
+     * Sets the maxSizeMb property value. The maxSizeMb property
+     * @param float|null $value Value to set for the maxSizeMb property.
+    */
+    public function setMaxSizeMb(?float $value): void {
+        $this->maxSizeMb = $value;
+    }
+
+    /**
+     * Sets the minFiles property value. The minFiles property
+     * @param float|null $value Value to set for the minFiles property.
+    */
+    public function setMinFiles(?float $value): void {
+        $this->minFiles = $value;
+    }
+
+    /**
+     * Sets the multiple property value. The multiple property
+     * @param bool|null $value Value to set for the multiple property.
+    */
+    public function setMultiple(?bool $value): void {
+        $this->multiple = $value;
+    }
+
+}

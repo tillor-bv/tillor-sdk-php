@@ -1,0 +1,329 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tillor\Tests;
+
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+use Tillor\AccessToken;
+use Tillor\FileInput;
+use Tillor\Tillor;
+use Tillor\TillorApiException;
+use Tillor\TillorConfigurationException;
+use Tillor\TillorConnectionException;
+
+final class SmokeTest extends TestCase
+{
+    private static $server;
+    private static string $dir;
+    private static string $baseUrl;
+    private const FAST = ['maxRetries' => 3, 'baseDelay' => 0.001, 'maxDelay' => 0.005];
+
+    public static function setUpBeforeClass(): void
+    {
+        self::$dir = sys_get_temp_dir() . '/tillor-mock-' . bin2hex(random_bytes(4));
+        mkdir(self::$dir);
+        $socket = stream_socket_server('tcp://127.0.0.1:0');
+        $port = (int) substr(strrchr(stream_socket_get_name($socket, false), ':'), 1);
+        fclose($socket);
+        self::$baseUrl = "http://127.0.0.1:{$port}";
+        $router = __DIR__ . '/mock/router.php';
+        self::$server = proc_open(
+            [PHP_BINARY, '-d', 'enable_post_data_reading=0', '-S', "127.0.0.1:{$port}", $router],
+            [0 => ['pipe', 'r'], 1 => ['file', self::$dir . '/server.log', 'a'], 2 => ['file', self::$dir . '/server.log', 'a']],
+            $pipes,
+            null,
+            ['TILLOR_MOCK_DIR' => self::$dir, 'PHP_CLI_SERVER_WORKERS' => '1'],
+        );
+        for ($i = 0; $i < 100; $i++) {
+            if (@fsockopen('127.0.0.1', $port)) {
+                return;
+            }
+            usleep(50_000);
+        }
+        self::fail('mock server did not start');
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        proc_terminate(self::$server);
+        array_map('unlink', glob(self::$dir . '/*'));
+        @rmdir(self::$dir);
+    }
+
+    private function scenario(string $name): void
+    {
+        file_put_contents(self::$dir . '/scenario', $name);
+        @unlink(self::$dir . '/seen.jsonl');
+        @unlink(self::$dir . '/calls');
+    }
+
+    /** @return list<array{method: string, path: string, query: string, headers: array<string, string>, body: string}> */
+    private function seen(): array
+    {
+        $lines = @file(self::$dir . '/seen.jsonl', FILE_IGNORE_NEW_LINES) ?: [];
+        return array_map(fn ($l) => json_decode($l, true), $lines);
+    }
+
+    /** @param array<string, mixed> $options */
+    private function client(array $options = []): Tillor
+    {
+        return new Tillor($options + ['baseUrl' => self::$baseUrl, 'sleep' => static fn () => null]);
+    }
+
+    #[Test]
+    public function listsPaymentGroupsWithIncludeOnTheDefaultOrganizationSlug(): void
+    {
+        $this->scenario('list');
+        $tillor = $this->client(['apiKey' => 'key_test', 'organization' => 'camping-de-vlasaard', 'retry' => self::FAST]);
+        $page = $tillor->paymentGroups->page(['include' => ['invoice', 'payments'], 'withStats' => true, 'limit' => 2]);
+        $this->assertSame(['pg_1'], array_map(fn ($p) => $p->getId(), $page->items));
+        $req = $this->seen()[0];
+        $this->assertSame('/orgs/camping-de-vlasaard/payment-groups', $req['path']);
+        $this->assertStringContainsString('include=invoice', $req['query']);
+        $this->assertStringContainsString('include=payments', $req['query']);
+        $this->assertStringContainsString('withStats=true', $req['query']);
+        $this->assertSame('key_test', $req['headers']['x-api-key']);
+        $this->assertMatchesRegularExpression('#^tillor-sdk-php/\d+\.\d+\.\d+ php/#', $req['headers']['user-agent']);
+    }
+
+    #[Test]
+    public function getsOneItemById(): void
+    {
+        $this->scenario('get');
+        $group = $this->client(['apiKey' => 'k', 'organization' => 'org_1'])->paymentGroups->get('pg_9', ['include' => ['payments'], 'withStats' => true]);
+        $this->assertSame('pg_9', $group->getId());
+        $this->assertSame('/orgs/org_1/payment-groups/pg_9', $this->seen()[0]['path']);
+    }
+
+    #[Test]
+    public function iteratesEveryPageAndStopsEarly(): void
+    {
+        $this->scenario('pages3');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'org_1']);
+        $all = $tillor->customers->iterate(['search' => 'jan', 'limit' => 2])->toArray();
+        $this->assertSame(['c1a', 'c1b', 'c2a', 'c2b', 'c3a', 'c3b'], array_map(fn ($c) => $c->getId(), $all));
+        $seen = $this->seen();
+        $this->assertCount(3, $seen);
+        $this->assertStringNotContainsString('page=', $seen[0]['query']);
+        $this->assertStringContainsString('page=3', $seen[2]['query']);
+        foreach ($seen as $req) {
+            $this->assertStringContainsString('search=jan', $req['query']);
+        }
+
+        $this->scenario('pages3');
+        $this->assertCount(3, $tillor->customers->iterate(['limit' => 2])->toArray(3));
+        $this->assertCount(2, $this->seen());
+    }
+
+    #[Test]
+    public function walksPagesByHand(): void
+    {
+        $this->scenario('pages2');
+        $first = $this->client(['apiKey' => 'k', 'organization' => 'org_1'])->customers->page(['limit' => 2]);
+        $second = $first->nextPage();
+        $this->assertSame('c2a', $second?->items[0]->getId());
+        $this->assertNull($second?->nextPage());
+        $this->assertSame(2, $first->pageCount);
+    }
+
+    #[Test]
+    public function throwsTillorApiExceptionWithDomainCodeTraceIdAndOrganization(): void
+    {
+        $this->scenario('conflict');
+        try {
+            $this->client(['apiKey' => 'k'])->organization('org_7')->paymentGroups->delete('pg_1');
+            $this->fail('no exception');
+        } catch (TillorApiException $e) {
+            $this->assertSame(409, $e->statusCode);
+            $this->assertSame('CONFLICT', $e->errorCode);
+            $this->assertSame('Group is assigned', $e->getMessage());
+            $this->assertSame('PAYMENT_GROUP_ASSIGNED', $e->domainCode);
+            $this->assertSame('t-1', $e->traceId);
+            $this->assertSame('s-1', $e->spanId);
+            $this->assertSame('org_7', $e->organizationId);
+        }
+    }
+
+    #[Test]
+    public function exposesValidationIssuesAndTheFirstField(): void
+    {
+        $this->scenario('invalid');
+        try {
+            $this->client(['apiKey' => 'k', 'organization' => 'o'])->customers->create(['firstName' => 'A', 'lastName' => 'B']);
+            $this->fail('no exception');
+        } catch (TillorApiException $e) {
+            $this->assertSame(400, $e->statusCode);
+            $this->assertSame('email', $e->field);
+            $this->assertSame('Invalid email', $e->issues[0]['message']);
+        }
+        $this->assertSame('A', json_decode($this->seen()[0]['body'], true)['firstName']);
+    }
+
+    #[Test]
+    public function retriesAGetOn429AndHonoursRetryAfter(): void
+    {
+        $this->scenario('rate');
+        $delays = [];
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o', 'retry' => self::FAST, 'hooks' => ['onRetry' => function ($e) use (&$delays) {
+            $delays[] = $e['delay'];
+        }]]);
+        $this->assertSame('pg_1', $tillor->paymentGroups->get('pg_1')->getId());
+        $this->assertCount(2, $this->seen());
+        $this->assertSame([0.0], $delays);
+    }
+
+    #[Test]
+    public function retriesA503AndGivesUpAfterMaxRetries(): void
+    {
+        $this->scenario('down');
+        try {
+            $this->client(['apiKey' => 'k', 'organization' => 'o', 'retry' => ['maxRetries' => 2] + self::FAST])->paymentGroups->get('pg_1');
+            $this->fail('no exception');
+        } catch (TillorApiException $e) {
+            $this->assertSame(503, $e->statusCode);
+        }
+        $this->assertCount(3, $this->seen());
+    }
+
+    #[Test]
+    public function retriesAPostOnlyWithAnIdempotencyKey(): void
+    {
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o', 'retry' => self::FAST]);
+        $this->scenario('down');
+        try {
+            $tillor->paymentGroups->create(['name' => 'x']);
+        } catch (TillorApiException) {
+        }
+        $this->assertCount(1, $this->seen());
+
+        $this->scenario('down');
+        try {
+            $tillor->paymentGroups->create(['name' => 'x'], ['idempotencyKey' => 'abc']);
+        } catch (TillorApiException) {
+        }
+        $this->assertCount(4, $this->seen());
+        $this->assertSame('abc', $this->seen()[0]['headers']['idempotency-key']);
+    }
+
+    #[Test]
+    public function failsFastWithoutAnOrganization(): void
+    {
+        $this->scenario('list');
+        $tillor = $this->client(['apiKey' => 'k']);
+        try {
+            $tillor->customers->page();
+            $this->fail('no exception');
+        } catch (TillorConfigurationException) {
+        }
+        $this->assertCount(0, $this->seen());
+        $tillor->customers->page([], ['organization' => 'org_2']);
+        $this->assertSame('/orgs/org_2/customers', $this->seen()[0]['path']);
+    }
+
+    #[Test]
+    public function scopedClientsAreSeparateAndCarryTheirOwnCredentials(): void
+    {
+        $this->scenario('list');
+        $tillor = $this->client(['apiKey' => 'k', 'organization' => 'org_a']);
+        $tenant = $tillor->organization('org_b', ['accessToken' => 'tok_b']);
+        $tillor->customers->page();
+        $tenant->customers->page();
+        $byPath = array_column($this->seen(), 'headers', 'path');
+        $this->assertSame('k', $byPath['/orgs/org_a/customers']['x-api-key']);
+        $this->assertSame('Bearer tok_b', $byPath['/orgs/org_b/customers']['authorization']);
+        $this->assertArrayNotHasKey('x-api-key', $byPath['/orgs/org_b/customers']);
+        $this->assertSame('org_a', $tillor->organizationId());
+        $this->assertSame('org_b', $tenant->organizationId());
+    }
+
+    #[Test]
+    public function asksTheCredentialProviderPerOrganizationCachesAndRefreshesOnceOn401(): void
+    {
+        $this->scenario('auth');
+        $asked = [];
+        $generation = 0;
+        $tillor = $this->client(['credentials' => function (?string $org, bool $force) use (&$asked, &$generation) {
+            $asked[] = "{$org}:" . ($force ? 'true' : 'false');
+            return new AccessToken("{$org}-" . ($force ? ++$generation : 0), new \DateTimeImmutable('+1 hour'));
+        }]);
+        $tillor->organization('org_y')->customers->page();
+        $tillor->organization('org_y')->customers->page();
+        $tillor->organization('org_x')->paymentGroups->page();
+        $this->assertSame(['org_y:false', 'org_x:false', 'org_x:true'], $asked);
+        $seen = $this->seen();
+        $this->assertSame('Bearer org_x-1', end($seen)['headers']['authorization']);
+    }
+
+    #[Test]
+    public function timesOutRetriesThenThrowsTillorConnectionException(): void
+    {
+        $this->scenario('slow');
+        try {
+            $this->client(['apiKey' => 'k', 'organization' => 'o', 'timeout' => 0.3, 'retry' => ['maxRetries' => 1] + self::FAST])->paymentGroups->get('pg_1');
+            $this->fail('no exception');
+        } catch (TillorConnectionException $e) {
+            $this->assertTrue($e->timedOut);
+            $this->assertSame('o', $e->organizationId);
+        }
+        usleep(3_200_000);
+        $this->assertCount(2, $this->seen());
+    }
+
+    #[Test]
+    public function uploadsADocumentAsMultipartWithAFilename(): void
+    {
+        $this->scenario('doc');
+        $this->client(['apiKey' => 'k', 'organization' => 'o'])->documents->upload([
+            'file' => new FileInput('%PDF-1.7', 'contract.pdf', 'application/pdf'),
+            'customerId' => 'cus_1',
+        ]);
+        $req = $this->seen()[0];
+        $this->assertSame('/orgs/o/documents/upload', $req['path']);
+        $this->assertMatchesRegularExpression('#^multipart/form-data; boundary=#', $req['headers']['content-type']);
+        $this->assertStringContainsString("Content-Disposition: form-data; name=\"file\"; filename=\"contract.pdf\"\r\n", $req['body']);
+        $this->assertStringContainsString("\r\n\r\n%PDF-1.7\r\n", $req['body']);
+        $this->assertStringContainsString("name=\"customerId\"\r\n\r\ncus_1\r\n", $req['body']);
+    }
+
+    #[Test]
+    public function emitsHooksWithTheOrganization(): void
+    {
+        $this->scenario('get');
+        $events = [];
+        $tillor = $this->client(['apiKey' => 'k', 'hooks' => [
+            'onRequest' => function ($e) use (&$events) {
+                $events[] = "req {$e['organizationId']}";
+            },
+            'onResponse' => function ($e) use (&$events) {
+                $events[] = "res {$e['status']} {$e['organizationId']}";
+            },
+        ]]);
+        $tillor->organization('org_h')->paymentGroups->get('pg_1');
+        $this->assertSame(['req org_h', 'res 200 org_h'], $events);
+    }
+
+    #[Test]
+    public function parsesAnEnumValueThisVersionDoesNotKnowAsNull(): void
+    {
+        $this->scenario('list');
+        $page = $this->client(['apiKey' => 'k', 'organization' => 'o'])->customers->page();
+        $this->assertSame('pg_1', $page->items[0]->getId());
+        $this->assertNull($page->items[0]->getStatus());
+    }
+
+    #[Test]
+    public function neverSendsCredentialsToTheHostARedirectPointsAt(): void
+    {
+        $this->scenario('redirect');
+        $this->client(['apiKey' => 'secret_key', 'organization' => 'o'])->documents->getPdf('doc_1', [], ['headers' => ['X-Custom' => 'c']]);
+        $seen = $this->seen();
+        $this->assertCount(2, $seen);
+        $this->assertSame('secret_key', $seen[0]['headers']['x-api-key']);
+        $this->assertSame('/storage/doc_1.pdf', $seen[1]['path']);
+        $this->assertArrayNotHasKey('x-api-key', $seen[1]['headers']);
+        $this->assertArrayNotHasKey('authorization', $seen[1]['headers']);
+        $this->assertArrayNotHasKey('x-custom', $seen[1]['headers']);
+    }
+}

@@ -1,0 +1,89 @@
+<?php
+
+namespace Tillor\Generated\Models;
+
+use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+/**
+ * Composed type wrapper for classes CustomFieldDefinitionDate_visibleWhenMember1, CustomFieldDefinitionVisibleWhenGroup
+*/
+class CustomFieldDefinitionDate_visibleWhen implements ComposedTypeWrapper, Parsable 
+{
+    /**
+     * @var CustomFieldDefinitionDate_visibleWhenMember1|null $customFieldDefinitionDate_visibleWhenMember1 Composed type representation for type CustomFieldDefinitionDate_visibleWhenMember1
+    */
+    private ?CustomFieldDefinitionDate_visibleWhenMember1 $customFieldDefinitionDate_visibleWhenMember1 = null;
+    
+    /**
+     * @var CustomFieldDefinitionVisibleWhenGroup|null $customFieldDefinitionVisibleWhenGroup Composed type representation for type CustomFieldDefinitionVisibleWhenGroup
+    */
+    private ?CustomFieldDefinitionVisibleWhenGroup $customFieldDefinitionVisibleWhenGroup = null;
+    
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return CustomFieldDefinitionDate_visibleWhen
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): CustomFieldDefinitionDate_visibleWhen {
+        $result = new CustomFieldDefinitionDate_visibleWhen();
+        $result->setCustomFieldDefinitionDateVisibleWhenMember1(new CustomFieldDefinitionDate_visibleWhenMember1());
+        $result->setCustomFieldDefinitionVisibleWhenGroup(new CustomFieldDefinitionVisibleWhenGroup());
+        return $result;
+    }
+
+    /**
+     * Gets the CustomFieldDefinitionDate_visibleWhenMember1 property value. Composed type representation for type CustomFieldDefinitionDate_visibleWhenMember1
+     * @return CustomFieldDefinitionDate_visibleWhenMember1|null
+    */
+    public function getCustomFieldDefinitionDateVisibleWhenMember1(): ?CustomFieldDefinitionDate_visibleWhenMember1 {
+        return $this->customFieldDefinitionDate_visibleWhenMember1;
+    }
+
+    /**
+     * Gets the CustomFieldDefinitionVisibleWhenGroup property value. Composed type representation for type CustomFieldDefinitionVisibleWhenGroup
+     * @return CustomFieldDefinitionVisibleWhenGroup|null
+    */
+    public function getCustomFieldDefinitionVisibleWhenGroup(): ?CustomFieldDefinitionVisibleWhenGroup {
+        return $this->customFieldDefinitionVisibleWhenGroup;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        if ($this->getCustomFieldDefinitionDateVisibleWhenMember1() !== null || $this->getCustomFieldDefinitionVisibleWhenGroup() !== null) {
+            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getCustomFieldDefinitionDateVisibleWhenMember1(), $this->getCustomFieldDefinitionVisibleWhenGroup());
+        }
+        return [];
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue(null, $this->getCustomFieldDefinitionDateVisibleWhenMember1(), $this->getCustomFieldDefinitionVisibleWhenGroup());
+    }
+
+    /**
+     * Sets the CustomFieldDefinitionDate_visibleWhenMember1 property value. Composed type representation for type CustomFieldDefinitionDate_visibleWhenMember1
+     * @param CustomFieldDefinitionDate_visibleWhenMember1|null $value Value to set for the CustomFieldDefinitionDate_visibleWhenMember1 property.
+    */
+    public function setCustomFieldDefinitionDateVisibleWhenMember1(?CustomFieldDefinitionDate_visibleWhenMember1 $value): void {
+        $this->customFieldDefinitionDate_visibleWhenMember1 = $value;
+    }
+
+    /**
+     * Sets the CustomFieldDefinitionVisibleWhenGroup property value. Composed type representation for type CustomFieldDefinitionVisibleWhenGroup
+     * @param CustomFieldDefinitionVisibleWhenGroup|null $value Value to set for the CustomFieldDefinitionVisibleWhenGroup property.
+    */
+    public function setCustomFieldDefinitionVisibleWhenGroup(?CustomFieldDefinitionVisibleWhenGroup $value): void {
+        $this->customFieldDefinitionVisibleWhenGroup = $value;
+    }
+
+}

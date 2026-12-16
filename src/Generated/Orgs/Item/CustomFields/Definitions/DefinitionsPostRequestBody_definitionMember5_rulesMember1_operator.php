@@ -1,0 +1,12 @@
+<?php
+
+namespace Tillor\Generated\Orgs\Item\CustomFields\Definitions;
+
+use Microsoft\Kiota\Abstractions\Enum;
+
+class DefinitionsPostRequestBody_definitionMember5_rulesMember1_operator extends Enum {
+    public const BEFORE = "before";
+    public const ON_OR_BEFORE = "onOrBefore";
+    public const AFTER = "after";
+    public const ON_OR_AFTER = "onOrAfter";
+}
