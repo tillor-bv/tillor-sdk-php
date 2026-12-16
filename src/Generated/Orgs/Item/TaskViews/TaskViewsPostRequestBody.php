@@ -26,14 +26,14 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?TaskViewsPostRequestBody_definition $definition = null;
     
     /**
-     * @var TaskViewsPostRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?TaskViewsPostRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var TaskViewsPostRequestBody_icon|null $icon The icon property
+     * @var string|null $icon The icon property
     */
-    private ?TaskViewsPostRequestBody_icon $icon = null;
+    private ?string $icon = null;
     
     /**
      * @var TaskViewsPostRequestBody_kind|null $kind The kind property
@@ -109,9 +109,9 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return TaskViewsPostRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?TaskViewsPostRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -122,10 +122,10 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'color' => fn(ParseNode $n) => $o->setColor($n->getObjectValue([TaskViewsPostRequestBody_color::class, 'createFromDiscriminatorValue'])),
+            'color' => fn(ParseNode $n) => $o->setColor($n->getEnumValue(TaskViewsPostRequestBody_color::class)),
             'definition' => fn(ParseNode $n) => $o->setDefinition($n->getObjectValue([TaskViewsPostRequestBody_definition::class, 'createFromDiscriminatorValue'])),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([TaskViewsPostRequestBody_description::class, 'createFromDiscriminatorValue'])),
-            'icon' => fn(ParseNode $n) => $o->setIcon($n->getObjectValue([TaskViewsPostRequestBody_icon::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'icon' => fn(ParseNode $n) => $o->setIcon($n->getStringValue()),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(TaskViewsPostRequestBody_kind::class)),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'scope' => fn(ParseNode $n) => $o->setScope($n->getEnumValue(TaskViewsPostRequestBody_scope::class)),
@@ -158,9 +158,9 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the icon property value. The icon property
-     * @return TaskViewsPostRequestBody_icon|null
+     * @return string|null
     */
-    public function getIcon(): ?TaskViewsPostRequestBody_icon {
+    public function getIcon(): ?string {
         return $this->icon;
     }
 
@@ -217,10 +217,10 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('color', $this->getColor());
+        $writer->writeEnumValue('color', $this->getColor());
         $writer->writeObjectValue('definition', $this->getDefinition());
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('icon', $this->getIcon());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeStringValue('icon', $this->getIcon());
         $writer->writeEnumValue('kind', $this->getKind());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeEnumValue('scope', $this->getScope());
@@ -256,17 +256,17 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param TaskViewsPostRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?TaskViewsPostRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the icon property value. The icon property
-     * @param TaskViewsPostRequestBody_icon|null $value Value to set for the icon property.
+     * @param string|null $value Value to set for the icon property.
     */
-    public function setIcon(?TaskViewsPostRequestBody_icon $value): void {
+    public function setIcon(?string $value): void {
         $this->icon = $value;
     }
 

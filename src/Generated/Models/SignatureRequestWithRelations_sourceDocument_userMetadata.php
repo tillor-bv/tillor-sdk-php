@@ -2,37 +2,110 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes SignatureRequestWithRelations_sourceDocument_userMetadataMember1, SignatureRequestWithRelations_sourceDocument_userMetadataMember2
-*/
-class SignatureRequestWithRelations_sourceDocument_userMetadata implements ComposedTypeWrapper, Parsable 
+class SignatureRequestWithRelations_sourceDocument_userMetadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var SignatureRequestWithRelations_sourceDocument_userMetadataMember1|null $signatureRequestWithRelations_sourceDocument_userMetadataMember1 Composed type representation for type SignatureRequestWithRelations_sourceDocument_userMetadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?SignatureRequestWithRelations_sourceDocument_userMetadataMember1 $signatureRequestWithRelations_sourceDocument_userMetadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var SignatureRequestWithRelations_sourceDocument_userMetadataMember2|null $signatureRequestWithRelations_sourceDocument_userMetadataMember2 Composed type representation for type SignatureRequestWithRelations_sourceDocument_userMetadataMember2
+     * @var string|null $aiSuggestedCustomerId The aiSuggestedCustomerId property
     */
-    private ?SignatureRequestWithRelations_sourceDocument_userMetadataMember2 $signatureRequestWithRelations_sourceDocument_userMetadataMember2 = null;
+    private ?string $aiSuggestedCustomerId = null;
     
+    /**
+     * @var float|null $aiSuggestedCustomerSimilarity The aiSuggestedCustomerSimilarity property
+    */
+    private ?float $aiSuggestedCustomerSimilarity = null;
+    
+    /**
+     * @var SignatureRequestWithRelations_sourceDocument_userMetadata_aiSuggestedInsuranceExpirationDate|null $aiSuggestedInsuranceExpirationDate The aiSuggestedInsuranceExpirationDate property
+    */
+    private ?SignatureRequestWithRelations_sourceDocument_userMetadata_aiSuggestedInsuranceExpirationDate $aiSuggestedInsuranceExpirationDate = null;
+    
+    /**
+     * @var string|null $comments The comments property
+    */
+    private ?string $comments = null;
+    
+    /**
+     * @var string|null $documentType The documentType property
+    */
+    private ?string $documentType = null;
+    
+    /**
+     * @var SignatureRequestWithRelations_sourceDocument_userMetadata_insuranceExpiryDate|null $insuranceExpiryDate The insuranceExpiryDate property
+    */
+    private ?SignatureRequestWithRelations_sourceDocument_userMetadata_insuranceExpiryDate $insuranceExpiryDate = null;
+    
+    /**
+     * Instantiates a new SignatureRequestWithRelations_sourceDocument_userMetadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return SignatureRequestWithRelations_sourceDocument_userMetadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): SignatureRequestWithRelations_sourceDocument_userMetadata {
-        $result = new SignatureRequestWithRelations_sourceDocument_userMetadata();
-        $result->setSignatureRequestWithRelationsSourceDocumentUserMetadataMember1(new SignatureRequestWithRelations_sourceDocument_userMetadataMember1());
-        $result->setSignatureRequestWithRelationsSourceDocumentUserMetadataMember2(new SignatureRequestWithRelations_sourceDocument_userMetadataMember2());
-        return $result;
+        return new SignatureRequestWithRelations_sourceDocument_userMetadata();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the aiSuggestedCustomerId property value. The aiSuggestedCustomerId property
+     * @return string|null
+    */
+    public function getAiSuggestedCustomerId(): ?string {
+        return $this->aiSuggestedCustomerId;
+    }
+
+    /**
+     * Gets the aiSuggestedCustomerSimilarity property value. The aiSuggestedCustomerSimilarity property
+     * @return float|null
+    */
+    public function getAiSuggestedCustomerSimilarity(): ?float {
+        return $this->aiSuggestedCustomerSimilarity;
+    }
+
+    /**
+     * Gets the aiSuggestedInsuranceExpirationDate property value. The aiSuggestedInsuranceExpirationDate property
+     * @return SignatureRequestWithRelations_sourceDocument_userMetadata_aiSuggestedInsuranceExpirationDate|null
+    */
+    public function getAiSuggestedInsuranceExpirationDate(): ?SignatureRequestWithRelations_sourceDocument_userMetadata_aiSuggestedInsuranceExpirationDate {
+        return $this->aiSuggestedInsuranceExpirationDate;
+    }
+
+    /**
+     * Gets the comments property value. The comments property
+     * @return string|null
+    */
+    public function getComments(): ?string {
+        return $this->comments;
+    }
+
+    /**
+     * Gets the documentType property value. The documentType property
+     * @return string|null
+    */
+    public function getDocumentType(): ?string {
+        return $this->documentType;
     }
 
     /**
@@ -40,26 +113,23 @@ class SignatureRequestWithRelations_sourceDocument_userMetadata implements Compo
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getSignatureRequestWithRelationsSourceDocumentUserMetadataMember1() !== null || $this->getSignatureRequestWithRelationsSourceDocumentUserMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getSignatureRequestWithRelationsSourceDocumentUserMetadataMember1(), $this->getSignatureRequestWithRelationsSourceDocumentUserMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'aiSuggestedCustomerId' => fn(ParseNode $n) => $o->setAiSuggestedCustomerId($n->getStringValue()),
+            'aiSuggestedCustomerSimilarity' => fn(ParseNode $n) => $o->setAiSuggestedCustomerSimilarity($n->getFloatValue()),
+            'aiSuggestedInsuranceExpirationDate' => fn(ParseNode $n) => $o->setAiSuggestedInsuranceExpirationDate($n->getObjectValue([SignatureRequestWithRelations_sourceDocument_userMetadata_aiSuggestedInsuranceExpirationDate::class, 'createFromDiscriminatorValue'])),
+            'comments' => fn(ParseNode $n) => $o->setComments($n->getStringValue()),
+            'documentType' => fn(ParseNode $n) => $o->setDocumentType($n->getStringValue()),
+            'insuranceExpiryDate' => fn(ParseNode $n) => $o->setInsuranceExpiryDate($n->getObjectValue([SignatureRequestWithRelations_sourceDocument_userMetadata_insuranceExpiryDate::class, 'createFromDiscriminatorValue'])),
+        ];
     }
 
     /**
-     * Gets the SignatureRequestWithRelations_sourceDocument_userMetadataMember1 property value. Composed type representation for type SignatureRequestWithRelations_sourceDocument_userMetadataMember1
-     * @return SignatureRequestWithRelations_sourceDocument_userMetadataMember1|null
+     * Gets the insuranceExpiryDate property value. The insuranceExpiryDate property
+     * @return SignatureRequestWithRelations_sourceDocument_userMetadata_insuranceExpiryDate|null
     */
-    public function getSignatureRequestWithRelationsSourceDocumentUserMetadataMember1(): ?SignatureRequestWithRelations_sourceDocument_userMetadataMember1 {
-        return $this->signatureRequestWithRelations_sourceDocument_userMetadataMember1;
-    }
-
-    /**
-     * Gets the SignatureRequestWithRelations_sourceDocument_userMetadataMember2 property value. Composed type representation for type SignatureRequestWithRelations_sourceDocument_userMetadataMember2
-     * @return SignatureRequestWithRelations_sourceDocument_userMetadataMember2|null
-    */
-    public function getSignatureRequestWithRelationsSourceDocumentUserMetadataMember2(): ?SignatureRequestWithRelations_sourceDocument_userMetadataMember2 {
-        return $this->signatureRequestWithRelations_sourceDocument_userMetadataMember2;
+    public function getInsuranceExpiryDate(): ?SignatureRequestWithRelations_sourceDocument_userMetadata_insuranceExpiryDate {
+        return $this->insuranceExpiryDate;
     }
 
     /**
@@ -67,23 +137,69 @@ class SignatureRequestWithRelations_sourceDocument_userMetadata implements Compo
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getSignatureRequestWithRelationsSourceDocumentUserMetadataMember1(), $this->getSignatureRequestWithRelationsSourceDocumentUserMetadataMember2());
+        $writer->writeStringValue('aiSuggestedCustomerId', $this->getAiSuggestedCustomerId());
+        $writer->writeFloatValue('aiSuggestedCustomerSimilarity', $this->getAiSuggestedCustomerSimilarity());
+        $writer->writeObjectValue('aiSuggestedInsuranceExpirationDate', $this->getAiSuggestedInsuranceExpirationDate());
+        $writer->writeStringValue('comments', $this->getComments());
+        $writer->writeStringValue('documentType', $this->getDocumentType());
+        $writer->writeObjectValue('insuranceExpiryDate', $this->getInsuranceExpiryDate());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the SignatureRequestWithRelations_sourceDocument_userMetadataMember1 property value. Composed type representation for type SignatureRequestWithRelations_sourceDocument_userMetadataMember1
-     * @param SignatureRequestWithRelations_sourceDocument_userMetadataMember1|null $value Value to set for the SignatureRequestWithRelations_sourceDocument_userMetadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setSignatureRequestWithRelationsSourceDocumentUserMetadataMember1(?SignatureRequestWithRelations_sourceDocument_userMetadataMember1 $value): void {
-        $this->signatureRequestWithRelations_sourceDocument_userMetadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the SignatureRequestWithRelations_sourceDocument_userMetadataMember2 property value. Composed type representation for type SignatureRequestWithRelations_sourceDocument_userMetadataMember2
-     * @param SignatureRequestWithRelations_sourceDocument_userMetadataMember2|null $value Value to set for the SignatureRequestWithRelations_sourceDocument_userMetadataMember2 property.
+     * Sets the aiSuggestedCustomerId property value. The aiSuggestedCustomerId property
+     * @param string|null $value Value to set for the aiSuggestedCustomerId property.
     */
-    public function setSignatureRequestWithRelationsSourceDocumentUserMetadataMember2(?SignatureRequestWithRelations_sourceDocument_userMetadataMember2 $value): void {
-        $this->signatureRequestWithRelations_sourceDocument_userMetadataMember2 = $value;
+    public function setAiSuggestedCustomerId(?string $value): void {
+        $this->aiSuggestedCustomerId = $value;
+    }
+
+    /**
+     * Sets the aiSuggestedCustomerSimilarity property value. The aiSuggestedCustomerSimilarity property
+     * @param float|null $value Value to set for the aiSuggestedCustomerSimilarity property.
+    */
+    public function setAiSuggestedCustomerSimilarity(?float $value): void {
+        $this->aiSuggestedCustomerSimilarity = $value;
+    }
+
+    /**
+     * Sets the aiSuggestedInsuranceExpirationDate property value. The aiSuggestedInsuranceExpirationDate property
+     * @param SignatureRequestWithRelations_sourceDocument_userMetadata_aiSuggestedInsuranceExpirationDate|null $value Value to set for the aiSuggestedInsuranceExpirationDate property.
+    */
+    public function setAiSuggestedInsuranceExpirationDate(?SignatureRequestWithRelations_sourceDocument_userMetadata_aiSuggestedInsuranceExpirationDate $value): void {
+        $this->aiSuggestedInsuranceExpirationDate = $value;
+    }
+
+    /**
+     * Sets the comments property value. The comments property
+     * @param string|null $value Value to set for the comments property.
+    */
+    public function setComments(?string $value): void {
+        $this->comments = $value;
+    }
+
+    /**
+     * Sets the documentType property value. The documentType property
+     * @param string|null $value Value to set for the documentType property.
+    */
+    public function setDocumentType(?string $value): void {
+        $this->documentType = $value;
+    }
+
+    /**
+     * Sets the insuranceExpiryDate property value. The insuranceExpiryDate property
+     * @param SignatureRequestWithRelations_sourceDocument_userMetadata_insuranceExpiryDate|null $value Value to set for the insuranceExpiryDate property.
+    */
+    public function setInsuranceExpiryDate(?SignatureRequestWithRelations_sourceDocument_userMetadata_insuranceExpiryDate $value): void {
+        $this->insuranceExpiryDate = $value;
     }
 
 }

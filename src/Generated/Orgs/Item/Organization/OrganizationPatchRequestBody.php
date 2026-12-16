@@ -15,19 +15,19 @@ class OrganizationPatchRequestBody implements Parsable
     private ?array $accountantEmails = null;
     
     /**
-     * @var OrganizationPatchRequestBody_address|null $address The address property
+     * @var string|null $address The address property
     */
-    private ?OrganizationPatchRequestBody_address $address = null;
+    private ?string $address = null;
     
     /**
-     * @var OrganizationPatchRequestBody_bic|null $bic The bic property
+     * @var string|null $bic The bic property
     */
-    private ?OrganizationPatchRequestBody_bic $bic = null;
+    private ?string $bic = null;
     
     /**
-     * @var OrganizationPatchRequestBody_city|null $city The city property
+     * @var string|null $city The city property
     */
-    private ?OrganizationPatchRequestBody_city $city = null;
+    private ?string $city = null;
     
     /**
      * @var string|null $country The country property
@@ -50,14 +50,14 @@ class OrganizationPatchRequestBody implements Parsable
     private ?OrganizationPatchRequestBody_iban $iban = null;
     
     /**
-     * @var OrganizationPatchRequestBody_legalForm|null $legalForm The legalForm property
+     * @var string|null $legalForm The legalForm property
     */
-    private ?OrganizationPatchRequestBody_legalForm $legalForm = null;
+    private ?string $legalForm = null;
     
     /**
-     * @var OrganizationPatchRequestBody_legalName|null $legalName The legalName property
+     * @var string|null $legalName The legalName property
     */
-    private ?OrganizationPatchRequestBody_legalName $legalName = null;
+    private ?string $legalName = null;
     
     /**
      * @var OrganizationPatchRequestBody_locale|null $locale The locale property
@@ -70,9 +70,9 @@ class OrganizationPatchRequestBody implements Parsable
     private ?string $name = null;
     
     /**
-     * @var OrganizationPatchRequestBody_phone|null $phone The phone property
+     * @var string|null $phone The phone property
     */
-    private ?OrganizationPatchRequestBody_phone $phone = null;
+    private ?string $phone = null;
     
     /**
      * @var OrganizationPatchRequestBody_supportEmail|null $supportEmail The supportEmail property
@@ -80,19 +80,19 @@ class OrganizationPatchRequestBody implements Parsable
     private ?OrganizationPatchRequestBody_supportEmail $supportEmail = null;
     
     /**
-     * @var OrganizationPatchRequestBody_vatNumber|null $vatNumber The vatNumber property
+     * @var string|null $vatNumber The vatNumber property
     */
-    private ?OrganizationPatchRequestBody_vatNumber $vatNumber = null;
+    private ?string $vatNumber = null;
     
     /**
-     * @var OrganizationPatchRequestBody_website|null $website The website property
+     * @var string|null $website The website property
     */
-    private ?OrganizationPatchRequestBody_website $website = null;
+    private ?string $website = null;
     
     /**
-     * @var OrganizationPatchRequestBody_zipCode|null $zipCode The zipCode property
+     * @var string|null $zipCode The zipCode property
     */
-    private ?OrganizationPatchRequestBody_zipCode $zipCode = null;
+    private ?string $zipCode = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -113,25 +113,25 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Gets the address property value. The address property
-     * @return OrganizationPatchRequestBody_address|null
+     * @return string|null
     */
-    public function getAddress(): ?OrganizationPatchRequestBody_address {
+    public function getAddress(): ?string {
         return $this->address;
     }
 
     /**
      * Gets the bic property value. The bic property
-     * @return OrganizationPatchRequestBody_bic|null
+     * @return string|null
     */
-    public function getBic(): ?OrganizationPatchRequestBody_bic {
+    public function getBic(): ?string {
         return $this->bic;
     }
 
     /**
      * Gets the city property value. The city property
-     * @return OrganizationPatchRequestBody_city|null
+     * @return string|null
     */
-    public function getCity(): ?OrganizationPatchRequestBody_city {
+    public function getCity(): ?string {
         return $this->city;
     }
 
@@ -174,22 +174,22 @@ class OrganizationPatchRequestBody implements Parsable
                 /** @var array<string>|null $val */
                 $this->setAccountantEmails($val);
             },
-            'address' => fn(ParseNode $n) => $o->setAddress($n->getObjectValue([OrganizationPatchRequestBody_address::class, 'createFromDiscriminatorValue'])),
-            'bic' => fn(ParseNode $n) => $o->setBic($n->getObjectValue([OrganizationPatchRequestBody_bic::class, 'createFromDiscriminatorValue'])),
-            'city' => fn(ParseNode $n) => $o->setCity($n->getObjectValue([OrganizationPatchRequestBody_city::class, 'createFromDiscriminatorValue'])),
+            'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
+            'bic' => fn(ParseNode $n) => $o->setBic($n->getStringValue()),
+            'city' => fn(ParseNode $n) => $o->setCity($n->getStringValue()),
             'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getEnumValue(OrganizationPatchRequestBody_currency::class)),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([OrganizationPatchRequestBody_email::class, 'createFromDiscriminatorValue'])),
             'iban' => fn(ParseNode $n) => $o->setIban($n->getObjectValue([OrganizationPatchRequestBody_iban::class, 'createFromDiscriminatorValue'])),
-            'legalForm' => fn(ParseNode $n) => $o->setLegalForm($n->getObjectValue([OrganizationPatchRequestBody_legalForm::class, 'createFromDiscriminatorValue'])),
-            'legalName' => fn(ParseNode $n) => $o->setLegalName($n->getObjectValue([OrganizationPatchRequestBody_legalName::class, 'createFromDiscriminatorValue'])),
+            'legalForm' => fn(ParseNode $n) => $o->setLegalForm($n->getStringValue()),
+            'legalName' => fn(ParseNode $n) => $o->setLegalName($n->getStringValue()),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getEnumValue(OrganizationPatchRequestBody_locale::class)),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([OrganizationPatchRequestBody_phone::class, 'createFromDiscriminatorValue'])),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'supportEmail' => fn(ParseNode $n) => $o->setSupportEmail($n->getObjectValue([OrganizationPatchRequestBody_supportEmail::class, 'createFromDiscriminatorValue'])),
-            'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getObjectValue([OrganizationPatchRequestBody_vatNumber::class, 'createFromDiscriminatorValue'])),
-            'website' => fn(ParseNode $n) => $o->setWebsite($n->getObjectValue([OrganizationPatchRequestBody_website::class, 'createFromDiscriminatorValue'])),
-            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getObjectValue([OrganizationPatchRequestBody_zipCode::class, 'createFromDiscriminatorValue'])),
+            'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getStringValue()),
+            'website' => fn(ParseNode $n) => $o->setWebsite($n->getStringValue()),
+            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getStringValue()),
         ];
     }
 
@@ -203,17 +203,17 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Gets the legalForm property value. The legalForm property
-     * @return OrganizationPatchRequestBody_legalForm|null
+     * @return string|null
     */
-    public function getLegalForm(): ?OrganizationPatchRequestBody_legalForm {
+    public function getLegalForm(): ?string {
         return $this->legalForm;
     }
 
     /**
      * Gets the legalName property value. The legalName property
-     * @return OrganizationPatchRequestBody_legalName|null
+     * @return string|null
     */
-    public function getLegalName(): ?OrganizationPatchRequestBody_legalName {
+    public function getLegalName(): ?string {
         return $this->legalName;
     }
 
@@ -235,9 +235,9 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Gets the phone property value. The phone property
-     * @return OrganizationPatchRequestBody_phone|null
+     * @return string|null
     */
-    public function getPhone(): ?OrganizationPatchRequestBody_phone {
+    public function getPhone(): ?string {
         return $this->phone;
     }
 
@@ -251,25 +251,25 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Gets the vatNumber property value. The vatNumber property
-     * @return OrganizationPatchRequestBody_vatNumber|null
+     * @return string|null
     */
-    public function getVatNumber(): ?OrganizationPatchRequestBody_vatNumber {
+    public function getVatNumber(): ?string {
         return $this->vatNumber;
     }
 
     /**
      * Gets the website property value. The website property
-     * @return OrganizationPatchRequestBody_website|null
+     * @return string|null
     */
-    public function getWebsite(): ?OrganizationPatchRequestBody_website {
+    public function getWebsite(): ?string {
         return $this->website;
     }
 
     /**
      * Gets the zipCode property value. The zipCode property
-     * @return OrganizationPatchRequestBody_zipCode|null
+     * @return string|null
     */
-    public function getZipCode(): ?OrganizationPatchRequestBody_zipCode {
+    public function getZipCode(): ?string {
         return $this->zipCode;
     }
 
@@ -279,22 +279,22 @@ class OrganizationPatchRequestBody implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('accountantEmails', $this->getAccountantEmails());
-        $writer->writeObjectValue('address', $this->getAddress());
-        $writer->writeObjectValue('bic', $this->getBic());
-        $writer->writeObjectValue('city', $this->getCity());
+        $writer->writeStringValue('address', $this->getAddress());
+        $writer->writeStringValue('bic', $this->getBic());
+        $writer->writeStringValue('city', $this->getCity());
         $writer->writeStringValue('country', $this->getCountry());
         $writer->writeEnumValue('currency', $this->getCurrency());
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeObjectValue('iban', $this->getIban());
-        $writer->writeObjectValue('legalForm', $this->getLegalForm());
-        $writer->writeObjectValue('legalName', $this->getLegalName());
+        $writer->writeStringValue('legalForm', $this->getLegalForm());
+        $writer->writeStringValue('legalName', $this->getLegalName());
         $writer->writeEnumValue('locale', $this->getLocale());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('phone', $this->getPhone());
+        $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeObjectValue('supportEmail', $this->getSupportEmail());
-        $writer->writeObjectValue('vatNumber', $this->getVatNumber());
-        $writer->writeObjectValue('website', $this->getWebsite());
-        $writer->writeObjectValue('zipCode', $this->getZipCode());
+        $writer->writeStringValue('vatNumber', $this->getVatNumber());
+        $writer->writeStringValue('website', $this->getWebsite());
+        $writer->writeStringValue('zipCode', $this->getZipCode());
     }
 
     /**
@@ -307,25 +307,25 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Sets the address property value. The address property
-     * @param OrganizationPatchRequestBody_address|null $value Value to set for the address property.
+     * @param string|null $value Value to set for the address property.
     */
-    public function setAddress(?OrganizationPatchRequestBody_address $value): void {
+    public function setAddress(?string $value): void {
         $this->address = $value;
     }
 
     /**
      * Sets the bic property value. The bic property
-     * @param OrganizationPatchRequestBody_bic|null $value Value to set for the bic property.
+     * @param string|null $value Value to set for the bic property.
     */
-    public function setBic(?OrganizationPatchRequestBody_bic $value): void {
+    public function setBic(?string $value): void {
         $this->bic = $value;
     }
 
     /**
      * Sets the city property value. The city property
-     * @param OrganizationPatchRequestBody_city|null $value Value to set for the city property.
+     * @param string|null $value Value to set for the city property.
     */
-    public function setCity(?OrganizationPatchRequestBody_city $value): void {
+    public function setCity(?string $value): void {
         $this->city = $value;
     }
 
@@ -363,17 +363,17 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Sets the legalForm property value. The legalForm property
-     * @param OrganizationPatchRequestBody_legalForm|null $value Value to set for the legalForm property.
+     * @param string|null $value Value to set for the legalForm property.
     */
-    public function setLegalForm(?OrganizationPatchRequestBody_legalForm $value): void {
+    public function setLegalForm(?string $value): void {
         $this->legalForm = $value;
     }
 
     /**
      * Sets the legalName property value. The legalName property
-     * @param OrganizationPatchRequestBody_legalName|null $value Value to set for the legalName property.
+     * @param string|null $value Value to set for the legalName property.
     */
-    public function setLegalName(?OrganizationPatchRequestBody_legalName $value): void {
+    public function setLegalName(?string $value): void {
         $this->legalName = $value;
     }
 
@@ -395,9 +395,9 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Sets the phone property value. The phone property
-     * @param OrganizationPatchRequestBody_phone|null $value Value to set for the phone property.
+     * @param string|null $value Value to set for the phone property.
     */
-    public function setPhone(?OrganizationPatchRequestBody_phone $value): void {
+    public function setPhone(?string $value): void {
         $this->phone = $value;
     }
 
@@ -411,25 +411,25 @@ class OrganizationPatchRequestBody implements Parsable
 
     /**
      * Sets the vatNumber property value. The vatNumber property
-     * @param OrganizationPatchRequestBody_vatNumber|null $value Value to set for the vatNumber property.
+     * @param string|null $value Value to set for the vatNumber property.
     */
-    public function setVatNumber(?OrganizationPatchRequestBody_vatNumber $value): void {
+    public function setVatNumber(?string $value): void {
         $this->vatNumber = $value;
     }
 
     /**
      * Sets the website property value. The website property
-     * @param OrganizationPatchRequestBody_website|null $value Value to set for the website property.
+     * @param string|null $value Value to set for the website property.
     */
-    public function setWebsite(?OrganizationPatchRequestBody_website $value): void {
+    public function setWebsite(?string $value): void {
         $this->website = $value;
     }
 
     /**
      * Sets the zipCode property value. The zipCode property
-     * @param OrganizationPatchRequestBody_zipCode|null $value Value to set for the zipCode property.
+     * @param string|null $value Value to set for the zipCode property.
     */
-    public function setZipCode(?OrganizationPatchRequestBody_zipCode $value): void {
+    public function setZipCode(?string $value): void {
         $this->zipCode = $value;
     }
 

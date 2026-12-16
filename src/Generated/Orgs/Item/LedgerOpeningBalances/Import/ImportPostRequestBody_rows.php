@@ -36,9 +36,9 @@ class ImportPostRequestBody_rows implements AdditionalDataHolder, Parsable
     private ?int $ledger = null;
     
     /**
-     * @var ImportPostRequestBody_rows_note|null $note The note property
+     * @var string|null $note The note property
     */
-    private ?ImportPostRequestBody_rows_note $note = null;
+    private ?string $note = null;
     
     /**
      * @var string|null $reference The reference property
@@ -104,7 +104,7 @@ class ImportPostRequestBody_rows implements AdditionalDataHolder, Parsable
             'asOfDate' => fn(ParseNode $n) => $o->setAsOfDate($n->getDateValue()),
             'customer' => fn(ParseNode $n) => $o->setCustomer($n->getStringValue()),
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getIntegerValue()),
-            'note' => fn(ParseNode $n) => $o->setNote($n->getObjectValue([ImportPostRequestBody_rows_note::class, 'createFromDiscriminatorValue'])),
+            'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
             'reference' => fn(ParseNode $n) => $o->setReference($n->getStringValue()),
         ];
     }
@@ -119,9 +119,9 @@ class ImportPostRequestBody_rows implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the note property value. The note property
-     * @return ImportPostRequestBody_rows_note|null
+     * @return string|null
     */
-    public function getNote(): ?ImportPostRequestBody_rows_note {
+    public function getNote(): ?string {
         return $this->note;
     }
 
@@ -142,7 +142,7 @@ class ImportPostRequestBody_rows implements AdditionalDataHolder, Parsable
         $writer->writeDateValue('asOfDate', $this->getAsOfDate());
         $writer->writeStringValue('customer', $this->getCustomer());
         $writer->writeIntegerValue('ledger', $this->getLedger());
-        $writer->writeObjectValue('note', $this->getNote());
+        $writer->writeStringValue('note', $this->getNote());
         $writer->writeStringValue('reference', $this->getReference());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -189,9 +189,9 @@ class ImportPostRequestBody_rows implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the note property value. The note property
-     * @param ImportPostRequestBody_rows_note|null $value Value to set for the note property.
+     * @param string|null $value Value to set for the note property.
     */
-    public function setNote(?ImportPostRequestBody_rows_note $value): void {
+    public function setNote(?string $value): void {
         $this->note = $value;
     }
 

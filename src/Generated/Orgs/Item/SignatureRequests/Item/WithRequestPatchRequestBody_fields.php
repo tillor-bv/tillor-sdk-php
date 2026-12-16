@@ -25,9 +25,9 @@ class WithRequestPatchRequestBody_fields implements AdditionalDataHolder, Parsab
     private ?WithRequestPatchRequestBody_fields_kind $kind = null;
     
     /**
-     * @var WithRequestPatchRequestBody_fields_label|null $label The label property
+     * @var string|null $label The label property
     */
-    private ?WithRequestPatchRequestBody_fields_label $label = null;
+    private ?string $label = null;
     
     /**
      * @var int|null $page The page property
@@ -103,7 +103,7 @@ class WithRequestPatchRequestBody_fields implements AdditionalDataHolder, Parsab
         return  [
             'height' => fn(ParseNode $n) => $o->setHeight($n->getFloatValue()),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(WithRequestPatchRequestBody_fields_kind::class)),
-            'label' => fn(ParseNode $n) => $o->setLabel($n->getObjectValue([WithRequestPatchRequestBody_fields_label::class, 'createFromDiscriminatorValue'])),
+            'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'page' => fn(ParseNode $n) => $o->setPage($n->getIntegerValue()),
             'pageHeightPt' => fn(ParseNode $n) => $o->setPageHeightPt($n->getFloatValue()),
             'pageWidthPt' => fn(ParseNode $n) => $o->setPageWidthPt($n->getFloatValue()),
@@ -133,9 +133,9 @@ class WithRequestPatchRequestBody_fields implements AdditionalDataHolder, Parsab
 
     /**
      * Gets the label property value. The label property
-     * @return WithRequestPatchRequestBody_fields_label|null
+     * @return string|null
     */
-    public function getLabel(): ?WithRequestPatchRequestBody_fields_label {
+    public function getLabel(): ?string {
         return $this->label;
     }
 
@@ -210,7 +210,7 @@ class WithRequestPatchRequestBody_fields implements AdditionalDataHolder, Parsab
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('height', $this->getHeight());
         $writer->writeEnumValue('kind', $this->getKind());
-        $writer->writeObjectValue('label', $this->getLabel());
+        $writer->writeStringValue('label', $this->getLabel());
         $writer->writeIntegerValue('page', $this->getPage());
         $writer->writeFloatValue('pageHeightPt', $this->getPageHeightPt());
         $writer->writeFloatValue('pageWidthPt', $this->getPageWidthPt());
@@ -248,9 +248,9 @@ class WithRequestPatchRequestBody_fields implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the label property value. The label property
-     * @param WithRequestPatchRequestBody_fields_label|null $value Value to set for the label property.
+     * @param string|null $value Value to set for the label property.
     */
-    public function setLabel(?WithRequestPatchRequestBody_fields_label $value): void {
+    public function setLabel(?string $value): void {
         $this->label = $value;
     }
 

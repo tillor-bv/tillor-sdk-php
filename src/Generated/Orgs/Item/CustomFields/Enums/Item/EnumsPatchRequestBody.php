@@ -15,9 +15,9 @@ class EnumsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var EnumsPatchRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?EnumsPatchRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $label The label property
@@ -55,9 +55,9 @@ class EnumsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return EnumsPatchRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?EnumsPatchRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -68,7 +68,7 @@ class EnumsPatchRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([EnumsPatchRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'options' => fn(ParseNode $n) => $o->setOptions($n->getCollectionOfObjectValues([EnumsPatchRequestBody_options::class, 'createFromDiscriminatorValue'])),
         ];
@@ -95,7 +95,7 @@ class EnumsPatchRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeCollectionOfObjectValues('options', $this->getOptions());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -111,9 +111,9 @@ class EnumsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param EnumsPatchRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?EnumsPatchRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

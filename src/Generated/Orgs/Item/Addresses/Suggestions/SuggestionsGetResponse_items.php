@@ -20,24 +20,24 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
     private ?string $address = null;
     
     /**
-     * @var SuggestionsGetResponse_items_box|null $box The box property
+     * @var string|null $box The box property
     */
-    private ?SuggestionsGetResponse_items_box $box = null;
+    private ?string $box = null;
     
     /**
-     * @var SuggestionsGetResponse_items_city|null $city The city property
+     * @var string|null $city The city property
     */
-    private ?SuggestionsGetResponse_items_city $city = null;
+    private ?string $city = null;
     
     /**
-     * @var SuggestionsGetResponse_items_countryCode|null $countryCode The countryCode property
+     * @var string|null $countryCode The countryCode property
     */
-    private ?SuggestionsGetResponse_items_countryCode $countryCode = null;
+    private ?string $countryCode = null;
     
     /**
-     * @var SuggestionsGetResponse_items_houseNumber|null $houseNumber The houseNumber property
+     * @var string|null $houseNumber The houseNumber property
     */
-    private ?SuggestionsGetResponse_items_houseNumber $houseNumber = null;
+    private ?string $houseNumber = null;
     
     /**
      * @var string|null $id The id property
@@ -50,9 +50,9 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
     private ?string $street = null;
     
     /**
-     * @var SuggestionsGetResponse_items_zipCode|null $zipCode The zipCode property
+     * @var string|null $zipCode The zipCode property
     */
-    private ?SuggestionsGetResponse_items_zipCode $zipCode = null;
+    private ?string $zipCode = null;
     
     /**
      * Instantiates a new SuggestionsGetResponse_items and sets the default values.
@@ -88,25 +88,25 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the box property value. The box property
-     * @return SuggestionsGetResponse_items_box|null
+     * @return string|null
     */
-    public function getBox(): ?SuggestionsGetResponse_items_box {
+    public function getBox(): ?string {
         return $this->box;
     }
 
     /**
      * Gets the city property value. The city property
-     * @return SuggestionsGetResponse_items_city|null
+     * @return string|null
     */
-    public function getCity(): ?SuggestionsGetResponse_items_city {
+    public function getCity(): ?string {
         return $this->city;
     }
 
     /**
      * Gets the countryCode property value. The countryCode property
-     * @return SuggestionsGetResponse_items_countryCode|null
+     * @return string|null
     */
-    public function getCountryCode(): ?SuggestionsGetResponse_items_countryCode {
+    public function getCountryCode(): ?string {
         return $this->countryCode;
     }
 
@@ -118,21 +118,21 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
-            'box' => fn(ParseNode $n) => $o->setBox($n->getObjectValue([SuggestionsGetResponse_items_box::class, 'createFromDiscriminatorValue'])),
-            'city' => fn(ParseNode $n) => $o->setCity($n->getObjectValue([SuggestionsGetResponse_items_city::class, 'createFromDiscriminatorValue'])),
-            'countryCode' => fn(ParseNode $n) => $o->setCountryCode($n->getObjectValue([SuggestionsGetResponse_items_countryCode::class, 'createFromDiscriminatorValue'])),
-            'houseNumber' => fn(ParseNode $n) => $o->setHouseNumber($n->getObjectValue([SuggestionsGetResponse_items_houseNumber::class, 'createFromDiscriminatorValue'])),
+            'box' => fn(ParseNode $n) => $o->setBox($n->getStringValue()),
+            'city' => fn(ParseNode $n) => $o->setCity($n->getStringValue()),
+            'countryCode' => fn(ParseNode $n) => $o->setCountryCode($n->getStringValue()),
+            'houseNumber' => fn(ParseNode $n) => $o->setHouseNumber($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'street' => fn(ParseNode $n) => $o->setStreet($n->getStringValue()),
-            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getObjectValue([SuggestionsGetResponse_items_zipCode::class, 'createFromDiscriminatorValue'])),
+            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the houseNumber property value. The houseNumber property
-     * @return SuggestionsGetResponse_items_houseNumber|null
+     * @return string|null
     */
-    public function getHouseNumber(): ?SuggestionsGetResponse_items_houseNumber {
+    public function getHouseNumber(): ?string {
         return $this->houseNumber;
     }
 
@@ -154,9 +154,9 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the zipCode property value. The zipCode property
-     * @return SuggestionsGetResponse_items_zipCode|null
+     * @return string|null
     */
-    public function getZipCode(): ?SuggestionsGetResponse_items_zipCode {
+    public function getZipCode(): ?string {
         return $this->zipCode;
     }
 
@@ -166,13 +166,13 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('address', $this->getAddress());
-        $writer->writeObjectValue('box', $this->getBox());
-        $writer->writeObjectValue('city', $this->getCity());
-        $writer->writeObjectValue('countryCode', $this->getCountryCode());
-        $writer->writeObjectValue('houseNumber', $this->getHouseNumber());
+        $writer->writeStringValue('box', $this->getBox());
+        $writer->writeStringValue('city', $this->getCity());
+        $writer->writeStringValue('countryCode', $this->getCountryCode());
+        $writer->writeStringValue('houseNumber', $this->getHouseNumber());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('street', $this->getStreet());
-        $writer->writeObjectValue('zipCode', $this->getZipCode());
+        $writer->writeStringValue('zipCode', $this->getZipCode());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -194,33 +194,33 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the box property value. The box property
-     * @param SuggestionsGetResponse_items_box|null $value Value to set for the box property.
+     * @param string|null $value Value to set for the box property.
     */
-    public function setBox(?SuggestionsGetResponse_items_box $value): void {
+    public function setBox(?string $value): void {
         $this->box = $value;
     }
 
     /**
      * Sets the city property value. The city property
-     * @param SuggestionsGetResponse_items_city|null $value Value to set for the city property.
+     * @param string|null $value Value to set for the city property.
     */
-    public function setCity(?SuggestionsGetResponse_items_city $value): void {
+    public function setCity(?string $value): void {
         $this->city = $value;
     }
 
     /**
      * Sets the countryCode property value. The countryCode property
-     * @param SuggestionsGetResponse_items_countryCode|null $value Value to set for the countryCode property.
+     * @param string|null $value Value to set for the countryCode property.
     */
-    public function setCountryCode(?SuggestionsGetResponse_items_countryCode $value): void {
+    public function setCountryCode(?string $value): void {
         $this->countryCode = $value;
     }
 
     /**
      * Sets the houseNumber property value. The houseNumber property
-     * @param SuggestionsGetResponse_items_houseNumber|null $value Value to set for the houseNumber property.
+     * @param string|null $value Value to set for the houseNumber property.
     */
-    public function setHouseNumber(?SuggestionsGetResponse_items_houseNumber $value): void {
+    public function setHouseNumber(?string $value): void {
         $this->houseNumber = $value;
     }
 
@@ -242,9 +242,9 @@ class SuggestionsGetResponse_items implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the zipCode property value. The zipCode property
-     * @param SuggestionsGetResponse_items_zipCode|null $value Value to set for the zipCode property.
+     * @param string|null $value Value to set for the zipCode property.
     */
-    public function setZipCode(?SuggestionsGetResponse_items_zipCode $value): void {
+    public function setZipCode(?string $value): void {
         $this->zipCode = $value;
     }
 

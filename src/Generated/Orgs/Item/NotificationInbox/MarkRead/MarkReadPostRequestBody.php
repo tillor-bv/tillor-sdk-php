@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class MarkReadPostRequestBody implements AdditionalDataHolder, Parsable 
 {
@@ -15,9 +16,9 @@ class MarkReadPostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var MarkReadPostRequestBody_ids|null $ids Items to mark read; null marks every unread item of the caller.
+     * @var array<string>|null $ids Items to mark read; null marks every unread item of the caller.
     */
-    private ?MarkReadPostRequestBody_ids $ids = null;
+    private ?array $ids = null;
     
     /**
      * Instantiates a new MarkReadPostRequestBody and sets the default values.
@@ -50,15 +51,22 @@ class MarkReadPostRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'ids' => fn(ParseNode $n) => $o->setIds($n->getObjectValue([MarkReadPostRequestBody_ids::class, 'createFromDiscriminatorValue'])),
+            'ids' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setIds($val);
+            },
         ];
     }
 
     /**
      * Gets the ids property value. Items to mark read; null marks every unread item of the caller.
-     * @return MarkReadPostRequestBody_ids|null
+     * @return array<string>|null
     */
-    public function getIds(): ?MarkReadPostRequestBody_ids {
+    public function getIds(): ?array {
         return $this->ids;
     }
 
@@ -67,7 +75,7 @@ class MarkReadPostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('ids', $this->getIds());
+        $writer->writeCollectionOfPrimitiveValues('ids', $this->getIds());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -81,9 +89,9 @@ class MarkReadPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the ids property value. Items to mark read; null marks every unread item of the caller.
-     * @param MarkReadPostRequestBody_ids|null $value Value to set for the ids property.
+     * @param array<string>|null $value Value to set for the ids property.
     */
-    public function setIds(?MarkReadPostRequestBody_ids $value): void {
+    public function setIds(?array $value): void {
         $this->ids = $value;
     }
 

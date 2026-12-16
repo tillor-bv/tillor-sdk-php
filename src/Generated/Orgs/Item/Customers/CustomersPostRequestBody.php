@@ -81,9 +81,9 @@ class CustomersPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $identityDocumentScanId = null;
     
     /**
-     * @var CustomersPostRequestBody_lastName|null $lastName The lastName property
+     * @var string|null $lastName The lastName property
     */
-    private ?CustomersPostRequestBody_lastName $lastName = null;
+    private ?string $lastName = null;
     
     /**
      * @var string|null $locale The locale property
@@ -262,7 +262,7 @@ class CustomersPostRequestBody implements AdditionalDataHolder, Parsable
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([CustomersPostRequestBody_email::class, 'createFromDiscriminatorValue'])),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'identityDocumentScanId' => fn(ParseNode $n) => $o->setIdentityDocumentScanId($n->getStringValue()),
-            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([CustomersPostRequestBody_lastName::class, 'createFromDiscriminatorValue'])),
+            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getStringValue()),
             'notes' => fn(ParseNode $n) => $o->setNotes($n->getStringValue()),
             'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getStringValue()),
@@ -293,9 +293,9 @@ class CustomersPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the lastName property value. The lastName property
-     * @return CustomersPostRequestBody_lastName|null
+     * @return string|null
     */
-    public function getLastName(): ?CustomersPostRequestBody_lastName {
+    public function getLastName(): ?string {
         return $this->lastName;
     }
 
@@ -389,7 +389,7 @@ class CustomersPostRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeStringValue('identityDocumentScanId', $this->getIdentityDocumentScanId());
-        $writer->writeObjectValue('lastName', $this->getLastName());
+        $writer->writeStringValue('lastName', $this->getLastName());
         $writer->writeStringValue('locale', $this->getLocale());
         $writer->writeStringValue('notes', $this->getNotes());
         $writer->writeStringValue('personalNumber', $this->getPersonalNumber());
@@ -516,9 +516,9 @@ class CustomersPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the lastName property value. The lastName property
-     * @param CustomersPostRequestBody_lastName|null $value Value to set for the lastName property.
+     * @param string|null $value Value to set for the lastName property.
     */
-    public function setLastName(?CustomersPostRequestBody_lastName $value): void {
+    public function setLastName(?string $value): void {
         $this->lastName = $value;
     }
 

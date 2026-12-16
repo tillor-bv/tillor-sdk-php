@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\AccessMethods\Item;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
@@ -14,19 +15,19 @@ class AccessMethodsPutRequestBody implements Parsable
     private ?bool $autoConvertToLpr = null;
     
     /**
-     * @var AccessMethodsPutRequestBody_brand|null $brand The brand property
+     * @var string|null $brand The brand property
     */
-    private ?AccessMethodsPutRequestBody_brand $brand = null;
+    private ?string $brand = null;
     
     /**
-     * @var AccessMethodsPutRequestBody_color|null $color The color property
+     * @var string|null $color The color property
     */
-    private ?AccessMethodsPutRequestBody_color $color = null;
+    private ?string $color = null;
     
     /**
-     * @var AccessMethodsPutRequestBody_comments|null $comments The comments property
+     * @var string|null $comments The comments property
     */
-    private ?AccessMethodsPutRequestBody_comments $comments = null;
+    private ?string $comments = null;
     
     /**
      * @var AccessMethodsPutRequestBody_customFields|null $customFields The customFields property
@@ -39,19 +40,19 @@ class AccessMethodsPutRequestBody implements Parsable
     private ?bool $doNotAutoExtend = null;
     
     /**
-     * @var AccessMethodsPutRequestBody_model|null $model The model property
+     * @var string|null $model The model property
     */
-    private ?AccessMethodsPutRequestBody_model $model = null;
+    private ?string $model = null;
     
     /**
-     * @var AccessMethodsPutRequestBody_periodFrom|null $periodFrom The periodFrom property
+     * @var DateTime|null $periodFrom The periodFrom property
     */
-    private ?AccessMethodsPutRequestBody_periodFrom $periodFrom = null;
+    private ?DateTime $periodFrom = null;
     
     /**
-     * @var AccessMethodsPutRequestBody_periodTo|null $periodTo The periodTo property
+     * @var DateTime|null $periodTo The periodTo property
     */
-    private ?AccessMethodsPutRequestBody_periodTo $periodTo = null;
+    private ?DateTime $periodTo = null;
     
     /**
      * @var AccessMethodsPutRequestBody_status|null $status The status property
@@ -82,25 +83,25 @@ class AccessMethodsPutRequestBody implements Parsable
 
     /**
      * Gets the brand property value. The brand property
-     * @return AccessMethodsPutRequestBody_brand|null
+     * @return string|null
     */
-    public function getBrand(): ?AccessMethodsPutRequestBody_brand {
+    public function getBrand(): ?string {
         return $this->brand;
     }
 
     /**
      * Gets the color property value. The color property
-     * @return AccessMethodsPutRequestBody_color|null
+     * @return string|null
     */
-    public function getColor(): ?AccessMethodsPutRequestBody_color {
+    public function getColor(): ?string {
         return $this->color;
     }
 
     /**
      * Gets the comments property value. The comments property
-     * @return AccessMethodsPutRequestBody_comments|null
+     * @return string|null
     */
-    public function getComments(): ?AccessMethodsPutRequestBody_comments {
+    public function getComments(): ?string {
         return $this->comments;
     }
 
@@ -128,14 +129,14 @@ class AccessMethodsPutRequestBody implements Parsable
         $o = $this;
         return  [
             'autoConvertToLpr' => fn(ParseNode $n) => $o->setAutoConvertToLpr($n->getBooleanValue()),
-            'brand' => fn(ParseNode $n) => $o->setBrand($n->getObjectValue([AccessMethodsPutRequestBody_brand::class, 'createFromDiscriminatorValue'])),
-            'color' => fn(ParseNode $n) => $o->setColor($n->getObjectValue([AccessMethodsPutRequestBody_color::class, 'createFromDiscriminatorValue'])),
-            'comments' => fn(ParseNode $n) => $o->setComments($n->getObjectValue([AccessMethodsPutRequestBody_comments::class, 'createFromDiscriminatorValue'])),
+            'brand' => fn(ParseNode $n) => $o->setBrand($n->getStringValue()),
+            'color' => fn(ParseNode $n) => $o->setColor($n->getStringValue()),
+            'comments' => fn(ParseNode $n) => $o->setComments($n->getStringValue()),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([AccessMethodsPutRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'doNotAutoExtend' => fn(ParseNode $n) => $o->setDoNotAutoExtend($n->getBooleanValue()),
-            'model' => fn(ParseNode $n) => $o->setModel($n->getObjectValue([AccessMethodsPutRequestBody_model::class, 'createFromDiscriminatorValue'])),
-            'periodFrom' => fn(ParseNode $n) => $o->setPeriodFrom($n->getObjectValue([AccessMethodsPutRequestBody_periodFrom::class, 'createFromDiscriminatorValue'])),
-            'periodTo' => fn(ParseNode $n) => $o->setPeriodTo($n->getObjectValue([AccessMethodsPutRequestBody_periodTo::class, 'createFromDiscriminatorValue'])),
+            'model' => fn(ParseNode $n) => $o->setModel($n->getStringValue()),
+            'periodFrom' => fn(ParseNode $n) => $o->setPeriodFrom($n->getDateTimeValue()),
+            'periodTo' => fn(ParseNode $n) => $o->setPeriodTo($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodsPutRequestBody_status::class)),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
@@ -143,25 +144,25 @@ class AccessMethodsPutRequestBody implements Parsable
 
     /**
      * Gets the model property value. The model property
-     * @return AccessMethodsPutRequestBody_model|null
+     * @return string|null
     */
-    public function getModel(): ?AccessMethodsPutRequestBody_model {
+    public function getModel(): ?string {
         return $this->model;
     }
 
     /**
      * Gets the periodFrom property value. The periodFrom property
-     * @return AccessMethodsPutRequestBody_periodFrom|null
+     * @return DateTime|null
     */
-    public function getPeriodFrom(): ?AccessMethodsPutRequestBody_periodFrom {
+    public function getPeriodFrom(): ?DateTime {
         return $this->periodFrom;
     }
 
     /**
      * Gets the periodTo property value. The periodTo property
-     * @return AccessMethodsPutRequestBody_periodTo|null
+     * @return DateTime|null
     */
-    public function getPeriodTo(): ?AccessMethodsPutRequestBody_periodTo {
+    public function getPeriodTo(): ?DateTime {
         return $this->periodTo;
     }
 
@@ -187,14 +188,14 @@ class AccessMethodsPutRequestBody implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('autoConvertToLpr', $this->getAutoConvertToLpr());
-        $writer->writeObjectValue('brand', $this->getBrand());
-        $writer->writeObjectValue('color', $this->getColor());
-        $writer->writeObjectValue('comments', $this->getComments());
+        $writer->writeStringValue('brand', $this->getBrand());
+        $writer->writeStringValue('color', $this->getColor());
+        $writer->writeStringValue('comments', $this->getComments());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeBooleanValue('doNotAutoExtend', $this->getDoNotAutoExtend());
-        $writer->writeObjectValue('model', $this->getModel());
-        $writer->writeObjectValue('periodFrom', $this->getPeriodFrom());
-        $writer->writeObjectValue('periodTo', $this->getPeriodTo());
+        $writer->writeStringValue('model', $this->getModel());
+        $writer->writeDateTimeValue('periodFrom', $this->getPeriodFrom());
+        $writer->writeDateTimeValue('periodTo', $this->getPeriodTo());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeStringValue('value', $this->getValue());
     }
@@ -209,25 +210,25 @@ class AccessMethodsPutRequestBody implements Parsable
 
     /**
      * Sets the brand property value. The brand property
-     * @param AccessMethodsPutRequestBody_brand|null $value Value to set for the brand property.
+     * @param string|null $value Value to set for the brand property.
     */
-    public function setBrand(?AccessMethodsPutRequestBody_brand $value): void {
+    public function setBrand(?string $value): void {
         $this->brand = $value;
     }
 
     /**
      * Sets the color property value. The color property
-     * @param AccessMethodsPutRequestBody_color|null $value Value to set for the color property.
+     * @param string|null $value Value to set for the color property.
     */
-    public function setColor(?AccessMethodsPutRequestBody_color $value): void {
+    public function setColor(?string $value): void {
         $this->color = $value;
     }
 
     /**
      * Sets the comments property value. The comments property
-     * @param AccessMethodsPutRequestBody_comments|null $value Value to set for the comments property.
+     * @param string|null $value Value to set for the comments property.
     */
-    public function setComments(?AccessMethodsPutRequestBody_comments $value): void {
+    public function setComments(?string $value): void {
         $this->comments = $value;
     }
 
@@ -249,25 +250,25 @@ class AccessMethodsPutRequestBody implements Parsable
 
     /**
      * Sets the model property value. The model property
-     * @param AccessMethodsPutRequestBody_model|null $value Value to set for the model property.
+     * @param string|null $value Value to set for the model property.
     */
-    public function setModel(?AccessMethodsPutRequestBody_model $value): void {
+    public function setModel(?string $value): void {
         $this->model = $value;
     }
 
     /**
      * Sets the periodFrom property value. The periodFrom property
-     * @param AccessMethodsPutRequestBody_periodFrom|null $value Value to set for the periodFrom property.
+     * @param DateTime|null $value Value to set for the periodFrom property.
     */
-    public function setPeriodFrom(?AccessMethodsPutRequestBody_periodFrom $value): void {
+    public function setPeriodFrom(?DateTime $value): void {
         $this->periodFrom = $value;
     }
 
     /**
      * Sets the periodTo property value. The periodTo property
-     * @param AccessMethodsPutRequestBody_periodTo|null $value Value to set for the periodTo property.
+     * @param DateTime|null $value Value to set for the periodTo property.
     */
-    public function setPeriodTo(?AccessMethodsPutRequestBody_periodTo $value): void {
+    public function setPeriodTo(?DateTime $value): void {
         $this->periodTo = $value;
     }
 

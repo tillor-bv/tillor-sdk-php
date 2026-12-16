@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\Reservations\Item\Extras;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -20,9 +21,9 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $bookingExtraId = null;
     
     /**
-     * @var ExtrasPostRequestBody_endsOn|null $endsOn The endsOn property
+     * @var DateTime|null $endsOn The endsOn property
     */
-    private ?ExtrasPostRequestBody_endsOn $endsOn = null;
+    private ?DateTime $endsOn = null;
     
     /**
      * @var string|null $id The id property
@@ -45,9 +46,9 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
     private ?int $quantity = null;
     
     /**
-     * @var ExtrasPostRequestBody_startsOn|null $startsOn The startsOn property
+     * @var DateTime|null $startsOn The startsOn property
     */
-    private ?ExtrasPostRequestBody_startsOn $startsOn = null;
+    private ?DateTime $startsOn = null;
     
     /**
      * @var float|null $taxPercentage The taxPercentage property
@@ -101,9 +102,9 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the endsOn property value. The endsOn property
-     * @return ExtrasPostRequestBody_endsOn|null
+     * @return DateTime|null
     */
-    public function getEndsOn(): ?ExtrasPostRequestBody_endsOn {
+    public function getEndsOn(): ?DateTime {
         return $this->endsOn;
     }
 
@@ -115,12 +116,12 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'bookingExtraId' => fn(ParseNode $n) => $o->setBookingExtraId($n->getStringValue()),
-            'endsOn' => fn(ParseNode $n) => $o->setEndsOn($n->getObjectValue([ExtrasPostRequestBody_endsOn::class, 'createFromDiscriminatorValue'])),
+            'endsOn' => fn(ParseNode $n) => $o->setEndsOn($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
             'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getIntegerValue()),
-            'startsOn' => fn(ParseNode $n) => $o->setStartsOn($n->getObjectValue([ExtrasPostRequestBody_startsOn::class, 'createFromDiscriminatorValue'])),
+            'startsOn' => fn(ParseNode $n) => $o->setStartsOn($n->getDateTimeValue()),
             'taxPercentage' => fn(ParseNode $n) => $o->setTaxPercentage($n->getFloatValue()),
             'unit' => fn(ParseNode $n) => $o->setUnit($n->getEnumValue(ExtrasPostRequestBody_unit::class)),
             'unitPrice' => fn(ParseNode $n) => $o->setUnitPrice($n->getFloatValue()),
@@ -161,9 +162,9 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the startsOn property value. The startsOn property
-     * @return ExtrasPostRequestBody_startsOn|null
+     * @return DateTime|null
     */
-    public function getStartsOn(): ?ExtrasPostRequestBody_startsOn {
+    public function getStartsOn(): ?DateTime {
         return $this->startsOn;
     }
 
@@ -197,12 +198,12 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('bookingExtraId', $this->getBookingExtraId());
-        $writer->writeObjectValue('endsOn', $this->getEndsOn());
+        $writer->writeDateTimeValue('endsOn', $this->getEndsOn());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('note', $this->getNote());
         $writer->writeIntegerValue('quantity', $this->getQuantity());
-        $writer->writeObjectValue('startsOn', $this->getStartsOn());
+        $writer->writeDateTimeValue('startsOn', $this->getStartsOn());
         $writer->writeFloatValue('taxPercentage', $this->getTaxPercentage());
         $writer->writeEnumValue('unit', $this->getUnit());
         $writer->writeFloatValue('unitPrice', $this->getUnitPrice());
@@ -227,9 +228,9 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the endsOn property value. The endsOn property
-     * @param ExtrasPostRequestBody_endsOn|null $value Value to set for the endsOn property.
+     * @param DateTime|null $value Value to set for the endsOn property.
     */
-    public function setEndsOn(?ExtrasPostRequestBody_endsOn $value): void {
+    public function setEndsOn(?DateTime $value): void {
         $this->endsOn = $value;
     }
 
@@ -267,9 +268,9 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the startsOn property value. The startsOn property
-     * @param ExtrasPostRequestBody_startsOn|null $value Value to set for the startsOn property.
+     * @param DateTime|null $value Value to set for the startsOn property.
     */
-    public function setStartsOn(?ExtrasPostRequestBody_startsOn $value): void {
+    public function setStartsOn(?DateTime $value): void {
         $this->startsOn = $value;
     }
 

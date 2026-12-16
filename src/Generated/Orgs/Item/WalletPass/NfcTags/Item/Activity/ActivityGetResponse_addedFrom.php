@@ -16,19 +16,19 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ActivityGetResponse_addedFrom_brand|null $brand The brand property
+     * @var string|null $brand The brand property
     */
-    private ?ActivityGetResponse_addedFrom_brand $brand = null;
+    private ?string $brand = null;
     
     /**
-     * @var ActivityGetResponse_addedFrom_browser|null $browser The browser property
+     * @var string|null $browser The browser property
     */
-    private ?ActivityGetResponse_addedFrom_browser $browser = null;
+    private ?string $browser = null;
     
     /**
-     * @var ActivityGetResponse_addedFrom_model|null $model The model property
+     * @var string|null $model The model property
     */
-    private ?ActivityGetResponse_addedFrom_model $model = null;
+    private ?string $model = null;
     
     /**
      * @var DateTime|null $occurredAt The occurredAt property
@@ -36,14 +36,14 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
     private ?DateTime $occurredAt = null;
     
     /**
-     * @var ActivityGetResponse_addedFrom_osVersion|null $osVersion The osVersion property
+     * @var string|null $osVersion The osVersion property
     */
-    private ?ActivityGetResponse_addedFrom_osVersion $osVersion = null;
+    private ?string $osVersion = null;
     
     /**
-     * @var ActivityGetResponse_addedFrom_platform|null $platform The platform property
+     * @var string|null $platform The platform property
     */
-    private ?ActivityGetResponse_addedFrom_platform $platform = null;
+    private ?string $platform = null;
     
     /**
      * @var ActivityGetResponse_addedFrom_provider|null $provider The provider property
@@ -76,17 +76,17 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the brand property value. The brand property
-     * @return ActivityGetResponse_addedFrom_brand|null
+     * @return string|null
     */
-    public function getBrand(): ?ActivityGetResponse_addedFrom_brand {
+    public function getBrand(): ?string {
         return $this->brand;
     }
 
     /**
      * Gets the browser property value. The browser property
-     * @return ActivityGetResponse_addedFrom_browser|null
+     * @return string|null
     */
-    public function getBrowser(): ?ActivityGetResponse_addedFrom_browser {
+    public function getBrowser(): ?string {
         return $this->browser;
     }
 
@@ -97,21 +97,21 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'brand' => fn(ParseNode $n) => $o->setBrand($n->getObjectValue([ActivityGetResponse_addedFrom_brand::class, 'createFromDiscriminatorValue'])),
-            'browser' => fn(ParseNode $n) => $o->setBrowser($n->getObjectValue([ActivityGetResponse_addedFrom_browser::class, 'createFromDiscriminatorValue'])),
-            'model' => fn(ParseNode $n) => $o->setModel($n->getObjectValue([ActivityGetResponse_addedFrom_model::class, 'createFromDiscriminatorValue'])),
+            'brand' => fn(ParseNode $n) => $o->setBrand($n->getStringValue()),
+            'browser' => fn(ParseNode $n) => $o->setBrowser($n->getStringValue()),
+            'model' => fn(ParseNode $n) => $o->setModel($n->getStringValue()),
             'occurredAt' => fn(ParseNode $n) => $o->setOccurredAt($n->getDateTimeValue()),
-            'osVersion' => fn(ParseNode $n) => $o->setOsVersion($n->getObjectValue([ActivityGetResponse_addedFrom_osVersion::class, 'createFromDiscriminatorValue'])),
-            'platform' => fn(ParseNode $n) => $o->setPlatform($n->getObjectValue([ActivityGetResponse_addedFrom_platform::class, 'createFromDiscriminatorValue'])),
+            'osVersion' => fn(ParseNode $n) => $o->setOsVersion($n->getStringValue()),
+            'platform' => fn(ParseNode $n) => $o->setPlatform($n->getStringValue()),
             'provider' => fn(ParseNode $n) => $o->setProvider($n->getEnumValue(ActivityGetResponse_addedFrom_provider::class)),
         ];
     }
 
     /**
      * Gets the model property value. The model property
-     * @return ActivityGetResponse_addedFrom_model|null
+     * @return string|null
     */
-    public function getModel(): ?ActivityGetResponse_addedFrom_model {
+    public function getModel(): ?string {
         return $this->model;
     }
 
@@ -125,17 +125,17 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the osVersion property value. The osVersion property
-     * @return ActivityGetResponse_addedFrom_osVersion|null
+     * @return string|null
     */
-    public function getOsVersion(): ?ActivityGetResponse_addedFrom_osVersion {
+    public function getOsVersion(): ?string {
         return $this->osVersion;
     }
 
     /**
      * Gets the platform property value. The platform property
-     * @return ActivityGetResponse_addedFrom_platform|null
+     * @return string|null
     */
-    public function getPlatform(): ?ActivityGetResponse_addedFrom_platform {
+    public function getPlatform(): ?string {
         return $this->platform;
     }
 
@@ -152,12 +152,12 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('brand', $this->getBrand());
-        $writer->writeObjectValue('browser', $this->getBrowser());
-        $writer->writeObjectValue('model', $this->getModel());
+        $writer->writeStringValue('brand', $this->getBrand());
+        $writer->writeStringValue('browser', $this->getBrowser());
+        $writer->writeStringValue('model', $this->getModel());
         $writer->writeDateTimeValue('occurredAt', $this->getOccurredAt());
-        $writer->writeObjectValue('osVersion', $this->getOsVersion());
-        $writer->writeObjectValue('platform', $this->getPlatform());
+        $writer->writeStringValue('osVersion', $this->getOsVersion());
+        $writer->writeStringValue('platform', $this->getPlatform());
         $writer->writeEnumValue('provider', $this->getProvider());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -172,25 +172,25 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the brand property value. The brand property
-     * @param ActivityGetResponse_addedFrom_brand|null $value Value to set for the brand property.
+     * @param string|null $value Value to set for the brand property.
     */
-    public function setBrand(?ActivityGetResponse_addedFrom_brand $value): void {
+    public function setBrand(?string $value): void {
         $this->brand = $value;
     }
 
     /**
      * Sets the browser property value. The browser property
-     * @param ActivityGetResponse_addedFrom_browser|null $value Value to set for the browser property.
+     * @param string|null $value Value to set for the browser property.
     */
-    public function setBrowser(?ActivityGetResponse_addedFrom_browser $value): void {
+    public function setBrowser(?string $value): void {
         $this->browser = $value;
     }
 
     /**
      * Sets the model property value. The model property
-     * @param ActivityGetResponse_addedFrom_model|null $value Value to set for the model property.
+     * @param string|null $value Value to set for the model property.
     */
-    public function setModel(?ActivityGetResponse_addedFrom_model $value): void {
+    public function setModel(?string $value): void {
         $this->model = $value;
     }
 
@@ -204,17 +204,17 @@ class ActivityGetResponse_addedFrom implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the osVersion property value. The osVersion property
-     * @param ActivityGetResponse_addedFrom_osVersion|null $value Value to set for the osVersion property.
+     * @param string|null $value Value to set for the osVersion property.
     */
-    public function setOsVersion(?ActivityGetResponse_addedFrom_osVersion $value): void {
+    public function setOsVersion(?string $value): void {
         $this->osVersion = $value;
     }
 
     /**
      * Sets the platform property value. The platform property
-     * @param ActivityGetResponse_addedFrom_platform|null $value Value to set for the platform property.
+     * @param string|null $value Value to set for the platform property.
     */
-    public function setPlatform(?ActivityGetResponse_addedFrom_platform $value): void {
+    public function setPlatform(?string $value): void {
         $this->platform = $value;
     }
 

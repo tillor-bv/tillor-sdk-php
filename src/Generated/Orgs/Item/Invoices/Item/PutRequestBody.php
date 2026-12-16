@@ -25,9 +25,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $items = null;
     
     /**
-     * @var PutRequestBody_note|null $note The note property
+     * @var string|null $note The note property
     */
-    private ?PutRequestBody_note $note = null;
+    private ?string $note = null;
     
     /**
      * Instantiates a new PutRequestBody and sets the default values.
@@ -70,7 +70,7 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'confirmLineRemoval' => fn(ParseNode $n) => $o->setConfirmLineRemoval($n->getBooleanValue()),
             'items' => fn(ParseNode $n) => $o->setItems($n->getCollectionOfObjectValues([PutRequestBody_items::class, 'createFromDiscriminatorValue'])),
-            'note' => fn(ParseNode $n) => $o->setNote($n->getObjectValue([PutRequestBody_note::class, 'createFromDiscriminatorValue'])),
+            'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
         ];
     }
 
@@ -84,9 +84,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the note property value. The note property
-     * @return PutRequestBody_note|null
+     * @return string|null
     */
-    public function getNote(): ?PutRequestBody_note {
+    public function getNote(): ?string {
         return $this->note;
     }
 
@@ -97,7 +97,7 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('confirmLineRemoval', $this->getConfirmLineRemoval());
         $writer->writeCollectionOfObjectValues('items', $this->getItems());
-        $writer->writeObjectValue('note', $this->getNote());
+        $writer->writeStringValue('note', $this->getNote());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -127,9 +127,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the note property value. The note property
-     * @param PutRequestBody_note|null $value Value to set for the note property.
+     * @param string|null $value Value to set for the note property.
     */
-    public function setNote(?PutRequestBody_note $value): void {
+    public function setNote(?string $value): void {
         $this->note = $value;
     }
 

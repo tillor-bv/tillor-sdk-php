@@ -2,37 +2,45 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes Product_metadataMember1, Product_metadataMember2
-*/
-class Product_metadata implements ComposedTypeWrapper, Parsable 
+class Product_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var Product_metadataMember1|null $product_metadataMember1 Composed type representation for type Product_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?Product_metadataMember1 $product_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var Product_metadataMember2|null $product_metadataMember2 Composed type representation for type Product_metadataMember2
+     * @var Product_metadata_invoiceBundle|null $invoiceBundle The invoiceBundle property
     */
-    private ?Product_metadataMember2 $product_metadataMember2 = null;
+    private ?Product_metadata_invoiceBundle $invoiceBundle = null;
     
+    /**
+     * Instantiates a new Product_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return Product_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): Product_metadata {
-        $result = new Product_metadata();
-        $result->setProductMetadataMember1(new Product_metadataMember1());
-        $result->setProductMetadataMember2(new Product_metadataMember2());
-        return $result;
+        return new Product_metadata();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +48,18 @@ class Product_metadata implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getProductMetadataMember1() !== null || $this->getProductMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getProductMetadataMember1(), $this->getProductMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'invoiceBundle' => fn(ParseNode $n) => $o->setInvoiceBundle($n->getObjectValue([Product_metadata_invoiceBundle::class, 'createFromDiscriminatorValue'])),
+        ];
     }
 
     /**
-     * Gets the Product_metadataMember1 property value. Composed type representation for type Product_metadataMember1
-     * @return Product_metadataMember1|null
+     * Gets the invoiceBundle property value. The invoiceBundle property
+     * @return Product_metadata_invoiceBundle|null
     */
-    public function getProductMetadataMember1(): ?Product_metadataMember1 {
-        return $this->product_metadataMember1;
-    }
-
-    /**
-     * Gets the Product_metadataMember2 property value. Composed type representation for type Product_metadataMember2
-     * @return Product_metadataMember2|null
-    */
-    public function getProductMetadataMember2(): ?Product_metadataMember2 {
-        return $this->product_metadataMember2;
+    public function getInvoiceBundle(): ?Product_metadata_invoiceBundle {
+        return $this->invoiceBundle;
     }
 
     /**
@@ -67,23 +67,24 @@ class Product_metadata implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getProductMetadataMember1(), $this->getProductMetadataMember2());
+        $writer->writeObjectValue('invoiceBundle', $this->getInvoiceBundle());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the Product_metadataMember1 property value. Composed type representation for type Product_metadataMember1
-     * @param Product_metadataMember1|null $value Value to set for the Product_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setProductMetadataMember1(?Product_metadataMember1 $value): void {
-        $this->product_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the Product_metadataMember2 property value. Composed type representation for type Product_metadataMember2
-     * @param Product_metadataMember2|null $value Value to set for the Product_metadataMember2 property.
+     * Sets the invoiceBundle property value. The invoiceBundle property
+     * @param Product_metadata_invoiceBundle|null $value Value to set for the invoiceBundle property.
     */
-    public function setProductMetadataMember2(?Product_metadataMember2 $value): void {
-        $this->product_metadataMember2 = $value;
+    public function setInvoiceBundle(?Product_metadata_invoiceBundle $value): void {
+        $this->invoiceBundle = $value;
     }
 
 }

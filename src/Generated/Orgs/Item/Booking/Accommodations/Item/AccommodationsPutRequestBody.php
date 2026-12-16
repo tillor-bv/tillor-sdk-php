@@ -21,9 +21,9 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $amenities = null;
     
     /**
-     * @var AccommodationsPutRequestBody_basePricePerNight|null $basePricePerNight The basePricePerNight property
+     * @var float|null $basePricePerNight The basePricePerNight property
     */
-    private ?AccommodationsPutRequestBody_basePricePerNight $basePricePerNight = null;
+    private ?float $basePricePerNight = null;
     
     /**
      * @var bool|null $bookableOnline The bookableOnline property
@@ -41,14 +41,14 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
     private ?int $includedPersons = null;
     
     /**
-     * @var AccommodationsPutRequestBody_maxNights|null $maxNights The maxNights property
+     * @var int|null $maxNights The maxNights property
     */
-    private ?AccommodationsPutRequestBody_maxNights $maxNights = null;
+    private ?int $maxNights = null;
     
     /**
-     * @var AccommodationsPutRequestBody_maxPersons|null $maxPersons The maxPersons property
+     * @var int|null $maxPersons The maxPersons property
     */
-    private ?AccommodationsPutRequestBody_maxPersons $maxPersons = null;
+    private ?int $maxPersons = null;
     
     /**
      * @var int|null $minNights The minNights property
@@ -71,9 +71,9 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
     private ?float $pricePerChildPerNight = null;
     
     /**
-     * @var AccommodationsPutRequestBody_publicDescription|null $publicDescription The publicDescription property
+     * @var string|null $publicDescription The publicDescription property
     */
-    private ?AccommodationsPutRequestBody_publicDescription $publicDescription = null;
+    private ?string $publicDescription = null;
     
     /**
      * @var int|null $sortOrder The sortOrder property
@@ -119,9 +119,9 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the basePricePerNight property value. The basePricePerNight property
-     * @return AccommodationsPutRequestBody_basePricePerNight|null
+     * @return float|null
     */
-    public function getBasePricePerNight(): ?AccommodationsPutRequestBody_basePricePerNight {
+    public function getBasePricePerNight(): ?float {
         return $this->basePricePerNight;
     }
 
@@ -148,7 +148,7 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setAmenities($val);
             },
-            'basePricePerNight' => fn(ParseNode $n) => $o->setBasePricePerNight($n->getObjectValue([AccommodationsPutRequestBody_basePricePerNight::class, 'createFromDiscriminatorValue'])),
+            'basePricePerNight' => fn(ParseNode $n) => $o->setBasePricePerNight($n->getFloatValue()),
             'bookableOnline' => fn(ParseNode $n) => $o->setBookableOnline($n->getBooleanValue()),
             'imageUrls' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
@@ -159,13 +159,13 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
                 $this->setImageUrls($val);
             },
             'includedPersons' => fn(ParseNode $n) => $o->setIncludedPersons($n->getIntegerValue()),
-            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getObjectValue([AccommodationsPutRequestBody_maxNights::class, 'createFromDiscriminatorValue'])),
-            'maxPersons' => fn(ParseNode $n) => $o->setMaxPersons($n->getObjectValue([AccommodationsPutRequestBody_maxPersons::class, 'createFromDiscriminatorValue'])),
+            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getIntegerValue()),
+            'maxPersons' => fn(ParseNode $n) => $o->setMaxPersons($n->getIntegerValue()),
             'minNights' => fn(ParseNode $n) => $o->setMinNights($n->getIntegerValue()),
             'pricePerAdultPerNight' => fn(ParseNode $n) => $o->setPricePerAdultPerNight($n->getFloatValue()),
             'pricePerAnimalPerNight' => fn(ParseNode $n) => $o->setPricePerAnimalPerNight($n->getFloatValue()),
             'pricePerChildPerNight' => fn(ParseNode $n) => $o->setPricePerChildPerNight($n->getFloatValue()),
-            'publicDescription' => fn(ParseNode $n) => $o->setPublicDescription($n->getObjectValue([AccommodationsPutRequestBody_publicDescription::class, 'createFromDiscriminatorValue'])),
+            'publicDescription' => fn(ParseNode $n) => $o->setPublicDescription($n->getStringValue()),
             'sortOrder' => fn(ParseNode $n) => $o->setSortOrder($n->getIntegerValue()),
             'taxPercentage' => fn(ParseNode $n) => $o->setTaxPercentage($n->getFloatValue()),
         ];
@@ -189,17 +189,17 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the maxNights property value. The maxNights property
-     * @return AccommodationsPutRequestBody_maxNights|null
+     * @return int|null
     */
-    public function getMaxNights(): ?AccommodationsPutRequestBody_maxNights {
+    public function getMaxNights(): ?int {
         return $this->maxNights;
     }
 
     /**
      * Gets the maxPersons property value. The maxPersons property
-     * @return AccommodationsPutRequestBody_maxPersons|null
+     * @return int|null
     */
-    public function getMaxPersons(): ?AccommodationsPutRequestBody_maxPersons {
+    public function getMaxPersons(): ?int {
         return $this->maxPersons;
     }
 
@@ -237,9 +237,9 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the publicDescription property value. The publicDescription property
-     * @return AccommodationsPutRequestBody_publicDescription|null
+     * @return string|null
     */
-    public function getPublicDescription(): ?AccommodationsPutRequestBody_publicDescription {
+    public function getPublicDescription(): ?string {
         return $this->publicDescription;
     }
 
@@ -265,17 +265,17 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('amenities', $this->getAmenities());
-        $writer->writeObjectValue('basePricePerNight', $this->getBasePricePerNight());
+        $writer->writeFloatValue('basePricePerNight', $this->getBasePricePerNight());
         $writer->writeBooleanValue('bookableOnline', $this->getBookableOnline());
         $writer->writeCollectionOfPrimitiveValues('imageUrls', $this->getImageUrls());
         $writer->writeIntegerValue('includedPersons', $this->getIncludedPersons());
-        $writer->writeObjectValue('maxNights', $this->getMaxNights());
-        $writer->writeObjectValue('maxPersons', $this->getMaxPersons());
+        $writer->writeIntegerValue('maxNights', $this->getMaxNights());
+        $writer->writeIntegerValue('maxPersons', $this->getMaxPersons());
         $writer->writeIntegerValue('minNights', $this->getMinNights());
         $writer->writeFloatValue('pricePerAdultPerNight', $this->getPricePerAdultPerNight());
         $writer->writeFloatValue('pricePerAnimalPerNight', $this->getPricePerAnimalPerNight());
         $writer->writeFloatValue('pricePerChildPerNight', $this->getPricePerChildPerNight());
-        $writer->writeObjectValue('publicDescription', $this->getPublicDescription());
+        $writer->writeStringValue('publicDescription', $this->getPublicDescription());
         $writer->writeIntegerValue('sortOrder', $this->getSortOrder());
         $writer->writeFloatValue('taxPercentage', $this->getTaxPercentage());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -299,9 +299,9 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the basePricePerNight property value. The basePricePerNight property
-     * @param AccommodationsPutRequestBody_basePricePerNight|null $value Value to set for the basePricePerNight property.
+     * @param float|null $value Value to set for the basePricePerNight property.
     */
-    public function setBasePricePerNight(?AccommodationsPutRequestBody_basePricePerNight $value): void {
+    public function setBasePricePerNight(?float $value): void {
         $this->basePricePerNight = $value;
     }
 
@@ -331,17 +331,17 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the maxNights property value. The maxNights property
-     * @param AccommodationsPutRequestBody_maxNights|null $value Value to set for the maxNights property.
+     * @param int|null $value Value to set for the maxNights property.
     */
-    public function setMaxNights(?AccommodationsPutRequestBody_maxNights $value): void {
+    public function setMaxNights(?int $value): void {
         $this->maxNights = $value;
     }
 
     /**
      * Sets the maxPersons property value. The maxPersons property
-     * @param AccommodationsPutRequestBody_maxPersons|null $value Value to set for the maxPersons property.
+     * @param int|null $value Value to set for the maxPersons property.
     */
-    public function setMaxPersons(?AccommodationsPutRequestBody_maxPersons $value): void {
+    public function setMaxPersons(?int $value): void {
         $this->maxPersons = $value;
     }
 
@@ -379,9 +379,9 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the publicDescription property value. The publicDescription property
-     * @param AccommodationsPutRequestBody_publicDescription|null $value Value to set for the publicDescription property.
+     * @param string|null $value Value to set for the publicDescription property.
     */
-    public function setPublicDescription(?AccommodationsPutRequestBody_publicDescription $value): void {
+    public function setPublicDescription(?string $value): void {
         $this->publicDescription = $value;
     }
 

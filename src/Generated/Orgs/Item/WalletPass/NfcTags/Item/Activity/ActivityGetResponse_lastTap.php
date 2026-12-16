@@ -2,53 +2,72 @@
 
 namespace Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use DateTime;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes ActivityGetResponse_lastTapMember1, ActivityGetResponse_lastTapMember2
-*/
-class ActivityGetResponse_lastTap implements ComposedTypeWrapper, Parsable 
+class ActivityGetResponse_lastTap implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var ActivityGetResponse_lastTapMember1|null $activityGetResponse_lastTapMember1 Composed type representation for type ActivityGetResponse_lastTapMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?ActivityGetResponse_lastTapMember1 $activityGetResponse_lastTapMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var ActivityGetResponse_lastTapMember2|null $activityGetResponse_lastTapMember2 Composed type representation for type ActivityGetResponse_lastTapMember2
+     * @var float|null $amount The amount property
     */
-    private ?ActivityGetResponse_lastTapMember2 $activityGetResponse_lastTapMember2 = null;
+    private ?float $amount = null;
     
+    /**
+     * @var string|null $controllerName The controllerName property
+    */
+    private ?string $controllerName = null;
+    
+    /**
+     * @var DateTime|null $occurredAt The occurredAt property
+    */
+    private ?DateTime $occurredAt = null;
+    
+    /**
+     * Instantiates a new ActivityGetResponse_lastTap and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return ActivityGetResponse_lastTap
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): ActivityGetResponse_lastTap {
-        $result = new ActivityGetResponse_lastTap();
-        $result->setActivityGetResponseLastTapMember1(new ActivityGetResponse_lastTapMember1());
-        $result->setActivityGetResponseLastTapMember2(new ActivityGetResponse_lastTapMember2());
-        return $result;
+        return new ActivityGetResponse_lastTap();
     }
 
     /**
-     * Gets the activityGetResponse_lastTapMember1 property value. Composed type representation for type ActivityGetResponse_lastTapMember1
-     * @return ActivityGetResponse_lastTapMember1|null
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
     */
-    public function getActivityGetResponseLastTapMember1(): ?ActivityGetResponse_lastTapMember1 {
-        return $this->activityGetResponse_lastTapMember1;
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
-     * Gets the activityGetResponse_lastTapMember2 property value. Composed type representation for type ActivityGetResponse_lastTapMember2
-     * @return ActivityGetResponse_lastTapMember2|null
+     * Gets the amount property value. The amount property
+     * @return float|null
     */
-    public function getActivityGetResponseLastTapMember2(): ?ActivityGetResponse_lastTapMember2 {
-        return $this->activityGetResponse_lastTapMember2;
+    public function getAmount(): ?float {
+        return $this->amount;
+    }
+
+    /**
+     * Gets the controllerName property value. The controllerName property
+     * @return string|null
+    */
+    public function getControllerName(): ?string {
+        return $this->controllerName;
     }
 
     /**
@@ -56,10 +75,20 @@ class ActivityGetResponse_lastTap implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getActivityGetResponseLastTapMember1() !== null || $this->getActivityGetResponseLastTapMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getActivityGetResponseLastTapMember1(), $this->getActivityGetResponseLastTapMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'amount' => fn(ParseNode $n) => $o->setAmount($n->getFloatValue()),
+            'controllerName' => fn(ParseNode $n) => $o->setControllerName($n->getStringValue()),
+            'occurredAt' => fn(ParseNode $n) => $o->setOccurredAt($n->getDateTimeValue()),
+        ];
+    }
+
+    /**
+     * Gets the occurredAt property value. The occurredAt property
+     * @return DateTime|null
+    */
+    public function getOccurredAt(): ?DateTime {
+        return $this->occurredAt;
     }
 
     /**
@@ -67,23 +96,42 @@ class ActivityGetResponse_lastTap implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getActivityGetResponseLastTapMember1(), $this->getActivityGetResponseLastTapMember2());
+        $writer->writeFloatValue('amount', $this->getAmount());
+        $writer->writeStringValue('controllerName', $this->getControllerName());
+        $writer->writeDateTimeValue('occurredAt', $this->getOccurredAt());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the activityGetResponse_lastTapMember1 property value. Composed type representation for type ActivityGetResponse_lastTapMember1
-     * @param ActivityGetResponse_lastTapMember1|null $value Value to set for the activityGetResponse_lastTapMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setActivityGetResponseLastTapMember1(?ActivityGetResponse_lastTapMember1 $value): void {
-        $this->activityGetResponse_lastTapMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the activityGetResponse_lastTapMember2 property value. Composed type representation for type ActivityGetResponse_lastTapMember2
-     * @param ActivityGetResponse_lastTapMember2|null $value Value to set for the activityGetResponse_lastTapMember2 property.
+     * Sets the amount property value. The amount property
+     * @param float|null $value Value to set for the amount property.
     */
-    public function setActivityGetResponseLastTapMember2(?ActivityGetResponse_lastTapMember2 $value): void {
-        $this->activityGetResponse_lastTapMember2 = $value;
+    public function setAmount(?float $value): void {
+        $this->amount = $value;
+    }
+
+    /**
+     * Sets the controllerName property value. The controllerName property
+     * @param string|null $value Value to set for the controllerName property.
+    */
+    public function setControllerName(?string $value): void {
+        $this->controllerName = $value;
+    }
+
+    /**
+     * Sets the occurredAt property value. The occurredAt property
+     * @param DateTime|null $value Value to set for the occurredAt property.
+    */
+    public function setOccurredAt(?DateTime $value): void {
+        $this->occurredAt = $value;
     }
 
 }

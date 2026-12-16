@@ -25,9 +25,9 @@ class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?WithMeterPatchRequestBody_icyMetadata $icyMetadata = null;
     
     /**
-     * @var WithMeterPatchRequestBody_meterCabinetId|null $meterCabinetId The meterCabinetId property
+     * @var string|null $meterCabinetId The meterCabinetId property
     */
-    private ?WithMeterPatchRequestBody_meterCabinetId $meterCabinetId = null;
+    private ?string $meterCabinetId = null;
     
     /**
      * @var string|null $name The name property
@@ -100,7 +100,7 @@ class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([WithMeterPatchRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'icyMetadata' => fn(ParseNode $n) => $o->setIcyMetadata($n->getObjectValue([WithMeterPatchRequestBody_icyMetadata::class, 'createFromDiscriminatorValue'])),
-            'meterCabinetId' => fn(ParseNode $n) => $o->setMeterCabinetId($n->getObjectValue([WithMeterPatchRequestBody_meterCabinetId::class, 'createFromDiscriminatorValue'])),
+            'meterCabinetId' => fn(ParseNode $n) => $o->setMeterCabinetId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'provider' => fn(ParseNode $n) => $o->setProvider($n->getEnumValue(WithMeterPatchRequestBody_provider::class)),
             'serial' => fn(ParseNode $n) => $o->setSerial($n->getStringValue()),
@@ -120,9 +120,9 @@ class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the meterCabinetId property value. The meterCabinetId property
-     * @return WithMeterPatchRequestBody_meterCabinetId|null
+     * @return string|null
     */
-    public function getMeterCabinetId(): ?WithMeterPatchRequestBody_meterCabinetId {
+    public function getMeterCabinetId(): ?string {
         return $this->meterCabinetId;
     }
 
@@ -181,7 +181,7 @@ class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeObjectValue('icyMetadata', $this->getIcyMetadata());
-        $writer->writeObjectValue('meterCabinetId', $this->getMeterCabinetId());
+        $writer->writeStringValue('meterCabinetId', $this->getMeterCabinetId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeEnumValue('provider', $this->getProvider());
         $writer->writeStringValue('serial', $this->getSerial());
@@ -217,9 +217,9 @@ class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the meterCabinetId property value. The meterCabinetId property
-     * @param WithMeterPatchRequestBody_meterCabinetId|null $value Value to set for the meterCabinetId property.
+     * @param string|null $value Value to set for the meterCabinetId property.
     */
-    public function setMeterCabinetId(?WithMeterPatchRequestBody_meterCabinetId $value): void {
+    public function setMeterCabinetId(?string $value): void {
         $this->meterCabinetId = $value;
     }
 

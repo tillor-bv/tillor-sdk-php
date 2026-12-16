@@ -15,9 +15,9 @@ class EnumsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var EnumsPostRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?EnumsPostRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $key The key property
@@ -60,9 +60,9 @@ class EnumsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return EnumsPostRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?EnumsPostRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -73,7 +73,7 @@ class EnumsPostRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([EnumsPostRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'key' => fn(ParseNode $n) => $o->setKey($n->getStringValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'options' => fn(ParseNode $n) => $o->setOptions($n->getCollectionOfObjectValues([EnumsPostRequestBody_options::class, 'createFromDiscriminatorValue'])),
@@ -109,7 +109,7 @@ class EnumsPostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('key', $this->getKey());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeCollectionOfObjectValues('options', $this->getOptions());
@@ -126,9 +126,9 @@ class EnumsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param EnumsPostRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?EnumsPostRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

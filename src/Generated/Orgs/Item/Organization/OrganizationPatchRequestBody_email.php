@@ -5,19 +5,13 @@ namespace Tillor\Generated\Orgs\Item\Organization;
 use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Composed type wrapper for classes OrganizationPatchRequestBody_emailMember1, string
+ * Composed type wrapper for classes string
 */
 class OrganizationPatchRequestBody_email implements ComposedTypeWrapper, Parsable 
 {
-    /**
-     * @var OrganizationPatchRequestBody_emailMember1|null $organizationPatchRequestBody_emailMember1 Composed type representation for type OrganizationPatchRequestBody_emailMember1
-    */
-    private ?OrganizationPatchRequestBody_emailMember1 $organizationPatchRequestBody_emailMember1 = null;
-    
     /**
      * @var string|null $string Composed type representation for type string
     */
@@ -32,8 +26,6 @@ class OrganizationPatchRequestBody_email implements ComposedTypeWrapper, Parsabl
         $result = new OrganizationPatchRequestBody_email();
         if ($parseNode->getStringValue() !== null) {
             $result->setString($parseNode->getStringValue());
-        } else {
-            $result->setOrganizationPatchRequestBodyEmailMember1(new OrganizationPatchRequestBody_emailMember1());
         }
         return $result;
     }
@@ -43,18 +35,7 @@ class OrganizationPatchRequestBody_email implements ComposedTypeWrapper, Parsabl
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getOrganizationPatchRequestBodyEmailMember1() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getOrganizationPatchRequestBodyEmailMember1());
-        }
         return [];
-    }
-
-    /**
-     * Gets the organizationPatchRequestBody_emailMember1 property value. Composed type representation for type OrganizationPatchRequestBody_emailMember1
-     * @return OrganizationPatchRequestBody_emailMember1|null
-    */
-    public function getOrganizationPatchRequestBodyEmailMember1(): ?OrganizationPatchRequestBody_emailMember1 {
-        return $this->organizationPatchRequestBody_emailMember1;
     }
 
     /**
@@ -72,17 +53,7 @@ class OrganizationPatchRequestBody_email implements ComposedTypeWrapper, Parsabl
     public function serialize(SerializationWriter $writer): void {
         if ($this->getString() !== null) {
             $writer->writeStringValue(null, $this->getString());
-        } else {
-            $writer->writeObjectValue(null, $this->getOrganizationPatchRequestBodyEmailMember1());
         }
-    }
-
-    /**
-     * Sets the organizationPatchRequestBody_emailMember1 property value. Composed type representation for type OrganizationPatchRequestBody_emailMember1
-     * @param OrganizationPatchRequestBody_emailMember1|null $value Value to set for the organizationPatchRequestBody_emailMember1 property.
-    */
-    public function setOrganizationPatchRequestBodyEmailMember1(?OrganizationPatchRequestBody_emailMember1 $value): void {
-        $this->organizationPatchRequestBody_emailMember1 = $value;
     }
 
     /**

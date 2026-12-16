@@ -20,9 +20,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
     private ?string $itemId = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_productId|null $productId The productId property
+     * @var string|null $productId The productId property
     */
-    private ?PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_productId $productId = null;
+    private ?string $productId = null;
     
     /**
      * @var float|null $quantity The quantity property
@@ -30,9 +30,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
     private ?float $quantity = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_terrainId|null $terrainId The terrainId property
+     * @var string|null $terrainId The terrainId property
     */
-    private ?PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_terrainId $terrainId = null;
+    private ?string $terrainId = null;
     
     /**
      * Instantiates a new PreviewBundleLinesPostRequestBody_existingAnchorSnapshots and sets the default values.
@@ -66,9 +66,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
         $o = $this;
         return  [
             'itemId' => fn(ParseNode $n) => $o->setItemId($n->getStringValue()),
-            'productId' => fn(ParseNode $n) => $o->setProductId($n->getObjectValue([PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_productId::class, 'createFromDiscriminatorValue'])),
+            'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
             'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getFloatValue()),
-            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getObjectValue([PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_terrainId::class, 'createFromDiscriminatorValue'])),
+            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getStringValue()),
         ];
     }
 
@@ -82,9 +82,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
 
     /**
      * Gets the productId property value. The productId property
-     * @return PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_productId|null
+     * @return string|null
     */
-    public function getProductId(): ?PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_productId {
+    public function getProductId(): ?string {
         return $this->productId;
     }
 
@@ -98,9 +98,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
 
     /**
      * Gets the terrainId property value. The terrainId property
-     * @return PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_terrainId|null
+     * @return string|null
     */
-    public function getTerrainId(): ?PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_terrainId {
+    public function getTerrainId(): ?string {
         return $this->terrainId;
     }
 
@@ -110,9 +110,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('itemId', $this->getItemId());
-        $writer->writeObjectValue('productId', $this->getProductId());
+        $writer->writeStringValue('productId', $this->getProductId());
         $writer->writeFloatValue('quantity', $this->getQuantity());
-        $writer->writeObjectValue('terrainId', $this->getTerrainId());
+        $writer->writeStringValue('terrainId', $this->getTerrainId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -134,9 +134,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
 
     /**
      * Sets the productId property value. The productId property
-     * @param PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_productId|null $value Value to set for the productId property.
+     * @param string|null $value Value to set for the productId property.
     */
-    public function setProductId(?PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_productId $value): void {
+    public function setProductId(?string $value): void {
         $this->productId = $value;
     }
 
@@ -150,9 +150,9 @@ class PreviewBundleLinesPostRequestBody_existingAnchorSnapshots implements Addit
 
     /**
      * Sets the terrainId property value. The terrainId property
-     * @param PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_terrainId|null $value Value to set for the terrainId property.
+     * @param string|null $value Value to set for the terrainId property.
     */
-    public function setTerrainId(?PreviewBundleLinesPostRequestBody_existingAnchorSnapshots_terrainId $value): void {
+    public function setTerrainId(?string $value): void {
         $this->terrainId = $value;
     }
 

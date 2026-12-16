@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\PrintQueue\Pause;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -15,9 +16,9 @@ class PausePostResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var PausePostResponse_pausedUntil|null $pausedUntil The pausedUntil property
+     * @var DateTime|null $pausedUntil The pausedUntil property
     */
-    private ?PausePostResponse_pausedUntil $pausedUntil = null;
+    private ?DateTime $pausedUntil = null;
     
     /**
      * Instantiates a new PausePostResponse and sets the default values.
@@ -50,15 +51,15 @@ class PausePostResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'pausedUntil' => fn(ParseNode $n) => $o->setPausedUntil($n->getObjectValue([PausePostResponse_pausedUntil::class, 'createFromDiscriminatorValue'])),
+            'pausedUntil' => fn(ParseNode $n) => $o->setPausedUntil($n->getDateTimeValue()),
         ];
     }
 
     /**
      * Gets the pausedUntil property value. The pausedUntil property
-     * @return PausePostResponse_pausedUntil|null
+     * @return DateTime|null
     */
-    public function getPausedUntil(): ?PausePostResponse_pausedUntil {
+    public function getPausedUntil(): ?DateTime {
         return $this->pausedUntil;
     }
 
@@ -67,7 +68,7 @@ class PausePostResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('pausedUntil', $this->getPausedUntil());
+        $writer->writeDateTimeValue('pausedUntil', $this->getPausedUntil());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -81,9 +82,9 @@ class PausePostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the pausedUntil property value. The pausedUntil property
-     * @param PausePostResponse_pausedUntil|null $value Value to set for the pausedUntil property.
+     * @param DateTime|null $value Value to set for the pausedUntil property.
     */
-    public function setPausedUntil(?PausePostResponse_pausedUntil $value): void {
+    public function setPausedUntil(?DateTime $value): void {
         $this->pausedUntil = $value;
     }
 

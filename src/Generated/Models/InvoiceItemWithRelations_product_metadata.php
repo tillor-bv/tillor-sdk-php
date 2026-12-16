@@ -2,37 +2,45 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes InvoiceItemWithRelations_product_metadataMember1, InvoiceItemWithRelations_product_metadataMember2
-*/
-class InvoiceItemWithRelations_product_metadata implements ComposedTypeWrapper, Parsable 
+class InvoiceItemWithRelations_product_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var InvoiceItemWithRelations_product_metadataMember1|null $invoiceItemWithRelations_product_metadataMember1 Composed type representation for type InvoiceItemWithRelations_product_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?InvoiceItemWithRelations_product_metadataMember1 $invoiceItemWithRelations_product_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var InvoiceItemWithRelations_product_metadataMember2|null $invoiceItemWithRelations_product_metadataMember2 Composed type representation for type InvoiceItemWithRelations_product_metadataMember2
+     * @var InvoiceItemWithRelations_product_metadata_invoiceBundle|null $invoiceBundle The invoiceBundle property
     */
-    private ?InvoiceItemWithRelations_product_metadataMember2 $invoiceItemWithRelations_product_metadataMember2 = null;
+    private ?InvoiceItemWithRelations_product_metadata_invoiceBundle $invoiceBundle = null;
     
+    /**
+     * Instantiates a new InvoiceItemWithRelations_product_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return InvoiceItemWithRelations_product_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceItemWithRelations_product_metadata {
-        $result = new InvoiceItemWithRelations_product_metadata();
-        $result->setInvoiceItemWithRelationsProductMetadataMember1(new InvoiceItemWithRelations_product_metadataMember1());
-        $result->setInvoiceItemWithRelationsProductMetadataMember2(new InvoiceItemWithRelations_product_metadataMember2());
-        return $result;
+        return new InvoiceItemWithRelations_product_metadata();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +48,18 @@ class InvoiceItemWithRelations_product_metadata implements ComposedTypeWrapper, 
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getInvoiceItemWithRelationsProductMetadataMember1() !== null || $this->getInvoiceItemWithRelationsProductMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getInvoiceItemWithRelationsProductMetadataMember1(), $this->getInvoiceItemWithRelationsProductMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'invoiceBundle' => fn(ParseNode $n) => $o->setInvoiceBundle($n->getObjectValue([InvoiceItemWithRelations_product_metadata_invoiceBundle::class, 'createFromDiscriminatorValue'])),
+        ];
     }
 
     /**
-     * Gets the InvoiceItemWithRelations_product_metadataMember1 property value. Composed type representation for type InvoiceItemWithRelations_product_metadataMember1
-     * @return InvoiceItemWithRelations_product_metadataMember1|null
+     * Gets the invoiceBundle property value. The invoiceBundle property
+     * @return InvoiceItemWithRelations_product_metadata_invoiceBundle|null
     */
-    public function getInvoiceItemWithRelationsProductMetadataMember1(): ?InvoiceItemWithRelations_product_metadataMember1 {
-        return $this->invoiceItemWithRelations_product_metadataMember1;
-    }
-
-    /**
-     * Gets the InvoiceItemWithRelations_product_metadataMember2 property value. Composed type representation for type InvoiceItemWithRelations_product_metadataMember2
-     * @return InvoiceItemWithRelations_product_metadataMember2|null
-    */
-    public function getInvoiceItemWithRelationsProductMetadataMember2(): ?InvoiceItemWithRelations_product_metadataMember2 {
-        return $this->invoiceItemWithRelations_product_metadataMember2;
+    public function getInvoiceBundle(): ?InvoiceItemWithRelations_product_metadata_invoiceBundle {
+        return $this->invoiceBundle;
     }
 
     /**
@@ -67,23 +67,24 @@ class InvoiceItemWithRelations_product_metadata implements ComposedTypeWrapper, 
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getInvoiceItemWithRelationsProductMetadataMember1(), $this->getInvoiceItemWithRelationsProductMetadataMember2());
+        $writer->writeObjectValue('invoiceBundle', $this->getInvoiceBundle());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the InvoiceItemWithRelations_product_metadataMember1 property value. Composed type representation for type InvoiceItemWithRelations_product_metadataMember1
-     * @param InvoiceItemWithRelations_product_metadataMember1|null $value Value to set for the InvoiceItemWithRelations_product_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setInvoiceItemWithRelationsProductMetadataMember1(?InvoiceItemWithRelations_product_metadataMember1 $value): void {
-        $this->invoiceItemWithRelations_product_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the InvoiceItemWithRelations_product_metadataMember2 property value. Composed type representation for type InvoiceItemWithRelations_product_metadataMember2
-     * @param InvoiceItemWithRelations_product_metadataMember2|null $value Value to set for the InvoiceItemWithRelations_product_metadataMember2 property.
+     * Sets the invoiceBundle property value. The invoiceBundle property
+     * @param InvoiceItemWithRelations_product_metadata_invoiceBundle|null $value Value to set for the invoiceBundle property.
     */
-    public function setInvoiceItemWithRelationsProductMetadataMember2(?InvoiceItemWithRelations_product_metadataMember2 $value): void {
-        $this->invoiceItemWithRelations_product_metadataMember2 = $value;
+    public function setInvoiceBundle(?InvoiceItemWithRelations_product_metadata_invoiceBundle $value): void {
+        $this->invoiceBundle = $value;
     }
 
 }

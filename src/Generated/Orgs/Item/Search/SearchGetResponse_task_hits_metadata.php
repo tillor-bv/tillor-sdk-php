@@ -2,37 +2,45 @@
 
 namespace Tillor\Generated\Orgs\Item\Search;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes SearchGetResponse_task_hits_metadataMember1, SearchGetResponse_task_hits_metadataMember2
-*/
-class SearchGetResponse_task_hits_metadata implements ComposedTypeWrapper, Parsable 
+class SearchGetResponse_task_hits_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var SearchGetResponse_task_hits_metadataMember1|null $searchGetResponse_task_hits_metadataMember1 Composed type representation for type SearchGetResponse_task_hits_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?SearchGetResponse_task_hits_metadataMember1 $searchGetResponse_task_hits_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var SearchGetResponse_task_hits_metadataMember2|null $searchGetResponse_task_hits_metadataMember2 Composed type representation for type SearchGetResponse_task_hits_metadataMember2
+     * @var bool|null $followUp The followUp property
     */
-    private ?SearchGetResponse_task_hits_metadataMember2 $searchGetResponse_task_hits_metadataMember2 = null;
+    private ?bool $followUp = null;
     
+    /**
+     * Instantiates a new SearchGetResponse_task_hits_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return SearchGetResponse_task_hits_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): SearchGetResponse_task_hits_metadata {
-        $result = new SearchGetResponse_task_hits_metadata();
-        $result->setSearchGetResponseTaskHitsMetadataMember1(new SearchGetResponse_task_hits_metadataMember1());
-        $result->setSearchGetResponseTaskHitsMetadataMember2(new SearchGetResponse_task_hits_metadataMember2());
-        return $result;
+        return new SearchGetResponse_task_hits_metadata();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +48,18 @@ class SearchGetResponse_task_hits_metadata implements ComposedTypeWrapper, Parsa
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getSearchGetResponseTaskHitsMetadataMember1() !== null || $this->getSearchGetResponseTaskHitsMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getSearchGetResponseTaskHitsMetadataMember1(), $this->getSearchGetResponseTaskHitsMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'followUp' => fn(ParseNode $n) => $o->setFollowUp($n->getBooleanValue()),
+        ];
     }
 
     /**
-     * Gets the searchGetResponse_task_hits_metadataMember1 property value. Composed type representation for type SearchGetResponse_task_hits_metadataMember1
-     * @return SearchGetResponse_task_hits_metadataMember1|null
+     * Gets the followUp property value. The followUp property
+     * @return bool|null
     */
-    public function getSearchGetResponseTaskHitsMetadataMember1(): ?SearchGetResponse_task_hits_metadataMember1 {
-        return $this->searchGetResponse_task_hits_metadataMember1;
-    }
-
-    /**
-     * Gets the searchGetResponse_task_hits_metadataMember2 property value. Composed type representation for type SearchGetResponse_task_hits_metadataMember2
-     * @return SearchGetResponse_task_hits_metadataMember2|null
-    */
-    public function getSearchGetResponseTaskHitsMetadataMember2(): ?SearchGetResponse_task_hits_metadataMember2 {
-        return $this->searchGetResponse_task_hits_metadataMember2;
+    public function getFollowUp(): ?bool {
+        return $this->followUp;
     }
 
     /**
@@ -67,23 +67,24 @@ class SearchGetResponse_task_hits_metadata implements ComposedTypeWrapper, Parsa
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getSearchGetResponseTaskHitsMetadataMember1(), $this->getSearchGetResponseTaskHitsMetadataMember2());
+        $writer->writeBooleanValue('followUp', $this->getFollowUp());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the searchGetResponse_task_hits_metadataMember1 property value. Composed type representation for type SearchGetResponse_task_hits_metadataMember1
-     * @param SearchGetResponse_task_hits_metadataMember1|null $value Value to set for the searchGetResponse_task_hits_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setSearchGetResponseTaskHitsMetadataMember1(?SearchGetResponse_task_hits_metadataMember1 $value): void {
-        $this->searchGetResponse_task_hits_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the searchGetResponse_task_hits_metadataMember2 property value. Composed type representation for type SearchGetResponse_task_hits_metadataMember2
-     * @param SearchGetResponse_task_hits_metadataMember2|null $value Value to set for the searchGetResponse_task_hits_metadataMember2 property.
+     * Sets the followUp property value. The followUp property
+     * @param bool|null $value Value to set for the followUp property.
     */
-    public function setSearchGetResponseTaskHitsMetadataMember2(?SearchGetResponse_task_hits_metadataMember2 $value): void {
-        $this->searchGetResponse_task_hits_metadataMember2 = $value;
+    public function setFollowUp(?bool $value): void {
+        $this->followUp = $value;
     }
 
 }

@@ -30,9 +30,9 @@ class DefinitionsPostRequestBody_definitionMember1 implements AdditionalDataHold
     private ?DefinitionsPostRequestBody_definitionMember1_config $config = null;
     
     /**
-     * @var DefinitionsPostRequestBody_definitionMember1_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?DefinitionsPostRequestBody_definitionMember1_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var bool|null $encrypted The encrypted property
@@ -129,9 +129,9 @@ class DefinitionsPostRequestBody_definitionMember1 implements AdditionalDataHold
 
     /**
      * Gets the description property value. The description property
-     * @return DefinitionsPostRequestBody_definitionMember1_description|null
+     * @return string|null
     */
-    public function getDescription(): ?DefinitionsPostRequestBody_definitionMember1_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -153,7 +153,7 @@ class DefinitionsPostRequestBody_definitionMember1 implements AdditionalDataHold
             'apiOnly' => fn(ParseNode $n) => $o->setApiOnly($n->getBooleanValue()),
             'apiOnlyReadOnly' => fn(ParseNode $n) => $o->setApiOnlyReadOnly($n->getBooleanValue()),
             'config' => fn(ParseNode $n) => $o->setConfig($n->getObjectValue([DefinitionsPostRequestBody_definitionMember1_config::class, 'createFromDiscriminatorValue'])),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([DefinitionsPostRequestBody_definitionMember1_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'encrypted' => fn(ParseNode $n) => $o->setEncrypted($n->getBooleanValue()),
             'key' => fn(ParseNode $n) => $o->setKey($n->getStringValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
@@ -238,7 +238,7 @@ class DefinitionsPostRequestBody_definitionMember1 implements AdditionalDataHold
         $writer->writeBooleanValue('apiOnly', $this->getApiOnly());
         $writer->writeBooleanValue('apiOnlyReadOnly', $this->getApiOnlyReadOnly());
         $writer->writeObjectValue('config', $this->getConfig());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeBooleanValue('encrypted', $this->getEncrypted());
         $writer->writeStringValue('key', $this->getKey());
         $writer->writeStringValue('label', $this->getLabel());
@@ -285,9 +285,9 @@ class DefinitionsPostRequestBody_definitionMember1 implements AdditionalDataHold
 
     /**
      * Sets the description property value. The description property
-     * @param DefinitionsPostRequestBody_definitionMember1_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?DefinitionsPostRequestBody_definitionMember1_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

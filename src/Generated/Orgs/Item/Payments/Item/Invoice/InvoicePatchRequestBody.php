@@ -20,9 +20,9 @@ class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $force = null;
     
     /**
-     * @var InvoicePatchRequestBody_invoiceId|null $invoiceId The invoiceId property
+     * @var string|null $invoiceId The invoiceId property
     */
-    private ?InvoicePatchRequestBody_invoiceId $invoiceId = null;
+    private ?string $invoiceId = null;
     
     /**
      * Instantiates a new InvoicePatchRequestBody and sets the default values.
@@ -56,7 +56,7 @@ class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'force' => fn(ParseNode $n) => $o->setForce($n->getBooleanValue()),
-            'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getObjectValue([InvoicePatchRequestBody_invoiceId::class, 'createFromDiscriminatorValue'])),
+            'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
         ];
     }
 
@@ -70,9 +70,9 @@ class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the invoiceId property value. The invoiceId property
-     * @return InvoicePatchRequestBody_invoiceId|null
+     * @return string|null
     */
-    public function getInvoiceId(): ?InvoicePatchRequestBody_invoiceId {
+    public function getInvoiceId(): ?string {
         return $this->invoiceId;
     }
 
@@ -82,7 +82,7 @@ class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('force', $this->getForce());
-        $writer->writeObjectValue('invoiceId', $this->getInvoiceId());
+        $writer->writeStringValue('invoiceId', $this->getInvoiceId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +104,9 @@ class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the invoiceId property value. The invoiceId property
-     * @param InvoicePatchRequestBody_invoiceId|null $value Value to set for the invoiceId property.
+     * @param string|null $value Value to set for the invoiceId property.
     */
-    public function setInvoiceId(?InvoicePatchRequestBody_invoiceId $value): void {
+    public function setInvoiceId(?string $value): void {
         $this->invoiceId = $value;
     }
 

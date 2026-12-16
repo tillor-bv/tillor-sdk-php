@@ -2,37 +2,45 @@
 
 namespace Tillor\Generated\Orgs\Item\Occupations;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes OccupationsGetResponse_items_extendProduct_metadataMember1, OccupationsGetResponse_items_extendProduct_metadataMember2
-*/
-class OccupationsGetResponse_items_extendProduct_metadata implements ComposedTypeWrapper, Parsable 
+class OccupationsGetResponse_items_extendProduct_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var OccupationsGetResponse_items_extendProduct_metadataMember1|null $occupationsGetResponse_items_extendProduct_metadataMember1 Composed type representation for type OccupationsGetResponse_items_extendProduct_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?OccupationsGetResponse_items_extendProduct_metadataMember1 $occupationsGetResponse_items_extendProduct_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var OccupationsGetResponse_items_extendProduct_metadataMember2|null $occupationsGetResponse_items_extendProduct_metadataMember2 Composed type representation for type OccupationsGetResponse_items_extendProduct_metadataMember2
+     * @var OccupationsGetResponse_items_extendProduct_metadata_invoiceBundle|null $invoiceBundle The invoiceBundle property
     */
-    private ?OccupationsGetResponse_items_extendProduct_metadataMember2 $occupationsGetResponse_items_extendProduct_metadataMember2 = null;
+    private ?OccupationsGetResponse_items_extendProduct_metadata_invoiceBundle $invoiceBundle = null;
     
+    /**
+     * Instantiates a new OccupationsGetResponse_items_extendProduct_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return OccupationsGetResponse_items_extendProduct_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): OccupationsGetResponse_items_extendProduct_metadata {
-        $result = new OccupationsGetResponse_items_extendProduct_metadata();
-        $result->setOccupationsGetResponseItemsExtendProductMetadataMember1(new OccupationsGetResponse_items_extendProduct_metadataMember1());
-        $result->setOccupationsGetResponseItemsExtendProductMetadataMember2(new OccupationsGetResponse_items_extendProduct_metadataMember2());
-        return $result;
+        return new OccupationsGetResponse_items_extendProduct_metadata();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +48,18 @@ class OccupationsGetResponse_items_extendProduct_metadata implements ComposedTyp
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getOccupationsGetResponseItemsExtendProductMetadataMember1() !== null || $this->getOccupationsGetResponseItemsExtendProductMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getOccupationsGetResponseItemsExtendProductMetadataMember1(), $this->getOccupationsGetResponseItemsExtendProductMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'invoiceBundle' => fn(ParseNode $n) => $o->setInvoiceBundle($n->getObjectValue([OccupationsGetResponse_items_extendProduct_metadata_invoiceBundle::class, 'createFromDiscriminatorValue'])),
+        ];
     }
 
     /**
-     * Gets the occupationsGetResponse_items_extendProduct_metadataMember1 property value. Composed type representation for type OccupationsGetResponse_items_extendProduct_metadataMember1
-     * @return OccupationsGetResponse_items_extendProduct_metadataMember1|null
+     * Gets the invoiceBundle property value. The invoiceBundle property
+     * @return OccupationsGetResponse_items_extendProduct_metadata_invoiceBundle|null
     */
-    public function getOccupationsGetResponseItemsExtendProductMetadataMember1(): ?OccupationsGetResponse_items_extendProduct_metadataMember1 {
-        return $this->occupationsGetResponse_items_extendProduct_metadataMember1;
-    }
-
-    /**
-     * Gets the occupationsGetResponse_items_extendProduct_metadataMember2 property value. Composed type representation for type OccupationsGetResponse_items_extendProduct_metadataMember2
-     * @return OccupationsGetResponse_items_extendProduct_metadataMember2|null
-    */
-    public function getOccupationsGetResponseItemsExtendProductMetadataMember2(): ?OccupationsGetResponse_items_extendProduct_metadataMember2 {
-        return $this->occupationsGetResponse_items_extendProduct_metadataMember2;
+    public function getInvoiceBundle(): ?OccupationsGetResponse_items_extendProduct_metadata_invoiceBundle {
+        return $this->invoiceBundle;
     }
 
     /**
@@ -67,23 +67,24 @@ class OccupationsGetResponse_items_extendProduct_metadata implements ComposedTyp
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getOccupationsGetResponseItemsExtendProductMetadataMember1(), $this->getOccupationsGetResponseItemsExtendProductMetadataMember2());
+        $writer->writeObjectValue('invoiceBundle', $this->getInvoiceBundle());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the occupationsGetResponse_items_extendProduct_metadataMember1 property value. Composed type representation for type OccupationsGetResponse_items_extendProduct_metadataMember1
-     * @param OccupationsGetResponse_items_extendProduct_metadataMember1|null $value Value to set for the occupationsGetResponse_items_extendProduct_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setOccupationsGetResponseItemsExtendProductMetadataMember1(?OccupationsGetResponse_items_extendProduct_metadataMember1 $value): void {
-        $this->occupationsGetResponse_items_extendProduct_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the occupationsGetResponse_items_extendProduct_metadataMember2 property value. Composed type representation for type OccupationsGetResponse_items_extendProduct_metadataMember2
-     * @param OccupationsGetResponse_items_extendProduct_metadataMember2|null $value Value to set for the occupationsGetResponse_items_extendProduct_metadataMember2 property.
+     * Sets the invoiceBundle property value. The invoiceBundle property
+     * @param OccupationsGetResponse_items_extendProduct_metadata_invoiceBundle|null $value Value to set for the invoiceBundle property.
     */
-    public function setOccupationsGetResponseItemsExtendProductMetadataMember2(?OccupationsGetResponse_items_extendProduct_metadataMember2 $value): void {
-        $this->occupationsGetResponse_items_extendProduct_metadataMember2 = $value;
+    public function setInvoiceBundle(?OccupationsGetResponse_items_extendProduct_metadata_invoiceBundle $value): void {
+        $this->invoiceBundle = $value;
     }
 
 }

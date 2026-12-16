@@ -2,37 +2,63 @@
 
 namespace Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\Overview;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Composed type wrapper for classes OverviewGetResponse_schedules_rangeMember1, OverviewGetResponse_schedules_rangeMember2
+ * Yearly recurring range of a period; null for regular.
 */
-class OverviewGetResponse_schedules_range implements ComposedTypeWrapper, Parsable 
+class OverviewGetResponse_schedules_range implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var OverviewGetResponse_schedules_rangeMember1|null $overviewGetResponse_schedules_rangeMember1 Composed type representation for type OverviewGetResponse_schedules_rangeMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?OverviewGetResponse_schedules_rangeMember1 $overviewGetResponse_schedules_rangeMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var OverviewGetResponse_schedules_rangeMember2|null $overviewGetResponse_schedules_rangeMember2 Composed type representation for type OverviewGetResponse_schedules_rangeMember2
+     * @var int|null $fromDay The fromDay property
     */
-    private ?OverviewGetResponse_schedules_rangeMember2 $overviewGetResponse_schedules_rangeMember2 = null;
+    private ?int $fromDay = null;
     
+    /**
+     * @var int|null $fromMonth The fromMonth property
+    */
+    private ?int $fromMonth = null;
+    
+    /**
+     * @var int|null $untilDay The untilDay property
+    */
+    private ?int $untilDay = null;
+    
+    /**
+     * @var int|null $untilMonth The untilMonth property
+    */
+    private ?int $untilMonth = null;
+    
+    /**
+     * Instantiates a new OverviewGetResponse_schedules_range and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return OverviewGetResponse_schedules_range
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): OverviewGetResponse_schedules_range {
-        $result = new OverviewGetResponse_schedules_range();
-        $result->setOverviewGetResponseSchedulesRangeMember1(new OverviewGetResponse_schedules_rangeMember1());
-        $result->setOverviewGetResponseSchedulesRangeMember2(new OverviewGetResponse_schedules_rangeMember2());
-        return $result;
+        return new OverviewGetResponse_schedules_range();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +66,45 @@ class OverviewGetResponse_schedules_range implements ComposedTypeWrapper, Parsab
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getOverviewGetResponseSchedulesRangeMember1() !== null || $this->getOverviewGetResponseSchedulesRangeMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getOverviewGetResponseSchedulesRangeMember1(), $this->getOverviewGetResponseSchedulesRangeMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'fromDay' => fn(ParseNode $n) => $o->setFromDay($n->getIntegerValue()),
+            'fromMonth' => fn(ParseNode $n) => $o->setFromMonth($n->getIntegerValue()),
+            'untilDay' => fn(ParseNode $n) => $o->setUntilDay($n->getIntegerValue()),
+            'untilMonth' => fn(ParseNode $n) => $o->setUntilMonth($n->getIntegerValue()),
+        ];
     }
 
     /**
-     * Gets the overviewGetResponse_schedules_rangeMember1 property value. Composed type representation for type OverviewGetResponse_schedules_rangeMember1
-     * @return OverviewGetResponse_schedules_rangeMember1|null
+     * Gets the fromDay property value. The fromDay property
+     * @return int|null
     */
-    public function getOverviewGetResponseSchedulesRangeMember1(): ?OverviewGetResponse_schedules_rangeMember1 {
-        return $this->overviewGetResponse_schedules_rangeMember1;
+    public function getFromDay(): ?int {
+        return $this->fromDay;
     }
 
     /**
-     * Gets the overviewGetResponse_schedules_rangeMember2 property value. Composed type representation for type OverviewGetResponse_schedules_rangeMember2
-     * @return OverviewGetResponse_schedules_rangeMember2|null
+     * Gets the fromMonth property value. The fromMonth property
+     * @return int|null
     */
-    public function getOverviewGetResponseSchedulesRangeMember2(): ?OverviewGetResponse_schedules_rangeMember2 {
-        return $this->overviewGetResponse_schedules_rangeMember2;
+    public function getFromMonth(): ?int {
+        return $this->fromMonth;
+    }
+
+    /**
+     * Gets the untilDay property value. The untilDay property
+     * @return int|null
+    */
+    public function getUntilDay(): ?int {
+        return $this->untilDay;
+    }
+
+    /**
+     * Gets the untilMonth property value. The untilMonth property
+     * @return int|null
+    */
+    public function getUntilMonth(): ?int {
+        return $this->untilMonth;
     }
 
     /**
@@ -67,23 +112,51 @@ class OverviewGetResponse_schedules_range implements ComposedTypeWrapper, Parsab
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getOverviewGetResponseSchedulesRangeMember1(), $this->getOverviewGetResponseSchedulesRangeMember2());
+        $writer->writeIntegerValue('fromDay', $this->getFromDay());
+        $writer->writeIntegerValue('fromMonth', $this->getFromMonth());
+        $writer->writeIntegerValue('untilDay', $this->getUntilDay());
+        $writer->writeIntegerValue('untilMonth', $this->getUntilMonth());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the overviewGetResponse_schedules_rangeMember1 property value. Composed type representation for type OverviewGetResponse_schedules_rangeMember1
-     * @param OverviewGetResponse_schedules_rangeMember1|null $value Value to set for the overviewGetResponse_schedules_rangeMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setOverviewGetResponseSchedulesRangeMember1(?OverviewGetResponse_schedules_rangeMember1 $value): void {
-        $this->overviewGetResponse_schedules_rangeMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the overviewGetResponse_schedules_rangeMember2 property value. Composed type representation for type OverviewGetResponse_schedules_rangeMember2
-     * @param OverviewGetResponse_schedules_rangeMember2|null $value Value to set for the overviewGetResponse_schedules_rangeMember2 property.
+     * Sets the fromDay property value. The fromDay property
+     * @param int|null $value Value to set for the fromDay property.
     */
-    public function setOverviewGetResponseSchedulesRangeMember2(?OverviewGetResponse_schedules_rangeMember2 $value): void {
-        $this->overviewGetResponse_schedules_rangeMember2 = $value;
+    public function setFromDay(?int $value): void {
+        $this->fromDay = $value;
+    }
+
+    /**
+     * Sets the fromMonth property value. The fromMonth property
+     * @param int|null $value Value to set for the fromMonth property.
+    */
+    public function setFromMonth(?int $value): void {
+        $this->fromMonth = $value;
+    }
+
+    /**
+     * Sets the untilDay property value. The untilDay property
+     * @param int|null $value Value to set for the untilDay property.
+    */
+    public function setUntilDay(?int $value): void {
+        $this->untilDay = $value;
+    }
+
+    /**
+     * Sets the untilMonth property value. The untilMonth property
+     * @param int|null $value Value to set for the untilMonth property.
+    */
+    public function setUntilMonth(?int $value): void {
+        $this->untilMonth = $value;
     }
 
 }

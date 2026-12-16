@@ -21,9 +21,9 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
     private ?float $balance = null;
     
     /**
-     * @var RegisterProvisionPostResponse_tag_blockedAt|null $blockedAt The blockedAt property
+     * @var DateTime|null $blockedAt The blockedAt property
     */
-    private ?RegisterProvisionPostResponse_tag_blockedAt $blockedAt = null;
+    private ?DateTime $blockedAt = null;
     
     /**
      * @var DateTime|null $createdAt The createdAt property
@@ -31,14 +31,14 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
     private ?DateTime $createdAt = null;
     
     /**
-     * @var RegisterProvisionPostResponse_tag_customerId|null $customerId The customerId property
+     * @var string|null $customerId The customerId property
     */
-    private ?RegisterProvisionPostResponse_tag_customerId $customerId = null;
+    private ?string $customerId = null;
     
     /**
-     * @var RegisterProvisionPostResponse_tag_displayName|null $displayName The displayName property
+     * @var string|null $displayName The displayName property
     */
-    private ?RegisterProvisionPostResponse_tag_displayName $displayName = null;
+    private ?string $displayName = null;
     
     /**
      * @var string|null $id The id property
@@ -89,9 +89,9 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the blockedAt property value. The blockedAt property
-     * @return RegisterProvisionPostResponse_tag_blockedAt|null
+     * @return DateTime|null
     */
-    public function getBlockedAt(): ?RegisterProvisionPostResponse_tag_blockedAt {
+    public function getBlockedAt(): ?DateTime {
         return $this->blockedAt;
     }
 
@@ -105,17 +105,17 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the customerId property value. The customerId property
-     * @return RegisterProvisionPostResponse_tag_customerId|null
+     * @return string|null
     */
-    public function getCustomerId(): ?RegisterProvisionPostResponse_tag_customerId {
+    public function getCustomerId(): ?string {
         return $this->customerId;
     }
 
     /**
      * Gets the displayName property value. The displayName property
-     * @return RegisterProvisionPostResponse_tag_displayName|null
+     * @return string|null
     */
-    public function getDisplayName(): ?RegisterProvisionPostResponse_tag_displayName {
+    public function getDisplayName(): ?string {
         return $this->displayName;
     }
 
@@ -127,10 +127,10 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
         $o = $this;
         return  [
             'balance' => fn(ParseNode $n) => $o->setBalance($n->getFloatValue()),
-            'blockedAt' => fn(ParseNode $n) => $o->setBlockedAt($n->getObjectValue([RegisterProvisionPostResponse_tag_blockedAt::class, 'createFromDiscriminatorValue'])),
+            'blockedAt' => fn(ParseNode $n) => $o->setBlockedAt($n->getDateTimeValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
-            'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getObjectValue([RegisterProvisionPostResponse_tag_customerId::class, 'createFromDiscriminatorValue'])),
-            'displayName' => fn(ParseNode $n) => $o->setDisplayName($n->getObjectValue([RegisterProvisionPostResponse_tag_displayName::class, 'createFromDiscriminatorValue'])),
+            'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
+            'displayName' => fn(ParseNode $n) => $o->setDisplayName($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'uid' => fn(ParseNode $n) => $o->setUid($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
@@ -167,10 +167,10 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('balance', $this->getBalance());
-        $writer->writeObjectValue('blockedAt', $this->getBlockedAt());
+        $writer->writeDateTimeValue('blockedAt', $this->getBlockedAt());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
-        $writer->writeObjectValue('customerId', $this->getCustomerId());
-        $writer->writeObjectValue('displayName', $this->getDisplayName());
+        $writer->writeStringValue('customerId', $this->getCustomerId());
+        $writer->writeStringValue('displayName', $this->getDisplayName());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('uid', $this->getUid());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
@@ -195,9 +195,9 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the blockedAt property value. The blockedAt property
-     * @param RegisterProvisionPostResponse_tag_blockedAt|null $value Value to set for the blockedAt property.
+     * @param DateTime|null $value Value to set for the blockedAt property.
     */
-    public function setBlockedAt(?RegisterProvisionPostResponse_tag_blockedAt $value): void {
+    public function setBlockedAt(?DateTime $value): void {
         $this->blockedAt = $value;
     }
 
@@ -211,17 +211,17 @@ class RegisterProvisionPostResponse_tag implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the customerId property value. The customerId property
-     * @param RegisterProvisionPostResponse_tag_customerId|null $value Value to set for the customerId property.
+     * @param string|null $value Value to set for the customerId property.
     */
-    public function setCustomerId(?RegisterProvisionPostResponse_tag_customerId $value): void {
+    public function setCustomerId(?string $value): void {
         $this->customerId = $value;
     }
 
     /**
      * Sets the displayName property value. The displayName property
-     * @param RegisterProvisionPostResponse_tag_displayName|null $value Value to set for the displayName property.
+     * @param string|null $value Value to set for the displayName property.
     */
-    public function setDisplayName(?RegisterProvisionPostResponse_tag_displayName $value): void {
+    public function setDisplayName(?string $value): void {
         $this->displayName = $value;
     }
 

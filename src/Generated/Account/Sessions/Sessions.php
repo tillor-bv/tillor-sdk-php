@@ -31,9 +31,9 @@ class Sessions implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var Sessions_ipAddress|null $ipAddress The ipAddress property
+     * @var string|null $ipAddress The ipAddress property
     */
-    private ?Sessions_ipAddress $ipAddress = null;
+    private ?string $ipAddress = null;
     
     /**
      * @var Sessions_metadata|null $metadata The metadata property
@@ -41,9 +41,9 @@ class Sessions implements AdditionalDataHolder, Parsable
     private ?Sessions_metadata $metadata = null;
     
     /**
-     * @var Sessions_userAgent|null $userAgent The userAgent property
+     * @var string|null $userAgent The userAgent property
     */
-    private ?Sessions_userAgent $userAgent = null;
+    private ?string $userAgent = null;
     
     /**
      * Instantiates a new Sessions and sets the default values.
@@ -95,9 +95,9 @@ class Sessions implements AdditionalDataHolder, Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'expiresAt' => fn(ParseNode $n) => $o->setExpiresAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'ipAddress' => fn(ParseNode $n) => $o->setIpAddress($n->getObjectValue([Sessions_ipAddress::class, 'createFromDiscriminatorValue'])),
+            'ipAddress' => fn(ParseNode $n) => $o->setIpAddress($n->getStringValue()),
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([Sessions_metadata::class, 'createFromDiscriminatorValue'])),
-            'userAgent' => fn(ParseNode $n) => $o->setUserAgent($n->getObjectValue([Sessions_userAgent::class, 'createFromDiscriminatorValue'])),
+            'userAgent' => fn(ParseNode $n) => $o->setUserAgent($n->getStringValue()),
         ];
     }
 
@@ -111,9 +111,9 @@ class Sessions implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the ipAddress property value. The ipAddress property
-     * @return Sessions_ipAddress|null
+     * @return string|null
     */
-    public function getIpAddress(): ?Sessions_ipAddress {
+    public function getIpAddress(): ?string {
         return $this->ipAddress;
     }
 
@@ -127,9 +127,9 @@ class Sessions implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the userAgent property value. The userAgent property
-     * @return Sessions_userAgent|null
+     * @return string|null
     */
-    public function getUserAgent(): ?Sessions_userAgent {
+    public function getUserAgent(): ?string {
         return $this->userAgent;
     }
 
@@ -141,9 +141,9 @@ class Sessions implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeDateTimeValue('expiresAt', $this->getExpiresAt());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('ipAddress', $this->getIpAddress());
+        $writer->writeStringValue('ipAddress', $this->getIpAddress());
         $writer->writeObjectValue('metadata', $this->getMetadata());
-        $writer->writeObjectValue('userAgent', $this->getUserAgent());
+        $writer->writeStringValue('userAgent', $this->getUserAgent());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -181,9 +181,9 @@ class Sessions implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the ipAddress property value. The ipAddress property
-     * @param Sessions_ipAddress|null $value Value to set for the ipAddress property.
+     * @param string|null $value Value to set for the ipAddress property.
     */
-    public function setIpAddress(?Sessions_ipAddress $value): void {
+    public function setIpAddress(?string $value): void {
         $this->ipAddress = $value;
     }
 
@@ -197,9 +197,9 @@ class Sessions implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the userAgent property value. The userAgent property
-     * @param Sessions_userAgent|null $value Value to set for the userAgent property.
+     * @param string|null $value Value to set for the userAgent property.
     */
-    public function setUserAgent(?Sessions_userAgent $value): void {
+    public function setUserAgent(?string $value): void {
         $this->userAgent = $value;
     }
 

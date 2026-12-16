@@ -2,95 +2,17 @@
 
 namespace Tillor\Generated\Orgs\Item\Contacts\Item;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
-use Microsoft\Kiota\Abstractions\Serialization\Parsable;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
-use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Enum;
 
-/**
- * Composed type wrapper for classes ContactsPatchRequestBody_relationMember1, string
-*/
-class ContactsPatchRequestBody_relation implements ComposedTypeWrapper, Parsable 
-{
-    /**
-     * @var ContactsPatchRequestBody_relationMember1|null $contactsPatchRequestBody_relationMember1 Composed type representation for type ContactsPatchRequestBody_relationMember1
-    */
-    private ?ContactsPatchRequestBody_relationMember1 $contactsPatchRequestBody_relationMember1 = null;
-    
-    /**
-     * @var string|null $string Composed type representation for type string
-    */
-    private ?string $string = null;
-    
-    /**
-     * Creates a new instance of the appropriate class based on discriminator value
-     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return ContactsPatchRequestBody_relation
-    */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): ContactsPatchRequestBody_relation {
-        $result = new ContactsPatchRequestBody_relation();
-        if ($parseNode->getStringValue() !== null) {
-            $result->setString($parseNode->getStringValue());
-        } else {
-            $result->setContactsPatchRequestBodyRelationMember1(new ContactsPatchRequestBody_relationMember1());
-        }
-        return $result;
-    }
-
-    /**
-     * Gets the ContactsPatchRequestBody_relationMember1 property value. Composed type representation for type ContactsPatchRequestBody_relationMember1
-     * @return ContactsPatchRequestBody_relationMember1|null
-    */
-    public function getContactsPatchRequestBodyRelationMember1(): ?ContactsPatchRequestBody_relationMember1 {
-        return $this->contactsPatchRequestBody_relationMember1;
-    }
-
-    /**
-     * The deserialization information for the current model
-     * @return array<string, callable(ParseNode): void>
-    */
-    public function getFieldDeserializers(): array {
-        if ($this->getContactsPatchRequestBodyRelationMember1() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getContactsPatchRequestBodyRelationMember1());
-        }
-        return [];
-    }
-
-    /**
-     * Gets the string property value. Composed type representation for type string
-     * @return string|null
-    */
-    public function getString(): ?string {
-        return $this->string;
-    }
-
-    /**
-     * Serializes information the current object
-     * @param SerializationWriter $writer Serialization writer to use to serialize this model
-    */
-    public function serialize(SerializationWriter $writer): void {
-        if ($this->getString() !== null) {
-            $writer->writeStringValue(null, $this->getString());
-        } else {
-            $writer->writeObjectValue(null, $this->getContactsPatchRequestBodyRelationMember1());
-        }
-    }
-
-    /**
-     * Sets the ContactsPatchRequestBody_relationMember1 property value. Composed type representation for type ContactsPatchRequestBody_relationMember1
-     * @param ContactsPatchRequestBody_relationMember1|null $value Value to set for the ContactsPatchRequestBody_relationMember1 property.
-    */
-    public function setContactsPatchRequestBodyRelationMember1(?ContactsPatchRequestBody_relationMember1 $value): void {
-        $this->contactsPatchRequestBody_relationMember1 = $value;
-    }
-
-    /**
-     * Sets the string property value. Composed type representation for type string
-     * @param string|null $value Value to set for the string property.
-    */
-    public function setString(?string $value): void {
-        $this->string = $value;
-    }
-
+class ContactsPatchRequestBody_relation extends Enum {
+    public const S_P_O_U_S_E = "SPOUSE";
+    public const C_H_I_L_D = "CHILD";
+    public const G_R_A_N_D_C_H_I_L_D = "GRANDCHILD";
+    public const P_A_R_E_N_T = "PARENT";
+    public const S_I_B_L_I_N_G = "SIBLING";
+    public const F_R_I_E_N_D = "FRIEND";
+    public const C_O_L_L_E_A_G_U_E = "COLLEAGUE";
+    public const C_O_M_P_A_N_Y__M_A_N_A_G_E_R = "COMPANY_MANAGER";
+    public const O_T_H_E_R = "OTHER";
+    public const OPENAPI_JSON_NULL_SENTINEL_VALUE2_B_F936000_F_E44250987_A_E5_D_D_B203_E464 = "openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464";
 }

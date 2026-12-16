@@ -16,9 +16,9 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var PromoCodesPutRequestBody_amount|null $amount The amount property
+     * @var float|null $amount The amount property
     */
-    private ?PromoCodesPutRequestBody_amount $amount = null;
+    private ?float $amount = null;
     
     /**
      * @var bool|null $appliesToExtras The appliesToExtras property
@@ -41,9 +41,9 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
     private ?string $code = null;
     
     /**
-     * @var PromoCodesPutRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?PromoCodesPutRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var bool|null $enabled The enabled property
@@ -56,19 +56,19 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $firstBookingOnly = null;
     
     /**
-     * @var PromoCodesPutRequestBody_maxNights|null $maxNights The maxNights property
+     * @var int|null $maxNights The maxNights property
     */
-    private ?PromoCodesPutRequestBody_maxNights $maxNights = null;
+    private ?int $maxNights = null;
     
     /**
-     * @var PromoCodesPutRequestBody_maxUses|null $maxUses The maxUses property
+     * @var int|null $maxUses The maxUses property
     */
-    private ?PromoCodesPutRequestBody_maxUses $maxUses = null;
+    private ?int $maxUses = null;
     
     /**
-     * @var PromoCodesPutRequestBody_maxUsesPerCustomer|null $maxUsesPerCustomer The maxUsesPerCustomer property
+     * @var int|null $maxUsesPerCustomer The maxUsesPerCustomer property
     */
-    private ?PromoCodesPutRequestBody_maxUsesPerCustomer $maxUsesPerCustomer = null;
+    private ?int $maxUsesPerCustomer = null;
     
     /**
      * @var int|null $minNights The minNights property
@@ -76,19 +76,19 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
     private ?int $minNights = null;
     
     /**
-     * @var PromoCodesPutRequestBody_percentage|null $percentage The percentage property
+     * @var float|null $percentage The percentage property
     */
-    private ?PromoCodesPutRequestBody_percentage $percentage = null;
+    private ?float $percentage = null;
     
     /**
-     * @var PromoCodesPutRequestBody_stayFrom|null $stayFrom The stayFrom property
+     * @var string|null $stayFrom The stayFrom property
     */
-    private ?PromoCodesPutRequestBody_stayFrom $stayFrom = null;
+    private ?string $stayFrom = null;
     
     /**
-     * @var PromoCodesPutRequestBody_stayTo|null $stayTo The stayTo property
+     * @var string|null $stayTo The stayTo property
     */
-    private ?PromoCodesPutRequestBody_stayTo $stayTo = null;
+    private ?string $stayTo = null;
     
     /**
      * @var array<string>|null $terrainTypeIds The terrainTypeIds property
@@ -96,14 +96,14 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $terrainTypeIds = null;
     
     /**
-     * @var PromoCodesPutRequestBody_validFrom|null $validFrom The validFrom property
+     * @var string|null $validFrom The validFrom property
     */
-    private ?PromoCodesPutRequestBody_validFrom $validFrom = null;
+    private ?string $validFrom = null;
     
     /**
-     * @var PromoCodesPutRequestBody_validTo|null $validTo The validTo property
+     * @var string|null $validTo The validTo property
     */
-    private ?PromoCodesPutRequestBody_validTo $validTo = null;
+    private ?string $validTo = null;
     
     /**
      * Instantiates a new PromoCodesPutRequestBody and sets the default values.
@@ -136,9 +136,9 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the amount property value. The amount property
-     * @return PromoCodesPutRequestBody_amount|null
+     * @return float|null
     */
-    public function getAmount(): ?PromoCodesPutRequestBody_amount {
+    public function getAmount(): ?float {
         return $this->amount;
     }
 
@@ -176,9 +176,9 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return PromoCodesPutRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?PromoCodesPutRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -197,7 +197,7 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'amount' => fn(ParseNode $n) => $o->setAmount($n->getObjectValue([PromoCodesPutRequestBody_amount::class, 'createFromDiscriminatorValue'])),
+            'amount' => fn(ParseNode $n) => $o->setAmount($n->getFloatValue()),
             'appliesToExtras' => fn(ParseNode $n) => $o->setAppliesToExtras($n->getBooleanValue()),
             'appliesToTouristTax' => fn(ParseNode $n) => $o->setAppliesToTouristTax($n->getBooleanValue()),
             'checkInWeekdays' => function (ParseNode $n) {
@@ -209,16 +209,16 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
                 $this->setCheckInWeekdays($val);
             },
             'code' => fn(ParseNode $n) => $o->setCode($n->getStringValue()),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([PromoCodesPutRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'firstBookingOnly' => fn(ParseNode $n) => $o->setFirstBookingOnly($n->getBooleanValue()),
-            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getObjectValue([PromoCodesPutRequestBody_maxNights::class, 'createFromDiscriminatorValue'])),
-            'maxUses' => fn(ParseNode $n) => $o->setMaxUses($n->getObjectValue([PromoCodesPutRequestBody_maxUses::class, 'createFromDiscriminatorValue'])),
-            'maxUsesPerCustomer' => fn(ParseNode $n) => $o->setMaxUsesPerCustomer($n->getObjectValue([PromoCodesPutRequestBody_maxUsesPerCustomer::class, 'createFromDiscriminatorValue'])),
+            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getIntegerValue()),
+            'maxUses' => fn(ParseNode $n) => $o->setMaxUses($n->getIntegerValue()),
+            'maxUsesPerCustomer' => fn(ParseNode $n) => $o->setMaxUsesPerCustomer($n->getIntegerValue()),
             'minNights' => fn(ParseNode $n) => $o->setMinNights($n->getIntegerValue()),
-            'percentage' => fn(ParseNode $n) => $o->setPercentage($n->getObjectValue([PromoCodesPutRequestBody_percentage::class, 'createFromDiscriminatorValue'])),
-            'stayFrom' => fn(ParseNode $n) => $o->setStayFrom($n->getObjectValue([PromoCodesPutRequestBody_stayFrom::class, 'createFromDiscriminatorValue'])),
-            'stayTo' => fn(ParseNode $n) => $o->setStayTo($n->getObjectValue([PromoCodesPutRequestBody_stayTo::class, 'createFromDiscriminatorValue'])),
+            'percentage' => fn(ParseNode $n) => $o->setPercentage($n->getFloatValue()),
+            'stayFrom' => fn(ParseNode $n) => $o->setStayFrom($n->getStringValue()),
+            'stayTo' => fn(ParseNode $n) => $o->setStayTo($n->getStringValue()),
             'terrainTypeIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -227,8 +227,8 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setTerrainTypeIds($val);
             },
-            'validFrom' => fn(ParseNode $n) => $o->setValidFrom($n->getObjectValue([PromoCodesPutRequestBody_validFrom::class, 'createFromDiscriminatorValue'])),
-            'validTo' => fn(ParseNode $n) => $o->setValidTo($n->getObjectValue([PromoCodesPutRequestBody_validTo::class, 'createFromDiscriminatorValue'])),
+            'validFrom' => fn(ParseNode $n) => $o->setValidFrom($n->getStringValue()),
+            'validTo' => fn(ParseNode $n) => $o->setValidTo($n->getStringValue()),
         ];
     }
 
@@ -242,25 +242,25 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the maxNights property value. The maxNights property
-     * @return PromoCodesPutRequestBody_maxNights|null
+     * @return int|null
     */
-    public function getMaxNights(): ?PromoCodesPutRequestBody_maxNights {
+    public function getMaxNights(): ?int {
         return $this->maxNights;
     }
 
     /**
      * Gets the maxUses property value. The maxUses property
-     * @return PromoCodesPutRequestBody_maxUses|null
+     * @return int|null
     */
-    public function getMaxUses(): ?PromoCodesPutRequestBody_maxUses {
+    public function getMaxUses(): ?int {
         return $this->maxUses;
     }
 
     /**
      * Gets the maxUsesPerCustomer property value. The maxUsesPerCustomer property
-     * @return PromoCodesPutRequestBody_maxUsesPerCustomer|null
+     * @return int|null
     */
-    public function getMaxUsesPerCustomer(): ?PromoCodesPutRequestBody_maxUsesPerCustomer {
+    public function getMaxUsesPerCustomer(): ?int {
         return $this->maxUsesPerCustomer;
     }
 
@@ -274,25 +274,25 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the percentage property value. The percentage property
-     * @return PromoCodesPutRequestBody_percentage|null
+     * @return float|null
     */
-    public function getPercentage(): ?PromoCodesPutRequestBody_percentage {
+    public function getPercentage(): ?float {
         return $this->percentage;
     }
 
     /**
      * Gets the stayFrom property value. The stayFrom property
-     * @return PromoCodesPutRequestBody_stayFrom|null
+     * @return string|null
     */
-    public function getStayFrom(): ?PromoCodesPutRequestBody_stayFrom {
+    public function getStayFrom(): ?string {
         return $this->stayFrom;
     }
 
     /**
      * Gets the stayTo property value. The stayTo property
-     * @return PromoCodesPutRequestBody_stayTo|null
+     * @return string|null
     */
-    public function getStayTo(): ?PromoCodesPutRequestBody_stayTo {
+    public function getStayTo(): ?string {
         return $this->stayTo;
     }
 
@@ -306,17 +306,17 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the validFrom property value. The validFrom property
-     * @return PromoCodesPutRequestBody_validFrom|null
+     * @return string|null
     */
-    public function getValidFrom(): ?PromoCodesPutRequestBody_validFrom {
+    public function getValidFrom(): ?string {
         return $this->validFrom;
     }
 
     /**
      * Gets the validTo property value. The validTo property
-     * @return PromoCodesPutRequestBody_validTo|null
+     * @return string|null
     */
-    public function getValidTo(): ?PromoCodesPutRequestBody_validTo {
+    public function getValidTo(): ?string {
         return $this->validTo;
     }
 
@@ -325,24 +325,24 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('amount', $this->getAmount());
+        $writer->writeFloatValue('amount', $this->getAmount());
         $writer->writeBooleanValue('appliesToExtras', $this->getAppliesToExtras());
         $writer->writeBooleanValue('appliesToTouristTax', $this->getAppliesToTouristTax());
         $writer->writeCollectionOfPrimitiveValues('checkInWeekdays', $this->getCheckInWeekdays());
         $writer->writeStringValue('code', $this->getCode());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeBooleanValue('firstBookingOnly', $this->getFirstBookingOnly());
-        $writer->writeObjectValue('maxNights', $this->getMaxNights());
-        $writer->writeObjectValue('maxUses', $this->getMaxUses());
-        $writer->writeObjectValue('maxUsesPerCustomer', $this->getMaxUsesPerCustomer());
+        $writer->writeIntegerValue('maxNights', $this->getMaxNights());
+        $writer->writeIntegerValue('maxUses', $this->getMaxUses());
+        $writer->writeIntegerValue('maxUsesPerCustomer', $this->getMaxUsesPerCustomer());
         $writer->writeIntegerValue('minNights', $this->getMinNights());
-        $writer->writeObjectValue('percentage', $this->getPercentage());
-        $writer->writeObjectValue('stayFrom', $this->getStayFrom());
-        $writer->writeObjectValue('stayTo', $this->getStayTo());
+        $writer->writeFloatValue('percentage', $this->getPercentage());
+        $writer->writeStringValue('stayFrom', $this->getStayFrom());
+        $writer->writeStringValue('stayTo', $this->getStayTo());
         $writer->writeCollectionOfPrimitiveValues('terrainTypeIds', $this->getTerrainTypeIds());
-        $writer->writeObjectValue('validFrom', $this->getValidFrom());
-        $writer->writeObjectValue('validTo', $this->getValidTo());
+        $writer->writeStringValue('validFrom', $this->getValidFrom());
+        $writer->writeStringValue('validTo', $this->getValidTo());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -356,9 +356,9 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the amount property value. The amount property
-     * @param PromoCodesPutRequestBody_amount|null $value Value to set for the amount property.
+     * @param float|null $value Value to set for the amount property.
     */
-    public function setAmount(?PromoCodesPutRequestBody_amount $value): void {
+    public function setAmount(?float $value): void {
         $this->amount = $value;
     }
 
@@ -396,9 +396,9 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param PromoCodesPutRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?PromoCodesPutRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
@@ -420,25 +420,25 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the maxNights property value. The maxNights property
-     * @param PromoCodesPutRequestBody_maxNights|null $value Value to set for the maxNights property.
+     * @param int|null $value Value to set for the maxNights property.
     */
-    public function setMaxNights(?PromoCodesPutRequestBody_maxNights $value): void {
+    public function setMaxNights(?int $value): void {
         $this->maxNights = $value;
     }
 
     /**
      * Sets the maxUses property value. The maxUses property
-     * @param PromoCodesPutRequestBody_maxUses|null $value Value to set for the maxUses property.
+     * @param int|null $value Value to set for the maxUses property.
     */
-    public function setMaxUses(?PromoCodesPutRequestBody_maxUses $value): void {
+    public function setMaxUses(?int $value): void {
         $this->maxUses = $value;
     }
 
     /**
      * Sets the maxUsesPerCustomer property value. The maxUsesPerCustomer property
-     * @param PromoCodesPutRequestBody_maxUsesPerCustomer|null $value Value to set for the maxUsesPerCustomer property.
+     * @param int|null $value Value to set for the maxUsesPerCustomer property.
     */
-    public function setMaxUsesPerCustomer(?PromoCodesPutRequestBody_maxUsesPerCustomer $value): void {
+    public function setMaxUsesPerCustomer(?int $value): void {
         $this->maxUsesPerCustomer = $value;
     }
 
@@ -452,25 +452,25 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the percentage property value. The percentage property
-     * @param PromoCodesPutRequestBody_percentage|null $value Value to set for the percentage property.
+     * @param float|null $value Value to set for the percentage property.
     */
-    public function setPercentage(?PromoCodesPutRequestBody_percentage $value): void {
+    public function setPercentage(?float $value): void {
         $this->percentage = $value;
     }
 
     /**
      * Sets the stayFrom property value. The stayFrom property
-     * @param PromoCodesPutRequestBody_stayFrom|null $value Value to set for the stayFrom property.
+     * @param string|null $value Value to set for the stayFrom property.
     */
-    public function setStayFrom(?PromoCodesPutRequestBody_stayFrom $value): void {
+    public function setStayFrom(?string $value): void {
         $this->stayFrom = $value;
     }
 
     /**
      * Sets the stayTo property value. The stayTo property
-     * @param PromoCodesPutRequestBody_stayTo|null $value Value to set for the stayTo property.
+     * @param string|null $value Value to set for the stayTo property.
     */
-    public function setStayTo(?PromoCodesPutRequestBody_stayTo $value): void {
+    public function setStayTo(?string $value): void {
         $this->stayTo = $value;
     }
 
@@ -484,17 +484,17 @@ class PromoCodesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the validFrom property value. The validFrom property
-     * @param PromoCodesPutRequestBody_validFrom|null $value Value to set for the validFrom property.
+     * @param string|null $value Value to set for the validFrom property.
     */
-    public function setValidFrom(?PromoCodesPutRequestBody_validFrom $value): void {
+    public function setValidFrom(?string $value): void {
         $this->validFrom = $value;
     }
 
     /**
      * Sets the validTo property value. The validTo property
-     * @param PromoCodesPutRequestBody_validTo|null $value Value to set for the validTo property.
+     * @param string|null $value Value to set for the validTo property.
     */
-    public function setValidTo(?PromoCodesPutRequestBody_validTo $value): void {
+    public function setValidTo(?string $value): void {
         $this->validTo = $value;
     }
 

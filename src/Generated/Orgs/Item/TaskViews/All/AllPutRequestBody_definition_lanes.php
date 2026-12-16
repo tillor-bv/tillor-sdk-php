@@ -68,7 +68,7 @@ class AllPutRequestBody_definition_lanes implements AdditionalDataHolder, Parsab
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'color' => fn(ParseNode $n) => $o->setColor($n->getObjectValue([AllPutRequestBody_definition_lanes_color::class, 'createFromDiscriminatorValue'])),
+            'color' => fn(ParseNode $n) => $o->setColor($n->getEnumValue(AllPutRequestBody_definition_lanes_color::class)),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
         ];
@@ -95,7 +95,7 @@ class AllPutRequestBody_definition_lanes implements AdditionalDataHolder, Parsab
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('color', $this->getColor());
+        $writer->writeEnumValue('color', $this->getColor());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeAdditionalData($this->getAdditionalData());

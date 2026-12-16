@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class ApiOperations_bodyFields implements AdditionalDataHolder, Parsable 
 {
@@ -15,14 +16,14 @@ class ApiOperations_bodyFields implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ApiOperations_bodyFields_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?ApiOperations_bodyFields_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var ApiOperations_bodyFields_enum|null $enum The enum property
+     * @var array<string>|null $enum The enum property
     */
-    private ?ApiOperations_bodyFields_enum $enum = null;
+    private ?array $enum = null;
     
     /**
      * @var string|null $name The name property
@@ -65,17 +66,17 @@ class ApiOperations_bodyFields implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return ApiOperations_bodyFields_description|null
+     * @return string|null
     */
-    public function getDescription(): ?ApiOperations_bodyFields_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
     /**
      * Gets the enum property value. The enum property
-     * @return ApiOperations_bodyFields_enum|null
+     * @return array<string>|null
     */
-    public function getEnum(): ?ApiOperations_bodyFields_enum {
+    public function getEnum(): ?array {
         return $this->enum;
     }
 
@@ -86,8 +87,15 @@ class ApiOperations_bodyFields implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([ApiOperations_bodyFields_description::class, 'createFromDiscriminatorValue'])),
-            'enum' => fn(ParseNode $n) => $o->setEnum($n->getObjectValue([ApiOperations_bodyFields_enum::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'enum' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setEnum($val);
+            },
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'required' => fn(ParseNode $n) => $o->setRequired($n->getBooleanValue()),
             'schemaType' => fn(ParseNode $n) => $o->setSchemaType($n->getStringValue()),
@@ -123,8 +131,8 @@ class ApiOperations_bodyFields implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('enum', $this->getEnum());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeCollectionOfPrimitiveValues('enum', $this->getEnum());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeBooleanValue('required', $this->getRequired());
         $writer->writeStringValue('schemaType', $this->getSchemaType());
@@ -141,17 +149,17 @@ class ApiOperations_bodyFields implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param ApiOperations_bodyFields_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?ApiOperations_bodyFields_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the enum property value. The enum property
-     * @param ApiOperations_bodyFields_enum|null $value Value to set for the enum property.
+     * @param array<string>|null $value Value to set for the enum property.
     */
-    public function setEnum(?ApiOperations_bodyFields_enum $value): void {
+    public function setEnum(?array $value): void {
         $this->enum = $value;
     }
 

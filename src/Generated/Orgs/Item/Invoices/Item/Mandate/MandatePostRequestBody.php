@@ -15,9 +15,9 @@ class MandatePostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var MandatePostRequestBody_mandateId|null $mandateId The mandateId property
+     * @var string|null $mandateId The mandateId property
     */
-    private ?MandatePostRequestBody_mandateId $mandateId = null;
+    private ?string $mandateId = null;
     
     /**
      * Instantiates a new MandatePostRequestBody and sets the default values.
@@ -50,15 +50,15 @@ class MandatePostRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'mandateId' => fn(ParseNode $n) => $o->setMandateId($n->getObjectValue([MandatePostRequestBody_mandateId::class, 'createFromDiscriminatorValue'])),
+            'mandateId' => fn(ParseNode $n) => $o->setMandateId($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the mandateId property value. The mandateId property
-     * @return MandatePostRequestBody_mandateId|null
+     * @return string|null
     */
-    public function getMandateId(): ?MandatePostRequestBody_mandateId {
+    public function getMandateId(): ?string {
         return $this->mandateId;
     }
 
@@ -67,7 +67,7 @@ class MandatePostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('mandateId', $this->getMandateId());
+        $writer->writeStringValue('mandateId', $this->getMandateId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -81,9 +81,9 @@ class MandatePostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the mandateId property value. The mandateId property
-     * @param MandatePostRequestBody_mandateId|null $value Value to set for the mandateId property.
+     * @param string|null $value Value to set for the mandateId property.
     */
-    public function setMandateId(?MandatePostRequestBody_mandateId $value): void {
+    public function setMandateId(?string $value): void {
         $this->mandateId = $value;
     }
 

@@ -26,9 +26,9 @@ class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $installationId = null;
     
     /**
-     * @var PhysicalCheckPostRequestBody_ndefUrl|null $ndefUrl The ndefUrl property
+     * @var string|null $ndefUrl The ndefUrl property
     */
-    private ?PhysicalCheckPostRequestBody_ndefUrl $ndefUrl = null;
+    private ?string $ndefUrl = null;
     
     /**
      * @var DateTime|null $occurredAt The occurredAt property
@@ -96,7 +96,7 @@ class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'checkId' => fn(ParseNode $n) => $o->setCheckId($n->getStringValue()),
             'installationId' => fn(ParseNode $n) => $o->setInstallationId($n->getStringValue()),
-            'ndefUrl' => fn(ParseNode $n) => $o->setNdefUrl($n->getObjectValue([PhysicalCheckPostRequestBody_ndefUrl::class, 'createFromDiscriminatorValue'])),
+            'ndefUrl' => fn(ParseNode $n) => $o->setNdefUrl($n->getStringValue()),
             'occurredAt' => fn(ParseNode $n) => $o->setOccurredAt($n->getDateTimeValue()),
             'outcome' => fn(ParseNode $n) => $o->setOutcome($n->getEnumValue(PhysicalCheckPostRequestBody_outcome::class)),
             'physicalBalance' => fn(ParseNode $n) => $o->setPhysicalBalance($n->getFloatValue()),
@@ -115,9 +115,9 @@ class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the ndefUrl property value. The ndefUrl property
-     * @return PhysicalCheckPostRequestBody_ndefUrl|null
+     * @return string|null
     */
-    public function getNdefUrl(): ?PhysicalCheckPostRequestBody_ndefUrl {
+    public function getNdefUrl(): ?string {
         return $this->ndefUrl;
     }
 
@@ -168,7 +168,7 @@ class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('checkId', $this->getCheckId());
         $writer->writeStringValue('installationId', $this->getInstallationId());
-        $writer->writeObjectValue('ndefUrl', $this->getNdefUrl());
+        $writer->writeStringValue('ndefUrl', $this->getNdefUrl());
         $writer->writeDateTimeValue('occurredAt', $this->getOccurredAt());
         $writer->writeEnumValue('outcome', $this->getOutcome());
         $writer->writeFloatValue('physicalBalance', $this->getPhysicalBalance());
@@ -203,9 +203,9 @@ class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the ndefUrl property value. The ndefUrl property
-     * @param PhysicalCheckPostRequestBody_ndefUrl|null $value Value to set for the ndefUrl property.
+     * @param string|null $value Value to set for the ndefUrl property.
     */
-    public function setNdefUrl(?PhysicalCheckPostRequestBody_ndefUrl $value): void {
+    public function setNdefUrl(?string $value): void {
         $this->ndefUrl = $value;
     }
 

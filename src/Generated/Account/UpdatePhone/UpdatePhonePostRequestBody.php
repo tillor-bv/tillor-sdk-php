@@ -15,9 +15,9 @@ class UpdatePhonePostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var UpdatePhonePostRequestBody_phone|null $phone The phone property
+     * @var string|null $phone The phone property
     */
-    private ?UpdatePhonePostRequestBody_phone $phone = null;
+    private ?string $phone = null;
     
     /**
      * Instantiates a new UpdatePhonePostRequestBody and sets the default values.
@@ -50,15 +50,15 @@ class UpdatePhonePostRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([UpdatePhonePostRequestBody_phone::class, 'createFromDiscriminatorValue'])),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the phone property value. The phone property
-     * @return UpdatePhonePostRequestBody_phone|null
+     * @return string|null
     */
-    public function getPhone(): ?UpdatePhonePostRequestBody_phone {
+    public function getPhone(): ?string {
         return $this->phone;
     }
 
@@ -67,7 +67,7 @@ class UpdatePhonePostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('phone', $this->getPhone());
+        $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -81,9 +81,9 @@ class UpdatePhonePostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the phone property value. The phone property
-     * @param UpdatePhonePostRequestBody_phone|null $value Value to set for the phone property.
+     * @param string|null $value Value to set for the phone property.
     */
-    public function setPhone(?UpdatePhonePostRequestBody_phone $value): void {
+    public function setPhone(?string $value): void {
         $this->phone = $value;
     }
 

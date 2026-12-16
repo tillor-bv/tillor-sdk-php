@@ -29,7 +29,7 @@ final class AccessPointStateEventsResource extends Resource
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'state' => false, 'createdAt' => true, 'accessPointId' => false, 'source' => false, 'metadata' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->page(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'state' => false, 'createdAt' => false, 'accessPointId' => false, 'source' => false, 'metadata' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -43,6 +43,6 @@ final class AccessPointStateEventsResource extends Resource
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'state' => false, 'createdAt' => true, 'accessPointId' => false, 'source' => false, 'metadata' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->iterate(new Operation('accessPointStateEvents.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'state' => false, 'createdAt' => false, 'accessPointId' => false, 'source' => false, 'metadata' => true]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPointStateEvents\AccessPointStateEventsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPointStateEvents\\AccessPointStateEventsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

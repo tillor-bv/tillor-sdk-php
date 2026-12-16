@@ -45,9 +45,9 @@ class PreviewBundleLines implements AdditionalDataHolder, Parsable
     private ?float $amountTotal = null;
     
     /**
-     * @var PreviewBundleLines_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?PreviewBundleLines_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $productId The productId property
@@ -143,9 +143,9 @@ class PreviewBundleLines implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return PreviewBundleLines_description|null
+     * @return string|null
     */
-    public function getDescription(): ?PreviewBundleLines_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -162,7 +162,7 @@ class PreviewBundleLines implements AdditionalDataHolder, Parsable
             'amountSubtotal' => fn(ParseNode $n) => $o->setAmountSubtotal($n->getFloatValue()),
             'amountTax' => fn(ParseNode $n) => $o->setAmountTax($n->getFloatValue()),
             'amountTotal' => fn(ParseNode $n) => $o->setAmountTotal($n->getFloatValue()),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([PreviewBundleLines_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
             'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getFloatValue()),
             'style' => fn(ParseNode $n) => $o->setStyle($n->getEnumValue(PreviewBundleLines_style::class)),
@@ -213,7 +213,7 @@ class PreviewBundleLines implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('amountSubtotal', $this->getAmountSubtotal());
         $writer->writeFloatValue('amountTax', $this->getAmountTax());
         $writer->writeFloatValue('amountTotal', $this->getAmountTotal());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('productId', $this->getProductId());
         $writer->writeFloatValue('quantity', $this->getQuantity());
         $writer->writeEnumValue('style', $this->getStyle());
@@ -279,9 +279,9 @@ class PreviewBundleLines implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param PreviewBundleLines_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?PreviewBundleLines_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

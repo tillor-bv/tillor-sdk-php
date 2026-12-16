@@ -15,14 +15,14 @@ class WithReservationGroupPatchRequestBody implements AdditionalDataHolder, Pars
     private ?array $additionalData = null;
     
     /**
-     * @var WithReservationGroupPatchRequestBody_name|null $name The name property
+     * @var string|null $name The name property
     */
-    private ?WithReservationGroupPatchRequestBody_name $name = null;
+    private ?string $name = null;
     
     /**
-     * @var WithReservationGroupPatchRequestBody_note|null $note The note property
+     * @var string|null $note The note property
     */
-    private ?WithReservationGroupPatchRequestBody_note $note = null;
+    private ?string $note = null;
     
     /**
      * Instantiates a new WithReservationGroupPatchRequestBody and sets the default values.
@@ -55,24 +55,24 @@ class WithReservationGroupPatchRequestBody implements AdditionalDataHolder, Pars
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'name' => fn(ParseNode $n) => $o->setName($n->getObjectValue([WithReservationGroupPatchRequestBody_name::class, 'createFromDiscriminatorValue'])),
-            'note' => fn(ParseNode $n) => $o->setNote($n->getObjectValue([WithReservationGroupPatchRequestBody_note::class, 'createFromDiscriminatorValue'])),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the name property value. The name property
-     * @return WithReservationGroupPatchRequestBody_name|null
+     * @return string|null
     */
-    public function getName(): ?WithReservationGroupPatchRequestBody_name {
+    public function getName(): ?string {
         return $this->name;
     }
 
     /**
      * Gets the note property value. The note property
-     * @return WithReservationGroupPatchRequestBody_note|null
+     * @return string|null
     */
-    public function getNote(): ?WithReservationGroupPatchRequestBody_note {
+    public function getNote(): ?string {
         return $this->note;
     }
 
@@ -81,8 +81,8 @@ class WithReservationGroupPatchRequestBody implements AdditionalDataHolder, Pars
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('name', $this->getName());
-        $writer->writeObjectValue('note', $this->getNote());
+        $writer->writeStringValue('name', $this->getName());
+        $writer->writeStringValue('note', $this->getNote());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -96,17 +96,17 @@ class WithReservationGroupPatchRequestBody implements AdditionalDataHolder, Pars
 
     /**
      * Sets the name property value. The name property
-     * @param WithReservationGroupPatchRequestBody_name|null $value Value to set for the name property.
+     * @param string|null $value Value to set for the name property.
     */
-    public function setName(?WithReservationGroupPatchRequestBody_name $value): void {
+    public function setName(?string $value): void {
         $this->name = $value;
     }
 
     /**
      * Sets the note property value. The note property
-     * @param WithReservationGroupPatchRequestBody_note|null $value Value to set for the note property.
+     * @param string|null $value Value to set for the note property.
     */
-    public function setNote(?WithReservationGroupPatchRequestBody_note $value): void {
+    public function setNote(?string $value): void {
         $this->note = $value;
     }
 

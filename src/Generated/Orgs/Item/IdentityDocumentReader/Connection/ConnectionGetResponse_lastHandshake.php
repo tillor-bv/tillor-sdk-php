@@ -2,26 +2,27 @@
 
 namespace Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes ConnectionGetResponse_lastHandshakeMember1, ConnectionGetResponse_lastHandshakeMember2
-*/
-class ConnectionGetResponse_lastHandshake implements ComposedTypeWrapper, Parsable 
+class ConnectionGetResponse_lastHandshake implements Parsable 
 {
     /**
-     * @var ConnectionGetResponse_lastHandshakeMember1|null $connectionGetResponse_lastHandshakeMember1 Composed type representation for type ConnectionGetResponse_lastHandshakeMember1
+     * @var DateTime|null $lastHandshakeAt The lastHandshakeAt property
     */
-    private ?ConnectionGetResponse_lastHandshakeMember1 $connectionGetResponse_lastHandshakeMember1 = null;
+    private ?DateTime $lastHandshakeAt = null;
     
     /**
-     * @var ConnectionGetResponse_lastHandshakeMember2|null $connectionGetResponse_lastHandshakeMember2 Composed type representation for type ConnectionGetResponse_lastHandshakeMember2
+     * @var bool|null $postQuantum The postQuantum property
     */
-    private ?ConnectionGetResponse_lastHandshakeMember2 $connectionGetResponse_lastHandshakeMember2 = null;
+    private ?bool $postQuantum = null;
+    
+    /**
+     * @var string|null $protocol The protocol property
+    */
+    private ?string $protocol = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -29,26 +30,7 @@ class ConnectionGetResponse_lastHandshake implements ComposedTypeWrapper, Parsab
      * @return ConnectionGetResponse_lastHandshake
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): ConnectionGetResponse_lastHandshake {
-        $result = new ConnectionGetResponse_lastHandshake();
-        $result->setConnectionGetResponseLastHandshakeMember1(new ConnectionGetResponse_lastHandshakeMember1());
-        $result->setConnectionGetResponseLastHandshakeMember2(new ConnectionGetResponse_lastHandshakeMember2());
-        return $result;
-    }
-
-    /**
-     * Gets the connectionGetResponse_lastHandshakeMember1 property value. Composed type representation for type ConnectionGetResponse_lastHandshakeMember1
-     * @return ConnectionGetResponse_lastHandshakeMember1|null
-    */
-    public function getConnectionGetResponseLastHandshakeMember1(): ?ConnectionGetResponse_lastHandshakeMember1 {
-        return $this->connectionGetResponse_lastHandshakeMember1;
-    }
-
-    /**
-     * Gets the connectionGetResponse_lastHandshakeMember2 property value. Composed type representation for type ConnectionGetResponse_lastHandshakeMember2
-     * @return ConnectionGetResponse_lastHandshakeMember2|null
-    */
-    public function getConnectionGetResponseLastHandshakeMember2(): ?ConnectionGetResponse_lastHandshakeMember2 {
-        return $this->connectionGetResponse_lastHandshakeMember2;
+        return new ConnectionGetResponse_lastHandshake();
     }
 
     /**
@@ -56,10 +38,36 @@ class ConnectionGetResponse_lastHandshake implements ComposedTypeWrapper, Parsab
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getConnectionGetResponseLastHandshakeMember1() !== null || $this->getConnectionGetResponseLastHandshakeMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getConnectionGetResponseLastHandshakeMember1(), $this->getConnectionGetResponseLastHandshakeMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'lastHandshakeAt' => fn(ParseNode $n) => $o->setLastHandshakeAt($n->getDateTimeValue()),
+            'postQuantum' => fn(ParseNode $n) => $o->setPostQuantum($n->getBooleanValue()),
+            'protocol' => fn(ParseNode $n) => $o->setProtocol($n->getStringValue()),
+        ];
+    }
+
+    /**
+     * Gets the lastHandshakeAt property value. The lastHandshakeAt property
+     * @return DateTime|null
+    */
+    public function getLastHandshakeAt(): ?DateTime {
+        return $this->lastHandshakeAt;
+    }
+
+    /**
+     * Gets the postQuantum property value. The postQuantum property
+     * @return bool|null
+    */
+    public function getPostQuantum(): ?bool {
+        return $this->postQuantum;
+    }
+
+    /**
+     * Gets the protocol property value. The protocol property
+     * @return string|null
+    */
+    public function getProtocol(): ?string {
+        return $this->protocol;
     }
 
     /**
@@ -67,23 +75,33 @@ class ConnectionGetResponse_lastHandshake implements ComposedTypeWrapper, Parsab
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getConnectionGetResponseLastHandshakeMember1(), $this->getConnectionGetResponseLastHandshakeMember2());
+        $writer->writeDateTimeValue('lastHandshakeAt', $this->getLastHandshakeAt());
+        $writer->writeBooleanValue('postQuantum', $this->getPostQuantum());
+        $writer->writeStringValue('protocol', $this->getProtocol());
     }
 
     /**
-     * Sets the connectionGetResponse_lastHandshakeMember1 property value. Composed type representation for type ConnectionGetResponse_lastHandshakeMember1
-     * @param ConnectionGetResponse_lastHandshakeMember1|null $value Value to set for the connectionGetResponse_lastHandshakeMember1 property.
+     * Sets the lastHandshakeAt property value. The lastHandshakeAt property
+     * @param DateTime|null $value Value to set for the lastHandshakeAt property.
     */
-    public function setConnectionGetResponseLastHandshakeMember1(?ConnectionGetResponse_lastHandshakeMember1 $value): void {
-        $this->connectionGetResponse_lastHandshakeMember1 = $value;
+    public function setLastHandshakeAt(?DateTime $value): void {
+        $this->lastHandshakeAt = $value;
     }
 
     /**
-     * Sets the connectionGetResponse_lastHandshakeMember2 property value. Composed type representation for type ConnectionGetResponse_lastHandshakeMember2
-     * @param ConnectionGetResponse_lastHandshakeMember2|null $value Value to set for the connectionGetResponse_lastHandshakeMember2 property.
+     * Sets the postQuantum property value. The postQuantum property
+     * @param bool|null $value Value to set for the postQuantum property.
     */
-    public function setConnectionGetResponseLastHandshakeMember2(?ConnectionGetResponse_lastHandshakeMember2 $value): void {
-        $this->connectionGetResponse_lastHandshakeMember2 = $value;
+    public function setPostQuantum(?bool $value): void {
+        $this->postQuantum = $value;
+    }
+
+    /**
+     * Sets the protocol property value. The protocol property
+     * @param string|null $value Value to set for the protocol property.
+    */
+    public function setProtocol(?string $value): void {
+        $this->protocol = $value;
     }
 
 }

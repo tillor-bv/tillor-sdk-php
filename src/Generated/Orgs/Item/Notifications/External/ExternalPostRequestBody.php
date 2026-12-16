@@ -21,9 +21,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $channel = null;
     
     /**
-     * @var ExternalPostRequestBody_clickedAt|null $clickedAt The clickedAt property
+     * @var DateTime|null $clickedAt The clickedAt property
     */
-    private ?ExternalPostRequestBody_clickedAt $clickedAt = null;
+    private ?DateTime $clickedAt = null;
     
     /**
      * @var string|null $customerId The customerId property
@@ -36,9 +36,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
     private ?ExternalPostRequestBody_email $email = null;
     
     /**
-     * @var ExternalPostRequestBody_errorMessage|null $errorMessage The errorMessage property
+     * @var string|null $errorMessage The errorMessage property
     */
-    private ?ExternalPostRequestBody_errorMessage $errorMessage = null;
+    private ?string $errorMessage = null;
     
     /**
      * @var string|null $externalReference Your own id for this notification. Unique per externalSource; repeating a create with the same pair returns the existing notification.
@@ -61,9 +61,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var ExternalPostRequestBody_readAt|null $readAt The readAt property
+     * @var DateTime|null $readAt The readAt property
     */
-    private ?ExternalPostRequestBody_readAt $readAt = null;
+    private ?DateTime $readAt = null;
     
     /**
      * @var DateTime|null $sentAt The sentAt property
@@ -109,9 +109,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the clickedAt property value. The clickedAt property
-     * @return ExternalPostRequestBody_clickedAt|null
+     * @return DateTime|null
     */
-    public function getClickedAt(): ?ExternalPostRequestBody_clickedAt {
+    public function getClickedAt(): ?DateTime {
         return $this->clickedAt;
     }
 
@@ -133,9 +133,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the errorMessage property value. The errorMessage property
-     * @return ExternalPostRequestBody_errorMessage|null
+     * @return string|null
     */
-    public function getErrorMessage(): ?ExternalPostRequestBody_errorMessage {
+    public function getErrorMessage(): ?string {
         return $this->errorMessage;
     }
 
@@ -163,15 +163,15 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'channel' => fn(ParseNode $n) => $o->setChannel($n->getStringValue()),
-            'clickedAt' => fn(ParseNode $n) => $o->setClickedAt($n->getObjectValue([ExternalPostRequestBody_clickedAt::class, 'createFromDiscriminatorValue'])),
+            'clickedAt' => fn(ParseNode $n) => $o->setClickedAt($n->getDateTimeValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([ExternalPostRequestBody_email::class, 'createFromDiscriminatorValue'])),
-            'errorMessage' => fn(ParseNode $n) => $o->setErrorMessage($n->getObjectValue([ExternalPostRequestBody_errorMessage::class, 'createFromDiscriminatorValue'])),
+            'errorMessage' => fn(ParseNode $n) => $o->setErrorMessage($n->getStringValue()),
             'externalReference' => fn(ParseNode $n) => $o->setExternalReference($n->getStringValue()),
             'externalSource' => fn(ParseNode $n) => $o->setExternalSource($n->getStringValue()),
             'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'readAt' => fn(ParseNode $n) => $o->setReadAt($n->getObjectValue([ExternalPostRequestBody_readAt::class, 'createFromDiscriminatorValue'])),
+            'readAt' => fn(ParseNode $n) => $o->setReadAt($n->getDateTimeValue()),
             'sentAt' => fn(ParseNode $n) => $o->setSentAt($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(ExternalPostRequestBody_status::class)),
         ];
@@ -195,9 +195,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the readAt property value. The readAt property
-     * @return ExternalPostRequestBody_readAt|null
+     * @return DateTime|null
     */
-    public function getReadAt(): ?ExternalPostRequestBody_readAt {
+    public function getReadAt(): ?DateTime {
         return $this->readAt;
     }
 
@@ -223,15 +223,15 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('channel', $this->getChannel());
-        $writer->writeObjectValue('clickedAt', $this->getClickedAt());
+        $writer->writeDateTimeValue('clickedAt', $this->getClickedAt());
         $writer->writeStringValue('customerId', $this->getCustomerId());
         $writer->writeObjectValue('email', $this->getEmail());
-        $writer->writeObjectValue('errorMessage', $this->getErrorMessage());
+        $writer->writeStringValue('errorMessage', $this->getErrorMessage());
         $writer->writeStringValue('externalReference', $this->getExternalReference());
         $writer->writeStringValue('externalSource', $this->getExternalSource());
         $writer->writeStringValue('invoiceId', $this->getInvoiceId());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('readAt', $this->getReadAt());
+        $writer->writeDateTimeValue('readAt', $this->getReadAt());
         $writer->writeDateTimeValue('sentAt', $this->getSentAt());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -255,9 +255,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the clickedAt property value. The clickedAt property
-     * @param ExternalPostRequestBody_clickedAt|null $value Value to set for the clickedAt property.
+     * @param DateTime|null $value Value to set for the clickedAt property.
     */
-    public function setClickedAt(?ExternalPostRequestBody_clickedAt $value): void {
+    public function setClickedAt(?DateTime $value): void {
         $this->clickedAt = $value;
     }
 
@@ -279,9 +279,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the errorMessage property value. The errorMessage property
-     * @param ExternalPostRequestBody_errorMessage|null $value Value to set for the errorMessage property.
+     * @param string|null $value Value to set for the errorMessage property.
     */
-    public function setErrorMessage(?ExternalPostRequestBody_errorMessage $value): void {
+    public function setErrorMessage(?string $value): void {
         $this->errorMessage = $value;
     }
 
@@ -319,9 +319,9 @@ class ExternalPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the readAt property value. The readAt property
-     * @param ExternalPostRequestBody_readAt|null $value Value to set for the readAt property.
+     * @param DateTime|null $value Value to set for the readAt property.
     */
-    public function setReadAt(?ExternalPostRequestBody_readAt $value): void {
+    public function setReadAt(?DateTime $value): void {
         $this->readAt = $value;
     }
 

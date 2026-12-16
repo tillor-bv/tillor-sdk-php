@@ -68,7 +68,7 @@ class EnumsPatchRequestBody_options implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'color' => fn(ParseNode $n) => $o->setColor($n->getObjectValue([EnumsPatchRequestBody_options_color::class, 'createFromDiscriminatorValue'])),
+            'color' => fn(ParseNode $n) => $o->setColor($n->getEnumValue(EnumsPatchRequestBody_options_color::class)),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
@@ -95,7 +95,7 @@ class EnumsPatchRequestBody_options implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('color', $this->getColor());
+        $writer->writeEnumValue('color', $this->getColor());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeStringValue('value', $this->getValue());
         $writer->writeAdditionalData($this->getAdditionalData());

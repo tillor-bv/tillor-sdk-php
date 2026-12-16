@@ -58,7 +58,7 @@ class PausePostRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'duration' => fn(ParseNode $n) => $o->setDuration($n->getObjectValue([PausePostRequestBody_duration::class, 'createFromDiscriminatorValue'])),
+            'duration' => fn(ParseNode $n) => $o->setDuration($n->getEnumValue(PausePostRequestBody_duration::class)),
         ];
     }
 
@@ -67,7 +67,7 @@ class PausePostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('duration', $this->getDuration());
+        $writer->writeEnumValue('duration', $this->getDuration());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 

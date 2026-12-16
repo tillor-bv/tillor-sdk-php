@@ -20,9 +20,9 @@ class CommunicationSettingsGetResponse implements AdditionalDataHolder, Parsable
     private ?bool $autoVoicemailCalls = null;
     
     /**
-     * @var CommunicationSettingsGetResponse_staticCallDestination|null $staticCallDestination Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
+     * @var string|null $staticCallDestination Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
     */
-    private ?CommunicationSettingsGetResponse_staticCallDestination $staticCallDestination = null;
+    private ?string $staticCallDestination = null;
     
     /**
      * Instantiates a new CommunicationSettingsGetResponse and sets the default values.
@@ -64,15 +64,15 @@ class CommunicationSettingsGetResponse implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'autoVoicemailCalls' => fn(ParseNode $n) => $o->setAutoVoicemailCalls($n->getBooleanValue()),
-            'staticCallDestination' => fn(ParseNode $n) => $o->setStaticCallDestination($n->getObjectValue([CommunicationSettingsGetResponse_staticCallDestination::class, 'createFromDiscriminatorValue'])),
+            'staticCallDestination' => fn(ParseNode $n) => $o->setStaticCallDestination($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the staticCallDestination property value. Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
-     * @return CommunicationSettingsGetResponse_staticCallDestination|null
+     * @return string|null
     */
-    public function getStaticCallDestination(): ?CommunicationSettingsGetResponse_staticCallDestination {
+    public function getStaticCallDestination(): ?string {
         return $this->staticCallDestination;
     }
 
@@ -82,7 +82,7 @@ class CommunicationSettingsGetResponse implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('autoVoicemailCalls', $this->getAutoVoicemailCalls());
-        $writer->writeObjectValue('staticCallDestination', $this->getStaticCallDestination());
+        $writer->writeStringValue('staticCallDestination', $this->getStaticCallDestination());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +104,9 @@ class CommunicationSettingsGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the staticCallDestination property value. Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
-     * @param CommunicationSettingsGetResponse_staticCallDestination|null $value Value to set for the staticCallDestination property.
+     * @param string|null $value Value to set for the staticCallDestination property.
     */
-    public function setStaticCallDestination(?CommunicationSettingsGetResponse_staticCallDestination $value): void {
+    public function setStaticCallDestination(?string $value): void {
         $this->staticCallDestination = $value;
     }
 

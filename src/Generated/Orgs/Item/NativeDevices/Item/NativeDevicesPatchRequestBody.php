@@ -30,9 +30,9 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?NativeDevicesPatchRequestBody_kind $kind = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_label|null $label The label property
+     * @var string|null $label The label property
     */
-    private ?NativeDevicesPatchRequestBody_label $label = null;
+    private ?string $label = null;
     
     /**
      * Instantiates a new NativeDevicesPatchRequestBody and sets the default values.
@@ -84,7 +84,7 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable
             'alertsEnabled' => fn(ParseNode $n) => $o->setAlertsEnabled($n->getBooleanValue()),
             'config' => fn(ParseNode $n) => $o->setConfig($n->getObjectValue([NativeDevicesPatchRequestBody_config::class, 'createFromDiscriminatorValue'])),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(NativeDevicesPatchRequestBody_kind::class)),
-            'label' => fn(ParseNode $n) => $o->setLabel($n->getObjectValue([NativeDevicesPatchRequestBody_label::class, 'createFromDiscriminatorValue'])),
+            'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
         ];
     }
 
@@ -98,9 +98,9 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the label property value. The label property
-     * @return NativeDevicesPatchRequestBody_label|null
+     * @return string|null
     */
-    public function getLabel(): ?NativeDevicesPatchRequestBody_label {
+    public function getLabel(): ?string {
         return $this->label;
     }
 
@@ -112,7 +112,7 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('alertsEnabled', $this->getAlertsEnabled());
         $writer->writeObjectValue('config', $this->getConfig());
         $writer->writeEnumValue('kind', $this->getKind());
-        $writer->writeObjectValue('label', $this->getLabel());
+        $writer->writeStringValue('label', $this->getLabel());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -150,9 +150,9 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the label property value. The label property
-     * @param NativeDevicesPatchRequestBody_label|null $value Value to set for the label property.
+     * @param string|null $value Value to set for the label property.
     */
-    public function setLabel(?NativeDevicesPatchRequestBody_label $value): void {
+    public function setLabel(?string $value): void {
         $this->label = $value;
     }
 

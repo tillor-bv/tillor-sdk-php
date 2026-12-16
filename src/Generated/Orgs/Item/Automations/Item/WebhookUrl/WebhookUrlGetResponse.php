@@ -15,9 +15,9 @@ class WebhookUrlGetResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var WebhookUrlGetResponse_url|null $url The url property
+     * @var string|null $url The url property
     */
-    private ?WebhookUrlGetResponse_url $url = null;
+    private ?string $url = null;
     
     /**
      * Instantiates a new WebhookUrlGetResponse and sets the default values.
@@ -50,15 +50,15 @@ class WebhookUrlGetResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'url' => fn(ParseNode $n) => $o->setUrl($n->getObjectValue([WebhookUrlGetResponse_url::class, 'createFromDiscriminatorValue'])),
+            'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the url property value. The url property
-     * @return WebhookUrlGetResponse_url|null
+     * @return string|null
     */
-    public function getUrl(): ?WebhookUrlGetResponse_url {
+    public function getUrl(): ?string {
         return $this->url;
     }
 
@@ -67,7 +67,7 @@ class WebhookUrlGetResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('url', $this->getUrl());
+        $writer->writeStringValue('url', $this->getUrl());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -81,9 +81,9 @@ class WebhookUrlGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the url property value. The url property
-     * @param WebhookUrlGetResponse_url|null $value Value to set for the url property.
+     * @param string|null $value Value to set for the url property.
     */
-    public function setUrl(?WebhookUrlGetResponse_url $value): void {
+    public function setUrl(?string $value): void {
         $this->url = $value;
     }
 

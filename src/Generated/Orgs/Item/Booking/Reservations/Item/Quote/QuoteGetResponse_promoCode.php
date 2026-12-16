@@ -2,37 +2,71 @@
 
 namespace Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes QuoteGetResponse_promoCodeMember1, QuoteGetResponse_promoCodeMember2
-*/
-class QuoteGetResponse_promoCode implements ComposedTypeWrapper, Parsable 
+class QuoteGetResponse_promoCode implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var QuoteGetResponse_promoCodeMember1|null $quoteGetResponse_promoCodeMember1 Composed type representation for type QuoteGetResponse_promoCodeMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?QuoteGetResponse_promoCodeMember1 $quoteGetResponse_promoCodeMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var QuoteGetResponse_promoCodeMember2|null $quoteGetResponse_promoCodeMember2 Composed type representation for type QuoteGetResponse_promoCodeMember2
+     * @var string|null $code The code property
     */
-    private ?QuoteGetResponse_promoCodeMember2 $quoteGetResponse_promoCodeMember2 = null;
+    private ?string $code = null;
     
+    /**
+     * @var float|null $discount The discount property
+    */
+    private ?float $discount = null;
+    
+    /**
+     * @var string|null $id The id property
+    */
+    private ?string $id = null;
+    
+    /**
+     * Instantiates a new QuoteGetResponse_promoCode and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return QuoteGetResponse_promoCode
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): QuoteGetResponse_promoCode {
-        $result = new QuoteGetResponse_promoCode();
-        $result->setQuoteGetResponsePromoCodeMember1(new QuoteGetResponse_promoCodeMember1());
-        $result->setQuoteGetResponsePromoCodeMember2(new QuoteGetResponse_promoCodeMember2());
-        return $result;
+        return new QuoteGetResponse_promoCode();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the code property value. The code property
+     * @return string|null
+    */
+    public function getCode(): ?string {
+        return $this->code;
+    }
+
+    /**
+     * Gets the discount property value. The discount property
+     * @return float|null
+    */
+    public function getDiscount(): ?float {
+        return $this->discount;
     }
 
     /**
@@ -40,26 +74,20 @@ class QuoteGetResponse_promoCode implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getQuoteGetResponsePromoCodeMember1() !== null || $this->getQuoteGetResponsePromoCodeMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getQuoteGetResponsePromoCodeMember1(), $this->getQuoteGetResponsePromoCodeMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'code' => fn(ParseNode $n) => $o->setCode($n->getStringValue()),
+            'discount' => fn(ParseNode $n) => $o->setDiscount($n->getFloatValue()),
+            'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+        ];
     }
 
     /**
-     * Gets the quoteGetResponse_promoCodeMember1 property value. Composed type representation for type QuoteGetResponse_promoCodeMember1
-     * @return QuoteGetResponse_promoCodeMember1|null
+     * Gets the id property value. The id property
+     * @return string|null
     */
-    public function getQuoteGetResponsePromoCodeMember1(): ?QuoteGetResponse_promoCodeMember1 {
-        return $this->quoteGetResponse_promoCodeMember1;
-    }
-
-    /**
-     * Gets the quoteGetResponse_promoCodeMember2 property value. Composed type representation for type QuoteGetResponse_promoCodeMember2
-     * @return QuoteGetResponse_promoCodeMember2|null
-    */
-    public function getQuoteGetResponsePromoCodeMember2(): ?QuoteGetResponse_promoCodeMember2 {
-        return $this->quoteGetResponse_promoCodeMember2;
+    public function getId(): ?string {
+        return $this->id;
     }
 
     /**
@@ -67,23 +95,42 @@ class QuoteGetResponse_promoCode implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getQuoteGetResponsePromoCodeMember1(), $this->getQuoteGetResponsePromoCodeMember2());
+        $writer->writeStringValue('code', $this->getCode());
+        $writer->writeFloatValue('discount', $this->getDiscount());
+        $writer->writeStringValue('id', $this->getId());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the quoteGetResponse_promoCodeMember1 property value. Composed type representation for type QuoteGetResponse_promoCodeMember1
-     * @param QuoteGetResponse_promoCodeMember1|null $value Value to set for the quoteGetResponse_promoCodeMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setQuoteGetResponsePromoCodeMember1(?QuoteGetResponse_promoCodeMember1 $value): void {
-        $this->quoteGetResponse_promoCodeMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the quoteGetResponse_promoCodeMember2 property value. Composed type representation for type QuoteGetResponse_promoCodeMember2
-     * @param QuoteGetResponse_promoCodeMember2|null $value Value to set for the quoteGetResponse_promoCodeMember2 property.
+     * Sets the code property value. The code property
+     * @param string|null $value Value to set for the code property.
     */
-    public function setQuoteGetResponsePromoCodeMember2(?QuoteGetResponse_promoCodeMember2 $value): void {
-        $this->quoteGetResponse_promoCodeMember2 = $value;
+    public function setCode(?string $value): void {
+        $this->code = $value;
+    }
+
+    /**
+     * Sets the discount property value. The discount property
+     * @param float|null $value Value to set for the discount property.
+    */
+    public function setDiscount(?float $value): void {
+        $this->discount = $value;
+    }
+
+    /**
+     * Sets the id property value. The id property
+     * @param string|null $value Value to set for the id property.
+    */
+    public function setId(?string $value): void {
+        $this->id = $value;
     }
 
 }

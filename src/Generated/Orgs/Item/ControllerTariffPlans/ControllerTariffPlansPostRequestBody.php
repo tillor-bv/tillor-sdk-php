@@ -20,9 +20,9 @@ class ControllerTariffPlansPostRequestBody implements AdditionalDataHolder, Pars
     private ?string $name = null;
     
     /**
-     * @var ControllerTariffPlansPostRequestBody_pricePerSecond|null $pricePerSecond The pricePerSecond property
+     * @var float|null $pricePerSecond The pricePerSecond property
     */
-    private ?ControllerTariffPlansPostRequestBody_pricePerSecond $pricePerSecond = null;
+    private ?float $pricePerSecond = null;
     
     /**
      * @var float|null $startPrice The startPrice property
@@ -61,7 +61,7 @@ class ControllerTariffPlansPostRequestBody implements AdditionalDataHolder, Pars
         $o = $this;
         return  [
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'pricePerSecond' => fn(ParseNode $n) => $o->setPricePerSecond($n->getObjectValue([ControllerTariffPlansPostRequestBody_pricePerSecond::class, 'createFromDiscriminatorValue'])),
+            'pricePerSecond' => fn(ParseNode $n) => $o->setPricePerSecond($n->getFloatValue()),
             'startPrice' => fn(ParseNode $n) => $o->setStartPrice($n->getFloatValue()),
         ];
     }
@@ -76,9 +76,9 @@ class ControllerTariffPlansPostRequestBody implements AdditionalDataHolder, Pars
 
     /**
      * Gets the pricePerSecond property value. The pricePerSecond property
-     * @return ControllerTariffPlansPostRequestBody_pricePerSecond|null
+     * @return float|null
     */
-    public function getPricePerSecond(): ?ControllerTariffPlansPostRequestBody_pricePerSecond {
+    public function getPricePerSecond(): ?float {
         return $this->pricePerSecond;
     }
 
@@ -96,7 +96,7 @@ class ControllerTariffPlansPostRequestBody implements AdditionalDataHolder, Pars
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('pricePerSecond', $this->getPricePerSecond());
+        $writer->writeFloatValue('pricePerSecond', $this->getPricePerSecond());
         $writer->writeFloatValue('startPrice', $this->getStartPrice());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -119,9 +119,9 @@ class ControllerTariffPlansPostRequestBody implements AdditionalDataHolder, Pars
 
     /**
      * Sets the pricePerSecond property value. The pricePerSecond property
-     * @param ControllerTariffPlansPostRequestBody_pricePerSecond|null $value Value to set for the pricePerSecond property.
+     * @param float|null $value Value to set for the pricePerSecond property.
     */
-    public function setPricePerSecond(?ControllerTariffPlansPostRequestBody_pricePerSecond $value): void {
+    public function setPricePerSecond(?float $value): void {
         $this->pricePerSecond = $value;
     }
 

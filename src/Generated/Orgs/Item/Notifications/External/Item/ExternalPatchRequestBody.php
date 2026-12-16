@@ -16,9 +16,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ExternalPatchRequestBody_clickedAt|null $clickedAt The clickedAt property
+     * @var DateTime|null $clickedAt The clickedAt property
     */
-    private ?ExternalPatchRequestBody_clickedAt $clickedAt = null;
+    private ?DateTime $clickedAt = null;
     
     /**
      * @var ExternalPatchRequestBody_email|null $email The email property
@@ -26,9 +26,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?ExternalPatchRequestBody_email $email = null;
     
     /**
-     * @var ExternalPatchRequestBody_errorMessage|null $errorMessage The errorMessage property
+     * @var string|null $errorMessage The errorMessage property
     */
-    private ?ExternalPatchRequestBody_errorMessage $errorMessage = null;
+    private ?string $errorMessage = null;
     
     /**
      * @var string|null $name The name property
@@ -36,9 +36,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var ExternalPatchRequestBody_readAt|null $readAt The readAt property
+     * @var DateTime|null $readAt The readAt property
     */
-    private ?ExternalPatchRequestBody_readAt $readAt = null;
+    private ?DateTime $readAt = null;
     
     /**
      * @var DateTime|null $sentAt The sentAt property
@@ -76,9 +76,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the clickedAt property value. The clickedAt property
-     * @return ExternalPatchRequestBody_clickedAt|null
+     * @return DateTime|null
     */
-    public function getClickedAt(): ?ExternalPatchRequestBody_clickedAt {
+    public function getClickedAt(): ?DateTime {
         return $this->clickedAt;
     }
 
@@ -92,9 +92,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the errorMessage property value. The errorMessage property
-     * @return ExternalPatchRequestBody_errorMessage|null
+     * @return string|null
     */
-    public function getErrorMessage(): ?ExternalPatchRequestBody_errorMessage {
+    public function getErrorMessage(): ?string {
         return $this->errorMessage;
     }
 
@@ -105,11 +105,11 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'clickedAt' => fn(ParseNode $n) => $o->setClickedAt($n->getObjectValue([ExternalPatchRequestBody_clickedAt::class, 'createFromDiscriminatorValue'])),
+            'clickedAt' => fn(ParseNode $n) => $o->setClickedAt($n->getDateTimeValue()),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([ExternalPatchRequestBody_email::class, 'createFromDiscriminatorValue'])),
-            'errorMessage' => fn(ParseNode $n) => $o->setErrorMessage($n->getObjectValue([ExternalPatchRequestBody_errorMessage::class, 'createFromDiscriminatorValue'])),
+            'errorMessage' => fn(ParseNode $n) => $o->setErrorMessage($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'readAt' => fn(ParseNode $n) => $o->setReadAt($n->getObjectValue([ExternalPatchRequestBody_readAt::class, 'createFromDiscriminatorValue'])),
+            'readAt' => fn(ParseNode $n) => $o->setReadAt($n->getDateTimeValue()),
             'sentAt' => fn(ParseNode $n) => $o->setSentAt($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(ExternalPatchRequestBody_status::class)),
         ];
@@ -125,9 +125,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the readAt property value. The readAt property
-     * @return ExternalPatchRequestBody_readAt|null
+     * @return DateTime|null
     */
-    public function getReadAt(): ?ExternalPatchRequestBody_readAt {
+    public function getReadAt(): ?DateTime {
         return $this->readAt;
     }
 
@@ -152,11 +152,11 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('clickedAt', $this->getClickedAt());
+        $writer->writeDateTimeValue('clickedAt', $this->getClickedAt());
         $writer->writeObjectValue('email', $this->getEmail());
-        $writer->writeObjectValue('errorMessage', $this->getErrorMessage());
+        $writer->writeStringValue('errorMessage', $this->getErrorMessage());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('readAt', $this->getReadAt());
+        $writer->writeDateTimeValue('readAt', $this->getReadAt());
         $writer->writeDateTimeValue('sentAt', $this->getSentAt());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -172,9 +172,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the clickedAt property value. The clickedAt property
-     * @param ExternalPatchRequestBody_clickedAt|null $value Value to set for the clickedAt property.
+     * @param DateTime|null $value Value to set for the clickedAt property.
     */
-    public function setClickedAt(?ExternalPatchRequestBody_clickedAt $value): void {
+    public function setClickedAt(?DateTime $value): void {
         $this->clickedAt = $value;
     }
 
@@ -188,9 +188,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the errorMessage property value. The errorMessage property
-     * @param ExternalPatchRequestBody_errorMessage|null $value Value to set for the errorMessage property.
+     * @param string|null $value Value to set for the errorMessage property.
     */
-    public function setErrorMessage(?ExternalPatchRequestBody_errorMessage $value): void {
+    public function setErrorMessage(?string $value): void {
         $this->errorMessage = $value;
     }
 
@@ -204,9 +204,9 @@ class ExternalPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the readAt property value. The readAt property
-     * @param ExternalPatchRequestBody_readAt|null $value Value to set for the readAt property.
+     * @param DateTime|null $value Value to set for the readAt property.
     */
-    public function setReadAt(?ExternalPatchRequestBody_readAt $value): void {
+    public function setReadAt(?DateTime $value): void {
         $this->readAt = $value;
     }
 

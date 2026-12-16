@@ -2,26 +2,26 @@
 
 namespace Tillor\Generated\Orgs\Item\Thermostats\Item\Commands;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes CommandsPostRequestBody_commandMember7_ruleMember1, CommandsPostRequestBody_commandMember7_ruleMember2
-*/
-class CommandsPostRequestBody_commandMember7_rule implements ComposedTypeWrapper, Parsable 
+class CommandsPostRequestBody_commandMember7_rule implements Parsable 
 {
     /**
-     * @var CommandsPostRequestBody_commandMember7_ruleMember1|null $commandsPostRequestBody_commandMember7_ruleMember1 Composed type representation for type CommandsPostRequestBody_commandMember7_ruleMember1
+     * @var CommandsPostRequestBody_commandMember7_rule_end|null $end The end property
     */
-    private ?CommandsPostRequestBody_commandMember7_ruleMember1 $commandsPostRequestBody_commandMember7_ruleMember1 = null;
+    private ?CommandsPostRequestBody_commandMember7_rule_end $end = null;
     
     /**
-     * @var CommandsPostRequestBody_commandMember7_ruleMember2|null $commandsPostRequestBody_commandMember7_ruleMember2 Composed type representation for type CommandsPostRequestBody_commandMember7_ruleMember2
+     * @var int|null $offsetMinutes The offsetMinutes property
     */
-    private ?CommandsPostRequestBody_commandMember7_ruleMember2 $commandsPostRequestBody_commandMember7_ruleMember2 = null;
+    private ?int $offsetMinutes = null;
+    
+    /**
+     * @var CommandsPostRequestBody_commandMember7_rule_start|null $start The start property
+    */
+    private ?CommandsPostRequestBody_commandMember7_rule_start $start = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -29,26 +29,15 @@ class CommandsPostRequestBody_commandMember7_rule implements ComposedTypeWrapper
      * @return CommandsPostRequestBody_commandMember7_rule
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): CommandsPostRequestBody_commandMember7_rule {
-        $result = new CommandsPostRequestBody_commandMember7_rule();
-        $result->setCommandsPostRequestBodyCommandMember7RuleMember1(new CommandsPostRequestBody_commandMember7_ruleMember1());
-        $result->setCommandsPostRequestBodyCommandMember7RuleMember2(new CommandsPostRequestBody_commandMember7_ruleMember2());
-        return $result;
+        return new CommandsPostRequestBody_commandMember7_rule();
     }
 
     /**
-     * Gets the commandsPostRequestBody_commandMember7_ruleMember1 property value. Composed type representation for type CommandsPostRequestBody_commandMember7_ruleMember1
-     * @return CommandsPostRequestBody_commandMember7_ruleMember1|null
+     * Gets the end property value. The end property
+     * @return CommandsPostRequestBody_commandMember7_rule_end|null
     */
-    public function getCommandsPostRequestBodyCommandMember7RuleMember1(): ?CommandsPostRequestBody_commandMember7_ruleMember1 {
-        return $this->commandsPostRequestBody_commandMember7_ruleMember1;
-    }
-
-    /**
-     * Gets the commandsPostRequestBody_commandMember7_ruleMember2 property value. Composed type representation for type CommandsPostRequestBody_commandMember7_ruleMember2
-     * @return CommandsPostRequestBody_commandMember7_ruleMember2|null
-    */
-    public function getCommandsPostRequestBodyCommandMember7RuleMember2(): ?CommandsPostRequestBody_commandMember7_ruleMember2 {
-        return $this->commandsPostRequestBody_commandMember7_ruleMember2;
+    public function getEnd(): ?CommandsPostRequestBody_commandMember7_rule_end {
+        return $this->end;
     }
 
     /**
@@ -56,10 +45,28 @@ class CommandsPostRequestBody_commandMember7_rule implements ComposedTypeWrapper
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getCommandsPostRequestBodyCommandMember7RuleMember1() !== null || $this->getCommandsPostRequestBodyCommandMember7RuleMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getCommandsPostRequestBodyCommandMember7RuleMember1(), $this->getCommandsPostRequestBodyCommandMember7RuleMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'end' => fn(ParseNode $n) => $o->setEnd($n->getObjectValue([CommandsPostRequestBody_commandMember7_rule_end::class, 'createFromDiscriminatorValue'])),
+            'offsetMinutes' => fn(ParseNode $n) => $o->setOffsetMinutes($n->getIntegerValue()),
+            'start' => fn(ParseNode $n) => $o->setStart($n->getObjectValue([CommandsPostRequestBody_commandMember7_rule_start::class, 'createFromDiscriminatorValue'])),
+        ];
+    }
+
+    /**
+     * Gets the offsetMinutes property value. The offsetMinutes property
+     * @return int|null
+    */
+    public function getOffsetMinutes(): ?int {
+        return $this->offsetMinutes;
+    }
+
+    /**
+     * Gets the start property value. The start property
+     * @return CommandsPostRequestBody_commandMember7_rule_start|null
+    */
+    public function getStart(): ?CommandsPostRequestBody_commandMember7_rule_start {
+        return $this->start;
     }
 
     /**
@@ -67,23 +74,33 @@ class CommandsPostRequestBody_commandMember7_rule implements ComposedTypeWrapper
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getCommandsPostRequestBodyCommandMember7RuleMember1(), $this->getCommandsPostRequestBodyCommandMember7RuleMember2());
+        $writer->writeObjectValue('end', $this->getEnd());
+        $writer->writeIntegerValue('offsetMinutes', $this->getOffsetMinutes());
+        $writer->writeObjectValue('start', $this->getStart());
     }
 
     /**
-     * Sets the commandsPostRequestBody_commandMember7_ruleMember1 property value. Composed type representation for type CommandsPostRequestBody_commandMember7_ruleMember1
-     * @param CommandsPostRequestBody_commandMember7_ruleMember1|null $value Value to set for the commandsPostRequestBody_commandMember7_ruleMember1 property.
+     * Sets the end property value. The end property
+     * @param CommandsPostRequestBody_commandMember7_rule_end|null $value Value to set for the end property.
     */
-    public function setCommandsPostRequestBodyCommandMember7RuleMember1(?CommandsPostRequestBody_commandMember7_ruleMember1 $value): void {
-        $this->commandsPostRequestBody_commandMember7_ruleMember1 = $value;
+    public function setEnd(?CommandsPostRequestBody_commandMember7_rule_end $value): void {
+        $this->end = $value;
     }
 
     /**
-     * Sets the commandsPostRequestBody_commandMember7_ruleMember2 property value. Composed type representation for type CommandsPostRequestBody_commandMember7_ruleMember2
-     * @param CommandsPostRequestBody_commandMember7_ruleMember2|null $value Value to set for the commandsPostRequestBody_commandMember7_ruleMember2 property.
+     * Sets the offsetMinutes property value. The offsetMinutes property
+     * @param int|null $value Value to set for the offsetMinutes property.
     */
-    public function setCommandsPostRequestBodyCommandMember7RuleMember2(?CommandsPostRequestBody_commandMember7_ruleMember2 $value): void {
-        $this->commandsPostRequestBody_commandMember7_ruleMember2 = $value;
+    public function setOffsetMinutes(?int $value): void {
+        $this->offsetMinutes = $value;
+    }
+
+    /**
+     * Sets the start property value. The start property
+     * @param CommandsPostRequestBody_commandMember7_rule_start|null $value Value to set for the start property.
+    */
+    public function setStart(?CommandsPostRequestBody_commandMember7_rule_start $value): void {
+        $this->start = $value;
     }
 
 }

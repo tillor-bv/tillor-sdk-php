@@ -15,39 +15,39 @@ class NativeDevicesPatchRequestBody_config_sounds implements AdditionalDataHolde
     private ?array $additionalData = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_config_sounds_batteryLow|null $batteryLow The batteryLow property
+     * @var string|null $batteryLow The batteryLow property
     */
-    private ?NativeDevicesPatchRequestBody_config_sounds_batteryLow $batteryLow = null;
+    private ?string $batteryLow = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_config_sounds_birthday|null $birthday The birthday property
+     * @var string|null $birthday The birthday property
     */
-    private ?NativeDevicesPatchRequestBody_config_sounds_birthday $birthday = null;
+    private ?string $birthday = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_config_sounds_invoicePaid|null $invoicePaid The invoicePaid property
+     * @var string|null $invoicePaid The invoicePaid property
     */
-    private ?NativeDevicesPatchRequestBody_config_sounds_invoicePaid $invoicePaid = null;
+    private ?string $invoicePaid = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_config_sounds_nfcFail|null $nfcFail The nfcFail property
+     * @var string|null $nfcFail The nfcFail property
     */
-    private ?NativeDevicesPatchRequestBody_config_sounds_nfcFail $nfcFail = null;
+    private ?string $nfcFail = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_config_sounds_nfcSuccess|null $nfcSuccess The nfcSuccess property
+     * @var string|null $nfcSuccess The nfcSuccess property
     */
-    private ?NativeDevicesPatchRequestBody_config_sounds_nfcSuccess $nfcSuccess = null;
+    private ?string $nfcSuccess = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_config_sounds_pdfReceived|null $pdfReceived The pdfReceived property
+     * @var string|null $pdfReceived The pdfReceived property
     */
-    private ?NativeDevicesPatchRequestBody_config_sounds_pdfReceived $pdfReceived = null;
+    private ?string $pdfReceived = null;
     
     /**
-     * @var NativeDevicesPatchRequestBody_config_sounds_updateComplete|null $updateComplete The updateComplete property
+     * @var string|null $updateComplete The updateComplete property
     */
-    private ?NativeDevicesPatchRequestBody_config_sounds_updateComplete $updateComplete = null;
+    private ?string $updateComplete = null;
     
     /**
      * Instantiates a new NativeDevicesPatchRequestBody_config_sounds and sets the default values.
@@ -75,17 +75,17 @@ class NativeDevicesPatchRequestBody_config_sounds implements AdditionalDataHolde
 
     /**
      * Gets the batteryLow property value. The batteryLow property
-     * @return NativeDevicesPatchRequestBody_config_sounds_batteryLow|null
+     * @return string|null
     */
-    public function getBatteryLow(): ?NativeDevicesPatchRequestBody_config_sounds_batteryLow {
+    public function getBatteryLow(): ?string {
         return $this->batteryLow;
     }
 
     /**
      * Gets the birthday property value. The birthday property
-     * @return NativeDevicesPatchRequestBody_config_sounds_birthday|null
+     * @return string|null
     */
-    public function getBirthday(): ?NativeDevicesPatchRequestBody_config_sounds_birthday {
+    public function getBirthday(): ?string {
         return $this->birthday;
     }
 
@@ -96,53 +96,53 @@ class NativeDevicesPatchRequestBody_config_sounds implements AdditionalDataHolde
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'batteryLow' => fn(ParseNode $n) => $o->setBatteryLow($n->getObjectValue([NativeDevicesPatchRequestBody_config_sounds_batteryLow::class, 'createFromDiscriminatorValue'])),
-            'birthday' => fn(ParseNode $n) => $o->setBirthday($n->getObjectValue([NativeDevicesPatchRequestBody_config_sounds_birthday::class, 'createFromDiscriminatorValue'])),
-            'invoicePaid' => fn(ParseNode $n) => $o->setInvoicePaid($n->getObjectValue([NativeDevicesPatchRequestBody_config_sounds_invoicePaid::class, 'createFromDiscriminatorValue'])),
-            'nfcFail' => fn(ParseNode $n) => $o->setNfcFail($n->getObjectValue([NativeDevicesPatchRequestBody_config_sounds_nfcFail::class, 'createFromDiscriminatorValue'])),
-            'nfcSuccess' => fn(ParseNode $n) => $o->setNfcSuccess($n->getObjectValue([NativeDevicesPatchRequestBody_config_sounds_nfcSuccess::class, 'createFromDiscriminatorValue'])),
-            'pdfReceived' => fn(ParseNode $n) => $o->setPdfReceived($n->getObjectValue([NativeDevicesPatchRequestBody_config_sounds_pdfReceived::class, 'createFromDiscriminatorValue'])),
-            'updateComplete' => fn(ParseNode $n) => $o->setUpdateComplete($n->getObjectValue([NativeDevicesPatchRequestBody_config_sounds_updateComplete::class, 'createFromDiscriminatorValue'])),
+            'batteryLow' => fn(ParseNode $n) => $o->setBatteryLow($n->getStringValue()),
+            'birthday' => fn(ParseNode $n) => $o->setBirthday($n->getStringValue()),
+            'invoicePaid' => fn(ParseNode $n) => $o->setInvoicePaid($n->getStringValue()),
+            'nfcFail' => fn(ParseNode $n) => $o->setNfcFail($n->getStringValue()),
+            'nfcSuccess' => fn(ParseNode $n) => $o->setNfcSuccess($n->getStringValue()),
+            'pdfReceived' => fn(ParseNode $n) => $o->setPdfReceived($n->getStringValue()),
+            'updateComplete' => fn(ParseNode $n) => $o->setUpdateComplete($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the invoicePaid property value. The invoicePaid property
-     * @return NativeDevicesPatchRequestBody_config_sounds_invoicePaid|null
+     * @return string|null
     */
-    public function getInvoicePaid(): ?NativeDevicesPatchRequestBody_config_sounds_invoicePaid {
+    public function getInvoicePaid(): ?string {
         return $this->invoicePaid;
     }
 
     /**
      * Gets the nfcFail property value. The nfcFail property
-     * @return NativeDevicesPatchRequestBody_config_sounds_nfcFail|null
+     * @return string|null
     */
-    public function getNfcFail(): ?NativeDevicesPatchRequestBody_config_sounds_nfcFail {
+    public function getNfcFail(): ?string {
         return $this->nfcFail;
     }
 
     /**
      * Gets the nfcSuccess property value. The nfcSuccess property
-     * @return NativeDevicesPatchRequestBody_config_sounds_nfcSuccess|null
+     * @return string|null
     */
-    public function getNfcSuccess(): ?NativeDevicesPatchRequestBody_config_sounds_nfcSuccess {
+    public function getNfcSuccess(): ?string {
         return $this->nfcSuccess;
     }
 
     /**
      * Gets the pdfReceived property value. The pdfReceived property
-     * @return NativeDevicesPatchRequestBody_config_sounds_pdfReceived|null
+     * @return string|null
     */
-    public function getPdfReceived(): ?NativeDevicesPatchRequestBody_config_sounds_pdfReceived {
+    public function getPdfReceived(): ?string {
         return $this->pdfReceived;
     }
 
     /**
      * Gets the updateComplete property value. The updateComplete property
-     * @return NativeDevicesPatchRequestBody_config_sounds_updateComplete|null
+     * @return string|null
     */
-    public function getUpdateComplete(): ?NativeDevicesPatchRequestBody_config_sounds_updateComplete {
+    public function getUpdateComplete(): ?string {
         return $this->updateComplete;
     }
 
@@ -151,13 +151,13 @@ class NativeDevicesPatchRequestBody_config_sounds implements AdditionalDataHolde
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('batteryLow', $this->getBatteryLow());
-        $writer->writeObjectValue('birthday', $this->getBirthday());
-        $writer->writeObjectValue('invoicePaid', $this->getInvoicePaid());
-        $writer->writeObjectValue('nfcFail', $this->getNfcFail());
-        $writer->writeObjectValue('nfcSuccess', $this->getNfcSuccess());
-        $writer->writeObjectValue('pdfReceived', $this->getPdfReceived());
-        $writer->writeObjectValue('updateComplete', $this->getUpdateComplete());
+        $writer->writeStringValue('batteryLow', $this->getBatteryLow());
+        $writer->writeStringValue('birthday', $this->getBirthday());
+        $writer->writeStringValue('invoicePaid', $this->getInvoicePaid());
+        $writer->writeStringValue('nfcFail', $this->getNfcFail());
+        $writer->writeStringValue('nfcSuccess', $this->getNfcSuccess());
+        $writer->writeStringValue('pdfReceived', $this->getPdfReceived());
+        $writer->writeStringValue('updateComplete', $this->getUpdateComplete());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -171,57 +171,57 @@ class NativeDevicesPatchRequestBody_config_sounds implements AdditionalDataHolde
 
     /**
      * Sets the batteryLow property value. The batteryLow property
-     * @param NativeDevicesPatchRequestBody_config_sounds_batteryLow|null $value Value to set for the batteryLow property.
+     * @param string|null $value Value to set for the batteryLow property.
     */
-    public function setBatteryLow(?NativeDevicesPatchRequestBody_config_sounds_batteryLow $value): void {
+    public function setBatteryLow(?string $value): void {
         $this->batteryLow = $value;
     }
 
     /**
      * Sets the birthday property value. The birthday property
-     * @param NativeDevicesPatchRequestBody_config_sounds_birthday|null $value Value to set for the birthday property.
+     * @param string|null $value Value to set for the birthday property.
     */
-    public function setBirthday(?NativeDevicesPatchRequestBody_config_sounds_birthday $value): void {
+    public function setBirthday(?string $value): void {
         $this->birthday = $value;
     }
 
     /**
      * Sets the invoicePaid property value. The invoicePaid property
-     * @param NativeDevicesPatchRequestBody_config_sounds_invoicePaid|null $value Value to set for the invoicePaid property.
+     * @param string|null $value Value to set for the invoicePaid property.
     */
-    public function setInvoicePaid(?NativeDevicesPatchRequestBody_config_sounds_invoicePaid $value): void {
+    public function setInvoicePaid(?string $value): void {
         $this->invoicePaid = $value;
     }
 
     /**
      * Sets the nfcFail property value. The nfcFail property
-     * @param NativeDevicesPatchRequestBody_config_sounds_nfcFail|null $value Value to set for the nfcFail property.
+     * @param string|null $value Value to set for the nfcFail property.
     */
-    public function setNfcFail(?NativeDevicesPatchRequestBody_config_sounds_nfcFail $value): void {
+    public function setNfcFail(?string $value): void {
         $this->nfcFail = $value;
     }
 
     /**
      * Sets the nfcSuccess property value. The nfcSuccess property
-     * @param NativeDevicesPatchRequestBody_config_sounds_nfcSuccess|null $value Value to set for the nfcSuccess property.
+     * @param string|null $value Value to set for the nfcSuccess property.
     */
-    public function setNfcSuccess(?NativeDevicesPatchRequestBody_config_sounds_nfcSuccess $value): void {
+    public function setNfcSuccess(?string $value): void {
         $this->nfcSuccess = $value;
     }
 
     /**
      * Sets the pdfReceived property value. The pdfReceived property
-     * @param NativeDevicesPatchRequestBody_config_sounds_pdfReceived|null $value Value to set for the pdfReceived property.
+     * @param string|null $value Value to set for the pdfReceived property.
     */
-    public function setPdfReceived(?NativeDevicesPatchRequestBody_config_sounds_pdfReceived $value): void {
+    public function setPdfReceived(?string $value): void {
         $this->pdfReceived = $value;
     }
 
     /**
      * Sets the updateComplete property value. The updateComplete property
-     * @param NativeDevicesPatchRequestBody_config_sounds_updateComplete|null $value Value to set for the updateComplete property.
+     * @param string|null $value Value to set for the updateComplete property.
     */
-    public function setUpdateComplete(?NativeDevicesPatchRequestBody_config_sounds_updateComplete $value): void {
+    public function setUpdateComplete(?string $value): void {
         $this->updateComplete = $value;
     }
 

@@ -29,7 +29,7 @@ final class InboxTagsResource extends Resource
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('inbox.tags.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'aiCanApply' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'color' => false, 'hasThreads' => false, 'hasNoThreads' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'threadId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->page(new Operation('inbox.tags.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'aiCanApply' => false, 'createdAt' => false, 'updatedAt' => false, 'name' => false, 'color' => false, 'hasThreads' => false, 'hasNoThreads' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'threadId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -43,7 +43,7 @@ final class InboxTagsResource extends Resource
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('inbox.tags.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'aiCanApply' => false, 'createdAt' => true, 'updatedAt' => true, 'name' => false, 'color' => false, 'hasThreads' => false, 'hasNoThreads' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'threadId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->iterate(new Operation('inbox.tags.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'aiCanApply' => false, 'createdAt' => false, 'updatedAt' => false, 'name' => false, 'color' => false, 'hasThreads' => false, 'hasNoThreads' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'threadId' => false, 'eventLogId' => false, 'auditLogId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**

@@ -15,9 +15,9 @@ class TasksPostRequestBody_subtasks implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var TasksPostRequestBody_subtasks_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?TasksPostRequestBody_subtasks_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $name The name property
@@ -50,9 +50,9 @@ class TasksPostRequestBody_subtasks implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return TasksPostRequestBody_subtasks_description|null
+     * @return string|null
     */
-    public function getDescription(): ?TasksPostRequestBody_subtasks_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -63,7 +63,7 @@ class TasksPostRequestBody_subtasks implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([TasksPostRequestBody_subtasks_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
         ];
     }
@@ -81,7 +81,7 @@ class TasksPostRequestBody_subtasks implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -96,9 +96,9 @@ class TasksPostRequestBody_subtasks implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param TasksPostRequestBody_subtasks_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?TasksPostRequestBody_subtasks_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

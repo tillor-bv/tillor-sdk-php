@@ -21,9 +21,9 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
     private ?DateTime $createdAt = null;
     
     /**
-     * @var PreviewPostResponse_createdByName|null $createdByName The createdByName property
+     * @var string|null $createdByName The createdByName property
     */
-    private ?PreviewPostResponse_createdByName $createdByName = null;
+    private ?string $createdByName = null;
     
     /**
      * @var PreviewPostResponse_kind|null $kind The kind property
@@ -36,9 +36,9 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
     private ?PreviewPostResponse_status $status = null;
     
     /**
-     * @var PreviewPostResponse_url|null $url Signed URL of the browser-renderable rendition
+     * @var string|null $url Signed URL of the browser-renderable rendition
     */
-    private ?PreviewPostResponse_url $url = null;
+    private ?string $url = null;
     
     /**
      * Instantiates a new PreviewPostResponse and sets the default values.
@@ -74,9 +74,9 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the createdByName property value. The createdByName property
-     * @return PreviewPostResponse_createdByName|null
+     * @return string|null
     */
-    public function getCreatedByName(): ?PreviewPostResponse_createdByName {
+    public function getCreatedByName(): ?string {
         return $this->createdByName;
     }
 
@@ -88,10 +88,10 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
-            'createdByName' => fn(ParseNode $n) => $o->setCreatedByName($n->getObjectValue([PreviewPostResponse_createdByName::class, 'createFromDiscriminatorValue'])),
-            'kind' => fn(ParseNode $n) => $o->setKind($n->getObjectValue([PreviewPostResponse_kind::class, 'createFromDiscriminatorValue'])),
+            'createdByName' => fn(ParseNode $n) => $o->setCreatedByName($n->getStringValue()),
+            'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(PreviewPostResponse_kind::class)),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(PreviewPostResponse_status::class)),
-            'url' => fn(ParseNode $n) => $o->setUrl($n->getObjectValue([PreviewPostResponse_url::class, 'createFromDiscriminatorValue'])),
+            'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
     }
 
@@ -113,9 +113,9 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the url property value. Signed URL of the browser-renderable rendition
-     * @return PreviewPostResponse_url|null
+     * @return string|null
     */
-    public function getUrl(): ?PreviewPostResponse_url {
+    public function getUrl(): ?string {
         return $this->url;
     }
 
@@ -125,10 +125,10 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
-        $writer->writeObjectValue('createdByName', $this->getCreatedByName());
-        $writer->writeObjectValue('kind', $this->getKind());
+        $writer->writeStringValue('createdByName', $this->getCreatedByName());
+        $writer->writeEnumValue('kind', $this->getKind());
         $writer->writeEnumValue('status', $this->getStatus());
-        $writer->writeObjectValue('url', $this->getUrl());
+        $writer->writeStringValue('url', $this->getUrl());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -150,9 +150,9 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the createdByName property value. The createdByName property
-     * @param PreviewPostResponse_createdByName|null $value Value to set for the createdByName property.
+     * @param string|null $value Value to set for the createdByName property.
     */
-    public function setCreatedByName(?PreviewPostResponse_createdByName $value): void {
+    public function setCreatedByName(?string $value): void {
         $this->createdByName = $value;
     }
 
@@ -174,9 +174,9 @@ class PreviewPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the url property value. Signed URL of the browser-renderable rendition
-     * @param PreviewPostResponse_url|null $value Value to set for the url property.
+     * @param string|null $value Value to set for the url property.
     */
-    public function setUrl(?PreviewPostResponse_url $value): void {
+    public function setUrl(?string $value): void {
         $this->url = $value;
     }
 

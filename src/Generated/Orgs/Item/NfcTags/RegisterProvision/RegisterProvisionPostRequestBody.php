@@ -30,9 +30,9 @@ class RegisterProvisionPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $installationId = null;
     
     /**
-     * @var RegisterProvisionPostRequestBody_ndefUrl|null $ndefUrl The ndefUrl property
+     * @var string|null $ndefUrl The ndefUrl property
     */
-    private ?RegisterProvisionPostRequestBody_ndefUrl $ndefUrl = null;
+    private ?string $ndefUrl = null;
     
     /**
      * @var RegisterProvisionPostRequestBody_provisionOutcome|null $provisionOutcome The provisionOutcome property
@@ -99,7 +99,7 @@ class RegisterProvisionPostRequestBody implements AdditionalDataHolder, Parsable
             'cardKeyHex' => fn(ParseNode $n) => $o->setCardKeyHex($n->getStringValue()),
             'cardProtection' => fn(ParseNode $n) => $o->setCardProtection($n->getEnumValue(RegisterProvisionPostRequestBody_cardProtection::class)),
             'installationId' => fn(ParseNode $n) => $o->setInstallationId($n->getStringValue()),
-            'ndefUrl' => fn(ParseNode $n) => $o->setNdefUrl($n->getObjectValue([RegisterProvisionPostRequestBody_ndefUrl::class, 'createFromDiscriminatorValue'])),
+            'ndefUrl' => fn(ParseNode $n) => $o->setNdefUrl($n->getStringValue()),
             'provisionOutcome' => fn(ParseNode $n) => $o->setProvisionOutcome($n->getEnumValue(RegisterProvisionPostRequestBody_provisionOutcome::class)),
             'provisionSource' => fn(ParseNode $n) => $o->setProvisionSource($n->getEnumValue(RegisterProvisionPostRequestBody_provisionSource::class)),
             'uid' => fn(ParseNode $n) => $o->setUid($n->getStringValue()),
@@ -116,9 +116,9 @@ class RegisterProvisionPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the ndefUrl property value. The ndefUrl property
-     * @return RegisterProvisionPostRequestBody_ndefUrl|null
+     * @return string|null
     */
-    public function getNdefUrl(): ?RegisterProvisionPostRequestBody_ndefUrl {
+    public function getNdefUrl(): ?string {
         return $this->ndefUrl;
     }
 
@@ -154,7 +154,7 @@ class RegisterProvisionPostRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('cardKeyHex', $this->getCardKeyHex());
         $writer->writeEnumValue('cardProtection', $this->getCardProtection());
         $writer->writeStringValue('installationId', $this->getInstallationId());
-        $writer->writeObjectValue('ndefUrl', $this->getNdefUrl());
+        $writer->writeStringValue('ndefUrl', $this->getNdefUrl());
         $writer->writeEnumValue('provisionOutcome', $this->getProvisionOutcome());
         $writer->writeEnumValue('provisionSource', $this->getProvisionSource());
         $writer->writeStringValue('uid', $this->getUid());
@@ -195,9 +195,9 @@ class RegisterProvisionPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the ndefUrl property value. The ndefUrl property
-     * @param RegisterProvisionPostRequestBody_ndefUrl|null $value Value to set for the ndefUrl property.
+     * @param string|null $value Value to set for the ndefUrl property.
     */
-    public function setNdefUrl(?RegisterProvisionPostRequestBody_ndefUrl $value): void {
+    public function setNdefUrl(?string $value): void {
         $this->ndefUrl = $value;
     }
 

@@ -2,95 +2,14 @@
 
 namespace Tillor\Generated\Orgs\Item\Products\Item\PriceChanges;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
-use Microsoft\Kiota\Abstractions\Serialization\Parsable;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
-use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Enum;
 
-/**
- * Composed type wrapper for classes PriceChangesPostRequestBody_taxRegimeMember1, string
-*/
-class PriceChangesPostRequestBody_taxRegime implements ComposedTypeWrapper, Parsable 
-{
-    /**
-     * @var PriceChangesPostRequestBody_taxRegimeMember1|null $priceChangesPostRequestBody_taxRegimeMember1 Composed type representation for type PriceChangesPostRequestBody_taxRegimeMember1
-    */
-    private ?PriceChangesPostRequestBody_taxRegimeMember1 $priceChangesPostRequestBody_taxRegimeMember1 = null;
-    
-    /**
-     * @var string|null $string Composed type representation for type string
-    */
-    private ?string $string = null;
-    
-    /**
-     * Creates a new instance of the appropriate class based on discriminator value
-     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return PriceChangesPostRequestBody_taxRegime
-    */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): PriceChangesPostRequestBody_taxRegime {
-        $result = new PriceChangesPostRequestBody_taxRegime();
-        if ($parseNode->getStringValue() !== null) {
-            $result->setString($parseNode->getStringValue());
-        } else {
-            $result->setPriceChangesPostRequestBodyTaxRegimeMember1(new PriceChangesPostRequestBody_taxRegimeMember1());
-        }
-        return $result;
-    }
-
-    /**
-     * The deserialization information for the current model
-     * @return array<string, callable(ParseNode): void>
-    */
-    public function getFieldDeserializers(): array {
-        if ($this->getPriceChangesPostRequestBodyTaxRegimeMember1() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getPriceChangesPostRequestBodyTaxRegimeMember1());
-        }
-        return [];
-    }
-
-    /**
-     * Gets the priceChangesPostRequestBody_taxRegimeMember1 property value. Composed type representation for type PriceChangesPostRequestBody_taxRegimeMember1
-     * @return PriceChangesPostRequestBody_taxRegimeMember1|null
-    */
-    public function getPriceChangesPostRequestBodyTaxRegimeMember1(): ?PriceChangesPostRequestBody_taxRegimeMember1 {
-        return $this->priceChangesPostRequestBody_taxRegimeMember1;
-    }
-
-    /**
-     * Gets the string property value. Composed type representation for type string
-     * @return string|null
-    */
-    public function getString(): ?string {
-        return $this->string;
-    }
-
-    /**
-     * Serializes information the current object
-     * @param SerializationWriter $writer Serialization writer to use to serialize this model
-    */
-    public function serialize(SerializationWriter $writer): void {
-        if ($this->getString() !== null) {
-            $writer->writeStringValue(null, $this->getString());
-        } else {
-            $writer->writeObjectValue(null, $this->getPriceChangesPostRequestBodyTaxRegimeMember1());
-        }
-    }
-
-    /**
-     * Sets the priceChangesPostRequestBody_taxRegimeMember1 property value. Composed type representation for type PriceChangesPostRequestBody_taxRegimeMember1
-     * @param PriceChangesPostRequestBody_taxRegimeMember1|null $value Value to set for the priceChangesPostRequestBody_taxRegimeMember1 property.
-    */
-    public function setPriceChangesPostRequestBodyTaxRegimeMember1(?PriceChangesPostRequestBody_taxRegimeMember1 $value): void {
-        $this->priceChangesPostRequestBody_taxRegimeMember1 = $value;
-    }
-
-    /**
-     * Sets the string property value. Composed type representation for type string
-     * @param string|null $value Value to set for the string property.
-    */
-    public function setString(?string $value): void {
-        $this->string = $value;
-    }
-
+class PriceChangesPostRequestBody_taxRegime extends Enum {
+    public const S_T_A_N_D_A_R_D = "STANDARD";
+    public const E_U__R_E_V_E_R_S_E__C_H_A_R_G_E = "EU_REVERSE_CHARGE";
+    public const C_O__C_O_N_T_R_A_C_T_O_R = "CO_CONTRACTOR";
+    public const I_N_T_R_A__C_O_M_M_U_N_I_T_Y__S_U_P_P_L_Y = "INTRA_COMMUNITY_SUPPLY";
+    public const E_X_P_O_R_T = "EXPORT";
+    public const E_X_E_M_P_T = "EXEMPT";
+    public const OPENAPI_JSON_NULL_SENTINEL_VALUE2_B_F936000_F_E44250987_A_E5_D_D_B203_E464 = "openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464";
 }

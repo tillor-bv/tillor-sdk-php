@@ -31,13 +31,13 @@ class AvailableRequestBuilderGetRequestConfiguration extends BaseRequestConfigur
      * Instantiates a new AvailableRequestBuilderGetQueryParameters.
      * @param bool|null $bookable 
      * @param DateTime|null $checkIn 
-     * @param string|null $checkOut 
+     * @param DateTime|null $checkOut 
      * @param string|null $excludeReservationId 
      * @param bool|null $includeOccupied 
      * @param bool|null $includeReserved 
      * @return AvailableRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?bool $bookable = null, ?DateTime $checkIn = null, ?string $checkOut = null, ?string $excludeReservationId = null, ?bool $includeOccupied = null, ?bool $includeReserved = null): AvailableRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?bool $bookable = null, ?DateTime $checkIn = null, ?DateTime $checkOut = null, ?string $excludeReservationId = null, ?bool $includeOccupied = null, ?bool $includeReserved = null): AvailableRequestBuilderGetQueryParameters {
         return new AvailableRequestBuilderGetQueryParameters($bookable, $checkIn, $checkOut, $excludeReservationId, $includeOccupied, $includeReserved);
     }
 

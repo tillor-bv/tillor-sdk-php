@@ -15,9 +15,9 @@ class Users implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var Users_email|null $email The email property
+     * @var string|null $email The email property
     */
-    private ?Users_email $email = null;
+    private ?string $email = null;
     
     /**
      * @var string|null $id The id property
@@ -25,19 +25,19 @@ class Users implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var Users_image|null $image The image property
+     * @var string|null $image The image property
     */
-    private ?Users_image $image = null;
+    private ?string $image = null;
     
     /**
-     * @var Users_name|null $name The name property
+     * @var string|null $name The name property
     */
-    private ?Users_name $name = null;
+    private ?string $name = null;
     
     /**
-     * @var Users_phone|null $phone The phone property
+     * @var string|null $phone The phone property
     */
-    private ?Users_phone $phone = null;
+    private ?string $phone = null;
     
     /**
      * Instantiates a new Users and sets the default values.
@@ -65,9 +65,9 @@ class Users implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the email property value. The email property
-     * @return Users_email|null
+     * @return string|null
     */
-    public function getEmail(): ?Users_email {
+    public function getEmail(): ?string {
         return $this->email;
     }
 
@@ -78,11 +78,11 @@ class Users implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([Users_email::class, 'createFromDiscriminatorValue'])),
+            'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'image' => fn(ParseNode $n) => $o->setImage($n->getObjectValue([Users_image::class, 'createFromDiscriminatorValue'])),
-            'name' => fn(ParseNode $n) => $o->setName($n->getObjectValue([Users_name::class, 'createFromDiscriminatorValue'])),
-            'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([Users_phone::class, 'createFromDiscriminatorValue'])),
+            'image' => fn(ParseNode $n) => $o->setImage($n->getStringValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
         ];
     }
 
@@ -96,25 +96,25 @@ class Users implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the image property value. The image property
-     * @return Users_image|null
+     * @return string|null
     */
-    public function getImage(): ?Users_image {
+    public function getImage(): ?string {
         return $this->image;
     }
 
     /**
      * Gets the name property value. The name property
-     * @return Users_name|null
+     * @return string|null
     */
-    public function getName(): ?Users_name {
+    public function getName(): ?string {
         return $this->name;
     }
 
     /**
      * Gets the phone property value. The phone property
-     * @return Users_phone|null
+     * @return string|null
     */
-    public function getPhone(): ?Users_phone {
+    public function getPhone(): ?string {
         return $this->phone;
     }
 
@@ -123,11 +123,11 @@ class Users implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('email', $this->getEmail());
+        $writer->writeStringValue('email', $this->getEmail());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('image', $this->getImage());
-        $writer->writeObjectValue('name', $this->getName());
-        $writer->writeObjectValue('phone', $this->getPhone());
+        $writer->writeStringValue('image', $this->getImage());
+        $writer->writeStringValue('name', $this->getName());
+        $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -141,9 +141,9 @@ class Users implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the email property value. The email property
-     * @param Users_email|null $value Value to set for the email property.
+     * @param string|null $value Value to set for the email property.
     */
-    public function setEmail(?Users_email $value): void {
+    public function setEmail(?string $value): void {
         $this->email = $value;
     }
 
@@ -157,25 +157,25 @@ class Users implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the image property value. The image property
-     * @param Users_image|null $value Value to set for the image property.
+     * @param string|null $value Value to set for the image property.
     */
-    public function setImage(?Users_image $value): void {
+    public function setImage(?string $value): void {
         $this->image = $value;
     }
 
     /**
      * Sets the name property value. The name property
-     * @param Users_name|null $value Value to set for the name property.
+     * @param string|null $value Value to set for the name property.
     */
-    public function setName(?Users_name $value): void {
+    public function setName(?string $value): void {
         $this->name = $value;
     }
 
     /**
      * Sets the phone property value. The phone property
-     * @param Users_phone|null $value Value to set for the phone property.
+     * @param string|null $value Value to set for the phone property.
     */
-    public function setPhone(?Users_phone $value): void {
+    public function setPhone(?string $value): void {
         $this->phone = $value;
     }
 

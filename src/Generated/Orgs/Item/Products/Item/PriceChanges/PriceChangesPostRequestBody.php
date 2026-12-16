@@ -26,9 +26,9 @@ class PriceChangesPostRequestBody implements AdditionalDataHolder, Parsable
     private ?Date $effectiveFrom = null;
     
     /**
-     * @var PriceChangesPostRequestBody_taxPercentage|null $taxPercentage The taxPercentage property
+     * @var float|null $taxPercentage The taxPercentage property
     */
-    private ?PriceChangesPostRequestBody_taxPercentage $taxPercentage = null;
+    private ?float $taxPercentage = null;
     
     /**
      * @var PriceChangesPostRequestBody_taxRegime|null $taxRegime The taxRegime property
@@ -84,16 +84,16 @@ class PriceChangesPostRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'amountPerUnit' => fn(ParseNode $n) => $o->setAmountPerUnit($n->getFloatValue()),
             'effectiveFrom' => fn(ParseNode $n) => $o->setEffectiveFrom($n->getDateValue()),
-            'taxPercentage' => fn(ParseNode $n) => $o->setTaxPercentage($n->getObjectValue([PriceChangesPostRequestBody_taxPercentage::class, 'createFromDiscriminatorValue'])),
-            'taxRegime' => fn(ParseNode $n) => $o->setTaxRegime($n->getObjectValue([PriceChangesPostRequestBody_taxRegime::class, 'createFromDiscriminatorValue'])),
+            'taxPercentage' => fn(ParseNode $n) => $o->setTaxPercentage($n->getFloatValue()),
+            'taxRegime' => fn(ParseNode $n) => $o->setTaxRegime($n->getEnumValue(PriceChangesPostRequestBody_taxRegime::class)),
         ];
     }
 
     /**
      * Gets the taxPercentage property value. The taxPercentage property
-     * @return PriceChangesPostRequestBody_taxPercentage|null
+     * @return float|null
     */
-    public function getTaxPercentage(): ?PriceChangesPostRequestBody_taxPercentage {
+    public function getTaxPercentage(): ?float {
         return $this->taxPercentage;
     }
 
@@ -112,8 +112,8 @@ class PriceChangesPostRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('amountPerUnit', $this->getAmountPerUnit());
         $writer->writeDateValue('effectiveFrom', $this->getEffectiveFrom());
-        $writer->writeObjectValue('taxPercentage', $this->getTaxPercentage());
-        $writer->writeObjectValue('taxRegime', $this->getTaxRegime());
+        $writer->writeFloatValue('taxPercentage', $this->getTaxPercentage());
+        $writer->writeEnumValue('taxRegime', $this->getTaxRegime());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -143,9 +143,9 @@ class PriceChangesPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the taxPercentage property value. The taxPercentage property
-     * @param PriceChangesPostRequestBody_taxPercentage|null $value Value to set for the taxPercentage property.
+     * @param float|null $value Value to set for the taxPercentage property.
     */
-    public function setTaxPercentage(?PriceChangesPostRequestBody_taxPercentage $value): void {
+    public function setTaxPercentage(?float $value): void {
         $this->taxPercentage = $value;
     }
 

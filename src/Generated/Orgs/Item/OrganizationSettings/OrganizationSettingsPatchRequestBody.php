@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\OrganizationSettings;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
@@ -10,14 +11,9 @@ use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 class OrganizationSettingsPatchRequestBody implements Parsable 
 {
     /**
-     * @var OrganizationSettingsPatchRequestBody_accessPointLocation|null $accessPointLocation The accessPointLocation property
+     * @var float|null $autoGenerateUtilityInvoicesMinimumAmount The autoGenerateUtilityInvoicesMinimumAmount property
     */
-    private ?OrganizationSettingsPatchRequestBody_accessPointLocation $accessPointLocation = null;
-    
-    /**
-     * @var OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount|null $autoGenerateUtilityInvoicesMinimumAmount The autoGenerateUtilityInvoicesMinimumAmount property
-    */
-    private ?OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount $autoGenerateUtilityInvoicesMinimumAmount = null;
+    private ?float $autoGenerateUtilityInvoicesMinimumAmount = null;
     
     /**
      * @var bool|null $autoPrintIdentityDocumentScanOnLink The autoPrintIdentityDocumentScanOnLink property
@@ -105,9 +101,9 @@ class OrganizationSettingsPatchRequestBody implements Parsable
     private ?float $mapBearing = null;
     
     /**
-     * @var OrganizationSettingsPatchRequestBody_nfcTopUpProductId|null $nfcTopUpProductId The nfcTopUpProductId property
+     * @var string|null $nfcTopUpProductId The nfcTopUpProductId property
     */
-    private ?OrganizationSettingsPatchRequestBody_nfcTopUpProductId $nfcTopUpProductId = null;
+    private ?string $nfcTopUpProductId = null;
     
     /**
      * @var array<OrganizationSettingsPatchRequestBody_occupationRentPeriods>|null $occupationRentPeriods The occupationRentPeriods property
@@ -145,9 +141,9 @@ class OrganizationSettingsPatchRequestBody implements Parsable
     private ?OrganizationSettingsPatchRequestBody_printerIp $printerIp = null;
     
     /**
-     * @var OrganizationSettingsPatchRequestBody_printingPausedUntil|null $printingPausedUntil The printingPausedUntil property
+     * @var DateTime|null $printingPausedUntil The printingPausedUntil property
     */
-    private ?OrganizationSettingsPatchRequestBody_printingPausedUntil $printingPausedUntil = null;
+    private ?DateTime $printingPausedUntil = null;
     
     /**
      * @var string|null $secondaryColor The secondaryColor property
@@ -204,18 +200,10 @@ class OrganizationSettingsPatchRequestBody implements Parsable
     }
 
     /**
-     * Gets the accessPointLocation property value. The accessPointLocation property
-     * @return OrganizationSettingsPatchRequestBody_accessPointLocation|null
-    */
-    public function getAccessPointLocation(): ?OrganizationSettingsPatchRequestBody_accessPointLocation {
-        return $this->accessPointLocation;
-    }
-
-    /**
      * Gets the autoGenerateUtilityInvoicesMinimumAmount property value. The autoGenerateUtilityInvoicesMinimumAmount property
-     * @return OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount|null
+     * @return float|null
     */
-    public function getAutoGenerateUtilityInvoicesMinimumAmount(): ?OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount {
+    public function getAutoGenerateUtilityInvoicesMinimumAmount(): ?float {
         return $this->autoGenerateUtilityInvoicesMinimumAmount;
     }
 
@@ -282,8 +270,7 @@ class OrganizationSettingsPatchRequestBody implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'accessPointLocation' => fn(ParseNode $n) => $o->setAccessPointLocation($n->getObjectValue([OrganizationSettingsPatchRequestBody_accessPointLocation::class, 'createFromDiscriminatorValue'])),
-            'autoGenerateUtilityInvoicesMinimumAmount' => fn(ParseNode $n) => $o->setAutoGenerateUtilityInvoicesMinimumAmount($n->getObjectValue([OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount::class, 'createFromDiscriminatorValue'])),
+            'autoGenerateUtilityInvoicesMinimumAmount' => fn(ParseNode $n) => $o->setAutoGenerateUtilityInvoicesMinimumAmount($n->getFloatValue()),
             'autoPrintIdentityDocumentScanOnLink' => fn(ParseNode $n) => $o->setAutoPrintIdentityDocumentScanOnLink($n->getBooleanValue()),
             'autoPrintInvoiceOnPaid' => fn(ParseNode $n) => $o->setAutoPrintInvoiceOnPaid($n->getBooleanValue()),
             'cashPaymentMaxAmount' => fn(ParseNode $n) => $o->setCashPaymentMaxAmount($n->getIntegerValue()),
@@ -301,7 +288,7 @@ class OrganizationSettingsPatchRequestBody implements Parsable
             'lprExitGraceDays' => fn(ParseNode $n) => $o->setLprExitGraceDays($n->getIntegerValue()),
             'lprExitGraceEnabled' => fn(ParseNode $n) => $o->setLprExitGraceEnabled($n->getBooleanValue()),
             'mapBearing' => fn(ParseNode $n) => $o->setMapBearing($n->getFloatValue()),
-            'nfcTopUpProductId' => fn(ParseNode $n) => $o->setNfcTopUpProductId($n->getObjectValue([OrganizationSettingsPatchRequestBody_nfcTopUpProductId::class, 'createFromDiscriminatorValue'])),
+            'nfcTopUpProductId' => fn(ParseNode $n) => $o->setNfcTopUpProductId($n->getStringValue()),
             'occupationRentPeriods' => fn(ParseNode $n) => $o->setOccupationRentPeriods($n->getCollectionOfObjectValues([OrganizationSettingsPatchRequestBody_occupationRentPeriods::class, 'createFromDiscriminatorValue'])),
             'openingHoursSchedule' => fn(ParseNode $n) => $o->setOpeningHoursSchedule($n->getObjectValue([OrganizationSettingsPatchRequestBody_openingHoursSchedule::class, 'createFromDiscriminatorValue'])),
             'pdfPrintingEnabled' => fn(ParseNode $n) => $o->setPdfPrintingEnabled($n->getBooleanValue()),
@@ -309,7 +296,7 @@ class OrganizationSettingsPatchRequestBody implements Parsable
             'primaryColor' => fn(ParseNode $n) => $o->setPrimaryColor($n->getStringValue()),
             'printCutoffSchedule' => fn(ParseNode $n) => $o->setPrintCutoffSchedule($n->getObjectValue([OrganizationSettingsPatchRequestBody_printCutoffSchedule::class, 'createFromDiscriminatorValue'])),
             'printerIp' => fn(ParseNode $n) => $o->setPrinterIp($n->getObjectValue([OrganizationSettingsPatchRequestBody_printerIp::class, 'createFromDiscriminatorValue'])),
-            'printingPausedUntil' => fn(ParseNode $n) => $o->setPrintingPausedUntil($n->getObjectValue([OrganizationSettingsPatchRequestBody_printingPausedUntil::class, 'createFromDiscriminatorValue'])),
+            'printingPausedUntil' => fn(ParseNode $n) => $o->setPrintingPausedUntil($n->getDateTimeValue()),
             'secondaryColor' => fn(ParseNode $n) => $o->setSecondaryColor($n->getStringValue()),
             'showOthersPaymentMethod' => fn(ParseNode $n) => $o->setShowOthersPaymentMethod($n->getBooleanValue()),
             'terrainTariffFormula' => fn(ParseNode $n) => $o->setTerrainTariffFormula($n->getStringValue()),
@@ -411,9 +398,9 @@ class OrganizationSettingsPatchRequestBody implements Parsable
 
     /**
      * Gets the nfcTopUpProductId property value. The nfcTopUpProductId property
-     * @return OrganizationSettingsPatchRequestBody_nfcTopUpProductId|null
+     * @return string|null
     */
-    public function getNfcTopUpProductId(): ?OrganizationSettingsPatchRequestBody_nfcTopUpProductId {
+    public function getNfcTopUpProductId(): ?string {
         return $this->nfcTopUpProductId;
     }
 
@@ -475,9 +462,9 @@ class OrganizationSettingsPatchRequestBody implements Parsable
 
     /**
      * Gets the printingPausedUntil property value. The printingPausedUntil property
-     * @return OrganizationSettingsPatchRequestBody_printingPausedUntil|null
+     * @return DateTime|null
     */
-    public function getPrintingPausedUntil(): ?OrganizationSettingsPatchRequestBody_printingPausedUntil {
+    public function getPrintingPausedUntil(): ?DateTime {
         return $this->printingPausedUntil;
     }
 
@@ -558,8 +545,7 @@ class OrganizationSettingsPatchRequestBody implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('accessPointLocation', $this->getAccessPointLocation());
-        $writer->writeObjectValue('autoGenerateUtilityInvoicesMinimumAmount', $this->getAutoGenerateUtilityInvoicesMinimumAmount());
+        $writer->writeFloatValue('autoGenerateUtilityInvoicesMinimumAmount', $this->getAutoGenerateUtilityInvoicesMinimumAmount());
         $writer->writeBooleanValue('autoPrintIdentityDocumentScanOnLink', $this->getAutoPrintIdentityDocumentScanOnLink());
         $writer->writeBooleanValue('autoPrintInvoiceOnPaid', $this->getAutoPrintInvoiceOnPaid());
         $writer->writeIntegerValue('cashPaymentMaxAmount', $this->getCashPaymentMaxAmount());
@@ -577,7 +563,7 @@ class OrganizationSettingsPatchRequestBody implements Parsable
         $writer->writeIntegerValue('lprExitGraceDays', $this->getLprExitGraceDays());
         $writer->writeBooleanValue('lprExitGraceEnabled', $this->getLprExitGraceEnabled());
         $writer->writeFloatValue('mapBearing', $this->getMapBearing());
-        $writer->writeObjectValue('nfcTopUpProductId', $this->getNfcTopUpProductId());
+        $writer->writeStringValue('nfcTopUpProductId', $this->getNfcTopUpProductId());
         $writer->writeCollectionOfObjectValues('occupationRentPeriods', $this->getOccupationRentPeriods());
         $writer->writeObjectValue('openingHoursSchedule', $this->getOpeningHoursSchedule());
         $writer->writeBooleanValue('pdfPrintingEnabled', $this->getPdfPrintingEnabled());
@@ -585,7 +571,7 @@ class OrganizationSettingsPatchRequestBody implements Parsable
         $writer->writeStringValue('primaryColor', $this->getPrimaryColor());
         $writer->writeObjectValue('printCutoffSchedule', $this->getPrintCutoffSchedule());
         $writer->writeObjectValue('printerIp', $this->getPrinterIp());
-        $writer->writeObjectValue('printingPausedUntil', $this->getPrintingPausedUntil());
+        $writer->writeDateTimeValue('printingPausedUntil', $this->getPrintingPausedUntil());
         $writer->writeStringValue('secondaryColor', $this->getSecondaryColor());
         $writer->writeBooleanValue('showOthersPaymentMethod', $this->getShowOthersPaymentMethod());
         $writer->writeStringValue('terrainTariffFormula', $this->getTerrainTariffFormula());
@@ -598,18 +584,10 @@ class OrganizationSettingsPatchRequestBody implements Parsable
     }
 
     /**
-     * Sets the accessPointLocation property value. The accessPointLocation property
-     * @param OrganizationSettingsPatchRequestBody_accessPointLocation|null $value Value to set for the accessPointLocation property.
-    */
-    public function setAccessPointLocation(?OrganizationSettingsPatchRequestBody_accessPointLocation $value): void {
-        $this->accessPointLocation = $value;
-    }
-
-    /**
      * Sets the autoGenerateUtilityInvoicesMinimumAmount property value. The autoGenerateUtilityInvoicesMinimumAmount property
-     * @param OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount|null $value Value to set for the autoGenerateUtilityInvoicesMinimumAmount property.
+     * @param float|null $value Value to set for the autoGenerateUtilityInvoicesMinimumAmount property.
     */
-    public function setAutoGenerateUtilityInvoicesMinimumAmount(?OrganizationSettingsPatchRequestBody_autoGenerateUtilityInvoicesMinimumAmount $value): void {
+    public function setAutoGenerateUtilityInvoicesMinimumAmount(?float $value): void {
         $this->autoGenerateUtilityInvoicesMinimumAmount = $value;
     }
 
@@ -751,9 +729,9 @@ class OrganizationSettingsPatchRequestBody implements Parsable
 
     /**
      * Sets the nfcTopUpProductId property value. The nfcTopUpProductId property
-     * @param OrganizationSettingsPatchRequestBody_nfcTopUpProductId|null $value Value to set for the nfcTopUpProductId property.
+     * @param string|null $value Value to set for the nfcTopUpProductId property.
     */
-    public function setNfcTopUpProductId(?OrganizationSettingsPatchRequestBody_nfcTopUpProductId $value): void {
+    public function setNfcTopUpProductId(?string $value): void {
         $this->nfcTopUpProductId = $value;
     }
 
@@ -815,9 +793,9 @@ class OrganizationSettingsPatchRequestBody implements Parsable
 
     /**
      * Sets the printingPausedUntil property value. The printingPausedUntil property
-     * @param OrganizationSettingsPatchRequestBody_printingPausedUntil|null $value Value to set for the printingPausedUntil property.
+     * @param DateTime|null $value Value to set for the printingPausedUntil property.
     */
-    public function setPrintingPausedUntil(?OrganizationSettingsPatchRequestBody_printingPausedUntil $value): void {
+    public function setPrintingPausedUntil(?DateTime $value): void {
         $this->printingPausedUntil = $value;
     }
 

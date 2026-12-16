@@ -15,6 +15,11 @@ class SearchGetResponse_terrain_hits_geoJsonMember4 implements AdditionalDataHol
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $type The type property
+    */
+    private ?string $type = null;
+    
+    /**
      * Instantiates a new SearchGetResponse_terrain_hits_geoJsonMember4 and sets the default values.
     */
     public function __construct() {
@@ -45,7 +50,16 @@ class SearchGetResponse_terrain_hits_geoJsonMember4 implements AdditionalDataHol
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the type property value. The type property
+     * @return string|null
+    */
+    public function getType(): ?string {
+        return $this->type;
     }
 
     /**
@@ -53,6 +67,7 @@ class SearchGetResponse_terrain_hits_geoJsonMember4 implements AdditionalDataHol
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -62,6 +77,14 @@ class SearchGetResponse_terrain_hits_geoJsonMember4 implements AdditionalDataHol
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the type property value. The type property
+     * @param string|null $value Value to set for the type property.
+    */
+    public function setType(?string $value): void {
+        $this->type = $value;
     }
 
 }

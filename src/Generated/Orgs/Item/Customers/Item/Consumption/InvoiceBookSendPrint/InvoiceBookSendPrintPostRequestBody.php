@@ -15,9 +15,9 @@ class InvoiceBookSendPrintPostRequestBody implements AdditionalDataHolder, Parsa
     private ?array $additionalData = null;
     
     /**
-     * @var InvoiceBookSendPrintPostRequestBody_mandateId|null $mandateId The mandateId property
+     * @var string|null $mandateId The mandateId property
     */
-    private ?InvoiceBookSendPrintPostRequestBody_mandateId $mandateId = null;
+    private ?string $mandateId = null;
     
     /**
      * @var bool|null $sendEmail The sendEmail property
@@ -80,7 +80,7 @@ class InvoiceBookSendPrintPostRequestBody implements AdditionalDataHolder, Parsa
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'mandateId' => fn(ParseNode $n) => $o->setMandateId($n->getObjectValue([InvoiceBookSendPrintPostRequestBody_mandateId::class, 'createFromDiscriminatorValue'])),
+            'mandateId' => fn(ParseNode $n) => $o->setMandateId($n->getStringValue()),
             'sendEmail' => fn(ParseNode $n) => $o->setSendEmail($n->getBooleanValue()),
             'sendPost' => fn(ParseNode $n) => $o->setSendPost($n->getBooleanValue()),
             'sendPostRegisteredWithReceipt' => fn(ParseNode $n) => $o->setSendPostRegisteredWithReceipt($n->getBooleanValue()),
@@ -91,9 +91,9 @@ class InvoiceBookSendPrintPostRequestBody implements AdditionalDataHolder, Parsa
 
     /**
      * Gets the mandateId property value. The mandateId property
-     * @return InvoiceBookSendPrintPostRequestBody_mandateId|null
+     * @return string|null
     */
-    public function getMandateId(): ?InvoiceBookSendPrintPostRequestBody_mandateId {
+    public function getMandateId(): ?string {
         return $this->mandateId;
     }
 
@@ -142,7 +142,7 @@ class InvoiceBookSendPrintPostRequestBody implements AdditionalDataHolder, Parsa
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('mandateId', $this->getMandateId());
+        $writer->writeStringValue('mandateId', $this->getMandateId());
         $writer->writeBooleanValue('sendEmail', $this->getSendEmail());
         $writer->writeBooleanValue('sendPost', $this->getSendPost());
         $writer->writeBooleanValue('sendPostRegisteredWithReceipt', $this->getSendPostRegisteredWithReceipt());
@@ -161,9 +161,9 @@ class InvoiceBookSendPrintPostRequestBody implements AdditionalDataHolder, Parsa
 
     /**
      * Sets the mandateId property value. The mandateId property
-     * @param InvoiceBookSendPrintPostRequestBody_mandateId|null $value Value to set for the mandateId property.
+     * @param string|null $value Value to set for the mandateId property.
     */
-    public function setMandateId(?InvoiceBookSendPrintPostRequestBody_mandateId $value): void {
+    public function setMandateId(?string $value): void {
         $this->mandateId = $value;
     }
 

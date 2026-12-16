@@ -2,37 +2,60 @@
 
 namespace Tillor\Generated\Orgs\Item\Occupations\Item;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes OccupationsGetResponse_rentPeriodMember1, OccupationsGetResponse_rentPeriodMember2
-*/
-class OccupationsGetResponse_rentPeriod implements ComposedTypeWrapper, Parsable 
+class OccupationsGetResponse_rentPeriod implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var OccupationsGetResponse_rentPeriodMember1|null $occupationsGetResponse_rentPeriodMember1 Composed type representation for type OccupationsGetResponse_rentPeriodMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?OccupationsGetResponse_rentPeriodMember1 $occupationsGetResponse_rentPeriodMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var OccupationsGetResponse_rentPeriodMember2|null $occupationsGetResponse_rentPeriodMember2 Composed type representation for type OccupationsGetResponse_rentPeriodMember2
+     * @var string|null $label The label property
     */
-    private ?OccupationsGetResponse_rentPeriodMember2 $occupationsGetResponse_rentPeriodMember2 = null;
+    private ?string $label = null;
     
+    /**
+     * @var int|null $monthCount The monthCount property
+    */
+    private ?int $monthCount = null;
+    
+    /**
+     * @var bool|null $roundToNextPeriod The roundToNextPeriod property
+    */
+    private ?bool $roundToNextPeriod = null;
+    
+    /**
+     * @var int|null $startMonth The startMonth property
+    */
+    private ?int $startMonth = null;
+    
+    /**
+     * Instantiates a new OccupationsGetResponse_rentPeriod and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return OccupationsGetResponse_rentPeriod
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): OccupationsGetResponse_rentPeriod {
-        $result = new OccupationsGetResponse_rentPeriod();
-        $result->setOccupationsGetResponseRentPeriodMember1(new OccupationsGetResponse_rentPeriodMember1());
-        $result->setOccupationsGetResponseRentPeriodMember2(new OccupationsGetResponse_rentPeriodMember2());
-        return $result;
+        return new OccupationsGetResponse_rentPeriod();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +63,45 @@ class OccupationsGetResponse_rentPeriod implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getOccupationsGetResponseRentPeriodMember1() !== null || $this->getOccupationsGetResponseRentPeriodMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getOccupationsGetResponseRentPeriodMember1(), $this->getOccupationsGetResponseRentPeriodMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
+            'monthCount' => fn(ParseNode $n) => $o->setMonthCount($n->getIntegerValue()),
+            'roundToNextPeriod' => fn(ParseNode $n) => $o->setRoundToNextPeriod($n->getBooleanValue()),
+            'startMonth' => fn(ParseNode $n) => $o->setStartMonth($n->getIntegerValue()),
+        ];
     }
 
     /**
-     * Gets the OccupationsGetResponse_rentPeriodMember1 property value. Composed type representation for type OccupationsGetResponse_rentPeriodMember1
-     * @return OccupationsGetResponse_rentPeriodMember1|null
+     * Gets the label property value. The label property
+     * @return string|null
     */
-    public function getOccupationsGetResponseRentPeriodMember1(): ?OccupationsGetResponse_rentPeriodMember1 {
-        return $this->occupationsGetResponse_rentPeriodMember1;
+    public function getLabel(): ?string {
+        return $this->label;
     }
 
     /**
-     * Gets the OccupationsGetResponse_rentPeriodMember2 property value. Composed type representation for type OccupationsGetResponse_rentPeriodMember2
-     * @return OccupationsGetResponse_rentPeriodMember2|null
+     * Gets the monthCount property value. The monthCount property
+     * @return int|null
     */
-    public function getOccupationsGetResponseRentPeriodMember2(): ?OccupationsGetResponse_rentPeriodMember2 {
-        return $this->occupationsGetResponse_rentPeriodMember2;
+    public function getMonthCount(): ?int {
+        return $this->monthCount;
+    }
+
+    /**
+     * Gets the roundToNextPeriod property value. The roundToNextPeriod property
+     * @return bool|null
+    */
+    public function getRoundToNextPeriod(): ?bool {
+        return $this->roundToNextPeriod;
+    }
+
+    /**
+     * Gets the startMonth property value. The startMonth property
+     * @return int|null
+    */
+    public function getStartMonth(): ?int {
+        return $this->startMonth;
     }
 
     /**
@@ -67,23 +109,51 @@ class OccupationsGetResponse_rentPeriod implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getOccupationsGetResponseRentPeriodMember1(), $this->getOccupationsGetResponseRentPeriodMember2());
+        $writer->writeStringValue('label', $this->getLabel());
+        $writer->writeIntegerValue('monthCount', $this->getMonthCount());
+        $writer->writeBooleanValue('roundToNextPeriod', $this->getRoundToNextPeriod());
+        $writer->writeIntegerValue('startMonth', $this->getStartMonth());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the OccupationsGetResponse_rentPeriodMember1 property value. Composed type representation for type OccupationsGetResponse_rentPeriodMember1
-     * @param OccupationsGetResponse_rentPeriodMember1|null $value Value to set for the OccupationsGetResponse_rentPeriodMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setOccupationsGetResponseRentPeriodMember1(?OccupationsGetResponse_rentPeriodMember1 $value): void {
-        $this->occupationsGetResponse_rentPeriodMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the OccupationsGetResponse_rentPeriodMember2 property value. Composed type representation for type OccupationsGetResponse_rentPeriodMember2
-     * @param OccupationsGetResponse_rentPeriodMember2|null $value Value to set for the OccupationsGetResponse_rentPeriodMember2 property.
+     * Sets the label property value. The label property
+     * @param string|null $value Value to set for the label property.
     */
-    public function setOccupationsGetResponseRentPeriodMember2(?OccupationsGetResponse_rentPeriodMember2 $value): void {
-        $this->occupationsGetResponse_rentPeriodMember2 = $value;
+    public function setLabel(?string $value): void {
+        $this->label = $value;
+    }
+
+    /**
+     * Sets the monthCount property value. The monthCount property
+     * @param int|null $value Value to set for the monthCount property.
+    */
+    public function setMonthCount(?int $value): void {
+        $this->monthCount = $value;
+    }
+
+    /**
+     * Sets the roundToNextPeriod property value. The roundToNextPeriod property
+     * @param bool|null $value Value to set for the roundToNextPeriod property.
+    */
+    public function setRoundToNextPeriod(?bool $value): void {
+        $this->roundToNextPeriod = $value;
+    }
+
+    /**
+     * Sets the startMonth property value. The startMonth property
+     * @param int|null $value Value to set for the startMonth property.
+    */
+    public function setStartMonth(?int $value): void {
+        $this->startMonth = $value;
     }
 
 }

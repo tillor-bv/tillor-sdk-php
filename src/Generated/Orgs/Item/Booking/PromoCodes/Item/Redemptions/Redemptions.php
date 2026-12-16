@@ -16,9 +16,9 @@ class Redemptions implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var Redemptions_bookingReference|null $bookingReference The bookingReference property
+     * @var string|null $bookingReference The bookingReference property
     */
-    private ?Redemptions_bookingReference $bookingReference = null;
+    private ?string $bookingReference = null;
     
     /**
      * @var string|null $checkIn The checkIn property
@@ -91,9 +91,9 @@ class Redemptions implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the bookingReference property value. The bookingReference property
-     * @return Redemptions_bookingReference|null
+     * @return string|null
     */
-    public function getBookingReference(): ?Redemptions_bookingReference {
+    public function getBookingReference(): ?string {
         return $this->bookingReference;
     }
 
@@ -144,7 +144,7 @@ class Redemptions implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'bookingReference' => fn(ParseNode $n) => $o->setBookingReference($n->getObjectValue([Redemptions_bookingReference::class, 'createFromDiscriminatorValue'])),
+            'bookingReference' => fn(ParseNode $n) => $o->setBookingReference($n->getStringValue()),
             'checkIn' => fn(ParseNode $n) => $o->setCheckIn($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
@@ -194,7 +194,7 @@ class Redemptions implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('bookingReference', $this->getBookingReference());
+        $writer->writeStringValue('bookingReference', $this->getBookingReference());
         $writer->writeStringValue('checkIn', $this->getCheckIn());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('customerId', $this->getCustomerId());
@@ -217,9 +217,9 @@ class Redemptions implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the bookingReference property value. The bookingReference property
-     * @param Redemptions_bookingReference|null $value Value to set for the bookingReference property.
+     * @param string|null $value Value to set for the bookingReference property.
     */
-    public function setBookingReference(?Redemptions_bookingReference $value): void {
+    public function setBookingReference(?string $value): void {
         $this->bookingReference = $value;
     }
 

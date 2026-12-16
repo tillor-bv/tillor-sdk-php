@@ -40,9 +40,9 @@ class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, Parsabl
     private ?array $existingAnchorSnapshots = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIso|null $invoiceBillingAnchorEndDateIso The invoiceBillingAnchorEndDateIso property
+     * @var string|null $invoiceBillingAnchorEndDateIso The invoiceBillingAnchorEndDateIso property
     */
-    private ?PreviewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIso $invoiceBillingAnchorEndDateIso = null;
+    private ?string $invoiceBillingAnchorEndDateIso = null;
     
     /**
      * @var array<PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext>|null $invoiceItemsForBillOnceContext The invoiceItemsForBillOnceContext property
@@ -130,7 +130,7 @@ class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, Parsabl
             'anchorProductId' => fn(ParseNode $n) => $o->setAnchorProductId($n->getStringValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
             'existingAnchorSnapshots' => fn(ParseNode $n) => $o->setExistingAnchorSnapshots($n->getCollectionOfObjectValues([PreviewBundleLinesPostRequestBody_existingAnchorSnapshots::class, 'createFromDiscriminatorValue'])),
-            'invoiceBillingAnchorEndDateIso' => fn(ParseNode $n) => $o->setInvoiceBillingAnchorEndDateIso($n->getObjectValue([PreviewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIso::class, 'createFromDiscriminatorValue'])),
+            'invoiceBillingAnchorEndDateIso' => fn(ParseNode $n) => $o->setInvoiceBillingAnchorEndDateIso($n->getStringValue()),
             'invoiceItemsForBillOnceContext' => fn(ParseNode $n) => $o->setInvoiceItemsForBillOnceContext($n->getCollectionOfObjectValues([PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext::class, 'createFromDiscriminatorValue'])),
             'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getStringValue()),
         ];
@@ -138,9 +138,9 @@ class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the invoiceBillingAnchorEndDateIso property value. The invoiceBillingAnchorEndDateIso property
-     * @return PreviewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIso|null
+     * @return string|null
     */
-    public function getInvoiceBillingAnchorEndDateIso(): ?PreviewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIso {
+    public function getInvoiceBillingAnchorEndDateIso(): ?string {
         return $this->invoiceBillingAnchorEndDateIso;
     }
 
@@ -170,7 +170,7 @@ class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, Parsabl
         $writer->writeStringValue('anchorProductId', $this->getAnchorProductId());
         $writer->writeStringValue('customerId', $this->getCustomerId());
         $writer->writeCollectionOfObjectValues('existingAnchorSnapshots', $this->getExistingAnchorSnapshots());
-        $writer->writeObjectValue('invoiceBillingAnchorEndDateIso', $this->getInvoiceBillingAnchorEndDateIso());
+        $writer->writeStringValue('invoiceBillingAnchorEndDateIso', $this->getInvoiceBillingAnchorEndDateIso());
         $writer->writeCollectionOfObjectValues('invoiceItemsForBillOnceContext', $this->getInvoiceItemsForBillOnceContext());
         $writer->writeStringValue('terrainId', $this->getTerrainId());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -226,9 +226,9 @@ class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the invoiceBillingAnchorEndDateIso property value. The invoiceBillingAnchorEndDateIso property
-     * @param PreviewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIso|null $value Value to set for the invoiceBillingAnchorEndDateIso property.
+     * @param string|null $value Value to set for the invoiceBillingAnchorEndDateIso property.
     */
-    public function setInvoiceBillingAnchorEndDateIso(?PreviewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIso $value): void {
+    public function setInvoiceBillingAnchorEndDateIso(?string $value): void {
         $this->invoiceBillingAnchorEndDateIso = $value;
     }
 

@@ -26,14 +26,14 @@ class Connectors implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var Connectors_lanIngressAvailable|null $lanIngressAvailable The lanIngressAvailable property
+     * @var bool|null $lanIngressAvailable The lanIngressAvailable property
     */
-    private ?Connectors_lanIngressAvailable $lanIngressAvailable = null;
+    private ?bool $lanIngressAvailable = null;
     
     /**
-     * @var Connectors_lastHeartbeatAt|null $lastHeartbeatAt The lastHeartbeatAt property
+     * @var DateTime|null $lastHeartbeatAt The lastHeartbeatAt property
     */
-    private ?Connectors_lastHeartbeatAt $lastHeartbeatAt = null;
+    private ?DateTime $lastHeartbeatAt = null;
     
     /**
      * @var DateTime|null $updatedAt The updatedAt property
@@ -81,8 +81,8 @@ class Connectors implements AdditionalDataHolder, Parsable
         return  [
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'lanIngressAvailable' => fn(ParseNode $n) => $o->setLanIngressAvailable($n->getObjectValue([Connectors_lanIngressAvailable::class, 'createFromDiscriminatorValue'])),
-            'lastHeartbeatAt' => fn(ParseNode $n) => $o->setLastHeartbeatAt($n->getObjectValue([Connectors_lastHeartbeatAt::class, 'createFromDiscriminatorValue'])),
+            'lanIngressAvailable' => fn(ParseNode $n) => $o->setLanIngressAvailable($n->getBooleanValue()),
+            'lastHeartbeatAt' => fn(ParseNode $n) => $o->setLastHeartbeatAt($n->getDateTimeValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
         ];
     }
@@ -97,17 +97,17 @@ class Connectors implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the lanIngressAvailable property value. The lanIngressAvailable property
-     * @return Connectors_lanIngressAvailable|null
+     * @return bool|null
     */
-    public function getLanIngressAvailable(): ?Connectors_lanIngressAvailable {
+    public function getLanIngressAvailable(): ?bool {
         return $this->lanIngressAvailable;
     }
 
     /**
      * Gets the lastHeartbeatAt property value. The lastHeartbeatAt property
-     * @return Connectors_lastHeartbeatAt|null
+     * @return DateTime|null
     */
-    public function getLastHeartbeatAt(): ?Connectors_lastHeartbeatAt {
+    public function getLastHeartbeatAt(): ?DateTime {
         return $this->lastHeartbeatAt;
     }
 
@@ -126,8 +126,8 @@ class Connectors implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('lanIngressAvailable', $this->getLanIngressAvailable());
-        $writer->writeObjectValue('lastHeartbeatAt', $this->getLastHeartbeatAt());
+        $writer->writeBooleanValue('lanIngressAvailable', $this->getLanIngressAvailable());
+        $writer->writeDateTimeValue('lastHeartbeatAt', $this->getLastHeartbeatAt());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -158,17 +158,17 @@ class Connectors implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the lanIngressAvailable property value. The lanIngressAvailable property
-     * @param Connectors_lanIngressAvailable|null $value Value to set for the lanIngressAvailable property.
+     * @param bool|null $value Value to set for the lanIngressAvailable property.
     */
-    public function setLanIngressAvailable(?Connectors_lanIngressAvailable $value): void {
+    public function setLanIngressAvailable(?bool $value): void {
         $this->lanIngressAvailable = $value;
     }
 
     /**
      * Sets the lastHeartbeatAt property value. The lastHeartbeatAt property
-     * @param Connectors_lastHeartbeatAt|null $value Value to set for the lastHeartbeatAt property.
+     * @param DateTime|null $value Value to set for the lastHeartbeatAt property.
     */
-    public function setLastHeartbeatAt(?Connectors_lastHeartbeatAt $value): void {
+    public function setLastHeartbeatAt(?DateTime $value): void {
         $this->lastHeartbeatAt = $value;
     }
 

@@ -10,9 +10,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var PromoCodeDeleteResponse_accommodationName|null $accommodationName The accommodationName property
+     * @var string|null $accommodationName The accommodationName property
     */
-    private ?PromoCodeDeleteResponse_accommodationName $accommodationName = null;
+    private ?string $accommodationName = null;
     
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -30,14 +30,14 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
     private ?string $currency = null;
     
     /**
-     * @var PromoCodeDeleteResponse_invoiceDisplayId|null $invoiceDisplayId The invoiceDisplayId property
+     * @var string|null $invoiceDisplayId The invoiceDisplayId property
     */
-    private ?PromoCodeDeleteResponse_invoiceDisplayId $invoiceDisplayId = null;
+    private ?string $invoiceDisplayId = null;
     
     /**
-     * @var PromoCodeDeleteResponse_invoiceId|null $invoiceId The invoiceId property
+     * @var string|null $invoiceId The invoiceId property
     */
-    private ?PromoCodeDeleteResponse_invoiceId $invoiceId = null;
+    private ?string $invoiceId = null;
     
     /**
      * @var PromoCodeDeleteResponse_promoCode|null $promoCode The promoCode property
@@ -55,9 +55,9 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
     private ?string $reservationId = null;
     
     /**
-     * @var PromoCodeDeleteResponse_terrainTypeId|null $terrainTypeId The terrainTypeId property
+     * @var string|null $terrainTypeId The terrainTypeId property
     */
-    private ?PromoCodeDeleteResponse_terrainTypeId $terrainTypeId = null;
+    private ?string $terrainTypeId = null;
     
     /**
      * Instantiates a new PromoCodeDeleteResponse and sets the default values.
@@ -77,9 +77,9 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the accommodationName property value. The accommodationName property
-     * @return PromoCodeDeleteResponse_accommodationName|null
+     * @return string|null
     */
-    public function getAccommodationName(): ?PromoCodeDeleteResponse_accommodationName {
+    public function getAccommodationName(): ?string {
         return $this->accommodationName;
     }
 
@@ -114,31 +114,31 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'accommodationName' => fn(ParseNode $n) => $o->setAccommodationName($n->getObjectValue([PromoCodeDeleteResponse_accommodationName::class, 'createFromDiscriminatorValue'])),
+            'accommodationName' => fn(ParseNode $n) => $o->setAccommodationName($n->getStringValue()),
             'billing' => fn(ParseNode $n) => $o->setBilling($n->getObjectValue([PromoCodeDeleteResponse_billing::class, 'createFromDiscriminatorValue'])),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
-            'invoiceDisplayId' => fn(ParseNode $n) => $o->setInvoiceDisplayId($n->getObjectValue([PromoCodeDeleteResponse_invoiceDisplayId::class, 'createFromDiscriminatorValue'])),
-            'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getObjectValue([PromoCodeDeleteResponse_invoiceId::class, 'createFromDiscriminatorValue'])),
+            'invoiceDisplayId' => fn(ParseNode $n) => $o->setInvoiceDisplayId($n->getStringValue()),
+            'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
             'promoCode' => fn(ParseNode $n) => $o->setPromoCode($n->getObjectValue([PromoCodeDeleteResponse_promoCode::class, 'createFromDiscriminatorValue'])),
             'quote' => fn(ParseNode $n) => $o->setQuote($n->getObjectValue([PromoCodeDeleteResponse_quote::class, 'createFromDiscriminatorValue'])),
             'reservationId' => fn(ParseNode $n) => $o->setReservationId($n->getStringValue()),
-            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getObjectValue([PromoCodeDeleteResponse_terrainTypeId::class, 'createFromDiscriminatorValue'])),
+            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the invoiceDisplayId property value. The invoiceDisplayId property
-     * @return PromoCodeDeleteResponse_invoiceDisplayId|null
+     * @return string|null
     */
-    public function getInvoiceDisplayId(): ?PromoCodeDeleteResponse_invoiceDisplayId {
+    public function getInvoiceDisplayId(): ?string {
         return $this->invoiceDisplayId;
     }
 
     /**
      * Gets the invoiceId property value. The invoiceId property
-     * @return PromoCodeDeleteResponse_invoiceId|null
+     * @return string|null
     */
-    public function getInvoiceId(): ?PromoCodeDeleteResponse_invoiceId {
+    public function getInvoiceId(): ?string {
         return $this->invoiceId;
     }
 
@@ -168,9 +168,9 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the terrainTypeId property value. The terrainTypeId property
-     * @return PromoCodeDeleteResponse_terrainTypeId|null
+     * @return string|null
     */
-    public function getTerrainTypeId(): ?PromoCodeDeleteResponse_terrainTypeId {
+    public function getTerrainTypeId(): ?string {
         return $this->terrainTypeId;
     }
 
@@ -179,23 +179,23 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('accommodationName', $this->getAccommodationName());
+        $writer->writeStringValue('accommodationName', $this->getAccommodationName());
         $writer->writeObjectValue('billing', $this->getBilling());
         $writer->writeStringValue('currency', $this->getCurrency());
-        $writer->writeObjectValue('invoiceDisplayId', $this->getInvoiceDisplayId());
-        $writer->writeObjectValue('invoiceId', $this->getInvoiceId());
+        $writer->writeStringValue('invoiceDisplayId', $this->getInvoiceDisplayId());
+        $writer->writeStringValue('invoiceId', $this->getInvoiceId());
         $writer->writeObjectValue('promoCode', $this->getPromoCode());
         $writer->writeObjectValue('quote', $this->getQuote());
         $writer->writeStringValue('reservationId', $this->getReservationId());
-        $writer->writeObjectValue('terrainTypeId', $this->getTerrainTypeId());
+        $writer->writeStringValue('terrainTypeId', $this->getTerrainTypeId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
      * Sets the accommodationName property value. The accommodationName property
-     * @param PromoCodeDeleteResponse_accommodationName|null $value Value to set for the accommodationName property.
+     * @param string|null $value Value to set for the accommodationName property.
     */
-    public function setAccommodationName(?PromoCodeDeleteResponse_accommodationName $value): void {
+    public function setAccommodationName(?string $value): void {
         $this->accommodationName = $value;
     }
 
@@ -225,17 +225,17 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the invoiceDisplayId property value. The invoiceDisplayId property
-     * @param PromoCodeDeleteResponse_invoiceDisplayId|null $value Value to set for the invoiceDisplayId property.
+     * @param string|null $value Value to set for the invoiceDisplayId property.
     */
-    public function setInvoiceDisplayId(?PromoCodeDeleteResponse_invoiceDisplayId $value): void {
+    public function setInvoiceDisplayId(?string $value): void {
         $this->invoiceDisplayId = $value;
     }
 
     /**
      * Sets the invoiceId property value. The invoiceId property
-     * @param PromoCodeDeleteResponse_invoiceId|null $value Value to set for the invoiceId property.
+     * @param string|null $value Value to set for the invoiceId property.
     */
-    public function setInvoiceId(?PromoCodeDeleteResponse_invoiceId $value): void {
+    public function setInvoiceId(?string $value): void {
         $this->invoiceId = $value;
     }
 
@@ -265,9 +265,9 @@ class PromoCodeDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the terrainTypeId property value. The terrainTypeId property
-     * @param PromoCodeDeleteResponse_terrainTypeId|null $value Value to set for the terrainTypeId property.
+     * @param string|null $value Value to set for the terrainTypeId property.
     */
-    public function setTerrainTypeId(?PromoCodeDeleteResponse_terrainTypeId $value): void {
+    public function setTerrainTypeId(?string $value): void {
         $this->terrainTypeId = $value;
     }
 

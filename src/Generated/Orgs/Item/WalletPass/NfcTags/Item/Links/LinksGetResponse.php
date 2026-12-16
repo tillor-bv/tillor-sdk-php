@@ -15,14 +15,14 @@ class LinksGetResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var LinksGetResponse_appleUrl|null $appleUrl The appleUrl property
+     * @var string|null $appleUrl The appleUrl property
     */
-    private ?LinksGetResponse_appleUrl $appleUrl = null;
+    private ?string $appleUrl = null;
     
     /**
-     * @var LinksGetResponse_googleUrl|null $googleUrl The googleUrl property
+     * @var string|null $googleUrl The googleUrl property
     */
-    private ?LinksGetResponse_googleUrl $googleUrl = null;
+    private ?string $googleUrl = null;
     
     /**
      * @var string|null $personalUrl The personalUrl property
@@ -55,9 +55,9 @@ class LinksGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the appleUrl property value. The appleUrl property
-     * @return LinksGetResponse_appleUrl|null
+     * @return string|null
     */
-    public function getAppleUrl(): ?LinksGetResponse_appleUrl {
+    public function getAppleUrl(): ?string {
         return $this->appleUrl;
     }
 
@@ -68,17 +68,17 @@ class LinksGetResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'appleUrl' => fn(ParseNode $n) => $o->setAppleUrl($n->getObjectValue([LinksGetResponse_appleUrl::class, 'createFromDiscriminatorValue'])),
-            'googleUrl' => fn(ParseNode $n) => $o->setGoogleUrl($n->getObjectValue([LinksGetResponse_googleUrl::class, 'createFromDiscriminatorValue'])),
+            'appleUrl' => fn(ParseNode $n) => $o->setAppleUrl($n->getStringValue()),
+            'googleUrl' => fn(ParseNode $n) => $o->setGoogleUrl($n->getStringValue()),
             'personalUrl' => fn(ParseNode $n) => $o->setPersonalUrl($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the googleUrl property value. The googleUrl property
-     * @return LinksGetResponse_googleUrl|null
+     * @return string|null
     */
-    public function getGoogleUrl(): ?LinksGetResponse_googleUrl {
+    public function getGoogleUrl(): ?string {
         return $this->googleUrl;
     }
 
@@ -95,8 +95,8 @@ class LinksGetResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('appleUrl', $this->getAppleUrl());
-        $writer->writeObjectValue('googleUrl', $this->getGoogleUrl());
+        $writer->writeStringValue('appleUrl', $this->getAppleUrl());
+        $writer->writeStringValue('googleUrl', $this->getGoogleUrl());
         $writer->writeStringValue('personalUrl', $this->getPersonalUrl());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -111,17 +111,17 @@ class LinksGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the appleUrl property value. The appleUrl property
-     * @param LinksGetResponse_appleUrl|null $value Value to set for the appleUrl property.
+     * @param string|null $value Value to set for the appleUrl property.
     */
-    public function setAppleUrl(?LinksGetResponse_appleUrl $value): void {
+    public function setAppleUrl(?string $value): void {
         $this->appleUrl = $value;
     }
 
     /**
      * Sets the googleUrl property value. The googleUrl property
-     * @param LinksGetResponse_googleUrl|null $value Value to set for the googleUrl property.
+     * @param string|null $value Value to set for the googleUrl property.
     */
-    public function setGoogleUrl(?LinksGetResponse_googleUrl $value): void {
+    public function setGoogleUrl(?string $value): void {
         $this->googleUrl = $value;
     }
 

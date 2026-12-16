@@ -2,37 +2,45 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes TaskWithRelationsForGetTaskById_metadataMember1, TaskWithRelationsForGetTaskById_metadataMember2
-*/
-class TaskWithRelationsForGetTaskById_metadata implements ComposedTypeWrapper, Parsable 
+class TaskWithRelationsForGetTaskById_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var TaskWithRelationsForGetTaskById_metadataMember1|null $taskWithRelationsForGetTaskById_metadataMember1 Composed type representation for type TaskWithRelationsForGetTaskById_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?TaskWithRelationsForGetTaskById_metadataMember1 $taskWithRelationsForGetTaskById_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var TaskWithRelationsForGetTaskById_metadataMember2|null $taskWithRelationsForGetTaskById_metadataMember2 Composed type representation for type TaskWithRelationsForGetTaskById_metadataMember2
+     * @var bool|null $followUp The followUp property
     */
-    private ?TaskWithRelationsForGetTaskById_metadataMember2 $taskWithRelationsForGetTaskById_metadataMember2 = null;
+    private ?bool $followUp = null;
     
+    /**
+     * Instantiates a new TaskWithRelationsForGetTaskById_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return TaskWithRelationsForGetTaskById_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): TaskWithRelationsForGetTaskById_metadata {
-        $result = new TaskWithRelationsForGetTaskById_metadata();
-        $result->setTaskWithRelationsForGetTaskByIdMetadataMember1(new TaskWithRelationsForGetTaskById_metadataMember1());
-        $result->setTaskWithRelationsForGetTaskByIdMetadataMember2(new TaskWithRelationsForGetTaskById_metadataMember2());
-        return $result;
+        return new TaskWithRelationsForGetTaskById_metadata();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +48,18 @@ class TaskWithRelationsForGetTaskById_metadata implements ComposedTypeWrapper, P
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getTaskWithRelationsForGetTaskByIdMetadataMember1() !== null || $this->getTaskWithRelationsForGetTaskByIdMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getTaskWithRelationsForGetTaskByIdMetadataMember1(), $this->getTaskWithRelationsForGetTaskByIdMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'followUp' => fn(ParseNode $n) => $o->setFollowUp($n->getBooleanValue()),
+        ];
     }
 
     /**
-     * Gets the TaskWithRelationsForGetTaskById_metadataMember1 property value. Composed type representation for type TaskWithRelationsForGetTaskById_metadataMember1
-     * @return TaskWithRelationsForGetTaskById_metadataMember1|null
+     * Gets the followUp property value. The followUp property
+     * @return bool|null
     */
-    public function getTaskWithRelationsForGetTaskByIdMetadataMember1(): ?TaskWithRelationsForGetTaskById_metadataMember1 {
-        return $this->taskWithRelationsForGetTaskById_metadataMember1;
-    }
-
-    /**
-     * Gets the TaskWithRelationsForGetTaskById_metadataMember2 property value. Composed type representation for type TaskWithRelationsForGetTaskById_metadataMember2
-     * @return TaskWithRelationsForGetTaskById_metadataMember2|null
-    */
-    public function getTaskWithRelationsForGetTaskByIdMetadataMember2(): ?TaskWithRelationsForGetTaskById_metadataMember2 {
-        return $this->taskWithRelationsForGetTaskById_metadataMember2;
+    public function getFollowUp(): ?bool {
+        return $this->followUp;
     }
 
     /**
@@ -67,23 +67,24 @@ class TaskWithRelationsForGetTaskById_metadata implements ComposedTypeWrapper, P
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getTaskWithRelationsForGetTaskByIdMetadataMember1(), $this->getTaskWithRelationsForGetTaskByIdMetadataMember2());
+        $writer->writeBooleanValue('followUp', $this->getFollowUp());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the TaskWithRelationsForGetTaskById_metadataMember1 property value. Composed type representation for type TaskWithRelationsForGetTaskById_metadataMember1
-     * @param TaskWithRelationsForGetTaskById_metadataMember1|null $value Value to set for the TaskWithRelationsForGetTaskById_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setTaskWithRelationsForGetTaskByIdMetadataMember1(?TaskWithRelationsForGetTaskById_metadataMember1 $value): void {
-        $this->taskWithRelationsForGetTaskById_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the TaskWithRelationsForGetTaskById_metadataMember2 property value. Composed type representation for type TaskWithRelationsForGetTaskById_metadataMember2
-     * @param TaskWithRelationsForGetTaskById_metadataMember2|null $value Value to set for the TaskWithRelationsForGetTaskById_metadataMember2 property.
+     * Sets the followUp property value. The followUp property
+     * @param bool|null $value Value to set for the followUp property.
     */
-    public function setTaskWithRelationsForGetTaskByIdMetadataMember2(?TaskWithRelationsForGetTaskById_metadataMember2 $value): void {
-        $this->taskWithRelationsForGetTaskById_metadataMember2 = $value;
+    public function setFollowUp(?bool $value): void {
+        $this->followUp = $value;
     }
 
 }

@@ -15,11 +15,6 @@ class WithMeterGetResponse_terrain_geoJsonMember3 implements AdditionalDataHolde
     private ?array $additionalData = null;
     
     /**
-     * @var array<WithMeterGetResponse_terrain_geoJsonMember3_features>|null $features The features property
-    */
-    private ?array $features = null;
-    
-    /**
      * @var string|null $type The type property
     */
     private ?string $type = null;
@@ -49,21 +44,12 @@ class WithMeterGetResponse_terrain_geoJsonMember3 implements AdditionalDataHolde
     }
 
     /**
-     * Gets the features property value. The features property
-     * @return array<WithMeterGetResponse_terrain_geoJsonMember3_features>|null
-    */
-    public function getFeatures(): ?array {
-        return $this->features;
-    }
-
-    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'features' => fn(ParseNode $n) => $o->setFeatures($n->getCollectionOfObjectValues([WithMeterGetResponse_terrain_geoJsonMember3_features::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -81,7 +67,6 @@ class WithMeterGetResponse_terrain_geoJsonMember3 implements AdditionalDataHolde
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeCollectionOfObjectValues('features', $this->getFeatures());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -92,14 +77,6 @@ class WithMeterGetResponse_terrain_geoJsonMember3 implements AdditionalDataHolde
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
-    }
-
-    /**
-     * Sets the features property value. The features property
-     * @param array<WithMeterGetResponse_terrain_geoJsonMember3_features>|null $value Value to set for the features property.
-    */
-    public function setFeatures(?array $value): void {
-        $this->features = $value;
     }
 
     /**

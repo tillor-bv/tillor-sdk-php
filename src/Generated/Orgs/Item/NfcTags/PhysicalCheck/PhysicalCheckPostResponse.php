@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\NfcTags\PhysicalCheck;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -25,14 +26,14 @@ class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
     private ?string $personalUrl = null;
     
     /**
-     * @var PhysicalCheckPostResponse_physicalBalance|null $physicalBalance The physicalBalance property
+     * @var float|null $physicalBalance The physicalBalance property
     */
-    private ?PhysicalCheckPostResponse_physicalBalance $physicalBalance = null;
+    private ?float $physicalBalance = null;
     
     /**
-     * @var PhysicalCheckPostResponse_physicalCheckedAt|null $physicalCheckedAt The physicalCheckedAt property
+     * @var DateTime|null $physicalCheckedAt The physicalCheckedAt property
     */
-    private ?PhysicalCheckPostResponse_physicalCheckedAt $physicalCheckedAt = null;
+    private ?DateTime $physicalCheckedAt = null;
     
     /**
      * Instantiates a new PhysicalCheckPostResponse and sets the default values.
@@ -75,8 +76,8 @@ class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
         return  [
             'balance' => fn(ParseNode $n) => $o->setBalance($n->getFloatValue()),
             'personalUrl' => fn(ParseNode $n) => $o->setPersonalUrl($n->getStringValue()),
-            'physicalBalance' => fn(ParseNode $n) => $o->setPhysicalBalance($n->getObjectValue([PhysicalCheckPostResponse_physicalBalance::class, 'createFromDiscriminatorValue'])),
-            'physicalCheckedAt' => fn(ParseNode $n) => $o->setPhysicalCheckedAt($n->getObjectValue([PhysicalCheckPostResponse_physicalCheckedAt::class, 'createFromDiscriminatorValue'])),
+            'physicalBalance' => fn(ParseNode $n) => $o->setPhysicalBalance($n->getFloatValue()),
+            'physicalCheckedAt' => fn(ParseNode $n) => $o->setPhysicalCheckedAt($n->getDateTimeValue()),
         ];
     }
 
@@ -90,17 +91,17 @@ class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the physicalBalance property value. The physicalBalance property
-     * @return PhysicalCheckPostResponse_physicalBalance|null
+     * @return float|null
     */
-    public function getPhysicalBalance(): ?PhysicalCheckPostResponse_physicalBalance {
+    public function getPhysicalBalance(): ?float {
         return $this->physicalBalance;
     }
 
     /**
      * Gets the physicalCheckedAt property value. The physicalCheckedAt property
-     * @return PhysicalCheckPostResponse_physicalCheckedAt|null
+     * @return DateTime|null
     */
-    public function getPhysicalCheckedAt(): ?PhysicalCheckPostResponse_physicalCheckedAt {
+    public function getPhysicalCheckedAt(): ?DateTime {
         return $this->physicalCheckedAt;
     }
 
@@ -111,8 +112,8 @@ class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('balance', $this->getBalance());
         $writer->writeStringValue('personalUrl', $this->getPersonalUrl());
-        $writer->writeObjectValue('physicalBalance', $this->getPhysicalBalance());
-        $writer->writeObjectValue('physicalCheckedAt', $this->getPhysicalCheckedAt());
+        $writer->writeFloatValue('physicalBalance', $this->getPhysicalBalance());
+        $writer->writeDateTimeValue('physicalCheckedAt', $this->getPhysicalCheckedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -142,17 +143,17 @@ class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the physicalBalance property value. The physicalBalance property
-     * @param PhysicalCheckPostResponse_physicalBalance|null $value Value to set for the physicalBalance property.
+     * @param float|null $value Value to set for the physicalBalance property.
     */
-    public function setPhysicalBalance(?PhysicalCheckPostResponse_physicalBalance $value): void {
+    public function setPhysicalBalance(?float $value): void {
         $this->physicalBalance = $value;
     }
 
     /**
      * Sets the physicalCheckedAt property value. The physicalCheckedAt property
-     * @param PhysicalCheckPostResponse_physicalCheckedAt|null $value Value to set for the physicalCheckedAt property.
+     * @param DateTime|null $value Value to set for the physicalCheckedAt property.
     */
-    public function setPhysicalCheckedAt(?PhysicalCheckPostResponse_physicalCheckedAt $value): void {
+    public function setPhysicalCheckedAt(?DateTime $value): void {
         $this->physicalCheckedAt = $value;
     }
 

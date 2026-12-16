@@ -2,53 +2,105 @@
 
 namespace Tillor\Generated\Orgs\Item\TaskViews\Favorite;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes FavoriteGetResponse_definitionMember1, FavoriteGetResponse_definitionMember2
-*/
-class FavoriteGetResponse_definition implements ComposedTypeWrapper, Parsable 
+class FavoriteGetResponse_definition implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var FavoriteGetResponse_definitionMember1|null $favoriteGetResponse_definitionMember1 Composed type representation for type FavoriteGetResponse_definitionMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?FavoriteGetResponse_definitionMember1 $favoriteGetResponse_definitionMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var FavoriteGetResponse_definitionMember2|null $favoriteGetResponse_definitionMember2 Composed type representation for type FavoriteGetResponse_definitionMember2
+     * @var array<FavoriteGetResponse_definition_columns>|null $columns The columns property
     */
-    private ?FavoriteGetResponse_definitionMember2 $favoriteGetResponse_definitionMember2 = null;
+    private ?array $columns = null;
     
+    /**
+     * @var FavoriteGetResponse_definition_filter|null $filter The filter property
+    */
+    private ?FavoriteGetResponse_definition_filter $filter = null;
+    
+    /**
+     * @var FavoriteGetResponse_definition_groupBy|null $groupBy The groupBy property
+    */
+    private ?FavoriteGetResponse_definition_groupBy $groupBy = null;
+    
+    /**
+     * @var array<FavoriteGetResponse_definition_lanes>|null $lanes The lanes property
+    */
+    private ?array $lanes = null;
+    
+    /**
+     * @var FavoriteGetResponse_definition_layout|null $layout The layout property
+    */
+    private ?FavoriteGetResponse_definition_layout $layout = null;
+    
+    /**
+     * @var FavoriteGetResponse_definition_showCompleted|null $showCompleted The showCompleted property
+    */
+    private ?FavoriteGetResponse_definition_showCompleted $showCompleted = null;
+    
+    /**
+     * @var bool|null $showUnassigned The showUnassigned property
+    */
+    private ?bool $showUnassigned = null;
+    
+    /**
+     * @var FavoriteGetResponse_definition_sortBy|null $sortBy The sortBy property
+    */
+    private ?FavoriteGetResponse_definition_sortBy $sortBy = null;
+    
+    /**
+     * @var FavoriteGetResponse_definition_sortDir|null $sortDir The sortDir property
+    */
+    private ?FavoriteGetResponse_definition_sortDir $sortDir = null;
+    
+    /**
+     * @var int|null $version The version property
+    */
+    private ?int $version = null;
+    
+    /**
+     * Instantiates a new FavoriteGetResponse_definition and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+        $this->setGroupBy(new FavoriteGetResponse_definition_groupBy('NONE'));
+        $this->setLayout(new FavoriteGetResponse_definition_layout('TABLE'));
+        $this->setShowCompleted(new FavoriteGetResponse_definition_showCompleted('all'));
+        $this->setShowUnassigned(false);
+        $this->setSortBy(new FavoriteGetResponse_definition_sortBy('MANUAL'));
+        $this->setSortDir(new FavoriteGetResponse_definition_sortDir('asc'));
+        $this->setVersion(1);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return FavoriteGetResponse_definition
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): FavoriteGetResponse_definition {
-        $result = new FavoriteGetResponse_definition();
-        $result->setFavoriteGetResponseDefinitionMember1(new FavoriteGetResponse_definitionMember1());
-        $result->setFavoriteGetResponseDefinitionMember2(new FavoriteGetResponse_definitionMember2());
-        return $result;
+        return new FavoriteGetResponse_definition();
     }
 
     /**
-     * Gets the favoriteGetResponse_definitionMember1 property value. Composed type representation for type FavoriteGetResponse_definitionMember1
-     * @return FavoriteGetResponse_definitionMember1|null
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
     */
-    public function getFavoriteGetResponseDefinitionMember1(): ?FavoriteGetResponse_definitionMember1 {
-        return $this->favoriteGetResponse_definitionMember1;
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
-     * Gets the favoriteGetResponse_definitionMember2 property value. Composed type representation for type FavoriteGetResponse_definitionMember2
-     * @return FavoriteGetResponse_definitionMember2|null
+     * Gets the columns property value. The columns property
+     * @return array<FavoriteGetResponse_definition_columns>|null
     */
-    public function getFavoriteGetResponseDefinitionMember2(): ?FavoriteGetResponse_definitionMember2 {
-        return $this->favoriteGetResponse_definitionMember2;
+    public function getColumns(): ?array {
+        return $this->columns;
     }
 
     /**
@@ -56,10 +108,91 @@ class FavoriteGetResponse_definition implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getFavoriteGetResponseDefinitionMember1() !== null || $this->getFavoriteGetResponseDefinitionMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getFavoriteGetResponseDefinitionMember1(), $this->getFavoriteGetResponseDefinitionMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'columns' => fn(ParseNode $n) => $o->setColumns($n->getCollectionOfEnumValues(FavoriteGetResponse_definition_columns::class)),
+            'filter' => fn(ParseNode $n) => $o->setFilter($n->getObjectValue([FavoriteGetResponse_definition_filter::class, 'createFromDiscriminatorValue'])),
+            'groupBy' => fn(ParseNode $n) => $o->setGroupBy($n->getEnumValue(FavoriteGetResponse_definition_groupBy::class)),
+            'lanes' => fn(ParseNode $n) => $o->setLanes($n->getCollectionOfObjectValues([FavoriteGetResponse_definition_lanes::class, 'createFromDiscriminatorValue'])),
+            'layout' => fn(ParseNode $n) => $o->setLayout($n->getEnumValue(FavoriteGetResponse_definition_layout::class)),
+            'showCompleted' => fn(ParseNode $n) => $o->setShowCompleted($n->getEnumValue(FavoriteGetResponse_definition_showCompleted::class)),
+            'showUnassigned' => fn(ParseNode $n) => $o->setShowUnassigned($n->getBooleanValue()),
+            'sortBy' => fn(ParseNode $n) => $o->setSortBy($n->getEnumValue(FavoriteGetResponse_definition_sortBy::class)),
+            'sortDir' => fn(ParseNode $n) => $o->setSortDir($n->getEnumValue(FavoriteGetResponse_definition_sortDir::class)),
+            'version' => fn(ParseNode $n) => $o->setVersion($n->getIntegerValue()),
+        ];
+    }
+
+    /**
+     * Gets the filter property value. The filter property
+     * @return FavoriteGetResponse_definition_filter|null
+    */
+    public function getFilter(): ?FavoriteGetResponse_definition_filter {
+        return $this->filter;
+    }
+
+    /**
+     * Gets the groupBy property value. The groupBy property
+     * @return FavoriteGetResponse_definition_groupBy|null
+    */
+    public function getGroupBy(): ?FavoriteGetResponse_definition_groupBy {
+        return $this->groupBy;
+    }
+
+    /**
+     * Gets the lanes property value. The lanes property
+     * @return array<FavoriteGetResponse_definition_lanes>|null
+    */
+    public function getLanes(): ?array {
+        return $this->lanes;
+    }
+
+    /**
+     * Gets the layout property value. The layout property
+     * @return FavoriteGetResponse_definition_layout|null
+    */
+    public function getLayout(): ?FavoriteGetResponse_definition_layout {
+        return $this->layout;
+    }
+
+    /**
+     * Gets the showCompleted property value. The showCompleted property
+     * @return FavoriteGetResponse_definition_showCompleted|null
+    */
+    public function getShowCompleted(): ?FavoriteGetResponse_definition_showCompleted {
+        return $this->showCompleted;
+    }
+
+    /**
+     * Gets the showUnassigned property value. The showUnassigned property
+     * @return bool|null
+    */
+    public function getShowUnassigned(): ?bool {
+        return $this->showUnassigned;
+    }
+
+    /**
+     * Gets the sortBy property value. The sortBy property
+     * @return FavoriteGetResponse_definition_sortBy|null
+    */
+    public function getSortBy(): ?FavoriteGetResponse_definition_sortBy {
+        return $this->sortBy;
+    }
+
+    /**
+     * Gets the sortDir property value. The sortDir property
+     * @return FavoriteGetResponse_definition_sortDir|null
+    */
+    public function getSortDir(): ?FavoriteGetResponse_definition_sortDir {
+        return $this->sortDir;
+    }
+
+    /**
+     * Gets the version property value. The version property
+     * @return int|null
+    */
+    public function getVersion(): ?int {
+        return $this->version;
     }
 
     /**
@@ -67,23 +200,105 @@ class FavoriteGetResponse_definition implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getFavoriteGetResponseDefinitionMember1(), $this->getFavoriteGetResponseDefinitionMember2());
+        $writer->writeCollectionOfEnumValues('columns', $this->getColumns());
+        $writer->writeObjectValue('filter', $this->getFilter());
+        $writer->writeEnumValue('groupBy', $this->getGroupBy());
+        $writer->writeCollectionOfObjectValues('lanes', $this->getLanes());
+        $writer->writeEnumValue('layout', $this->getLayout());
+        $writer->writeEnumValue('showCompleted', $this->getShowCompleted());
+        $writer->writeBooleanValue('showUnassigned', $this->getShowUnassigned());
+        $writer->writeEnumValue('sortBy', $this->getSortBy());
+        $writer->writeEnumValue('sortDir', $this->getSortDir());
+        $writer->writeIntegerValue('version', $this->getVersion());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the favoriteGetResponse_definitionMember1 property value. Composed type representation for type FavoriteGetResponse_definitionMember1
-     * @param FavoriteGetResponse_definitionMember1|null $value Value to set for the favoriteGetResponse_definitionMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setFavoriteGetResponseDefinitionMember1(?FavoriteGetResponse_definitionMember1 $value): void {
-        $this->favoriteGetResponse_definitionMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the favoriteGetResponse_definitionMember2 property value. Composed type representation for type FavoriteGetResponse_definitionMember2
-     * @param FavoriteGetResponse_definitionMember2|null $value Value to set for the favoriteGetResponse_definitionMember2 property.
+     * Sets the columns property value. The columns property
+     * @param array<FavoriteGetResponse_definition_columns>|null $value Value to set for the columns property.
     */
-    public function setFavoriteGetResponseDefinitionMember2(?FavoriteGetResponse_definitionMember2 $value): void {
-        $this->favoriteGetResponse_definitionMember2 = $value;
+    public function setColumns(?array $value): void {
+        $this->columns = $value;
+    }
+
+    /**
+     * Sets the filter property value. The filter property
+     * @param FavoriteGetResponse_definition_filter|null $value Value to set for the filter property.
+    */
+    public function setFilter(?FavoriteGetResponse_definition_filter $value): void {
+        $this->filter = $value;
+    }
+
+    /**
+     * Sets the groupBy property value. The groupBy property
+     * @param FavoriteGetResponse_definition_groupBy|null $value Value to set for the groupBy property.
+    */
+    public function setGroupBy(?FavoriteGetResponse_definition_groupBy $value): void {
+        $this->groupBy = $value;
+    }
+
+    /**
+     * Sets the lanes property value. The lanes property
+     * @param array<FavoriteGetResponse_definition_lanes>|null $value Value to set for the lanes property.
+    */
+    public function setLanes(?array $value): void {
+        $this->lanes = $value;
+    }
+
+    /**
+     * Sets the layout property value. The layout property
+     * @param FavoriteGetResponse_definition_layout|null $value Value to set for the layout property.
+    */
+    public function setLayout(?FavoriteGetResponse_definition_layout $value): void {
+        $this->layout = $value;
+    }
+
+    /**
+     * Sets the showCompleted property value. The showCompleted property
+     * @param FavoriteGetResponse_definition_showCompleted|null $value Value to set for the showCompleted property.
+    */
+    public function setShowCompleted(?FavoriteGetResponse_definition_showCompleted $value): void {
+        $this->showCompleted = $value;
+    }
+
+    /**
+     * Sets the showUnassigned property value. The showUnassigned property
+     * @param bool|null $value Value to set for the showUnassigned property.
+    */
+    public function setShowUnassigned(?bool $value): void {
+        $this->showUnassigned = $value;
+    }
+
+    /**
+     * Sets the sortBy property value. The sortBy property
+     * @param FavoriteGetResponse_definition_sortBy|null $value Value to set for the sortBy property.
+    */
+    public function setSortBy(?FavoriteGetResponse_definition_sortBy $value): void {
+        $this->sortBy = $value;
+    }
+
+    /**
+     * Sets the sortDir property value. The sortDir property
+     * @param FavoriteGetResponse_definition_sortDir|null $value Value to set for the sortDir property.
+    */
+    public function setSortDir(?FavoriteGetResponse_definition_sortDir $value): void {
+        $this->sortDir = $value;
+    }
+
+    /**
+     * Sets the version property value. The version property
+     * @param int|null $value Value to set for the version property.
+    */
+    public function setVersion(?int $value): void {
+        $this->version = $value;
     }
 
 }

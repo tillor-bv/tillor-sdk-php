@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\Tasks\Item;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -61,14 +62,14 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
     private ?PatchRequestBody_customFields $customFields = null;
     
     /**
-     * @var PatchRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?PatchRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var PatchRequestBody_dueDate|null $dueDate The dueDate property
+     * @var DateTime|null $dueDate The dueDate property
     */
-    private ?PatchRequestBody_dueDate $dueDate = null;
+    private ?DateTime $dueDate = null;
     
     /**
      * @var array<string>|null $inboxThreadIds The inboxThreadIds property
@@ -106,9 +107,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $productIds = null;
     
     /**
-     * @var PatchRequestBody_remindAt|null $remindAt The remindAt property
+     * @var DateTime|null $remindAt The remindAt property
     */
-    private ?PatchRequestBody_remindAt $remindAt = null;
+    private ?DateTime $remindAt = null;
     
     /**
      * @var bool|null $remindByEmail The remindByEmail property
@@ -121,9 +122,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $remindByPush = null;
     
     /**
-     * @var PatchRequestBody_remindRrule|null $remindRrule The remindRrule property
+     * @var string|null $remindRrule The remindRrule property
     */
-    private ?PatchRequestBody_remindRrule $remindRrule = null;
+    private ?string $remindRrule = null;
     
     /**
      * @var array<string>|null $reservationIds The reservationIds property
@@ -248,17 +249,17 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return PatchRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?PatchRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
     /**
      * Gets the dueDate property value. The dueDate property
-     * @return PatchRequestBody_dueDate|null
+     * @return DateTime|null
     */
-    public function getDueDate(): ?PatchRequestBody_dueDate {
+    public function getDueDate(): ?DateTime {
         return $this->dueDate;
     }
 
@@ -327,8 +328,8 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setCustomerIds($val);
             },
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([PatchRequestBody_description::class, 'createFromDiscriminatorValue'])),
-            'dueDate' => fn(ParseNode $n) => $o->setDueDate($n->getObjectValue([PatchRequestBody_dueDate::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'dueDate' => fn(ParseNode $n) => $o->setDueDate($n->getDateTimeValue()),
             'inboxThreadIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -371,10 +372,10 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setProductIds($val);
             },
-            'remindAt' => fn(ParseNode $n) => $o->setRemindAt($n->getObjectValue([PatchRequestBody_remindAt::class, 'createFromDiscriminatorValue'])),
+            'remindAt' => fn(ParseNode $n) => $o->setRemindAt($n->getDateTimeValue()),
             'remindByEmail' => fn(ParseNode $n) => $o->setRemindByEmail($n->getBooleanValue()),
             'remindByPush' => fn(ParseNode $n) => $o->setRemindByPush($n->getBooleanValue()),
-            'remindRrule' => fn(ParseNode $n) => $o->setRemindRrule($n->getObjectValue([PatchRequestBody_remindRrule::class, 'createFromDiscriminatorValue'])),
+            'remindRrule' => fn(ParseNode $n) => $o->setRemindRrule($n->getStringValue()),
             'reservationIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -469,9 +470,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the remindAt property value. The remindAt property
-     * @return PatchRequestBody_remindAt|null
+     * @return DateTime|null
     */
-    public function getRemindAt(): ?PatchRequestBody_remindAt {
+    public function getRemindAt(): ?DateTime {
         return $this->remindAt;
     }
 
@@ -493,9 +494,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the remindRrule property value. The remindRrule property
-     * @return PatchRequestBody_remindRrule|null
+     * @return string|null
     */
-    public function getRemindRrule(): ?PatchRequestBody_remindRrule {
+    public function getRemindRrule(): ?string {
         return $this->remindRrule;
     }
 
@@ -553,8 +554,8 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfPrimitiveValues('blockingIds', $this->getBlockingIds());
         $writer->writeCollectionOfPrimitiveValues('customerIds', $this->getCustomerIds());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('dueDate', $this->getDueDate());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeDateTimeValue('dueDate', $this->getDueDate());
         $writer->writeCollectionOfPrimitiveValues('inboxThreadIds', $this->getInboxThreadIds());
         $writer->writeCollectionOfPrimitiveValues('invoiceIds', $this->getInvoiceIds());
         $writer->writeCollectionOfPrimitiveValues('labelIds', $this->getLabelIds());
@@ -562,10 +563,10 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeEnumValue('priority', $this->getPriority());
         $writer->writeCollectionOfPrimitiveValues('productIds', $this->getProductIds());
-        $writer->writeObjectValue('remindAt', $this->getRemindAt());
+        $writer->writeDateTimeValue('remindAt', $this->getRemindAt());
         $writer->writeBooleanValue('remindByEmail', $this->getRemindByEmail());
         $writer->writeBooleanValue('remindByPush', $this->getRemindByPush());
-        $writer->writeObjectValue('remindRrule', $this->getRemindRrule());
+        $writer->writeStringValue('remindRrule', $this->getRemindRrule());
         $writer->writeCollectionOfPrimitiveValues('reservationIds', $this->getReservationIds());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeCollectionOfPrimitiveValues('terrainIds', $this->getTerrainIds());
@@ -656,17 +657,17 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param PatchRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?PatchRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the dueDate property value. The dueDate property
-     * @param PatchRequestBody_dueDate|null $value Value to set for the dueDate property.
+     * @param DateTime|null $value Value to set for the dueDate property.
     */
-    public function setDueDate(?PatchRequestBody_dueDate $value): void {
+    public function setDueDate(?DateTime $value): void {
         $this->dueDate = $value;
     }
 
@@ -728,9 +729,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the remindAt property value. The remindAt property
-     * @param PatchRequestBody_remindAt|null $value Value to set for the remindAt property.
+     * @param DateTime|null $value Value to set for the remindAt property.
     */
-    public function setRemindAt(?PatchRequestBody_remindAt $value): void {
+    public function setRemindAt(?DateTime $value): void {
         $this->remindAt = $value;
     }
 
@@ -752,9 +753,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the remindRrule property value. The remindRrule property
-     * @param PatchRequestBody_remindRrule|null $value Value to set for the remindRrule property.
+     * @param string|null $value Value to set for the remindRrule property.
     */
-    public function setRemindRrule(?PatchRequestBody_remindRrule $value): void {
+    public function setRemindRrule(?string $value): void {
         $this->remindRrule = $value;
     }
 

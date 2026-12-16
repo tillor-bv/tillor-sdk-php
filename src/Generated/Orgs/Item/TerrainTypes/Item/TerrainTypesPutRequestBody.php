@@ -20,9 +20,9 @@ class TerrainTypesPutRequestBody implements AdditionalDataHolder, Parsable
     private ?TerrainTypesPutRequestBody_color $color = null;
     
     /**
-     * @var TerrainTypesPutRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?TerrainTypesPutRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $name The name property
@@ -63,9 +63,9 @@ class TerrainTypesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return TerrainTypesPutRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?TerrainTypesPutRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -77,7 +77,7 @@ class TerrainTypesPutRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'color' => fn(ParseNode $n) => $o->setColor($n->getEnumValue(TerrainTypesPutRequestBody_color::class)),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([TerrainTypesPutRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
         ];
     }
@@ -96,7 +96,7 @@ class TerrainTypesPutRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeEnumValue('color', $this->getColor());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -119,9 +119,9 @@ class TerrainTypesPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param TerrainTypesPutRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?TerrainTypesPutRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

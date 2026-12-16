@@ -30,9 +30,9 @@ class ClosuresPutRequestBody implements AdditionalDataHolder, Parsable
     private ?string $startDate = null;
     
     /**
-     * @var ClosuresPutRequestBody_terrainTypeId|null $terrainTypeId The terrainTypeId property
+     * @var string|null $terrainTypeId The terrainTypeId property
     */
-    private ?ClosuresPutRequestBody_terrainTypeId $terrainTypeId = null;
+    private ?string $terrainTypeId = null;
     
     /**
      * Instantiates a new ClosuresPutRequestBody and sets the default values.
@@ -76,7 +76,7 @@ class ClosuresPutRequestBody implements AdditionalDataHolder, Parsable
             'endDate' => fn(ParseNode $n) => $o->setEndDate($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'startDate' => fn(ParseNode $n) => $o->setStartDate($n->getStringValue()),
-            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getObjectValue([ClosuresPutRequestBody_terrainTypeId::class, 'createFromDiscriminatorValue'])),
+            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getStringValue()),
         ];
     }
 
@@ -98,9 +98,9 @@ class ClosuresPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the terrainTypeId property value. The terrainTypeId property
-     * @return ClosuresPutRequestBody_terrainTypeId|null
+     * @return string|null
     */
-    public function getTerrainTypeId(): ?ClosuresPutRequestBody_terrainTypeId {
+    public function getTerrainTypeId(): ?string {
         return $this->terrainTypeId;
     }
 
@@ -112,7 +112,7 @@ class ClosuresPutRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('endDate', $this->getEndDate());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('startDate', $this->getStartDate());
-        $writer->writeObjectValue('terrainTypeId', $this->getTerrainTypeId());
+        $writer->writeStringValue('terrainTypeId', $this->getTerrainTypeId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -150,9 +150,9 @@ class ClosuresPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the terrainTypeId property value. The terrainTypeId property
-     * @param ClosuresPutRequestBody_terrainTypeId|null $value Value to set for the terrainTypeId property.
+     * @param string|null $value Value to set for the terrainTypeId property.
     */
-    public function setTerrainTypeId(?ClosuresPutRequestBody_terrainTypeId $value): void {
+    public function setTerrainTypeId(?string $value): void {
         $this->terrainTypeId = $value;
     }
 

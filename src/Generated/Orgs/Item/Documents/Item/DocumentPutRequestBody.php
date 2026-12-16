@@ -15,9 +15,9 @@ class DocumentPutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var DocumentPutRequestBody_customerId|null $customerId The customerId property
+     * @var string|null $customerId The customerId property
     */
-    private ?DocumentPutRequestBody_customerId $customerId = null;
+    private ?string $customerId = null;
     
     /**
      * @var DocumentPutRequestBody_customFields|null $customFields The customFields property
@@ -25,9 +25,9 @@ class DocumentPutRequestBody implements AdditionalDataHolder, Parsable
     private ?DocumentPutRequestBody_customFields $customFields = null;
     
     /**
-     * @var DocumentPutRequestBody_name|null $name The name property
+     * @var string|null $name The name property
     */
-    private ?DocumentPutRequestBody_name $name = null;
+    private ?string $name = null;
     
     /**
      * @var DocumentPutRequestBody_userMetadata|null $userMetadata The userMetadata property
@@ -60,9 +60,9 @@ class DocumentPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the customerId property value. The customerId property
-     * @return DocumentPutRequestBody_customerId|null
+     * @return string|null
     */
-    public function getCustomerId(): ?DocumentPutRequestBody_customerId {
+    public function getCustomerId(): ?string {
         return $this->customerId;
     }
 
@@ -82,17 +82,17 @@ class DocumentPutRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([DocumentPutRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
-            'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getObjectValue([DocumentPutRequestBody_customerId::class, 'createFromDiscriminatorValue'])),
-            'name' => fn(ParseNode $n) => $o->setName($n->getObjectValue([DocumentPutRequestBody_name::class, 'createFromDiscriminatorValue'])),
+            'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'userMetadata' => fn(ParseNode $n) => $o->setUserMetadata($n->getObjectValue([DocumentPutRequestBody_userMetadata::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
     /**
      * Gets the name property value. The name property
-     * @return DocumentPutRequestBody_name|null
+     * @return string|null
     */
-    public function getName(): ?DocumentPutRequestBody_name {
+    public function getName(): ?string {
         return $this->name;
     }
 
@@ -109,9 +109,9 @@ class DocumentPutRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('customerId', $this->getCustomerId());
+        $writer->writeStringValue('customerId', $this->getCustomerId());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
-        $writer->writeObjectValue('name', $this->getName());
+        $writer->writeStringValue('name', $this->getName());
         $writer->writeObjectValue('userMetadata', $this->getUserMetadata());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -126,9 +126,9 @@ class DocumentPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the customerId property value. The customerId property
-     * @param DocumentPutRequestBody_customerId|null $value Value to set for the customerId property.
+     * @param string|null $value Value to set for the customerId property.
     */
-    public function setCustomerId(?DocumentPutRequestBody_customerId $value): void {
+    public function setCustomerId(?string $value): void {
         $this->customerId = $value;
     }
 
@@ -142,9 +142,9 @@ class DocumentPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the name property value. The name property
-     * @param DocumentPutRequestBody_name|null $value Value to set for the name property.
+     * @param string|null $value Value to set for the name property.
     */
-    public function setName(?DocumentPutRequestBody_name $value): void {
+    public function setName(?string $value): void {
         $this->name = $value;
     }
 

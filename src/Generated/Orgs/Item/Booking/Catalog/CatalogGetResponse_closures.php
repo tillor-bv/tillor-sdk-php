@@ -35,9 +35,9 @@ class CatalogGetResponse_closures implements AdditionalDataHolder, Parsable
     private ?string $startDate = null;
     
     /**
-     * @var CatalogGetResponse_closures_terrainTypeId|null $terrainTypeId The terrainTypeId property
+     * @var string|null $terrainTypeId The terrainTypeId property
     */
-    private ?CatalogGetResponse_closures_terrainTypeId $terrainTypeId = null;
+    private ?string $terrainTypeId = null;
     
     /**
      * Instantiates a new CatalogGetResponse_closures and sets the default values.
@@ -82,7 +82,7 @@ class CatalogGetResponse_closures implements AdditionalDataHolder, Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'startDate' => fn(ParseNode $n) => $o->setStartDate($n->getStringValue()),
-            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getObjectValue([CatalogGetResponse_closures_terrainTypeId::class, 'createFromDiscriminatorValue'])),
+            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getStringValue()),
         ];
     }
 
@@ -112,9 +112,9 @@ class CatalogGetResponse_closures implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the terrainTypeId property value. The terrainTypeId property
-     * @return CatalogGetResponse_closures_terrainTypeId|null
+     * @return string|null
     */
-    public function getTerrainTypeId(): ?CatalogGetResponse_closures_terrainTypeId {
+    public function getTerrainTypeId(): ?string {
         return $this->terrainTypeId;
     }
 
@@ -127,7 +127,7 @@ class CatalogGetResponse_closures implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('startDate', $this->getStartDate());
-        $writer->writeObjectValue('terrainTypeId', $this->getTerrainTypeId());
+        $writer->writeStringValue('terrainTypeId', $this->getTerrainTypeId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -173,9 +173,9 @@ class CatalogGetResponse_closures implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the terrainTypeId property value. The terrainTypeId property
-     * @param CatalogGetResponse_closures_terrainTypeId|null $value Value to set for the terrainTypeId property.
+     * @param string|null $value Value to set for the terrainTypeId property.
     */
-    public function setTerrainTypeId(?CatalogGetResponse_closures_terrainTypeId $value): void {
+    public function setTerrainTypeId(?string $value): void {
         $this->terrainTypeId = $value;
     }
 

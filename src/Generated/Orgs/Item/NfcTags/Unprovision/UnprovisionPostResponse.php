@@ -20,9 +20,9 @@ class UnprovisionPostResponse implements AdditionalDataHolder, Parsable
     private ?bool $alreadyUnprovisioned = null;
     
     /**
-     * @var UnprovisionPostResponse_tagId|null $tagId The tagId property
+     * @var string|null $tagId The tagId property
     */
-    private ?UnprovisionPostResponse_tagId $tagId = null;
+    private ?string $tagId = null;
     
     /**
      * Instantiates a new UnprovisionPostResponse and sets the default values.
@@ -64,15 +64,15 @@ class UnprovisionPostResponse implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'alreadyUnprovisioned' => fn(ParseNode $n) => $o->setAlreadyUnprovisioned($n->getBooleanValue()),
-            'tagId' => fn(ParseNode $n) => $o->setTagId($n->getObjectValue([UnprovisionPostResponse_tagId::class, 'createFromDiscriminatorValue'])),
+            'tagId' => fn(ParseNode $n) => $o->setTagId($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the tagId property value. The tagId property
-     * @return UnprovisionPostResponse_tagId|null
+     * @return string|null
     */
-    public function getTagId(): ?UnprovisionPostResponse_tagId {
+    public function getTagId(): ?string {
         return $this->tagId;
     }
 
@@ -82,7 +82,7 @@ class UnprovisionPostResponse implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('alreadyUnprovisioned', $this->getAlreadyUnprovisioned());
-        $writer->writeObjectValue('tagId', $this->getTagId());
+        $writer->writeStringValue('tagId', $this->getTagId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +104,9 @@ class UnprovisionPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the tagId property value. The tagId property
-     * @param UnprovisionPostResponse_tagId|null $value Value to set for the tagId property.
+     * @param string|null $value Value to set for the tagId property.
     */
-    public function setTagId(?UnprovisionPostResponse_tagId $value): void {
+    public function setTagId(?string $value): void {
         $this->tagId = $value;
     }
 

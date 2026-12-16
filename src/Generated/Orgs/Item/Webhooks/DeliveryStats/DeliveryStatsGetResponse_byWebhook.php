@@ -20,14 +20,14 @@ class DeliveryStatsGetResponse_byWebhook implements AdditionalDataHolder, Parsab
     private ?bool $enabled = null;
     
     /**
-     * @var DeliveryStatsGetResponse_byWebhook_lastError|null $lastError The lastError property
+     * @var string|null $lastError The lastError property
     */
-    private ?DeliveryStatsGetResponse_byWebhook_lastError $lastError = null;
+    private ?string $lastError = null;
     
     /**
-     * @var DeliveryStatsGetResponse_byWebhook_lastPayload|null $lastPayload The lastPayload property
+     * @var string|null $lastPayload The lastPayload property
     */
-    private ?DeliveryStatsGetResponse_byWebhook_lastPayload $lastPayload = null;
+    private ?string $lastPayload = null;
     
     /**
      * @var int|null $pendingRetry The pendingRetry property
@@ -89,8 +89,8 @@ class DeliveryStatsGetResponse_byWebhook implements AdditionalDataHolder, Parsab
         $o = $this;
         return  [
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
-            'lastError' => fn(ParseNode $n) => $o->setLastError($n->getObjectValue([DeliveryStatsGetResponse_byWebhook_lastError::class, 'createFromDiscriminatorValue'])),
-            'lastPayload' => fn(ParseNode $n) => $o->setLastPayload($n->getObjectValue([DeliveryStatsGetResponse_byWebhook_lastPayload::class, 'createFromDiscriminatorValue'])),
+            'lastError' => fn(ParseNode $n) => $o->setLastError($n->getStringValue()),
+            'lastPayload' => fn(ParseNode $n) => $o->setLastPayload($n->getStringValue()),
             'pendingRetry' => fn(ParseNode $n) => $o->setPendingRetry($n->getIntegerValue()),
             'permanentlyFailed' => fn(ParseNode $n) => $o->setPermanentlyFailed($n->getIntegerValue()),
             'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
@@ -100,17 +100,17 @@ class DeliveryStatsGetResponse_byWebhook implements AdditionalDataHolder, Parsab
 
     /**
      * Gets the lastError property value. The lastError property
-     * @return DeliveryStatsGetResponse_byWebhook_lastError|null
+     * @return string|null
     */
-    public function getLastError(): ?DeliveryStatsGetResponse_byWebhook_lastError {
+    public function getLastError(): ?string {
         return $this->lastError;
     }
 
     /**
      * Gets the lastPayload property value. The lastPayload property
-     * @return DeliveryStatsGetResponse_byWebhook_lastPayload|null
+     * @return string|null
     */
-    public function getLastPayload(): ?DeliveryStatsGetResponse_byWebhook_lastPayload {
+    public function getLastPayload(): ?string {
         return $this->lastPayload;
     }
 
@@ -152,8 +152,8 @@ class DeliveryStatsGetResponse_byWebhook implements AdditionalDataHolder, Parsab
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('enabled', $this->getEnabled());
-        $writer->writeObjectValue('lastError', $this->getLastError());
-        $writer->writeObjectValue('lastPayload', $this->getLastPayload());
+        $writer->writeStringValue('lastError', $this->getLastError());
+        $writer->writeStringValue('lastPayload', $this->getLastPayload());
         $writer->writeIntegerValue('pendingRetry', $this->getPendingRetry());
         $writer->writeIntegerValue('permanentlyFailed', $this->getPermanentlyFailed());
         $writer->writeStringValue('url', $this->getUrl());
@@ -179,17 +179,17 @@ class DeliveryStatsGetResponse_byWebhook implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the lastError property value. The lastError property
-     * @param DeliveryStatsGetResponse_byWebhook_lastError|null $value Value to set for the lastError property.
+     * @param string|null $value Value to set for the lastError property.
     */
-    public function setLastError(?DeliveryStatsGetResponse_byWebhook_lastError $value): void {
+    public function setLastError(?string $value): void {
         $this->lastError = $value;
     }
 
     /**
      * Sets the lastPayload property value. The lastPayload property
-     * @param DeliveryStatsGetResponse_byWebhook_lastPayload|null $value Value to set for the lastPayload property.
+     * @param string|null $value Value to set for the lastPayload property.
     */
-    public function setLastPayload(?DeliveryStatsGetResponse_byWebhook_lastPayload $value): void {
+    public function setLastPayload(?string $value): void {
         $this->lastPayload = $value;
     }
 

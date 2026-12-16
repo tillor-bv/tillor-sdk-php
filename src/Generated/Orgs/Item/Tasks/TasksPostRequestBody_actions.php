@@ -15,9 +15,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var TasksPostRequestBody_actions_automationId|null $automationId The automationId property
+     * @var string|null $automationId The automationId property
     */
-    private ?TasksPostRequestBody_actions_automationId $automationId = null;
+    private ?string $automationId = null;
     
     /**
      * @var TasksPostRequestBody_actions_color|null $color The color property
@@ -25,9 +25,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
     private ?TasksPostRequestBody_actions_color $color = null;
     
     /**
-     * @var TasksPostRequestBody_actions_confirmDescription|null $confirmDescription The confirmDescription property
+     * @var string|null $confirmDescription The confirmDescription property
     */
-    private ?TasksPostRequestBody_actions_confirmDescription $confirmDescription = null;
+    private ?string $confirmDescription = null;
     
     /**
      * @var TasksPostRequestBody_actions_confirmLevel|null $confirmLevel The confirmLevel property
@@ -35,9 +35,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
     private ?TasksPostRequestBody_actions_confirmLevel $confirmLevel = null;
     
     /**
-     * @var TasksPostRequestBody_actions_confirmTitle|null $confirmTitle The confirmTitle property
+     * @var string|null $confirmTitle The confirmTitle property
     */
-    private ?TasksPostRequestBody_actions_confirmTitle $confirmTitle = null;
+    private ?string $confirmTitle = null;
     
     /**
      * @var TasksPostRequestBody_actions_icon|null $icon The icon property
@@ -50,9 +50,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var TasksPostRequestBody_actions_key|null $key The key property
+     * @var string|null $key The key property
     */
-    private ?TasksPostRequestBody_actions_key $key = null;
+    private ?string $key = null;
     
     /**
      * @var string|null $label The label property
@@ -102,9 +102,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the automationId property value. The automationId property
-     * @return TasksPostRequestBody_actions_automationId|null
+     * @return string|null
     */
-    public function getAutomationId(): ?TasksPostRequestBody_actions_automationId {
+    public function getAutomationId(): ?string {
         return $this->automationId;
     }
 
@@ -118,9 +118,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the confirmDescription property value. The confirmDescription property
-     * @return TasksPostRequestBody_actions_confirmDescription|null
+     * @return string|null
     */
-    public function getConfirmDescription(): ?TasksPostRequestBody_actions_confirmDescription {
+    public function getConfirmDescription(): ?string {
         return $this->confirmDescription;
     }
 
@@ -134,9 +134,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the confirmTitle property value. The confirmTitle property
-     * @return TasksPostRequestBody_actions_confirmTitle|null
+     * @return string|null
     */
-    public function getConfirmTitle(): ?TasksPostRequestBody_actions_confirmTitle {
+    public function getConfirmTitle(): ?string {
         return $this->confirmTitle;
     }
 
@@ -147,14 +147,14 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'automationId' => fn(ParseNode $n) => $o->setAutomationId($n->getObjectValue([TasksPostRequestBody_actions_automationId::class, 'createFromDiscriminatorValue'])),
+            'automationId' => fn(ParseNode $n) => $o->setAutomationId($n->getStringValue()),
             'color' => fn(ParseNode $n) => $o->setColor($n->getEnumValue(TasksPostRequestBody_actions_color::class)),
-            'confirmDescription' => fn(ParseNode $n) => $o->setConfirmDescription($n->getObjectValue([TasksPostRequestBody_actions_confirmDescription::class, 'createFromDiscriminatorValue'])),
-            'confirmLevel' => fn(ParseNode $n) => $o->setConfirmLevel($n->getObjectValue([TasksPostRequestBody_actions_confirmLevel::class, 'createFromDiscriminatorValue'])),
-            'confirmTitle' => fn(ParseNode $n) => $o->setConfirmTitle($n->getObjectValue([TasksPostRequestBody_actions_confirmTitle::class, 'createFromDiscriminatorValue'])),
-            'icon' => fn(ParseNode $n) => $o->setIcon($n->getObjectValue([TasksPostRequestBody_actions_icon::class, 'createFromDiscriminatorValue'])),
+            'confirmDescription' => fn(ParseNode $n) => $o->setConfirmDescription($n->getStringValue()),
+            'confirmLevel' => fn(ParseNode $n) => $o->setConfirmLevel($n->getEnumValue(TasksPostRequestBody_actions_confirmLevel::class)),
+            'confirmTitle' => fn(ParseNode $n) => $o->setConfirmTitle($n->getStringValue()),
+            'icon' => fn(ParseNode $n) => $o->setIcon($n->getEnumValue(TasksPostRequestBody_actions_icon::class)),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'key' => fn(ParseNode $n) => $o->setKey($n->getObjectValue([TasksPostRequestBody_actions_key::class, 'createFromDiscriminatorValue'])),
+            'key' => fn(ParseNode $n) => $o->setKey($n->getStringValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'requiresConfirmation' => fn(ParseNode $n) => $o->setRequiresConfirmation($n->getBooleanValue()),
             'requiresNote' => fn(ParseNode $n) => $o->setRequiresNote($n->getBooleanValue()),
@@ -180,9 +180,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the key property value. The key property
-     * @return TasksPostRequestBody_actions_key|null
+     * @return string|null
     */
-    public function getKey(): ?TasksPostRequestBody_actions_key {
+    public function getKey(): ?string {
         return $this->key;
     }
 
@@ -223,14 +223,14 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('automationId', $this->getAutomationId());
+        $writer->writeStringValue('automationId', $this->getAutomationId());
         $writer->writeEnumValue('color', $this->getColor());
-        $writer->writeObjectValue('confirmDescription', $this->getConfirmDescription());
-        $writer->writeObjectValue('confirmLevel', $this->getConfirmLevel());
-        $writer->writeObjectValue('confirmTitle', $this->getConfirmTitle());
-        $writer->writeObjectValue('icon', $this->getIcon());
+        $writer->writeStringValue('confirmDescription', $this->getConfirmDescription());
+        $writer->writeEnumValue('confirmLevel', $this->getConfirmLevel());
+        $writer->writeStringValue('confirmTitle', $this->getConfirmTitle());
+        $writer->writeEnumValue('icon', $this->getIcon());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('key', $this->getKey());
+        $writer->writeStringValue('key', $this->getKey());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeBooleanValue('requiresConfirmation', $this->getRequiresConfirmation());
         $writer->writeBooleanValue('requiresNote', $this->getRequiresNote());
@@ -248,9 +248,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the automationId property value. The automationId property
-     * @param TasksPostRequestBody_actions_automationId|null $value Value to set for the automationId property.
+     * @param string|null $value Value to set for the automationId property.
     */
-    public function setAutomationId(?TasksPostRequestBody_actions_automationId $value): void {
+    public function setAutomationId(?string $value): void {
         $this->automationId = $value;
     }
 
@@ -264,9 +264,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the confirmDescription property value. The confirmDescription property
-     * @param TasksPostRequestBody_actions_confirmDescription|null $value Value to set for the confirmDescription property.
+     * @param string|null $value Value to set for the confirmDescription property.
     */
-    public function setConfirmDescription(?TasksPostRequestBody_actions_confirmDescription $value): void {
+    public function setConfirmDescription(?string $value): void {
         $this->confirmDescription = $value;
     }
 
@@ -280,9 +280,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the confirmTitle property value. The confirmTitle property
-     * @param TasksPostRequestBody_actions_confirmTitle|null $value Value to set for the confirmTitle property.
+     * @param string|null $value Value to set for the confirmTitle property.
     */
-    public function setConfirmTitle(?TasksPostRequestBody_actions_confirmTitle $value): void {
+    public function setConfirmTitle(?string $value): void {
         $this->confirmTitle = $value;
     }
 
@@ -304,9 +304,9 @@ class TasksPostRequestBody_actions implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the key property value. The key property
-     * @param TasksPostRequestBody_actions_key|null $value Value to set for the key property.
+     * @param string|null $value Value to set for the key property.
     */
-    public function setKey(?TasksPostRequestBody_actions_key $value): void {
+    public function setKey(?string $value): void {
         $this->key = $value;
     }
 

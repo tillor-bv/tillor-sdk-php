@@ -15,9 +15,9 @@ class SignedDocumentUrlGetResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var SignedDocumentUrlGetResponse_url|null $url The url property
+     * @var string|null $url The url property
     */
-    private ?SignedDocumentUrlGetResponse_url $url = null;
+    private ?string $url = null;
     
     /**
      * Instantiates a new SignedDocumentUrlGetResponse and sets the default values.
@@ -50,15 +50,15 @@ class SignedDocumentUrlGetResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'url' => fn(ParseNode $n) => $o->setUrl($n->getObjectValue([SignedDocumentUrlGetResponse_url::class, 'createFromDiscriminatorValue'])),
+            'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the url property value. The url property
-     * @return SignedDocumentUrlGetResponse_url|null
+     * @return string|null
     */
-    public function getUrl(): ?SignedDocumentUrlGetResponse_url {
+    public function getUrl(): ?string {
         return $this->url;
     }
 
@@ -67,7 +67,7 @@ class SignedDocumentUrlGetResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('url', $this->getUrl());
+        $writer->writeStringValue('url', $this->getUrl());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -81,9 +81,9 @@ class SignedDocumentUrlGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the url property value. The url property
-     * @param SignedDocumentUrlGetResponse_url|null $value Value to set for the url property.
+     * @param string|null $value Value to set for the url property.
     */
-    public function setUrl(?SignedDocumentUrlGetResponse_url $value): void {
+    public function setUrl(?string $value): void {
         $this->url = $value;
     }
 

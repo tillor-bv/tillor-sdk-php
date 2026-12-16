@@ -2,37 +2,105 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes TaskView_definitionMember1, TaskView_definitionMember2
-*/
-class TaskView_definition implements ComposedTypeWrapper, Parsable 
+class TaskView_definition implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var TaskView_definitionMember1|null $taskView_definitionMember1 Composed type representation for type TaskView_definitionMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?TaskView_definitionMember1 $taskView_definitionMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var TaskView_definitionMember2|null $taskView_definitionMember2 Composed type representation for type TaskView_definitionMember2
+     * @var array<TaskView_definition_columns>|null $columns The columns property
     */
-    private ?TaskView_definitionMember2 $taskView_definitionMember2 = null;
+    private ?array $columns = null;
     
+    /**
+     * @var TaskView_definition_filter|null $filter The filter property
+    */
+    private ?TaskView_definition_filter $filter = null;
+    
+    /**
+     * @var TaskView_definition_groupBy|null $groupBy The groupBy property
+    */
+    private ?TaskView_definition_groupBy $groupBy = null;
+    
+    /**
+     * @var array<TaskView_definition_lanes>|null $lanes The lanes property
+    */
+    private ?array $lanes = null;
+    
+    /**
+     * @var TaskView_definition_layout|null $layout The layout property
+    */
+    private ?TaskView_definition_layout $layout = null;
+    
+    /**
+     * @var TaskView_definition_showCompleted|null $showCompleted The showCompleted property
+    */
+    private ?TaskView_definition_showCompleted $showCompleted = null;
+    
+    /**
+     * @var bool|null $showUnassigned The showUnassigned property
+    */
+    private ?bool $showUnassigned = null;
+    
+    /**
+     * @var TaskView_definition_sortBy|null $sortBy The sortBy property
+    */
+    private ?TaskView_definition_sortBy $sortBy = null;
+    
+    /**
+     * @var TaskView_definition_sortDir|null $sortDir The sortDir property
+    */
+    private ?TaskView_definition_sortDir $sortDir = null;
+    
+    /**
+     * @var int|null $version The version property
+    */
+    private ?int $version = null;
+    
+    /**
+     * Instantiates a new TaskView_definition and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+        $this->setGroupBy(new TaskView_definition_groupBy('NONE'));
+        $this->setLayout(new TaskView_definition_layout('TABLE'));
+        $this->setShowCompleted(new TaskView_definition_showCompleted('all'));
+        $this->setShowUnassigned(false);
+        $this->setSortBy(new TaskView_definition_sortBy('MANUAL'));
+        $this->setSortDir(new TaskView_definition_sortDir('asc'));
+        $this->setVersion(1);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return TaskView_definition
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): TaskView_definition {
-        $result = new TaskView_definition();
-        $result->setTaskViewDefinitionMember1(new TaskView_definitionMember1());
-        $result->setTaskViewDefinitionMember2(new TaskView_definitionMember2());
-        return $result;
+        return new TaskView_definition();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the columns property value. The columns property
+     * @return array<TaskView_definition_columns>|null
+    */
+    public function getColumns(): ?array {
+        return $this->columns;
     }
 
     /**
@@ -40,26 +108,91 @@ class TaskView_definition implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getTaskViewDefinitionMember1() !== null || $this->getTaskViewDefinitionMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getTaskViewDefinitionMember1(), $this->getTaskViewDefinitionMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'columns' => fn(ParseNode $n) => $o->setColumns($n->getCollectionOfEnumValues(TaskView_definition_columns::class)),
+            'filter' => fn(ParseNode $n) => $o->setFilter($n->getObjectValue([TaskView_definition_filter::class, 'createFromDiscriminatorValue'])),
+            'groupBy' => fn(ParseNode $n) => $o->setGroupBy($n->getEnumValue(TaskView_definition_groupBy::class)),
+            'lanes' => fn(ParseNode $n) => $o->setLanes($n->getCollectionOfObjectValues([TaskView_definition_lanes::class, 'createFromDiscriminatorValue'])),
+            'layout' => fn(ParseNode $n) => $o->setLayout($n->getEnumValue(TaskView_definition_layout::class)),
+            'showCompleted' => fn(ParseNode $n) => $o->setShowCompleted($n->getEnumValue(TaskView_definition_showCompleted::class)),
+            'showUnassigned' => fn(ParseNode $n) => $o->setShowUnassigned($n->getBooleanValue()),
+            'sortBy' => fn(ParseNode $n) => $o->setSortBy($n->getEnumValue(TaskView_definition_sortBy::class)),
+            'sortDir' => fn(ParseNode $n) => $o->setSortDir($n->getEnumValue(TaskView_definition_sortDir::class)),
+            'version' => fn(ParseNode $n) => $o->setVersion($n->getIntegerValue()),
+        ];
     }
 
     /**
-     * Gets the TaskView_definitionMember1 property value. Composed type representation for type TaskView_definitionMember1
-     * @return TaskView_definitionMember1|null
+     * Gets the filter property value. The filter property
+     * @return TaskView_definition_filter|null
     */
-    public function getTaskViewDefinitionMember1(): ?TaskView_definitionMember1 {
-        return $this->taskView_definitionMember1;
+    public function getFilter(): ?TaskView_definition_filter {
+        return $this->filter;
     }
 
     /**
-     * Gets the TaskView_definitionMember2 property value. Composed type representation for type TaskView_definitionMember2
-     * @return TaskView_definitionMember2|null
+     * Gets the groupBy property value. The groupBy property
+     * @return TaskView_definition_groupBy|null
     */
-    public function getTaskViewDefinitionMember2(): ?TaskView_definitionMember2 {
-        return $this->taskView_definitionMember2;
+    public function getGroupBy(): ?TaskView_definition_groupBy {
+        return $this->groupBy;
+    }
+
+    /**
+     * Gets the lanes property value. The lanes property
+     * @return array<TaskView_definition_lanes>|null
+    */
+    public function getLanes(): ?array {
+        return $this->lanes;
+    }
+
+    /**
+     * Gets the layout property value. The layout property
+     * @return TaskView_definition_layout|null
+    */
+    public function getLayout(): ?TaskView_definition_layout {
+        return $this->layout;
+    }
+
+    /**
+     * Gets the showCompleted property value. The showCompleted property
+     * @return TaskView_definition_showCompleted|null
+    */
+    public function getShowCompleted(): ?TaskView_definition_showCompleted {
+        return $this->showCompleted;
+    }
+
+    /**
+     * Gets the showUnassigned property value. The showUnassigned property
+     * @return bool|null
+    */
+    public function getShowUnassigned(): ?bool {
+        return $this->showUnassigned;
+    }
+
+    /**
+     * Gets the sortBy property value. The sortBy property
+     * @return TaskView_definition_sortBy|null
+    */
+    public function getSortBy(): ?TaskView_definition_sortBy {
+        return $this->sortBy;
+    }
+
+    /**
+     * Gets the sortDir property value. The sortDir property
+     * @return TaskView_definition_sortDir|null
+    */
+    public function getSortDir(): ?TaskView_definition_sortDir {
+        return $this->sortDir;
+    }
+
+    /**
+     * Gets the version property value. The version property
+     * @return int|null
+    */
+    public function getVersion(): ?int {
+        return $this->version;
     }
 
     /**
@@ -67,23 +200,105 @@ class TaskView_definition implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getTaskViewDefinitionMember1(), $this->getTaskViewDefinitionMember2());
+        $writer->writeCollectionOfEnumValues('columns', $this->getColumns());
+        $writer->writeObjectValue('filter', $this->getFilter());
+        $writer->writeEnumValue('groupBy', $this->getGroupBy());
+        $writer->writeCollectionOfObjectValues('lanes', $this->getLanes());
+        $writer->writeEnumValue('layout', $this->getLayout());
+        $writer->writeEnumValue('showCompleted', $this->getShowCompleted());
+        $writer->writeBooleanValue('showUnassigned', $this->getShowUnassigned());
+        $writer->writeEnumValue('sortBy', $this->getSortBy());
+        $writer->writeEnumValue('sortDir', $this->getSortDir());
+        $writer->writeIntegerValue('version', $this->getVersion());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the TaskView_definitionMember1 property value. Composed type representation for type TaskView_definitionMember1
-     * @param TaskView_definitionMember1|null $value Value to set for the TaskView_definitionMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setTaskViewDefinitionMember1(?TaskView_definitionMember1 $value): void {
-        $this->taskView_definitionMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the TaskView_definitionMember2 property value. Composed type representation for type TaskView_definitionMember2
-     * @param TaskView_definitionMember2|null $value Value to set for the TaskView_definitionMember2 property.
+     * Sets the columns property value. The columns property
+     * @param array<TaskView_definition_columns>|null $value Value to set for the columns property.
     */
-    public function setTaskViewDefinitionMember2(?TaskView_definitionMember2 $value): void {
-        $this->taskView_definitionMember2 = $value;
+    public function setColumns(?array $value): void {
+        $this->columns = $value;
+    }
+
+    /**
+     * Sets the filter property value. The filter property
+     * @param TaskView_definition_filter|null $value Value to set for the filter property.
+    */
+    public function setFilter(?TaskView_definition_filter $value): void {
+        $this->filter = $value;
+    }
+
+    /**
+     * Sets the groupBy property value. The groupBy property
+     * @param TaskView_definition_groupBy|null $value Value to set for the groupBy property.
+    */
+    public function setGroupBy(?TaskView_definition_groupBy $value): void {
+        $this->groupBy = $value;
+    }
+
+    /**
+     * Sets the lanes property value. The lanes property
+     * @param array<TaskView_definition_lanes>|null $value Value to set for the lanes property.
+    */
+    public function setLanes(?array $value): void {
+        $this->lanes = $value;
+    }
+
+    /**
+     * Sets the layout property value. The layout property
+     * @param TaskView_definition_layout|null $value Value to set for the layout property.
+    */
+    public function setLayout(?TaskView_definition_layout $value): void {
+        $this->layout = $value;
+    }
+
+    /**
+     * Sets the showCompleted property value. The showCompleted property
+     * @param TaskView_definition_showCompleted|null $value Value to set for the showCompleted property.
+    */
+    public function setShowCompleted(?TaskView_definition_showCompleted $value): void {
+        $this->showCompleted = $value;
+    }
+
+    /**
+     * Sets the showUnassigned property value. The showUnassigned property
+     * @param bool|null $value Value to set for the showUnassigned property.
+    */
+    public function setShowUnassigned(?bool $value): void {
+        $this->showUnassigned = $value;
+    }
+
+    /**
+     * Sets the sortBy property value. The sortBy property
+     * @param TaskView_definition_sortBy|null $value Value to set for the sortBy property.
+    */
+    public function setSortBy(?TaskView_definition_sortBy $value): void {
+        $this->sortBy = $value;
+    }
+
+    /**
+     * Sets the sortDir property value. The sortDir property
+     * @param TaskView_definition_sortDir|null $value Value to set for the sortDir property.
+    */
+    public function setSortDir(?TaskView_definition_sortDir $value): void {
+        $this->sortDir = $value;
+    }
+
+    /**
+     * Sets the version property value. The version property
+     * @param int|null $value Value to set for the version property.
+    */
+    public function setVersion(?int $value): void {
+        $this->version = $value;
     }
 
 }

@@ -41,9 +41,9 @@ class ExtendOccupationCreditSources implements AdditionalDataHolder, Parsable
     private ?float $creditedQuantity = null;
     
     /**
-     * @var ExtendOccupationCreditSources_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?ExtendOccupationCreditSources_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $endDate The endDate property
@@ -166,9 +166,9 @@ class ExtendOccupationCreditSources implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return ExtendOccupationCreditSources_description|null
+     * @return string|null
     */
-    public function getDescription(): ?ExtendOccupationCreditSources_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -192,7 +192,7 @@ class ExtendOccupationCreditSources implements AdditionalDataHolder, Parsable
             'billingPeriod' => fn(ParseNode $n) => $o->setBillingPeriod($n->getObjectValue([ExtendOccupationCreditSources_billingPeriod::class, 'createFromDiscriminatorValue'])),
             'creditedAmountTotal' => fn(ParseNode $n) => $o->setCreditedAmountTotal($n->getFloatValue()),
             'creditedQuantity' => fn(ParseNode $n) => $o->setCreditedQuantity($n->getFloatValue()),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([ExtendOccupationCreditSources_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'endDate' => fn(ParseNode $n) => $o->setEndDate($n->getStringValue()),
             'invoiceDate' => fn(ParseNode $n) => $o->setInvoiceDate($n->getDateTimeValue()),
             'invoiceDisplayId' => fn(ParseNode $n) => $o->setInvoiceDisplayId($n->getStringValue()),
@@ -297,7 +297,7 @@ class ExtendOccupationCreditSources implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('billingPeriod', $this->getBillingPeriod());
         $writer->writeFloatValue('creditedAmountTotal', $this->getCreditedAmountTotal());
         $writer->writeFloatValue('creditedQuantity', $this->getCreditedQuantity());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('endDate', $this->getEndDate());
         $writer->writeDateTimeValue('invoiceDate', $this->getInvoiceDate());
         $writer->writeStringValue('invoiceDisplayId', $this->getInvoiceDisplayId());
@@ -362,9 +362,9 @@ class ExtendOccupationCreditSources implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param ExtendOccupationCreditSources_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?ExtendOccupationCreditSources_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

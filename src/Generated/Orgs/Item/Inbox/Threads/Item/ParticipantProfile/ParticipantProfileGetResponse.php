@@ -15,14 +15,14 @@ class ParticipantProfileGetResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ParticipantProfileGetResponse_profileUrl|null $profileUrl The profileUrl property
+     * @var string|null $profileUrl The profileUrl property
     */
-    private ?ParticipantProfileGetResponse_profileUrl $profileUrl = null;
+    private ?string $profileUrl = null;
     
     /**
-     * @var ParticipantProfileGetResponse_username|null $username The username property
+     * @var string|null $username The username property
     */
-    private ?ParticipantProfileGetResponse_username $username = null;
+    private ?string $username = null;
     
     /**
      * Instantiates a new ParticipantProfileGetResponse and sets the default values.
@@ -55,24 +55,24 @@ class ParticipantProfileGetResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'profileUrl' => fn(ParseNode $n) => $o->setProfileUrl($n->getObjectValue([ParticipantProfileGetResponse_profileUrl::class, 'createFromDiscriminatorValue'])),
-            'username' => fn(ParseNode $n) => $o->setUsername($n->getObjectValue([ParticipantProfileGetResponse_username::class, 'createFromDiscriminatorValue'])),
+            'profileUrl' => fn(ParseNode $n) => $o->setProfileUrl($n->getStringValue()),
+            'username' => fn(ParseNode $n) => $o->setUsername($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the profileUrl property value. The profileUrl property
-     * @return ParticipantProfileGetResponse_profileUrl|null
+     * @return string|null
     */
-    public function getProfileUrl(): ?ParticipantProfileGetResponse_profileUrl {
+    public function getProfileUrl(): ?string {
         return $this->profileUrl;
     }
 
     /**
      * Gets the username property value. The username property
-     * @return ParticipantProfileGetResponse_username|null
+     * @return string|null
     */
-    public function getUsername(): ?ParticipantProfileGetResponse_username {
+    public function getUsername(): ?string {
         return $this->username;
     }
 
@@ -81,8 +81,8 @@ class ParticipantProfileGetResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('profileUrl', $this->getProfileUrl());
-        $writer->writeObjectValue('username', $this->getUsername());
+        $writer->writeStringValue('profileUrl', $this->getProfileUrl());
+        $writer->writeStringValue('username', $this->getUsername());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -96,17 +96,17 @@ class ParticipantProfileGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the profileUrl property value. The profileUrl property
-     * @param ParticipantProfileGetResponse_profileUrl|null $value Value to set for the profileUrl property.
+     * @param string|null $value Value to set for the profileUrl property.
     */
-    public function setProfileUrl(?ParticipantProfileGetResponse_profileUrl $value): void {
+    public function setProfileUrl(?string $value): void {
         $this->profileUrl = $value;
     }
 
     /**
      * Sets the username property value. The username property
-     * @param ParticipantProfileGetResponse_username|null $value Value to set for the username property.
+     * @param string|null $value Value to set for the username property.
     */
-    public function setUsername(?ParticipantProfileGetResponse_username $value): void {
+    public function setUsername(?string $value): void {
         $this->username = $value;
     }
 

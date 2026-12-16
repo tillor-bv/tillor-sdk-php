@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\Controllers\Item;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -35,14 +36,14 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
     private ?ControllersPutRequestBody_settings_internetConnectionPreference $internetConnectionPreference = null;
     
     /**
-     * @var ControllersPutRequestBody_settings_internetConnectionWifiPassword|null $internetConnectionWifiPassword The internetConnectionWifiPassword property
+     * @var string|null $internetConnectionWifiPassword The internetConnectionWifiPassword property
     */
-    private ?ControllersPutRequestBody_settings_internetConnectionWifiPassword $internetConnectionWifiPassword = null;
+    private ?string $internetConnectionWifiPassword = null;
     
     /**
-     * @var ControllersPutRequestBody_settings_internetConnectionWifiSsid|null $internetConnectionWifiSsid The internetConnectionWifiSsid property
+     * @var string|null $internetConnectionWifiSsid The internetConnectionWifiSsid property
     */
-    private ?ControllersPutRequestBody_settings_internetConnectionWifiSsid $internetConnectionWifiSsid = null;
+    private ?string $internetConnectionWifiSsid = null;
     
     /**
      * @var bool|null $ioReadOnly The ioReadOnly property
@@ -70,9 +71,9 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
     private ?int $startRelayMs = null;
     
     /**
-     * @var ControllersPutRequestBody_settings_targetVersion|null $targetVersion The targetVersion property
+     * @var string|null $targetVersion The targetVersion property
     */
-    private ?ControllersPutRequestBody_settings_targetVersion $targetVersion = null;
+    private ?string $targetVersion = null;
     
     /**
      * @var ControllersPutRequestBody_settings_updateFrequency|null $updateFrequency The updateFrequency property
@@ -80,14 +81,14 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
     private ?ControllersPutRequestBody_settings_updateFrequency $updateFrequency = null;
     
     /**
-     * @var ControllersPutRequestBody_settings_updatePeriodFrom|null $updatePeriodFrom The updatePeriodFrom property
+     * @var DateTime|null $updatePeriodFrom The updatePeriodFrom property
     */
-    private ?ControllersPutRequestBody_settings_updatePeriodFrom $updatePeriodFrom = null;
+    private ?DateTime $updatePeriodFrom = null;
     
     /**
-     * @var ControllersPutRequestBody_settings_updatePeriodTo|null $updatePeriodTo The updatePeriodTo property
+     * @var DateTime|null $updatePeriodTo The updatePeriodTo property
     */
-    private ?ControllersPutRequestBody_settings_updatePeriodTo $updatePeriodTo = null;
+    private ?DateTime $updatePeriodTo = null;
     
     /**
      * @var array<ControllersPutRequestBody_settings_wifiNetworks>|null $wifiNetworks The wifiNetworks property
@@ -153,17 +154,17 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
             'aclEnabled' => fn(ParseNode $n) => $o->setAclEnabled($n->getBooleanValue()),
             'aclPriority' => fn(ParseNode $n) => $o->setAclPriority($n->getEnumValue(ControllersPutRequestBody_settings_aclPriority::class)),
             'internetConnectionPreference' => fn(ParseNode $n) => $o->setInternetConnectionPreference($n->getEnumValue(ControllersPutRequestBody_settings_internetConnectionPreference::class)),
-            'internetConnectionWifiPassword' => fn(ParseNode $n) => $o->setInternetConnectionWifiPassword($n->getObjectValue([ControllersPutRequestBody_settings_internetConnectionWifiPassword::class, 'createFromDiscriminatorValue'])),
-            'internetConnectionWifiSsid' => fn(ParseNode $n) => $o->setInternetConnectionWifiSsid($n->getObjectValue([ControllersPutRequestBody_settings_internetConnectionWifiSsid::class, 'createFromDiscriminatorValue'])),
+            'internetConnectionWifiPassword' => fn(ParseNode $n) => $o->setInternetConnectionWifiPassword($n->getStringValue()),
+            'internetConnectionWifiSsid' => fn(ParseNode $n) => $o->setInternetConnectionWifiSsid($n->getStringValue()),
             'ioReadOnly' => fn(ParseNode $n) => $o->setIoReadOnly($n->getBooleanValue()),
             'relayPort' => fn(ParseNode $n) => $o->setRelayPort($n->getIntegerValue()),
             'relayType' => fn(ParseNode $n) => $o->setRelayType($n->getEnumValue(ControllersPutRequestBody_settings_relayType::class)),
             'skipOtaUpdates' => fn(ParseNode $n) => $o->setSkipOtaUpdates($n->getBooleanValue()),
             'startRelayMs' => fn(ParseNode $n) => $o->setStartRelayMs($n->getIntegerValue()),
-            'targetVersion' => fn(ParseNode $n) => $o->setTargetVersion($n->getObjectValue([ControllersPutRequestBody_settings_targetVersion::class, 'createFromDiscriminatorValue'])),
+            'targetVersion' => fn(ParseNode $n) => $o->setTargetVersion($n->getStringValue()),
             'updateFrequency' => fn(ParseNode $n) => $o->setUpdateFrequency($n->getEnumValue(ControllersPutRequestBody_settings_updateFrequency::class)),
-            'updatePeriodFrom' => fn(ParseNode $n) => $o->setUpdatePeriodFrom($n->getObjectValue([ControllersPutRequestBody_settings_updatePeriodFrom::class, 'createFromDiscriminatorValue'])),
-            'updatePeriodTo' => fn(ParseNode $n) => $o->setUpdatePeriodTo($n->getObjectValue([ControllersPutRequestBody_settings_updatePeriodTo::class, 'createFromDiscriminatorValue'])),
+            'updatePeriodFrom' => fn(ParseNode $n) => $o->setUpdatePeriodFrom($n->getDateTimeValue()),
+            'updatePeriodTo' => fn(ParseNode $n) => $o->setUpdatePeriodTo($n->getDateTimeValue()),
             'wifiNetworks' => fn(ParseNode $n) => $o->setWifiNetworks($n->getCollectionOfObjectValues([ControllersPutRequestBody_settings_wifiNetworks::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -178,17 +179,17 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
 
     /**
      * Gets the internetConnectionWifiPassword property value. The internetConnectionWifiPassword property
-     * @return ControllersPutRequestBody_settings_internetConnectionWifiPassword|null
+     * @return string|null
     */
-    public function getInternetConnectionWifiPassword(): ?ControllersPutRequestBody_settings_internetConnectionWifiPassword {
+    public function getInternetConnectionWifiPassword(): ?string {
         return $this->internetConnectionWifiPassword;
     }
 
     /**
      * Gets the internetConnectionWifiSsid property value. The internetConnectionWifiSsid property
-     * @return ControllersPutRequestBody_settings_internetConnectionWifiSsid|null
+     * @return string|null
     */
-    public function getInternetConnectionWifiSsid(): ?ControllersPutRequestBody_settings_internetConnectionWifiSsid {
+    public function getInternetConnectionWifiSsid(): ?string {
         return $this->internetConnectionWifiSsid;
     }
 
@@ -234,9 +235,9 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
 
     /**
      * Gets the targetVersion property value. The targetVersion property
-     * @return ControllersPutRequestBody_settings_targetVersion|null
+     * @return string|null
     */
-    public function getTargetVersion(): ?ControllersPutRequestBody_settings_targetVersion {
+    public function getTargetVersion(): ?string {
         return $this->targetVersion;
     }
 
@@ -250,17 +251,17 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
 
     /**
      * Gets the updatePeriodFrom property value. The updatePeriodFrom property
-     * @return ControllersPutRequestBody_settings_updatePeriodFrom|null
+     * @return DateTime|null
     */
-    public function getUpdatePeriodFrom(): ?ControllersPutRequestBody_settings_updatePeriodFrom {
+    public function getUpdatePeriodFrom(): ?DateTime {
         return $this->updatePeriodFrom;
     }
 
     /**
      * Gets the updatePeriodTo property value. The updatePeriodTo property
-     * @return ControllersPutRequestBody_settings_updatePeriodTo|null
+     * @return DateTime|null
     */
-    public function getUpdatePeriodTo(): ?ControllersPutRequestBody_settings_updatePeriodTo {
+    public function getUpdatePeriodTo(): ?DateTime {
         return $this->updatePeriodTo;
     }
 
@@ -281,17 +282,17 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
         $writer->writeBooleanValue('aclEnabled', $this->getAclEnabled());
         $writer->writeEnumValue('aclPriority', $this->getAclPriority());
         $writer->writeEnumValue('internetConnectionPreference', $this->getInternetConnectionPreference());
-        $writer->writeObjectValue('internetConnectionWifiPassword', $this->getInternetConnectionWifiPassword());
-        $writer->writeObjectValue('internetConnectionWifiSsid', $this->getInternetConnectionWifiSsid());
+        $writer->writeStringValue('internetConnectionWifiPassword', $this->getInternetConnectionWifiPassword());
+        $writer->writeStringValue('internetConnectionWifiSsid', $this->getInternetConnectionWifiSsid());
         $writer->writeBooleanValue('ioReadOnly', $this->getIoReadOnly());
         $writer->writeIntegerValue('relayPort', $this->getRelayPort());
         $writer->writeEnumValue('relayType', $this->getRelayType());
         $writer->writeBooleanValue('skipOtaUpdates', $this->getSkipOtaUpdates());
         $writer->writeIntegerValue('startRelayMs', $this->getStartRelayMs());
-        $writer->writeObjectValue('targetVersion', $this->getTargetVersion());
+        $writer->writeStringValue('targetVersion', $this->getTargetVersion());
         $writer->writeEnumValue('updateFrequency', $this->getUpdateFrequency());
-        $writer->writeObjectValue('updatePeriodFrom', $this->getUpdatePeriodFrom());
-        $writer->writeObjectValue('updatePeriodTo', $this->getUpdatePeriodTo());
+        $writer->writeDateTimeValue('updatePeriodFrom', $this->getUpdatePeriodFrom());
+        $writer->writeDateTimeValue('updatePeriodTo', $this->getUpdatePeriodTo());
         $writer->writeCollectionOfObjectValues('wifiNetworks', $this->getWifiNetworks());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -338,17 +339,17 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the internetConnectionWifiPassword property value. The internetConnectionWifiPassword property
-     * @param ControllersPutRequestBody_settings_internetConnectionWifiPassword|null $value Value to set for the internetConnectionWifiPassword property.
+     * @param string|null $value Value to set for the internetConnectionWifiPassword property.
     */
-    public function setInternetConnectionWifiPassword(?ControllersPutRequestBody_settings_internetConnectionWifiPassword $value): void {
+    public function setInternetConnectionWifiPassword(?string $value): void {
         $this->internetConnectionWifiPassword = $value;
     }
 
     /**
      * Sets the internetConnectionWifiSsid property value. The internetConnectionWifiSsid property
-     * @param ControllersPutRequestBody_settings_internetConnectionWifiSsid|null $value Value to set for the internetConnectionWifiSsid property.
+     * @param string|null $value Value to set for the internetConnectionWifiSsid property.
     */
-    public function setInternetConnectionWifiSsid(?ControllersPutRequestBody_settings_internetConnectionWifiSsid $value): void {
+    public function setInternetConnectionWifiSsid(?string $value): void {
         $this->internetConnectionWifiSsid = $value;
     }
 
@@ -394,9 +395,9 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the targetVersion property value. The targetVersion property
-     * @param ControllersPutRequestBody_settings_targetVersion|null $value Value to set for the targetVersion property.
+     * @param string|null $value Value to set for the targetVersion property.
     */
-    public function setTargetVersion(?ControllersPutRequestBody_settings_targetVersion $value): void {
+    public function setTargetVersion(?string $value): void {
         $this->targetVersion = $value;
     }
 
@@ -410,17 +411,17 @@ class ControllersPutRequestBody_settings implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the updatePeriodFrom property value. The updatePeriodFrom property
-     * @param ControllersPutRequestBody_settings_updatePeriodFrom|null $value Value to set for the updatePeriodFrom property.
+     * @param DateTime|null $value Value to set for the updatePeriodFrom property.
     */
-    public function setUpdatePeriodFrom(?ControllersPutRequestBody_settings_updatePeriodFrom $value): void {
+    public function setUpdatePeriodFrom(?DateTime $value): void {
         $this->updatePeriodFrom = $value;
     }
 
     /**
      * Sets the updatePeriodTo property value. The updatePeriodTo property
-     * @param ControllersPutRequestBody_settings_updatePeriodTo|null $value Value to set for the updatePeriodTo property.
+     * @param DateTime|null $value Value to set for the updatePeriodTo property.
     */
-    public function setUpdatePeriodTo(?ControllersPutRequestBody_settings_updatePeriodTo $value): void {
+    public function setUpdatePeriodTo(?DateTime $value): void {
         $this->updatePeriodTo = $value;
     }
 

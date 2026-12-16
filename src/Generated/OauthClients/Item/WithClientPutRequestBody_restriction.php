@@ -2,37 +2,56 @@
 
 namespace Tillor\Generated\OauthClients\Item;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-/**
- * Composed type wrapper for classes WithClientPutRequestBody_restrictionMember1, WithClientPutRequestBody_restrictionMember2
-*/
-class WithClientPutRequestBody_restriction implements ComposedTypeWrapper, Parsable 
+class WithClientPutRequestBody_restriction implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var WithClientPutRequestBody_restrictionMember1|null $withClientPutRequestBody_restrictionMember1 Composed type representation for type WithClientPutRequestBody_restrictionMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?WithClientPutRequestBody_restrictionMember1 $withClientPutRequestBody_restrictionMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var WithClientPutRequestBody_restrictionMember2|null $withClientPutRequestBody_restrictionMember2 Composed type representation for type WithClientPutRequestBody_restrictionMember2
+     * @var array<string>|null $groupIds The groupIds property
     */
-    private ?WithClientPutRequestBody_restrictionMember2 $withClientPutRequestBody_restrictionMember2 = null;
+    private ?array $groupIds = null;
     
+    /**
+     * @var string|null $organizationId The organizationId property
+    */
+    private ?string $organizationId = null;
+    
+    /**
+     * @var array<string>|null $permissions The permissions property
+    */
+    private ?array $permissions = null;
+    
+    /**
+     * Instantiates a new WithClientPutRequestBody_restriction and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return WithClientPutRequestBody_restriction
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): WithClientPutRequestBody_restriction {
-        $result = new WithClientPutRequestBody_restriction();
-        $result->setWithClientPutRequestBodyRestrictionMember1(new WithClientPutRequestBody_restrictionMember1());
-        $result->setWithClientPutRequestBodyRestrictionMember2(new WithClientPutRequestBody_restrictionMember2());
-        return $result;
+        return new WithClientPutRequestBody_restriction();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -40,26 +59,50 @@ class WithClientPutRequestBody_restriction implements ComposedTypeWrapper, Parsa
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getWithClientPutRequestBodyRestrictionMember1() !== null || $this->getWithClientPutRequestBodyRestrictionMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getWithClientPutRequestBodyRestrictionMember1(), $this->getWithClientPutRequestBodyRestrictionMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'groupIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setGroupIds($val);
+            },
+            'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'permissions' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setPermissions($val);
+            },
+        ];
     }
 
     /**
-     * Gets the WithClientPutRequestBody_restrictionMember1 property value. Composed type representation for type WithClientPutRequestBody_restrictionMember1
-     * @return WithClientPutRequestBody_restrictionMember1|null
+     * Gets the groupIds property value. The groupIds property
+     * @return array<string>|null
     */
-    public function getWithClientPutRequestBodyRestrictionMember1(): ?WithClientPutRequestBody_restrictionMember1 {
-        return $this->withClientPutRequestBody_restrictionMember1;
+    public function getGroupIds(): ?array {
+        return $this->groupIds;
     }
 
     /**
-     * Gets the WithClientPutRequestBody_restrictionMember2 property value. Composed type representation for type WithClientPutRequestBody_restrictionMember2
-     * @return WithClientPutRequestBody_restrictionMember2|null
+     * Gets the organizationId property value. The organizationId property
+     * @return string|null
     */
-    public function getWithClientPutRequestBodyRestrictionMember2(): ?WithClientPutRequestBody_restrictionMember2 {
-        return $this->withClientPutRequestBody_restrictionMember2;
+    public function getOrganizationId(): ?string {
+        return $this->organizationId;
+    }
+
+    /**
+     * Gets the permissions property value. The permissions property
+     * @return array<string>|null
+    */
+    public function getPermissions(): ?array {
+        return $this->permissions;
     }
 
     /**
@@ -67,23 +110,42 @@ class WithClientPutRequestBody_restriction implements ComposedTypeWrapper, Parsa
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getWithClientPutRequestBodyRestrictionMember1(), $this->getWithClientPutRequestBodyRestrictionMember2());
+        $writer->writeCollectionOfPrimitiveValues('groupIds', $this->getGroupIds());
+        $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeCollectionOfPrimitiveValues('permissions', $this->getPermissions());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the WithClientPutRequestBody_restrictionMember1 property value. Composed type representation for type WithClientPutRequestBody_restrictionMember1
-     * @param WithClientPutRequestBody_restrictionMember1|null $value Value to set for the WithClientPutRequestBody_restrictionMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setWithClientPutRequestBodyRestrictionMember1(?WithClientPutRequestBody_restrictionMember1 $value): void {
-        $this->withClientPutRequestBody_restrictionMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the WithClientPutRequestBody_restrictionMember2 property value. Composed type representation for type WithClientPutRequestBody_restrictionMember2
-     * @param WithClientPutRequestBody_restrictionMember2|null $value Value to set for the WithClientPutRequestBody_restrictionMember2 property.
+     * Sets the groupIds property value. The groupIds property
+     * @param array<string>|null $value Value to set for the groupIds property.
     */
-    public function setWithClientPutRequestBodyRestrictionMember2(?WithClientPutRequestBody_restrictionMember2 $value): void {
-        $this->withClientPutRequestBody_restrictionMember2 = $value;
+    public function setGroupIds(?array $value): void {
+        $this->groupIds = $value;
+    }
+
+    /**
+     * Sets the organizationId property value. The organizationId property
+     * @param string|null $value Value to set for the organizationId property.
+    */
+    public function setOrganizationId(?string $value): void {
+        $this->organizationId = $value;
+    }
+
+    /**
+     * Sets the permissions property value. The permissions property
+     * @param array<string>|null $value Value to set for the permissions property.
+    */
+    public function setPermissions(?array $value): void {
+        $this->permissions = $value;
     }
 
 }

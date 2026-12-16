@@ -36,9 +36,9 @@ class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolder, Pars
     private ?LedgerOpeningBalancesPostRequestBody_ledgerBalanceOverride $ledgerBalanceOverride = null;
     
     /**
-     * @var LedgerOpeningBalancesPostRequestBody_note|null $note The note property
+     * @var string|null $note The note property
     */
-    private ?LedgerOpeningBalancesPostRequestBody_note $note = null;
+    private ?string $note = null;
     
     /**
      * @var string|null $reference The reference property
@@ -96,7 +96,7 @@ class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolder, Pars
             'asOfDate' => fn(ParseNode $n) => $o->setAsOfDate($n->getDateValue()),
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getIntegerValue()),
             'ledgerBalanceOverride' => fn(ParseNode $n) => $o->setLedgerBalanceOverride($n->getObjectValue([LedgerOpeningBalancesPostRequestBody_ledgerBalanceOverride::class, 'createFromDiscriminatorValue'])),
-            'note' => fn(ParseNode $n) => $o->setNote($n->getObjectValue([LedgerOpeningBalancesPostRequestBody_note::class, 'createFromDiscriminatorValue'])),
+            'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
             'reference' => fn(ParseNode $n) => $o->setReference($n->getStringValue()),
         ];
     }
@@ -119,9 +119,9 @@ class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolder, Pars
 
     /**
      * Gets the note property value. The note property
-     * @return LedgerOpeningBalancesPostRequestBody_note|null
+     * @return string|null
     */
-    public function getNote(): ?LedgerOpeningBalancesPostRequestBody_note {
+    public function getNote(): ?string {
         return $this->note;
     }
 
@@ -142,7 +142,7 @@ class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolder, Pars
         $writer->writeDateValue('asOfDate', $this->getAsOfDate());
         $writer->writeIntegerValue('ledger', $this->getLedger());
         $writer->writeObjectValue('ledgerBalanceOverride', $this->getLedgerBalanceOverride());
-        $writer->writeObjectValue('note', $this->getNote());
+        $writer->writeStringValue('note', $this->getNote());
         $writer->writeStringValue('reference', $this->getReference());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -189,9 +189,9 @@ class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolder, Pars
 
     /**
      * Sets the note property value. The note property
-     * @param LedgerOpeningBalancesPostRequestBody_note|null $value Value to set for the note property.
+     * @param string|null $value Value to set for the note property.
     */
-    public function setNote(?LedgerOpeningBalancesPostRequestBody_note $value): void {
+    public function setNote(?string $value): void {
         $this->note = $value;
     }
 

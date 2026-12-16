@@ -2,53 +2,64 @@
 
 namespace Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use DateTime;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes ConnectionGetResponse_authorityMember1, ConnectionGetResponse_authorityMember2
-*/
-class ConnectionGetResponse_authority implements ComposedTypeWrapper, Parsable 
+class ConnectionGetResponse_authority implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var ConnectionGetResponse_authorityMember1|null $connectionGetResponse_authorityMember1 Composed type representation for type ConnectionGetResponse_authorityMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?ConnectionGetResponse_authorityMember1 $connectionGetResponse_authorityMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var ConnectionGetResponse_authorityMember2|null $connectionGetResponse_authorityMember2 Composed type representation for type ConnectionGetResponse_authorityMember2
+     * @var DateTime|null $createdAt The createdAt property
     */
-    private ?ConnectionGetResponse_authorityMember2 $connectionGetResponse_authorityMember2 = null;
+    private ?DateTime $createdAt = null;
     
+    /**
+     * @var string|null $fingerprint The fingerprint property
+    */
+    private ?string $fingerprint = null;
+    
+    /**
+     * @var DateTime|null $notAfter The notAfter property
+    */
+    private ?DateTime $notAfter = null;
+    
+    /**
+     * Instantiates a new ConnectionGetResponse_authority and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return ConnectionGetResponse_authority
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): ConnectionGetResponse_authority {
-        $result = new ConnectionGetResponse_authority();
-        $result->setConnectionGetResponseAuthorityMember1(new ConnectionGetResponse_authorityMember1());
-        $result->setConnectionGetResponseAuthorityMember2(new ConnectionGetResponse_authorityMember2());
-        return $result;
+        return new ConnectionGetResponse_authority();
     }
 
     /**
-     * Gets the connectionGetResponse_authorityMember1 property value. Composed type representation for type ConnectionGetResponse_authorityMember1
-     * @return ConnectionGetResponse_authorityMember1|null
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
     */
-    public function getConnectionGetResponseAuthorityMember1(): ?ConnectionGetResponse_authorityMember1 {
-        return $this->connectionGetResponse_authorityMember1;
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
-     * Gets the connectionGetResponse_authorityMember2 property value. Composed type representation for type ConnectionGetResponse_authorityMember2
-     * @return ConnectionGetResponse_authorityMember2|null
+     * Gets the createdAt property value. The createdAt property
+     * @return DateTime|null
     */
-    public function getConnectionGetResponseAuthorityMember2(): ?ConnectionGetResponse_authorityMember2 {
-        return $this->connectionGetResponse_authorityMember2;
+    public function getCreatedAt(): ?DateTime {
+        return $this->createdAt;
     }
 
     /**
@@ -56,10 +67,28 @@ class ConnectionGetResponse_authority implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getConnectionGetResponseAuthorityMember1() !== null || $this->getConnectionGetResponseAuthorityMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getConnectionGetResponseAuthorityMember1(), $this->getConnectionGetResponseAuthorityMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
+            'fingerprint' => fn(ParseNode $n) => $o->setFingerprint($n->getStringValue()),
+            'notAfter' => fn(ParseNode $n) => $o->setNotAfter($n->getDateTimeValue()),
+        ];
+    }
+
+    /**
+     * Gets the fingerprint property value. The fingerprint property
+     * @return string|null
+    */
+    public function getFingerprint(): ?string {
+        return $this->fingerprint;
+    }
+
+    /**
+     * Gets the notAfter property value. The notAfter property
+     * @return DateTime|null
+    */
+    public function getNotAfter(): ?DateTime {
+        return $this->notAfter;
     }
 
     /**
@@ -67,23 +96,42 @@ class ConnectionGetResponse_authority implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getConnectionGetResponseAuthorityMember1(), $this->getConnectionGetResponseAuthorityMember2());
+        $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
+        $writer->writeStringValue('fingerprint', $this->getFingerprint());
+        $writer->writeDateTimeValue('notAfter', $this->getNotAfter());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the connectionGetResponse_authorityMember1 property value. Composed type representation for type ConnectionGetResponse_authorityMember1
-     * @param ConnectionGetResponse_authorityMember1|null $value Value to set for the connectionGetResponse_authorityMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setConnectionGetResponseAuthorityMember1(?ConnectionGetResponse_authorityMember1 $value): void {
-        $this->connectionGetResponse_authorityMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the connectionGetResponse_authorityMember2 property value. Composed type representation for type ConnectionGetResponse_authorityMember2
-     * @param ConnectionGetResponse_authorityMember2|null $value Value to set for the connectionGetResponse_authorityMember2 property.
+     * Sets the createdAt property value. The createdAt property
+     * @param DateTime|null $value Value to set for the createdAt property.
     */
-    public function setConnectionGetResponseAuthorityMember2(?ConnectionGetResponse_authorityMember2 $value): void {
-        $this->connectionGetResponse_authorityMember2 = $value;
+    public function setCreatedAt(?DateTime $value): void {
+        $this->createdAt = $value;
+    }
+
+    /**
+     * Sets the fingerprint property value. The fingerprint property
+     * @param string|null $value Value to set for the fingerprint property.
+    */
+    public function setFingerprint(?string $value): void {
+        $this->fingerprint = $value;
+    }
+
+    /**
+     * Sets the notAfter property value. The notAfter property
+     * @param DateTime|null $value Value to set for the notAfter property.
+    */
+    public function setNotAfter(?DateTime $value): void {
+        $this->notAfter = $value;
     }
 
 }

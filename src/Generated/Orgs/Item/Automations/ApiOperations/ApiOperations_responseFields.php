@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class ApiOperations_responseFields implements AdditionalDataHolder, Parsable 
 {
@@ -15,9 +16,9 @@ class ApiOperations_responseFields implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ApiOperations_responseFields_enum|null $enum The enum property
+     * @var array<string>|null $enum The enum property
     */
-    private ?ApiOperations_responseFields_enum $enum = null;
+    private ?array $enum = null;
     
     /**
      * @var string|null $path The path property
@@ -55,9 +56,9 @@ class ApiOperations_responseFields implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the enum property value. The enum property
-     * @return ApiOperations_responseFields_enum|null
+     * @return array<string>|null
     */
-    public function getEnum(): ?ApiOperations_responseFields_enum {
+    public function getEnum(): ?array {
         return $this->enum;
     }
 
@@ -68,7 +69,14 @@ class ApiOperations_responseFields implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'enum' => fn(ParseNode $n) => $o->setEnum($n->getObjectValue([ApiOperations_responseFields_enum::class, 'createFromDiscriminatorValue'])),
+            'enum' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setEnum($val);
+            },
             'path' => fn(ParseNode $n) => $o->setPath($n->getStringValue()),
             'schemaType' => fn(ParseNode $n) => $o->setSchemaType($n->getStringValue()),
         ];
@@ -95,7 +103,7 @@ class ApiOperations_responseFields implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('enum', $this->getEnum());
+        $writer->writeCollectionOfPrimitiveValues('enum', $this->getEnum());
         $writer->writeStringValue('path', $this->getPath());
         $writer->writeStringValue('schemaType', $this->getSchemaType());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -111,9 +119,9 @@ class ApiOperations_responseFields implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the enum property value. The enum property
-     * @param ApiOperations_responseFields_enum|null $value Value to set for the enum property.
+     * @param array<string>|null $value Value to set for the enum property.
     */
-    public function setEnum(?ApiOperations_responseFields_enum $value): void {
+    public function setEnum(?array $value): void {
         $this->enum = $value;
     }
 

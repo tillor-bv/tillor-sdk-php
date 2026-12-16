@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CommandsPostRequestBody_commandMember21 implements Parsable 
 {
     /**
-     * @var CommandsPostRequestBody_commandMember21_minutes|null $minutes The minutes property
+     * @var int|null $minutes The minutes property
     */
-    private ?CommandsPostRequestBody_commandMember21_minutes $minutes = null;
+    private ?int $minutes = null;
     
     /**
      * @var string|null $type The type property
@@ -34,16 +34,16 @@ class CommandsPostRequestBody_commandMember21 implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'minutes' => fn(ParseNode $n) => $o->setMinutes($n->getObjectValue([CommandsPostRequestBody_commandMember21_minutes::class, 'createFromDiscriminatorValue'])),
+            'minutes' => fn(ParseNode $n) => $o->setMinutes($n->getIntegerValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the minutes property value. The minutes property
-     * @return CommandsPostRequestBody_commandMember21_minutes|null
+     * @return int|null
     */
-    public function getMinutes(): ?CommandsPostRequestBody_commandMember21_minutes {
+    public function getMinutes(): ?int {
         return $this->minutes;
     }
 
@@ -60,15 +60,15 @@ class CommandsPostRequestBody_commandMember21 implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('minutes', $this->getMinutes());
+        $writer->writeIntegerValue('minutes', $this->getMinutes());
         $writer->writeStringValue('type', $this->getType());
     }
 
     /**
      * Sets the minutes property value. The minutes property
-     * @param CommandsPostRequestBody_commandMember21_minutes|null $value Value to set for the minutes property.
+     * @param int|null $value Value to set for the minutes property.
     */
-    public function setMinutes(?CommandsPostRequestBody_commandMember21_minutes $value): void {
+    public function setMinutes(?int $value): void {
         $this->minutes = $value;
     }
 

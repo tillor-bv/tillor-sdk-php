@@ -45,9 +45,9 @@ class PreviewOutboundTranslationPostResponse implements AdditionalDataHolder, Pa
     private ?string $targetLocale = null;
     
     /**
-     * @var PreviewOutboundTranslationPostResponse_translatedBody|null $translatedBody The translatedBody property
+     * @var string|null $translatedBody The translatedBody property
     */
-    private ?PreviewOutboundTranslationPostResponse_translatedBody $translatedBody = null;
+    private ?string $translatedBody = null;
     
     /**
      * Instantiates a new PreviewOutboundTranslationPostResponse and sets the default values.
@@ -86,7 +86,7 @@ class PreviewOutboundTranslationPostResponse implements AdditionalDataHolder, Pa
             'sourceLocale' => fn(ParseNode $n) => $o->setSourceLocale($n->getStringValue()),
             'targetLanguageName' => fn(ParseNode $n) => $o->setTargetLanguageName($n->getStringValue()),
             'targetLocale' => fn(ParseNode $n) => $o->setTargetLocale($n->getStringValue()),
-            'translatedBody' => fn(ParseNode $n) => $o->setTranslatedBody($n->getObjectValue([PreviewOutboundTranslationPostResponse_translatedBody::class, 'createFromDiscriminatorValue'])),
+            'translatedBody' => fn(ParseNode $n) => $o->setTranslatedBody($n->getStringValue()),
         ];
     }
 
@@ -140,9 +140,9 @@ class PreviewOutboundTranslationPostResponse implements AdditionalDataHolder, Pa
 
     /**
      * Gets the translatedBody property value. The translatedBody property
-     * @return PreviewOutboundTranslationPostResponse_translatedBody|null
+     * @return string|null
     */
-    public function getTranslatedBody(): ?PreviewOutboundTranslationPostResponse_translatedBody {
+    public function getTranslatedBody(): ?string {
         return $this->translatedBody;
     }
 
@@ -157,7 +157,7 @@ class PreviewOutboundTranslationPostResponse implements AdditionalDataHolder, Pa
         $writer->writeStringValue('sourceLocale', $this->getSourceLocale());
         $writer->writeStringValue('targetLanguageName', $this->getTargetLanguageName());
         $writer->writeStringValue('targetLocale', $this->getTargetLocale());
-        $writer->writeObjectValue('translatedBody', $this->getTranslatedBody());
+        $writer->writeStringValue('translatedBody', $this->getTranslatedBody());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -219,9 +219,9 @@ class PreviewOutboundTranslationPostResponse implements AdditionalDataHolder, Pa
 
     /**
      * Sets the translatedBody property value. The translatedBody property
-     * @param PreviewOutboundTranslationPostResponse_translatedBody|null $value Value to set for the translatedBody property.
+     * @param string|null $value Value to set for the translatedBody property.
     */
-    public function setTranslatedBody(?PreviewOutboundTranslationPostResponse_translatedBody $value): void {
+    public function setTranslatedBody(?string $value): void {
         $this->translatedBody = $value;
     }
 

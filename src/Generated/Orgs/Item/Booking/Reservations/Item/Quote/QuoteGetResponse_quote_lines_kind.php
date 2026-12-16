@@ -1,0 +1,15 @@
+<?php
+
+namespace Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote;
+
+use Microsoft\Kiota\Abstractions\Enum;
+
+class QuoteGetResponse_quote_lines_kind extends Enum {
+    public const STAY = "stay";
+    public const ADULTS = "adults";
+    public const CHILDREN = "children";
+    public const ANIMALS = "animals";
+    public const EXTRA = "extra";
+    public const TOURIST_TAX = "touristTax";
+    public const DISCOUNT = "discount";
+}

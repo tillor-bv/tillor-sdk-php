@@ -29,7 +29,7 @@ final class ControllerStartsResource extends Resource
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('controllerStarts.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'occurredAt' => true, 'controllerId' => false, 'paymentPointId' => false, 'status' => false, 'source' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerStarts\ControllerStartsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerStarts\\ControllerStartsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->page(new Operation('controllerStarts.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'occurredAt' => false, 'controllerId' => false, 'paymentPointId' => false, 'status' => false, 'source' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerStarts\ControllerStartsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerStarts\\ControllerStartsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -43,6 +43,6 @@ final class ControllerStartsResource extends Resource
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('controllerStarts.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'occurredAt' => true, 'controllerId' => false, 'paymentPointId' => false, 'status' => false, 'source' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerStarts\ControllerStartsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerStarts\\ControllerStartsRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->iterate(new Operation('controllerStarts.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'occurredAt' => false, 'controllerId' => false, 'paymentPointId' => false, 'status' => false, 'source' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerStarts\ControllerStartsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerStarts\\ControllerStartsRequestBuilderGetRequestConfiguration', $query, $request);
     }
 }

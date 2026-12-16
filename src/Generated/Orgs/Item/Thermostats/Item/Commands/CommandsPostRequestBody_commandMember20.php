@@ -14,9 +14,9 @@ class CommandsPostRequestBody_commandMember20 implements Parsable
     private ?bool $enabled = null;
     
     /**
-     * @var CommandsPostRequestBody_commandMember20_tolerance|null $tolerance The tolerance property
+     * @var float|null $tolerance The tolerance property
     */
-    private ?CommandsPostRequestBody_commandMember20_tolerance $tolerance = null;
+    private ?float $tolerance = null;
     
     /**
      * @var string|null $type The type property
@@ -48,16 +48,16 @@ class CommandsPostRequestBody_commandMember20 implements Parsable
         $o = $this;
         return  [
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
-            'tolerance' => fn(ParseNode $n) => $o->setTolerance($n->getObjectValue([CommandsPostRequestBody_commandMember20_tolerance::class, 'createFromDiscriminatorValue'])),
+            'tolerance' => fn(ParseNode $n) => $o->setTolerance($n->getFloatValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the tolerance property value. The tolerance property
-     * @return CommandsPostRequestBody_commandMember20_tolerance|null
+     * @return float|null
     */
-    public function getTolerance(): ?CommandsPostRequestBody_commandMember20_tolerance {
+    public function getTolerance(): ?float {
         return $this->tolerance;
     }
 
@@ -75,7 +75,7 @@ class CommandsPostRequestBody_commandMember20 implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('enabled', $this->getEnabled());
-        $writer->writeObjectValue('tolerance', $this->getTolerance());
+        $writer->writeFloatValue('tolerance', $this->getTolerance());
         $writer->writeStringValue('type', $this->getType());
     }
 
@@ -89,9 +89,9 @@ class CommandsPostRequestBody_commandMember20 implements Parsable
 
     /**
      * Sets the tolerance property value. The tolerance property
-     * @param CommandsPostRequestBody_commandMember20_tolerance|null $value Value to set for the tolerance property.
+     * @param float|null $value Value to set for the tolerance property.
     */
-    public function setTolerance(?CommandsPostRequestBody_commandMember20_tolerance $value): void {
+    public function setTolerance(?float $value): void {
         $this->tolerance = $value;
     }
 

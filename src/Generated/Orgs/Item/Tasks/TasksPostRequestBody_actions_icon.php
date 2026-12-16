@@ -2,95 +2,32 @@
 
 namespace Tillor\Generated\Orgs\Item\Tasks;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
-use Microsoft\Kiota\Abstractions\Serialization\Parsable;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
-use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Enum;
 
-/**
- * Composed type wrapper for classes string, TasksPostRequestBody_actions_iconMember1
-*/
-class TasksPostRequestBody_actions_icon implements ComposedTypeWrapper, Parsable 
-{
-    /**
-     * @var string|null $string Composed type representation for type string
-    */
-    private ?string $string = null;
-    
-    /**
-     * @var TasksPostRequestBody_actions_iconMember1|null $tasksPostRequestBody_actions_iconMember1 Composed type representation for type TasksPostRequestBody_actions_iconMember1
-    */
-    private ?TasksPostRequestBody_actions_iconMember1 $tasksPostRequestBody_actions_iconMember1 = null;
-    
-    /**
-     * Creates a new instance of the appropriate class based on discriminator value
-     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return TasksPostRequestBody_actions_icon
-    */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): TasksPostRequestBody_actions_icon {
-        $result = new TasksPostRequestBody_actions_icon();
-        if ($parseNode->getStringValue() !== null) {
-            $result->setString($parseNode->getStringValue());
-        } else {
-            $result->setTasksPostRequestBodyActionsIconMember1(new TasksPostRequestBody_actions_iconMember1());
-        }
-        return $result;
-    }
-
-    /**
-     * The deserialization information for the current model
-     * @return array<string, callable(ParseNode): void>
-    */
-    public function getFieldDeserializers(): array {
-        if ($this->getTasksPostRequestBodyActionsIconMember1() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getTasksPostRequestBodyActionsIconMember1());
-        }
-        return [];
-    }
-
-    /**
-     * Gets the string property value. Composed type representation for type string
-     * @return string|null
-    */
-    public function getString(): ?string {
-        return $this->string;
-    }
-
-    /**
-     * Gets the tasksPostRequestBody_actions_iconMember1 property value. Composed type representation for type TasksPostRequestBody_actions_iconMember1
-     * @return TasksPostRequestBody_actions_iconMember1|null
-    */
-    public function getTasksPostRequestBodyActionsIconMember1(): ?TasksPostRequestBody_actions_iconMember1 {
-        return $this->tasksPostRequestBody_actions_iconMember1;
-    }
-
-    /**
-     * Serializes information the current object
-     * @param SerializationWriter $writer Serialization writer to use to serialize this model
-    */
-    public function serialize(SerializationWriter $writer): void {
-        if ($this->getString() !== null) {
-            $writer->writeStringValue(null, $this->getString());
-        } else {
-            $writer->writeObjectValue(null, $this->getTasksPostRequestBodyActionsIconMember1());
-        }
-    }
-
-    /**
-     * Sets the string property value. Composed type representation for type string
-     * @param string|null $value Value to set for the string property.
-    */
-    public function setString(?string $value): void {
-        $this->string = $value;
-    }
-
-    /**
-     * Sets the tasksPostRequestBody_actions_iconMember1 property value. Composed type representation for type TasksPostRequestBody_actions_iconMember1
-     * @param TasksPostRequestBody_actions_iconMember1|null $value Value to set for the tasksPostRequestBody_actions_iconMember1 property.
-    */
-    public function setTasksPostRequestBodyActionsIconMember1(?TasksPostRequestBody_actions_iconMember1 $value): void {
-        $this->tasksPostRequestBody_actions_iconMember1 = $value;
-    }
-
+class TasksPostRequestBody_actions_icon extends Enum {
+    public const CHECK = "check";
+    public const X = "x";
+    public const THUMBS_UP = "thumbs-up";
+    public const THUMBS_DOWN = "thumbs-down";
+    public const BAN = "ban";
+    public const ALERT = "alert";
+    public const BELL = "bell";
+    public const BELL_OFF = "bell-off";
+    public const SEND = "send";
+    public const MAIL = "mail";
+    public const PHONE = "phone";
+    public const MESSAGE = "message";
+    public const CALENDAR = "calendar";
+    public const CLOCK = "clock";
+    public const UNDO = "undo";
+    public const WRENCH = "wrench";
+    public const TRASH = "trash";
+    public const ARCHIVE = "archive";
+    public const FLAG = "flag";
+    public const STAR = "star";
+    public const EYE_OFF = "eye-off";
+    public const EURO = "euro";
+    public const USER_CHECK = "user-check";
+    public const FILE_CHECK = "file-check";
+    public const OPENAPI_JSON_NULL_SENTINEL_VALUE2_B_F936000_F_E44250987_A_E5_D_D_B203_E464 = "openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464";
 }

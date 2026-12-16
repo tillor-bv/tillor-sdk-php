@@ -15,11 +15,6 @@ class ReservationWithRelations_preferredTerrain_geoJsonMember2 implements Additi
     private ?array $additionalData = null;
     
     /**
-     * @var ReservationWithRelations_preferredTerrain_geoJsonMember2_id|null $id The id property
-    */
-    private ?ReservationWithRelations_preferredTerrain_geoJsonMember2_id $id = null;
-    
-    /**
      * @var string|null $type The type property
     */
     private ?string $type = null;
@@ -55,17 +50,8 @@ class ReservationWithRelations_preferredTerrain_geoJsonMember2 implements Additi
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'id' => fn(ParseNode $n) => $o->setId($n->getObjectValue([ReservationWithRelations_preferredTerrain_geoJsonMember2_id::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
-    }
-
-    /**
-     * Gets the id property value. The id property
-     * @return ReservationWithRelations_preferredTerrain_geoJsonMember2_id|null
-    */
-    public function getId(): ?ReservationWithRelations_preferredTerrain_geoJsonMember2_id {
-        return $this->id;
     }
 
     /**
@@ -81,7 +67,6 @@ class ReservationWithRelations_preferredTerrain_geoJsonMember2 implements Additi
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('id', $this->getId());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -92,14 +77,6 @@ class ReservationWithRelations_preferredTerrain_geoJsonMember2 implements Additi
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
-    }
-
-    /**
-     * Sets the id property value. The id property
-     * @param ReservationWithRelations_preferredTerrain_geoJsonMember2_id|null $value Value to set for the id property.
-    */
-    public function setId(?ReservationWithRelations_preferredTerrain_geoJsonMember2_id $value): void {
-        $this->id = $value;
     }
 
     /**

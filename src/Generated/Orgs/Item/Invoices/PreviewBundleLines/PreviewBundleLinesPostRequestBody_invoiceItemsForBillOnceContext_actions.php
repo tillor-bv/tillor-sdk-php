@@ -20,9 +20,9 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions i
     private ?array $additionalData = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_id|null $id The id property
+     * @var string|null $id The id property
     */
-    private ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_id $id = null;
+    private ?string $id = null;
     
     /**
      * Instantiates a new PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions and sets the default values.
@@ -64,15 +64,15 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions i
         $o = $this;
         return  [
             'actionType' => fn(ParseNode $n) => $o->setActionType($n->getEnumValue(PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_actionType::class)),
-            'id' => fn(ParseNode $n) => $o->setId($n->getObjectValue([PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_id::class, 'createFromDiscriminatorValue'])),
+            'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the id property value. The id property
-     * @return PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_id|null
+     * @return string|null
     */
-    public function getId(): ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_id {
+    public function getId(): ?string {
         return $this->id;
     }
 
@@ -82,7 +82,7 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions i
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeEnumValue('actionType', $this->getActionType());
-        $writer->writeObjectValue('id', $this->getId());
+        $writer->writeStringValue('id', $this->getId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +104,9 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions i
 
     /**
      * Sets the id property value. The id property
-     * @param PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_id|null $value Value to set for the id property.
+     * @param string|null $value Value to set for the id property.
     */
-    public function setId(?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_id $value): void {
+    public function setId(?string $value): void {
         $this->id = $value;
     }
 

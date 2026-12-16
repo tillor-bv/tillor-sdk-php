@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\Customers\Item;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -15,24 +16,24 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CustomerPatchRequestBody_address|null $address The address property
+     * @var string|null $address The address property
     */
-    private ?CustomerPatchRequestBody_address $address = null;
+    private ?string $address = null;
     
     /**
-     * @var CustomerPatchRequestBody_birthday|null $birthday The birthday property
+     * @var DateTime|null $birthday The birthday property
     */
-    private ?CustomerPatchRequestBody_birthday $birthday = null;
+    private ?DateTime $birthday = null;
     
     /**
-     * @var CustomerPatchRequestBody_birthplace|null $birthplace The birthplace property
+     * @var string|null $birthplace The birthplace property
     */
-    private ?CustomerPatchRequestBody_birthplace $birthplace = null;
+    private ?string $birthplace = null;
     
     /**
-     * @var CustomerPatchRequestBody_city|null $city The city property
+     * @var string|null $city The city property
     */
-    private ?CustomerPatchRequestBody_city $city = null;
+    private ?string $city = null;
     
     /**
      * @var bool|null $consentToCommunications The consentToCommunications property
@@ -45,9 +46,9 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $consentToMarketing = null;
     
     /**
-     * @var CustomerPatchRequestBody_country|null $country The country property
+     * @var string|null $country The country property
     */
-    private ?CustomerPatchRequestBody_country $country = null;
+    private ?string $country = null;
     
     /**
      * @var CustomerPatchRequestBody_customerType|null $customerType The customerType property
@@ -60,44 +61,49 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?CustomerPatchRequestBody_customFields $customFields = null;
     
     /**
+     * @var CustomerPatchRequestBody_email|null $email The email property
+    */
+    private ?CustomerPatchRequestBody_email $email = null;
+    
+    /**
      * @var string|null $firstName The firstName property
     */
     private ?string $firstName = null;
     
     /**
-     * @var CustomerPatchRequestBody_lastName|null $lastName The lastName property
+     * @var string|null $lastName The lastName property
     */
-    private ?CustomerPatchRequestBody_lastName $lastName = null;
+    private ?string $lastName = null;
     
     /**
-     * @var CustomerPatchRequestBody_locale|null $locale The locale property
+     * @var string|null $locale The locale property
     */
-    private ?CustomerPatchRequestBody_locale $locale = null;
+    private ?string $locale = null;
     
     /**
-     * @var CustomerPatchRequestBody_notes|null $notes The notes property
+     * @var string|null $notes The notes property
     */
-    private ?CustomerPatchRequestBody_notes $notes = null;
+    private ?string $notes = null;
     
     /**
-     * @var CustomerPatchRequestBody_personalNumber|null $personalNumber The personalNumber property
+     * @var string|null $personalNumber The personalNumber property
     */
-    private ?CustomerPatchRequestBody_personalNumber $personalNumber = null;
+    private ?string $personalNumber = null;
     
     /**
-     * @var CustomerPatchRequestBody_phone|null $phone The phone property
+     * @var string|null $phone The phone property
     */
-    private ?CustomerPatchRequestBody_phone $phone = null;
+    private ?string $phone = null;
     
     /**
-     * @var CustomerPatchRequestBody_profession|null $profession The profession property
+     * @var string|null $profession The profession property
     */
-    private ?CustomerPatchRequestBody_profession $profession = null;
+    private ?string $profession = null;
     
     /**
-     * @var CustomerPatchRequestBody_state|null $state The state property
+     * @var string|null $state The state property
     */
-    private ?CustomerPatchRequestBody_state $state = null;
+    private ?string $state = null;
     
     /**
      * @var CustomerPatchRequestBody_status|null $status The status property
@@ -105,14 +111,14 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?CustomerPatchRequestBody_status $status = null;
     
     /**
-     * @var CustomerPatchRequestBody_vatNumber|null $vatNumber The vatNumber property
+     * @var string|null $vatNumber The vatNumber property
     */
-    private ?CustomerPatchRequestBody_vatNumber $vatNumber = null;
+    private ?string $vatNumber = null;
     
     /**
-     * @var CustomerPatchRequestBody_zipCode|null $zipCode The zipCode property
+     * @var string|null $zipCode The zipCode property
     */
-    private ?CustomerPatchRequestBody_zipCode $zipCode = null;
+    private ?string $zipCode = null;
     
     /**
      * Instantiates a new CustomerPatchRequestBody and sets the default values.
@@ -140,33 +146,33 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the address property value. The address property
-     * @return CustomerPatchRequestBody_address|null
+     * @return string|null
     */
-    public function getAddress(): ?CustomerPatchRequestBody_address {
+    public function getAddress(): ?string {
         return $this->address;
     }
 
     /**
      * Gets the birthday property value. The birthday property
-     * @return CustomerPatchRequestBody_birthday|null
+     * @return DateTime|null
     */
-    public function getBirthday(): ?CustomerPatchRequestBody_birthday {
+    public function getBirthday(): ?DateTime {
         return $this->birthday;
     }
 
     /**
      * Gets the birthplace property value. The birthplace property
-     * @return CustomerPatchRequestBody_birthplace|null
+     * @return string|null
     */
-    public function getBirthplace(): ?CustomerPatchRequestBody_birthplace {
+    public function getBirthplace(): ?string {
         return $this->birthplace;
     }
 
     /**
      * Gets the city property value. The city property
-     * @return CustomerPatchRequestBody_city|null
+     * @return string|null
     */
-    public function getCity(): ?CustomerPatchRequestBody_city {
+    public function getCity(): ?string {
         return $this->city;
     }
 
@@ -188,9 +194,9 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the country property value. The country property
-     * @return CustomerPatchRequestBody_country|null
+     * @return string|null
     */
-    public function getCountry(): ?CustomerPatchRequestBody_country {
+    public function getCountry(): ?string {
         return $this->country;
     }
 
@@ -211,32 +217,41 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the email property value. The email property
+     * @return CustomerPatchRequestBody_email|null
+    */
+    public function getEmail(): ?CustomerPatchRequestBody_email {
+        return $this->email;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'address' => fn(ParseNode $n) => $o->setAddress($n->getObjectValue([CustomerPatchRequestBody_address::class, 'createFromDiscriminatorValue'])),
-            'birthday' => fn(ParseNode $n) => $o->setBirthday($n->getObjectValue([CustomerPatchRequestBody_birthday::class, 'createFromDiscriminatorValue'])),
-            'birthplace' => fn(ParseNode $n) => $o->setBirthplace($n->getObjectValue([CustomerPatchRequestBody_birthplace::class, 'createFromDiscriminatorValue'])),
-            'city' => fn(ParseNode $n) => $o->setCity($n->getObjectValue([CustomerPatchRequestBody_city::class, 'createFromDiscriminatorValue'])),
+            'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
+            'birthday' => fn(ParseNode $n) => $o->setBirthday($n->getDateTimeValue()),
+            'birthplace' => fn(ParseNode $n) => $o->setBirthplace($n->getStringValue()),
+            'city' => fn(ParseNode $n) => $o->setCity($n->getStringValue()),
             'consentToCommunications' => fn(ParseNode $n) => $o->setConsentToCommunications($n->getBooleanValue()),
             'consentToMarketing' => fn(ParseNode $n) => $o->setConsentToMarketing($n->getBooleanValue()),
-            'country' => fn(ParseNode $n) => $o->setCountry($n->getObjectValue([CustomerPatchRequestBody_country::class, 'createFromDiscriminatorValue'])),
+            'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([CustomerPatchRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'customerType' => fn(ParseNode $n) => $o->setCustomerType($n->getEnumValue(CustomerPatchRequestBody_customerType::class)),
+            'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([CustomerPatchRequestBody_email::class, 'createFromDiscriminatorValue'])),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
-            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([CustomerPatchRequestBody_lastName::class, 'createFromDiscriminatorValue'])),
-            'locale' => fn(ParseNode $n) => $o->setLocale($n->getObjectValue([CustomerPatchRequestBody_locale::class, 'createFromDiscriminatorValue'])),
-            'notes' => fn(ParseNode $n) => $o->setNotes($n->getObjectValue([CustomerPatchRequestBody_notes::class, 'createFromDiscriminatorValue'])),
-            'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getObjectValue([CustomerPatchRequestBody_personalNumber::class, 'createFromDiscriminatorValue'])),
-            'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([CustomerPatchRequestBody_phone::class, 'createFromDiscriminatorValue'])),
-            'profession' => fn(ParseNode $n) => $o->setProfession($n->getObjectValue([CustomerPatchRequestBody_profession::class, 'createFromDiscriminatorValue'])),
-            'state' => fn(ParseNode $n) => $o->setState($n->getObjectValue([CustomerPatchRequestBody_state::class, 'createFromDiscriminatorValue'])),
+            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
+            'locale' => fn(ParseNode $n) => $o->setLocale($n->getStringValue()),
+            'notes' => fn(ParseNode $n) => $o->setNotes($n->getStringValue()),
+            'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getStringValue()),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
+            'profession' => fn(ParseNode $n) => $o->setProfession($n->getStringValue()),
+            'state' => fn(ParseNode $n) => $o->setState($n->getStringValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(CustomerPatchRequestBody_status::class)),
-            'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getObjectValue([CustomerPatchRequestBody_vatNumber::class, 'createFromDiscriminatorValue'])),
-            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getObjectValue([CustomerPatchRequestBody_zipCode::class, 'createFromDiscriminatorValue'])),
+            'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getStringValue()),
+            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getStringValue()),
         ];
     }
 
@@ -250,57 +265,57 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the lastName property value. The lastName property
-     * @return CustomerPatchRequestBody_lastName|null
+     * @return string|null
     */
-    public function getLastName(): ?CustomerPatchRequestBody_lastName {
+    public function getLastName(): ?string {
         return $this->lastName;
     }
 
     /**
      * Gets the locale property value. The locale property
-     * @return CustomerPatchRequestBody_locale|null
+     * @return string|null
     */
-    public function getLocale(): ?CustomerPatchRequestBody_locale {
+    public function getLocale(): ?string {
         return $this->locale;
     }
 
     /**
      * Gets the notes property value. The notes property
-     * @return CustomerPatchRequestBody_notes|null
+     * @return string|null
     */
-    public function getNotes(): ?CustomerPatchRequestBody_notes {
+    public function getNotes(): ?string {
         return $this->notes;
     }
 
     /**
      * Gets the personalNumber property value. The personalNumber property
-     * @return CustomerPatchRequestBody_personalNumber|null
+     * @return string|null
     */
-    public function getPersonalNumber(): ?CustomerPatchRequestBody_personalNumber {
+    public function getPersonalNumber(): ?string {
         return $this->personalNumber;
     }
 
     /**
      * Gets the phone property value. The phone property
-     * @return CustomerPatchRequestBody_phone|null
+     * @return string|null
     */
-    public function getPhone(): ?CustomerPatchRequestBody_phone {
+    public function getPhone(): ?string {
         return $this->phone;
     }
 
     /**
      * Gets the profession property value. The profession property
-     * @return CustomerPatchRequestBody_profession|null
+     * @return string|null
     */
-    public function getProfession(): ?CustomerPatchRequestBody_profession {
+    public function getProfession(): ?string {
         return $this->profession;
     }
 
     /**
      * Gets the state property value. The state property
-     * @return CustomerPatchRequestBody_state|null
+     * @return string|null
     */
-    public function getState(): ?CustomerPatchRequestBody_state {
+    public function getState(): ?string {
         return $this->state;
     }
 
@@ -314,17 +329,17 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the vatNumber property value. The vatNumber property
-     * @return CustomerPatchRequestBody_vatNumber|null
+     * @return string|null
     */
-    public function getVatNumber(): ?CustomerPatchRequestBody_vatNumber {
+    public function getVatNumber(): ?string {
         return $this->vatNumber;
     }
 
     /**
      * Gets the zipCode property value. The zipCode property
-     * @return CustomerPatchRequestBody_zipCode|null
+     * @return string|null
     */
-    public function getZipCode(): ?CustomerPatchRequestBody_zipCode {
+    public function getZipCode(): ?string {
         return $this->zipCode;
     }
 
@@ -333,26 +348,27 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('address', $this->getAddress());
-        $writer->writeObjectValue('birthday', $this->getBirthday());
-        $writer->writeObjectValue('birthplace', $this->getBirthplace());
-        $writer->writeObjectValue('city', $this->getCity());
+        $writer->writeStringValue('address', $this->getAddress());
+        $writer->writeDateTimeValue('birthday', $this->getBirthday());
+        $writer->writeStringValue('birthplace', $this->getBirthplace());
+        $writer->writeStringValue('city', $this->getCity());
         $writer->writeBooleanValue('consentToCommunications', $this->getConsentToCommunications());
         $writer->writeBooleanValue('consentToMarketing', $this->getConsentToMarketing());
-        $writer->writeObjectValue('country', $this->getCountry());
+        $writer->writeStringValue('country', $this->getCountry());
         $writer->writeEnumValue('customerType', $this->getCustomerType());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
+        $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeStringValue('firstName', $this->getFirstName());
-        $writer->writeObjectValue('lastName', $this->getLastName());
-        $writer->writeObjectValue('locale', $this->getLocale());
-        $writer->writeObjectValue('notes', $this->getNotes());
-        $writer->writeObjectValue('personalNumber', $this->getPersonalNumber());
-        $writer->writeObjectValue('phone', $this->getPhone());
-        $writer->writeObjectValue('profession', $this->getProfession());
-        $writer->writeObjectValue('state', $this->getState());
+        $writer->writeStringValue('lastName', $this->getLastName());
+        $writer->writeStringValue('locale', $this->getLocale());
+        $writer->writeStringValue('notes', $this->getNotes());
+        $writer->writeStringValue('personalNumber', $this->getPersonalNumber());
+        $writer->writeStringValue('phone', $this->getPhone());
+        $writer->writeStringValue('profession', $this->getProfession());
+        $writer->writeStringValue('state', $this->getState());
         $writer->writeEnumValue('status', $this->getStatus());
-        $writer->writeObjectValue('vatNumber', $this->getVatNumber());
-        $writer->writeObjectValue('zipCode', $this->getZipCode());
+        $writer->writeStringValue('vatNumber', $this->getVatNumber());
+        $writer->writeStringValue('zipCode', $this->getZipCode());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -366,33 +382,33 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the address property value. The address property
-     * @param CustomerPatchRequestBody_address|null $value Value to set for the address property.
+     * @param string|null $value Value to set for the address property.
     */
-    public function setAddress(?CustomerPatchRequestBody_address $value): void {
+    public function setAddress(?string $value): void {
         $this->address = $value;
     }
 
     /**
      * Sets the birthday property value. The birthday property
-     * @param CustomerPatchRequestBody_birthday|null $value Value to set for the birthday property.
+     * @param DateTime|null $value Value to set for the birthday property.
     */
-    public function setBirthday(?CustomerPatchRequestBody_birthday $value): void {
+    public function setBirthday(?DateTime $value): void {
         $this->birthday = $value;
     }
 
     /**
      * Sets the birthplace property value. The birthplace property
-     * @param CustomerPatchRequestBody_birthplace|null $value Value to set for the birthplace property.
+     * @param string|null $value Value to set for the birthplace property.
     */
-    public function setBirthplace(?CustomerPatchRequestBody_birthplace $value): void {
+    public function setBirthplace(?string $value): void {
         $this->birthplace = $value;
     }
 
     /**
      * Sets the city property value. The city property
-     * @param CustomerPatchRequestBody_city|null $value Value to set for the city property.
+     * @param string|null $value Value to set for the city property.
     */
-    public function setCity(?CustomerPatchRequestBody_city $value): void {
+    public function setCity(?string $value): void {
         $this->city = $value;
     }
 
@@ -414,9 +430,9 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the country property value. The country property
-     * @param CustomerPatchRequestBody_country|null $value Value to set for the country property.
+     * @param string|null $value Value to set for the country property.
     */
-    public function setCountry(?CustomerPatchRequestBody_country $value): void {
+    public function setCountry(?string $value): void {
         $this->country = $value;
     }
 
@@ -437,6 +453,14 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the email property value. The email property
+     * @param CustomerPatchRequestBody_email|null $value Value to set for the email property.
+    */
+    public function setEmail(?CustomerPatchRequestBody_email $value): void {
+        $this->email = $value;
+    }
+
+    /**
      * Sets the firstName property value. The firstName property
      * @param string|null $value Value to set for the firstName property.
     */
@@ -446,57 +470,57 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the lastName property value. The lastName property
-     * @param CustomerPatchRequestBody_lastName|null $value Value to set for the lastName property.
+     * @param string|null $value Value to set for the lastName property.
     */
-    public function setLastName(?CustomerPatchRequestBody_lastName $value): void {
+    public function setLastName(?string $value): void {
         $this->lastName = $value;
     }
 
     /**
      * Sets the locale property value. The locale property
-     * @param CustomerPatchRequestBody_locale|null $value Value to set for the locale property.
+     * @param string|null $value Value to set for the locale property.
     */
-    public function setLocale(?CustomerPatchRequestBody_locale $value): void {
+    public function setLocale(?string $value): void {
         $this->locale = $value;
     }
 
     /**
      * Sets the notes property value. The notes property
-     * @param CustomerPatchRequestBody_notes|null $value Value to set for the notes property.
+     * @param string|null $value Value to set for the notes property.
     */
-    public function setNotes(?CustomerPatchRequestBody_notes $value): void {
+    public function setNotes(?string $value): void {
         $this->notes = $value;
     }
 
     /**
      * Sets the personalNumber property value. The personalNumber property
-     * @param CustomerPatchRequestBody_personalNumber|null $value Value to set for the personalNumber property.
+     * @param string|null $value Value to set for the personalNumber property.
     */
-    public function setPersonalNumber(?CustomerPatchRequestBody_personalNumber $value): void {
+    public function setPersonalNumber(?string $value): void {
         $this->personalNumber = $value;
     }
 
     /**
      * Sets the phone property value. The phone property
-     * @param CustomerPatchRequestBody_phone|null $value Value to set for the phone property.
+     * @param string|null $value Value to set for the phone property.
     */
-    public function setPhone(?CustomerPatchRequestBody_phone $value): void {
+    public function setPhone(?string $value): void {
         $this->phone = $value;
     }
 
     /**
      * Sets the profession property value. The profession property
-     * @param CustomerPatchRequestBody_profession|null $value Value to set for the profession property.
+     * @param string|null $value Value to set for the profession property.
     */
-    public function setProfession(?CustomerPatchRequestBody_profession $value): void {
+    public function setProfession(?string $value): void {
         $this->profession = $value;
     }
 
     /**
      * Sets the state property value. The state property
-     * @param CustomerPatchRequestBody_state|null $value Value to set for the state property.
+     * @param string|null $value Value to set for the state property.
     */
-    public function setState(?CustomerPatchRequestBody_state $value): void {
+    public function setState(?string $value): void {
         $this->state = $value;
     }
 
@@ -510,17 +534,17 @@ class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the vatNumber property value. The vatNumber property
-     * @param CustomerPatchRequestBody_vatNumber|null $value Value to set for the vatNumber property.
+     * @param string|null $value Value to set for the vatNumber property.
     */
-    public function setVatNumber(?CustomerPatchRequestBody_vatNumber $value): void {
+    public function setVatNumber(?string $value): void {
         $this->vatNumber = $value;
     }
 
     /**
      * Sets the zipCode property value. The zipCode property
-     * @param CustomerPatchRequestBody_zipCode|null $value Value to set for the zipCode property.
+     * @param string|null $value Value to set for the zipCode property.
     */
-    public function setZipCode(?CustomerPatchRequestBody_zipCode $value): void {
+    public function setZipCode(?string $value): void {
         $this->zipCode = $value;
     }
 

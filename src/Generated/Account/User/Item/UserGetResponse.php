@@ -2,37 +2,68 @@
 
 namespace Tillor\Generated\Account\User\Item;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes UserGetResponseMember1, UserGetResponseMember2
-*/
-class UserGetResponse implements ComposedTypeWrapper, Parsable 
+class UserGetResponse implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var UserGetResponseMember1|null $userGetResponseMember1 Composed type representation for type UserGetResponseMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?UserGetResponseMember1 $userGetResponseMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var UserGetResponseMember2|null $userGetResponseMember2 Composed type representation for type UserGetResponseMember2
+     * @var string|null $email The email property
     */
-    private ?UserGetResponseMember2 $userGetResponseMember2 = null;
+    private ?string $email = null;
     
+    /**
+     * @var string|null $id The id property
+    */
+    private ?string $id = null;
+    
+    /**
+     * @var string|null $image The image property
+    */
+    private ?string $image = null;
+    
+    /**
+     * @var string|null $name The name property
+    */
+    private ?string $name = null;
+    
+    /**
+     * Instantiates a new UserGetResponse and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return UserGetResponse
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): UserGetResponse {
-        $result = new UserGetResponse();
-        $result->setUserGetResponseMember1(new UserGetResponseMember1());
-        $result->setUserGetResponseMember2(new UserGetResponseMember2());
-        return $result;
+        return new UserGetResponse();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the email property value. The email property
+     * @return string|null
+    */
+    public function getEmail(): ?string {
+        return $this->email;
     }
 
     /**
@@ -40,26 +71,37 @@ class UserGetResponse implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getUserGetResponseMember1() !== null || $this->getUserGetResponseMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getUserGetResponseMember1(), $this->getUserGetResponseMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
+            'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'image' => fn(ParseNode $n) => $o->setImage($n->getStringValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+        ];
     }
 
     /**
-     * Gets the UserGetResponseMember1 property value. Composed type representation for type UserGetResponseMember1
-     * @return UserGetResponseMember1|null
+     * Gets the id property value. The id property
+     * @return string|null
     */
-    public function getUserGetResponseMember1(): ?UserGetResponseMember1 {
-        return $this->userGetResponseMember1;
+    public function getId(): ?string {
+        return $this->id;
     }
 
     /**
-     * Gets the UserGetResponseMember2 property value. Composed type representation for type UserGetResponseMember2
-     * @return UserGetResponseMember2|null
+     * Gets the image property value. The image property
+     * @return string|null
     */
-    public function getUserGetResponseMember2(): ?UserGetResponseMember2 {
-        return $this->userGetResponseMember2;
+    public function getImage(): ?string {
+        return $this->image;
+    }
+
+    /**
+     * Gets the name property value. The name property
+     * @return string|null
+    */
+    public function getName(): ?string {
+        return $this->name;
     }
 
     /**
@@ -67,23 +109,51 @@ class UserGetResponse implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getUserGetResponseMember1(), $this->getUserGetResponseMember2());
+        $writer->writeStringValue('email', $this->getEmail());
+        $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('image', $this->getImage());
+        $writer->writeStringValue('name', $this->getName());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the UserGetResponseMember1 property value. Composed type representation for type UserGetResponseMember1
-     * @param UserGetResponseMember1|null $value Value to set for the UserGetResponseMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setUserGetResponseMember1(?UserGetResponseMember1 $value): void {
-        $this->userGetResponseMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the UserGetResponseMember2 property value. Composed type representation for type UserGetResponseMember2
-     * @param UserGetResponseMember2|null $value Value to set for the UserGetResponseMember2 property.
+     * Sets the email property value. The email property
+     * @param string|null $value Value to set for the email property.
     */
-    public function setUserGetResponseMember2(?UserGetResponseMember2 $value): void {
-        $this->userGetResponseMember2 = $value;
+    public function setEmail(?string $value): void {
+        $this->email = $value;
+    }
+
+    /**
+     * Sets the id property value. The id property
+     * @param string|null $value Value to set for the id property.
+    */
+    public function setId(?string $value): void {
+        $this->id = $value;
+    }
+
+    /**
+     * Sets the image property value. The image property
+     * @param string|null $value Value to set for the image property.
+    */
+    public function setImage(?string $value): void {
+        $this->image = $value;
+    }
+
+    /**
+     * Sets the name property value. The name property
+     * @param string|null $value Value to set for the name property.
+    */
+    public function setName(?string $value): void {
+        $this->name = $value;
     }
 
 }

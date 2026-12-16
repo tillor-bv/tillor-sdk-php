@@ -25,9 +25,9 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
     private ?float $amountPerUnitWithTax = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $fieldKey The fieldKey property
@@ -35,19 +35,19 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
     private ?string $fieldKey = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_id|null $id The id property
+     * @var string|null $id The id property
     */
-    private ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_id $id = null;
+    private ?string $id = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemId|null $parentItemId The parentItemId property
+     * @var string|null $parentItemId The parentItemId property
     */
-    private ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemId $parentItemId = null;
+    private ?string $parentItemId = null;
     
     /**
-     * @var PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemListIndex|null $parentItemListIndex The parentItemListIndex property
+     * @var int|null $parentItemListIndex The parentItemListIndex property
     */
-    private ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemListIndex $parentItemListIndex = null;
+    private ?int $parentItemListIndex = null;
     
     /**
      * @var string|null $productId The productId property
@@ -116,9 +116,9 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
 
     /**
      * Gets the description property value. The description property
-     * @return PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_description|null
+     * @return string|null
     */
-    public function getDescription(): ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -131,11 +131,11 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
         return  [
             'actions' => fn(ParseNode $n) => $o->setActions($n->getCollectionOfObjectValues([PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions::class, 'createFromDiscriminatorValue'])),
             'amountPerUnitWithTax' => fn(ParseNode $n) => $o->setAmountPerUnitWithTax($n->getFloatValue()),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'fieldKey' => fn(ParseNode $n) => $o->setFieldKey($n->getStringValue()),
-            'id' => fn(ParseNode $n) => $o->setId($n->getObjectValue([PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_id::class, 'createFromDiscriminatorValue'])),
-            'parentItemId' => fn(ParseNode $n) => $o->setParentItemId($n->getObjectValue([PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemId::class, 'createFromDiscriminatorValue'])),
-            'parentItemListIndex' => fn(ParseNode $n) => $o->setParentItemListIndex($n->getObjectValue([PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemListIndex::class, 'createFromDiscriminatorValue'])),
+            'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'parentItemId' => fn(ParseNode $n) => $o->setParentItemId($n->getStringValue()),
+            'parentItemListIndex' => fn(ParseNode $n) => $o->setParentItemListIndex($n->getIntegerValue()),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
             'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getFloatValue()),
             'style' => fn(ParseNode $n) => $o->setStyle($n->getEnumValue(PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_style::class)),
@@ -154,25 +154,25 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
 
     /**
      * Gets the id property value. The id property
-     * @return PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_id|null
+     * @return string|null
     */
-    public function getId(): ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_id {
+    public function getId(): ?string {
         return $this->id;
     }
 
     /**
      * Gets the parentItemId property value. The parentItemId property
-     * @return PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemId|null
+     * @return string|null
     */
-    public function getParentItemId(): ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemId {
+    public function getParentItemId(): ?string {
         return $this->parentItemId;
     }
 
     /**
      * Gets the parentItemListIndex property value. The parentItemListIndex property
-     * @return PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemListIndex|null
+     * @return int|null
     */
-    public function getParentItemListIndex(): ?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemListIndex {
+    public function getParentItemListIndex(): ?int {
         return $this->parentItemListIndex;
     }
 
@@ -223,11 +223,11 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('actions', $this->getActions());
         $writer->writeFloatValue('amountPerUnitWithTax', $this->getAmountPerUnitWithTax());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('fieldKey', $this->getFieldKey());
-        $writer->writeObjectValue('id', $this->getId());
-        $writer->writeObjectValue('parentItemId', $this->getParentItemId());
-        $writer->writeObjectValue('parentItemListIndex', $this->getParentItemListIndex());
+        $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('parentItemId', $this->getParentItemId());
+        $writer->writeIntegerValue('parentItemListIndex', $this->getParentItemListIndex());
         $writer->writeStringValue('productId', $this->getProductId());
         $writer->writeFloatValue('quantity', $this->getQuantity());
         $writer->writeEnumValue('style', $this->getStyle());
@@ -262,9 +262,9 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
 
     /**
      * Sets the description property value. The description property
-     * @param PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
@@ -278,25 +278,25 @@ class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext implement
 
     /**
      * Sets the id property value. The id property
-     * @param PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_id|null $value Value to set for the id property.
+     * @param string|null $value Value to set for the id property.
     */
-    public function setId(?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_id $value): void {
+    public function setId(?string $value): void {
         $this->id = $value;
     }
 
     /**
      * Sets the parentItemId property value. The parentItemId property
-     * @param PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemId|null $value Value to set for the parentItemId property.
+     * @param string|null $value Value to set for the parentItemId property.
     */
-    public function setParentItemId(?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemId $value): void {
+    public function setParentItemId(?string $value): void {
         $this->parentItemId = $value;
     }
 
     /**
      * Sets the parentItemListIndex property value. The parentItemListIndex property
-     * @param PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemListIndex|null $value Value to set for the parentItemListIndex property.
+     * @param int|null $value Value to set for the parentItemListIndex property.
     */
-    public function setParentItemListIndex(?PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_parentItemListIndex $value): void {
+    public function setParentItemListIndex(?int $value): void {
         $this->parentItemListIndex = $value;
     }
 

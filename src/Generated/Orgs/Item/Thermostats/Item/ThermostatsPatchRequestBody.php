@@ -20,9 +20,9 @@ class ThermostatsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var ThermostatsPatchRequestBody_terrainId|null $terrainId The terrainId property
+     * @var string|null $terrainId The terrainId property
     */
-    private ?ThermostatsPatchRequestBody_terrainId $terrainId = null;
+    private ?string $terrainId = null;
     
     /**
      * Instantiates a new ThermostatsPatchRequestBody and sets the default values.
@@ -56,7 +56,7 @@ class ThermostatsPatchRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getObjectValue([ThermostatsPatchRequestBody_terrainId::class, 'createFromDiscriminatorValue'])),
+            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getStringValue()),
         ];
     }
 
@@ -70,9 +70,9 @@ class ThermostatsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the terrainId property value. The terrainId property
-     * @return ThermostatsPatchRequestBody_terrainId|null
+     * @return string|null
     */
-    public function getTerrainId(): ?ThermostatsPatchRequestBody_terrainId {
+    public function getTerrainId(): ?string {
         return $this->terrainId;
     }
 
@@ -82,7 +82,7 @@ class ThermostatsPatchRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('terrainId', $this->getTerrainId());
+        $writer->writeStringValue('terrainId', $this->getTerrainId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +104,9 @@ class ThermostatsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the terrainId property value. The terrainId property
-     * @param ThermostatsPatchRequestBody_terrainId|null $value Value to set for the terrainId property.
+     * @param string|null $value Value to set for the terrainId property.
     */
-    public function setTerrainId(?ThermostatsPatchRequestBody_terrainId $value): void {
+    public function setTerrainId(?string $value): void {
         $this->terrainId = $value;
     }
 

@@ -20,9 +20,9 @@ class AvailableRequestBuilderGetQueryParameters
     public ?DateTime $checkIn = null;
     
     /**
-     * @var string|null $checkOut 
+     * @var DateTime|null $checkOut 
     */
-    public ?string $checkOut = null;
+    public ?DateTime $checkOut = null;
     
     /**
      * @var string|null $excludeReservationId 
@@ -43,12 +43,12 @@ class AvailableRequestBuilderGetQueryParameters
      * Instantiates a new AvailableRequestBuilderGetQueryParameters and sets the default values.
      * @param bool|null $bookable 
      * @param DateTime|null $checkIn 
-     * @param string|null $checkOut 
+     * @param DateTime|null $checkOut 
      * @param string|null $excludeReservationId 
      * @param bool|null $includeOccupied 
      * @param bool|null $includeReserved 
     */
-    public function __construct(?bool $bookable = null, ?DateTime $checkIn = null, ?string $checkOut = null, ?string $excludeReservationId = null, ?bool $includeOccupied = null, ?bool $includeReserved = null) {
+    public function __construct(?bool $bookable = null, ?DateTime $checkIn = null, ?DateTime $checkOut = null, ?string $excludeReservationId = null, ?bool $includeOccupied = null, ?bool $includeReserved = null) {
         $this->bookable = $bookable;
         $this->checkIn = $checkIn;
         $this->checkOut = $checkOut;

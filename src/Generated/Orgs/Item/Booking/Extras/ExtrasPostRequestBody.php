@@ -16,14 +16,14 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ExtrasPostRequestBody_choiceGroup|null $choiceGroup The choiceGroup property
+     * @var string|null $choiceGroup The choiceGroup property
     */
-    private ?ExtrasPostRequestBody_choiceGroup $choiceGroup = null;
+    private ?string $choiceGroup = null;
     
     /**
-     * @var ExtrasPostRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?ExtrasPostRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var bool|null $enabled The enabled property
@@ -96,17 +96,17 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the choiceGroup property value. The choiceGroup property
-     * @return ExtrasPostRequestBody_choiceGroup|null
+     * @return string|null
     */
-    public function getChoiceGroup(): ?ExtrasPostRequestBody_choiceGroup {
+    public function getChoiceGroup(): ?string {
         return $this->choiceGroup;
     }
 
     /**
      * Gets the description property value. The description property
-     * @return ExtrasPostRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?ExtrasPostRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -125,8 +125,8 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'choiceGroup' => fn(ParseNode $n) => $o->setChoiceGroup($n->getObjectValue([ExtrasPostRequestBody_choiceGroup::class, 'createFromDiscriminatorValue'])),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([ExtrasPostRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'choiceGroup' => fn(ParseNode $n) => $o->setChoiceGroup($n->getStringValue()),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'maxQuantity' => fn(ParseNode $n) => $o->setMaxQuantity($n->getIntegerValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -206,8 +206,8 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('choiceGroup', $this->getChoiceGroup());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('choiceGroup', $this->getChoiceGroup());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeIntegerValue('maxQuantity', $this->getMaxQuantity());
         $writer->writeStringValue('name', $this->getName());
@@ -229,17 +229,17 @@ class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the choiceGroup property value. The choiceGroup property
-     * @param ExtrasPostRequestBody_choiceGroup|null $value Value to set for the choiceGroup property.
+     * @param string|null $value Value to set for the choiceGroup property.
     */
-    public function setChoiceGroup(?ExtrasPostRequestBody_choiceGroup $value): void {
+    public function setChoiceGroup(?string $value): void {
         $this->choiceGroup = $value;
     }
 
     /**
      * Sets the description property value. The description property
-     * @param ExtrasPostRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?ExtrasPostRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

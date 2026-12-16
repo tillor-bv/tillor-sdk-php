@@ -16,9 +16,9 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var DetailsPostRequestBody_groups_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?DetailsPostRequestBody_groups_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $externalId The externalId property
@@ -36,24 +36,24 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
     private ?bool $hasTeam = null;
     
     /**
-     * @var DetailsPostRequestBody_groups_mail|null $mail The mail property
+     * @var string|null $mail The mail property
     */
-    private ?DetailsPostRequestBody_groups_mail $mail = null;
+    private ?string $mail = null;
     
     /**
-     * @var DetailsPostRequestBody_groups_mailEnabled|null $mailEnabled The mailEnabled property
+     * @var bool|null $mailEnabled The mailEnabled property
     */
-    private ?DetailsPostRequestBody_groups_mailEnabled $mailEnabled = null;
+    private ?bool $mailEnabled = null;
     
     /**
-     * @var DetailsPostRequestBody_groups_onPremisesSyncEnabled|null $onPremisesSyncEnabled The onPremisesSyncEnabled property
+     * @var bool|null $onPremisesSyncEnabled The onPremisesSyncEnabled property
     */
-    private ?DetailsPostRequestBody_groups_onPremisesSyncEnabled $onPremisesSyncEnabled = null;
+    private ?bool $onPremisesSyncEnabled = null;
     
     /**
-     * @var DetailsPostRequestBody_groups_securityEnabled|null $securityEnabled The securityEnabled property
+     * @var bool|null $securityEnabled The securityEnabled property
     */
-    private ?DetailsPostRequestBody_groups_securityEnabled $securityEnabled = null;
+    private ?bool $securityEnabled = null;
     
     /**
      * Instantiates a new DetailsPostRequestBody_groups and sets the default values.
@@ -81,9 +81,9 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return DetailsPostRequestBody_groups_description|null
+     * @return string|null
     */
-    public function getDescription(): ?DetailsPostRequestBody_groups_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -102,7 +102,7 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([DetailsPostRequestBody_groups_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'externalId' => fn(ParseNode $n) => $o->setExternalId($n->getStringValue()),
             'groupTypes' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
@@ -113,10 +113,10 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
                 $this->setGroupTypes($val);
             },
             'hasTeam' => fn(ParseNode $n) => $o->setHasTeam($n->getBooleanValue()),
-            'mail' => fn(ParseNode $n) => $o->setMail($n->getObjectValue([DetailsPostRequestBody_groups_mail::class, 'createFromDiscriminatorValue'])),
-            'mailEnabled' => fn(ParseNode $n) => $o->setMailEnabled($n->getObjectValue([DetailsPostRequestBody_groups_mailEnabled::class, 'createFromDiscriminatorValue'])),
-            'onPremisesSyncEnabled' => fn(ParseNode $n) => $o->setOnPremisesSyncEnabled($n->getObjectValue([DetailsPostRequestBody_groups_onPremisesSyncEnabled::class, 'createFromDiscriminatorValue'])),
-            'securityEnabled' => fn(ParseNode $n) => $o->setSecurityEnabled($n->getObjectValue([DetailsPostRequestBody_groups_securityEnabled::class, 'createFromDiscriminatorValue'])),
+            'mail' => fn(ParseNode $n) => $o->setMail($n->getStringValue()),
+            'mailEnabled' => fn(ParseNode $n) => $o->setMailEnabled($n->getBooleanValue()),
+            'onPremisesSyncEnabled' => fn(ParseNode $n) => $o->setOnPremisesSyncEnabled($n->getBooleanValue()),
+            'securityEnabled' => fn(ParseNode $n) => $o->setSecurityEnabled($n->getBooleanValue()),
         ];
     }
 
@@ -138,33 +138,33 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the mail property value. The mail property
-     * @return DetailsPostRequestBody_groups_mail|null
+     * @return string|null
     */
-    public function getMail(): ?DetailsPostRequestBody_groups_mail {
+    public function getMail(): ?string {
         return $this->mail;
     }
 
     /**
      * Gets the mailEnabled property value. The mailEnabled property
-     * @return DetailsPostRequestBody_groups_mailEnabled|null
+     * @return bool|null
     */
-    public function getMailEnabled(): ?DetailsPostRequestBody_groups_mailEnabled {
+    public function getMailEnabled(): ?bool {
         return $this->mailEnabled;
     }
 
     /**
      * Gets the onPremisesSyncEnabled property value. The onPremisesSyncEnabled property
-     * @return DetailsPostRequestBody_groups_onPremisesSyncEnabled|null
+     * @return bool|null
     */
-    public function getOnPremisesSyncEnabled(): ?DetailsPostRequestBody_groups_onPremisesSyncEnabled {
+    public function getOnPremisesSyncEnabled(): ?bool {
         return $this->onPremisesSyncEnabled;
     }
 
     /**
      * Gets the securityEnabled property value. The securityEnabled property
-     * @return DetailsPostRequestBody_groups_securityEnabled|null
+     * @return bool|null
     */
-    public function getSecurityEnabled(): ?DetailsPostRequestBody_groups_securityEnabled {
+    public function getSecurityEnabled(): ?bool {
         return $this->securityEnabled;
     }
 
@@ -173,14 +173,14 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('externalId', $this->getExternalId());
         $writer->writeCollectionOfPrimitiveValues('groupTypes', $this->getGroupTypes());
         $writer->writeBooleanValue('hasTeam', $this->getHasTeam());
-        $writer->writeObjectValue('mail', $this->getMail());
-        $writer->writeObjectValue('mailEnabled', $this->getMailEnabled());
-        $writer->writeObjectValue('onPremisesSyncEnabled', $this->getOnPremisesSyncEnabled());
-        $writer->writeObjectValue('securityEnabled', $this->getSecurityEnabled());
+        $writer->writeStringValue('mail', $this->getMail());
+        $writer->writeBooleanValue('mailEnabled', $this->getMailEnabled());
+        $writer->writeBooleanValue('onPremisesSyncEnabled', $this->getOnPremisesSyncEnabled());
+        $writer->writeBooleanValue('securityEnabled', $this->getSecurityEnabled());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -194,9 +194,9 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param DetailsPostRequestBody_groups_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?DetailsPostRequestBody_groups_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
@@ -226,33 +226,33 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the mail property value. The mail property
-     * @param DetailsPostRequestBody_groups_mail|null $value Value to set for the mail property.
+     * @param string|null $value Value to set for the mail property.
     */
-    public function setMail(?DetailsPostRequestBody_groups_mail $value): void {
+    public function setMail(?string $value): void {
         $this->mail = $value;
     }
 
     /**
      * Sets the mailEnabled property value. The mailEnabled property
-     * @param DetailsPostRequestBody_groups_mailEnabled|null $value Value to set for the mailEnabled property.
+     * @param bool|null $value Value to set for the mailEnabled property.
     */
-    public function setMailEnabled(?DetailsPostRequestBody_groups_mailEnabled $value): void {
+    public function setMailEnabled(?bool $value): void {
         $this->mailEnabled = $value;
     }
 
     /**
      * Sets the onPremisesSyncEnabled property value. The onPremisesSyncEnabled property
-     * @param DetailsPostRequestBody_groups_onPremisesSyncEnabled|null $value Value to set for the onPremisesSyncEnabled property.
+     * @param bool|null $value Value to set for the onPremisesSyncEnabled property.
     */
-    public function setOnPremisesSyncEnabled(?DetailsPostRequestBody_groups_onPremisesSyncEnabled $value): void {
+    public function setOnPremisesSyncEnabled(?bool $value): void {
         $this->onPremisesSyncEnabled = $value;
     }
 
     /**
      * Sets the securityEnabled property value. The securityEnabled property
-     * @param DetailsPostRequestBody_groups_securityEnabled|null $value Value to set for the securityEnabled property.
+     * @param bool|null $value Value to set for the securityEnabled property.
     */
-    public function setSecurityEnabled(?DetailsPostRequestBody_groups_securityEnabled $value): void {
+    public function setSecurityEnabled(?bool $value): void {
         $this->securityEnabled = $value;
     }
 

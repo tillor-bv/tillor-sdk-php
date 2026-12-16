@@ -27,9 +27,9 @@ class ReservationsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?DateTime $checkIn = null;
     
     /**
-     * @var ReservationsPostRequestBody_checkOut|null $checkOut The checkOut property
+     * @var DateTime|null $checkOut The checkOut property
     */
-    private ?ReservationsPostRequestBody_checkOut $checkOut = null;
+    private ?DateTime $checkOut = null;
     
     /**
      * @var ReservationsPostRequestBody_customer|null $customer The customer property
@@ -140,9 +140,9 @@ class ReservationsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the checkOut property value. The checkOut property
-     * @return ReservationsPostRequestBody_checkOut|null
+     * @return DateTime|null
     */
-    public function getCheckOut(): ?ReservationsPostRequestBody_checkOut {
+    public function getCheckOut(): ?DateTime {
         return $this->checkOut;
     }
 
@@ -179,7 +179,7 @@ class ReservationsPostRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'allowOnlinePayments' => fn(ParseNode $n) => $o->setAllowOnlinePayments($n->getBooleanValue()),
             'checkIn' => fn(ParseNode $n) => $o->setCheckIn($n->getDateTimeValue()),
-            'checkOut' => fn(ParseNode $n) => $o->setCheckOut($n->getObjectValue([ReservationsPostRequestBody_checkOut::class, 'createFromDiscriminatorValue'])),
+            'checkOut' => fn(ParseNode $n) => $o->setCheckOut($n->getDateTimeValue()),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([ReservationsPostRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'customer' => fn(ParseNode $n) => $o->setCustomer($n->getObjectValue([ReservationsPostRequestBody_customer::class, 'createFromDiscriminatorValue'])),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
@@ -290,7 +290,7 @@ class ReservationsPostRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('allowOnlinePayments', $this->getAllowOnlinePayments());
         $writer->writeDateTimeValue('checkIn', $this->getCheckIn());
-        $writer->writeObjectValue('checkOut', $this->getCheckOut());
+        $writer->writeDateTimeValue('checkOut', $this->getCheckOut());
         $writer->writeObjectValue('customer', $this->getCustomer());
         $writer->writeStringValue('customerId', $this->getCustomerId());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
@@ -333,9 +333,9 @@ class ReservationsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the checkOut property value. The checkOut property
-     * @param ReservationsPostRequestBody_checkOut|null $value Value to set for the checkOut property.
+     * @param DateTime|null $value Value to set for the checkOut property.
     */
-    public function setCheckOut(?ReservationsPostRequestBody_checkOut $value): void {
+    public function setCheckOut(?DateTime $value): void {
         $this->checkOut = $value;
     }
 

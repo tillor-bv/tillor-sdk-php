@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\Tasks;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -51,9 +52,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $blockingIds = null;
     
     /**
-     * @var TasksPostRequestBody_commentId|null $commentId The commentId property
+     * @var string|null $commentId The commentId property
     */
-    private ?TasksPostRequestBody_commentId $commentId = null;
+    private ?string $commentId = null;
     
     /**
      * @var array<string>|null $customerIds The customerIds property
@@ -66,14 +67,14 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
     private ?TasksPostRequestBody_customFields $customFields = null;
     
     /**
-     * @var TasksPostRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?TasksPostRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var TasksPostRequestBody_dueDate|null $dueDate The dueDate property
+     * @var DateTime|null $dueDate The dueDate property
     */
-    private ?TasksPostRequestBody_dueDate $dueDate = null;
+    private ?DateTime $dueDate = null;
     
     /**
      * @var array<string>|null $inboxThreadIds The inboxThreadIds property
@@ -91,9 +92,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $labelIds = null;
     
     /**
-     * @var TasksPostRequestBody_laneId|null $laneId The laneId property
+     * @var string|null $laneId The laneId property
     */
-    private ?TasksPostRequestBody_laneId $laneId = null;
+    private ?string $laneId = null;
     
     /**
      * @var TasksPostRequestBody_metadata|null $metadata The metadata property
@@ -126,9 +127,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $productIds = null;
     
     /**
-     * @var TasksPostRequestBody_remindAt|null $remindAt The remindAt property
+     * @var DateTime|null $remindAt The remindAt property
     */
-    private ?TasksPostRequestBody_remindAt $remindAt = null;
+    private ?DateTime $remindAt = null;
     
     /**
      * @var bool|null $remindByEmail The remindByEmail property
@@ -141,9 +142,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $remindByPush = null;
     
     /**
-     * @var TasksPostRequestBody_remindRrule|null $remindRrule The remindRrule property
+     * @var string|null $remindRrule The remindRrule property
     */
-    private ?TasksPostRequestBody_remindRrule $remindRrule = null;
+    private ?string $remindRrule = null;
     
     /**
      * @var array<string>|null $reservationIds The reservationIds property
@@ -257,9 +258,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the commentId property value. The commentId property
-     * @return TasksPostRequestBody_commentId|null
+     * @return string|null
     */
-    public function getCommentId(): ?TasksPostRequestBody_commentId {
+    public function getCommentId(): ?string {
         return $this->commentId;
     }
 
@@ -281,17 +282,17 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return TasksPostRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?TasksPostRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
     /**
      * Gets the dueDate property value. The dueDate property
-     * @return TasksPostRequestBody_dueDate|null
+     * @return DateTime|null
     */
-    public function getDueDate(): ?TasksPostRequestBody_dueDate {
+    public function getDueDate(): ?DateTime {
         return $this->dueDate;
     }
 
@@ -351,7 +352,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setBlockingIds($val);
             },
-            'commentId' => fn(ParseNode $n) => $o->setCommentId($n->getObjectValue([TasksPostRequestBody_commentId::class, 'createFromDiscriminatorValue'])),
+            'commentId' => fn(ParseNode $n) => $o->setCommentId($n->getStringValue()),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([TasksPostRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'customerIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
@@ -361,8 +362,8 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setCustomerIds($val);
             },
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([TasksPostRequestBody_description::class, 'createFromDiscriminatorValue'])),
-            'dueDate' => fn(ParseNode $n) => $o->setDueDate($n->getObjectValue([TasksPostRequestBody_dueDate::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'dueDate' => fn(ParseNode $n) => $o->setDueDate($n->getDateTimeValue()),
             'inboxThreadIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -387,7 +388,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setLabelIds($val);
             },
-            'laneId' => fn(ParseNode $n) => $o->setLaneId($n->getObjectValue([TasksPostRequestBody_laneId::class, 'createFromDiscriminatorValue'])),
+            'laneId' => fn(ParseNode $n) => $o->setLaneId($n->getStringValue()),
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([TasksPostRequestBody_metadata::class, 'createFromDiscriminatorValue'])),
             'meterIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
@@ -408,10 +409,10 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setProductIds($val);
             },
-            'remindAt' => fn(ParseNode $n) => $o->setRemindAt($n->getObjectValue([TasksPostRequestBody_remindAt::class, 'createFromDiscriminatorValue'])),
+            'remindAt' => fn(ParseNode $n) => $o->setRemindAt($n->getDateTimeValue()),
             'remindByEmail' => fn(ParseNode $n) => $o->setRemindByEmail($n->getBooleanValue()),
             'remindByPush' => fn(ParseNode $n) => $o->setRemindByPush($n->getBooleanValue()),
-            'remindRrule' => fn(ParseNode $n) => $o->setRemindRrule($n->getObjectValue([TasksPostRequestBody_remindRrule::class, 'createFromDiscriminatorValue'])),
+            'remindRrule' => fn(ParseNode $n) => $o->setRemindRrule($n->getStringValue()),
             'reservationIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -475,9 +476,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the laneId property value. The laneId property
-     * @return TasksPostRequestBody_laneId|null
+     * @return string|null
     */
-    public function getLaneId(): ?TasksPostRequestBody_laneId {
+    public function getLaneId(): ?string {
         return $this->laneId;
     }
 
@@ -531,9 +532,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the remindAt property value. The remindAt property
-     * @return TasksPostRequestBody_remindAt|null
+     * @return DateTime|null
     */
-    public function getRemindAt(): ?TasksPostRequestBody_remindAt {
+    public function getRemindAt(): ?DateTime {
         return $this->remindAt;
     }
 
@@ -555,9 +556,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the remindRrule property value. The remindRrule property
-     * @return TasksPostRequestBody_remindRrule|null
+     * @return string|null
     */
-    public function getRemindRrule(): ?TasksPostRequestBody_remindRrule {
+    public function getRemindRrule(): ?string {
         return $this->remindRrule;
     }
 
@@ -621,25 +622,25 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfPrimitiveValues('bankAccountTransactionIds', $this->getBankAccountTransactionIds());
         $writer->writeCollectionOfPrimitiveValues('blockedByIds', $this->getBlockedByIds());
         $writer->writeCollectionOfPrimitiveValues('blockingIds', $this->getBlockingIds());
-        $writer->writeObjectValue('commentId', $this->getCommentId());
+        $writer->writeStringValue('commentId', $this->getCommentId());
         $writer->writeCollectionOfPrimitiveValues('customerIds', $this->getCustomerIds());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('dueDate', $this->getDueDate());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeDateTimeValue('dueDate', $this->getDueDate());
         $writer->writeCollectionOfPrimitiveValues('inboxThreadIds', $this->getInboxThreadIds());
         $writer->writeCollectionOfPrimitiveValues('invoiceIds', $this->getInvoiceIds());
         $writer->writeCollectionOfPrimitiveValues('labelIds', $this->getLabelIds());
-        $writer->writeObjectValue('laneId', $this->getLaneId());
+        $writer->writeStringValue('laneId', $this->getLaneId());
         $writer->writeObjectValue('metadata', $this->getMetadata());
         $writer->writeCollectionOfPrimitiveValues('meterIds', $this->getMeterIds());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('parentId', $this->getParentId());
         $writer->writeEnumValue('priority', $this->getPriority());
         $writer->writeCollectionOfPrimitiveValues('productIds', $this->getProductIds());
-        $writer->writeObjectValue('remindAt', $this->getRemindAt());
+        $writer->writeDateTimeValue('remindAt', $this->getRemindAt());
         $writer->writeBooleanValue('remindByEmail', $this->getRemindByEmail());
         $writer->writeBooleanValue('remindByPush', $this->getRemindByPush());
-        $writer->writeObjectValue('remindRrule', $this->getRemindRrule());
+        $writer->writeStringValue('remindRrule', $this->getRemindRrule());
         $writer->writeCollectionOfPrimitiveValues('reservationIds', $this->getReservationIds());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeCollectionOfObjectValues('subtasks', $this->getSubtasks());
@@ -715,9 +716,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the commentId property value. The commentId property
-     * @param TasksPostRequestBody_commentId|null $value Value to set for the commentId property.
+     * @param string|null $value Value to set for the commentId property.
     */
-    public function setCommentId(?TasksPostRequestBody_commentId $value): void {
+    public function setCommentId(?string $value): void {
         $this->commentId = $value;
     }
 
@@ -739,17 +740,17 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param TasksPostRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?TasksPostRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the dueDate property value. The dueDate property
-     * @param TasksPostRequestBody_dueDate|null $value Value to set for the dueDate property.
+     * @param DateTime|null $value Value to set for the dueDate property.
     */
-    public function setDueDate(?TasksPostRequestBody_dueDate $value): void {
+    public function setDueDate(?DateTime $value): void {
         $this->dueDate = $value;
     }
 
@@ -779,9 +780,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the laneId property value. The laneId property
-     * @param TasksPostRequestBody_laneId|null $value Value to set for the laneId property.
+     * @param string|null $value Value to set for the laneId property.
     */
-    public function setLaneId(?TasksPostRequestBody_laneId $value): void {
+    public function setLaneId(?string $value): void {
         $this->laneId = $value;
     }
 
@@ -835,9 +836,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the remindAt property value. The remindAt property
-     * @param TasksPostRequestBody_remindAt|null $value Value to set for the remindAt property.
+     * @param DateTime|null $value Value to set for the remindAt property.
     */
-    public function setRemindAt(?TasksPostRequestBody_remindAt $value): void {
+    public function setRemindAt(?DateTime $value): void {
         $this->remindAt = $value;
     }
 
@@ -859,9 +860,9 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the remindRrule property value. The remindRrule property
-     * @param TasksPostRequestBody_remindRrule|null $value Value to set for the remindRrule property.
+     * @param string|null $value Value to set for the remindRrule property.
     */
-    public function setRemindRrule(?TasksPostRequestBody_remindRrule $value): void {
+    public function setRemindRrule(?string $value): void {
         $this->remindRrule = $value;
     }
 

@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\Occupations\Item;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -20,19 +21,19 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?OccupationsPatchRequestBody_customFields $customFields = null;
     
     /**
-     * @var OccupationsPatchRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?OccupationsPatchRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var OccupationsPatchRequestBody_extendProductId|null $extendProductId The extendProductId property
+     * @var string|null $extendProductId The extendProductId property
     */
-    private ?OccupationsPatchRequestBody_extendProductId $extendProductId = null;
+    private ?string $extendProductId = null;
     
     /**
-     * @var OccupationsPatchRequestBody_invoicedUntil|null $invoicedUntil The invoicedUntil property
+     * @var DateTime|null $invoicedUntil The invoicedUntil property
     */
-    private ?OccupationsPatchRequestBody_invoicedUntil $invoicedUntil = null;
+    private ?DateTime $invoicedUntil = null;
     
     /**
      * @var OccupationsPatchRequestBody_occupationType|null $occupationType The occupationType property
@@ -40,14 +41,14 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?OccupationsPatchRequestBody_occupationType $occupationType = null;
     
     /**
-     * @var OccupationsPatchRequestBody_paidUntil|null $paidUntil The paidUntil property
+     * @var DateTime|null $paidUntil The paidUntil property
     */
-    private ?OccupationsPatchRequestBody_paidUntil $paidUntil = null;
+    private ?DateTime $paidUntil = null;
     
     /**
-     * @var OccupationsPatchRequestBody_price|null $price The price property
+     * @var float|null $price The price property
     */
-    private ?OccupationsPatchRequestBody_price $price = null;
+    private ?float $price = null;
     
     /**
      * @var OccupationsPatchRequestBody_rentPeriod|null $rentPeriod The rentPeriod property
@@ -88,17 +89,17 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return OccupationsPatchRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?OccupationsPatchRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
     /**
      * Gets the extendProductId property value. The extendProductId property
-     * @return OccupationsPatchRequestBody_extendProductId|null
+     * @return string|null
     */
-    public function getExtendProductId(): ?OccupationsPatchRequestBody_extendProductId {
+    public function getExtendProductId(): ?string {
         return $this->extendProductId;
     }
 
@@ -110,21 +111,21 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([OccupationsPatchRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([OccupationsPatchRequestBody_description::class, 'createFromDiscriminatorValue'])),
-            'extendProductId' => fn(ParseNode $n) => $o->setExtendProductId($n->getObjectValue([OccupationsPatchRequestBody_extendProductId::class, 'createFromDiscriminatorValue'])),
-            'invoicedUntil' => fn(ParseNode $n) => $o->setInvoicedUntil($n->getObjectValue([OccupationsPatchRequestBody_invoicedUntil::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'extendProductId' => fn(ParseNode $n) => $o->setExtendProductId($n->getStringValue()),
+            'invoicedUntil' => fn(ParseNode $n) => $o->setInvoicedUntil($n->getDateTimeValue()),
             'occupationType' => fn(ParseNode $n) => $o->setOccupationType($n->getEnumValue(OccupationsPatchRequestBody_occupationType::class)),
-            'paidUntil' => fn(ParseNode $n) => $o->setPaidUntil($n->getObjectValue([OccupationsPatchRequestBody_paidUntil::class, 'createFromDiscriminatorValue'])),
-            'price' => fn(ParseNode $n) => $o->setPrice($n->getObjectValue([OccupationsPatchRequestBody_price::class, 'createFromDiscriminatorValue'])),
+            'paidUntil' => fn(ParseNode $n) => $o->setPaidUntil($n->getDateTimeValue()),
+            'price' => fn(ParseNode $n) => $o->setPrice($n->getFloatValue()),
             'rentPeriod' => fn(ParseNode $n) => $o->setRentPeriod($n->getObjectValue([OccupationsPatchRequestBody_rentPeriod::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
     /**
      * Gets the invoicedUntil property value. The invoicedUntil property
-     * @return OccupationsPatchRequestBody_invoicedUntil|null
+     * @return DateTime|null
     */
-    public function getInvoicedUntil(): ?OccupationsPatchRequestBody_invoicedUntil {
+    public function getInvoicedUntil(): ?DateTime {
         return $this->invoicedUntil;
     }
 
@@ -138,17 +139,17 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the paidUntil property value. The paidUntil property
-     * @return OccupationsPatchRequestBody_paidUntil|null
+     * @return DateTime|null
     */
-    public function getPaidUntil(): ?OccupationsPatchRequestBody_paidUntil {
+    public function getPaidUntil(): ?DateTime {
         return $this->paidUntil;
     }
 
     /**
      * Gets the price property value. The price property
-     * @return OccupationsPatchRequestBody_price|null
+     * @return float|null
     */
-    public function getPrice(): ?OccupationsPatchRequestBody_price {
+    public function getPrice(): ?float {
         return $this->price;
     }
 
@@ -166,12 +167,12 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('customFields', $this->getCustomFields());
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('extendProductId', $this->getExtendProductId());
-        $writer->writeObjectValue('invoicedUntil', $this->getInvoicedUntil());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeStringValue('extendProductId', $this->getExtendProductId());
+        $writer->writeDateTimeValue('invoicedUntil', $this->getInvoicedUntil());
         $writer->writeEnumValue('occupationType', $this->getOccupationType());
-        $writer->writeObjectValue('paidUntil', $this->getPaidUntil());
-        $writer->writeObjectValue('price', $this->getPrice());
+        $writer->writeDateTimeValue('paidUntil', $this->getPaidUntil());
+        $writer->writeFloatValue('price', $this->getPrice());
         $writer->writeObjectValue('rentPeriod', $this->getRentPeriod());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -194,25 +195,25 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param OccupationsPatchRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?OccupationsPatchRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the extendProductId property value. The extendProductId property
-     * @param OccupationsPatchRequestBody_extendProductId|null $value Value to set for the extendProductId property.
+     * @param string|null $value Value to set for the extendProductId property.
     */
-    public function setExtendProductId(?OccupationsPatchRequestBody_extendProductId $value): void {
+    public function setExtendProductId(?string $value): void {
         $this->extendProductId = $value;
     }
 
     /**
      * Sets the invoicedUntil property value. The invoicedUntil property
-     * @param OccupationsPatchRequestBody_invoicedUntil|null $value Value to set for the invoicedUntil property.
+     * @param DateTime|null $value Value to set for the invoicedUntil property.
     */
-    public function setInvoicedUntil(?OccupationsPatchRequestBody_invoicedUntil $value): void {
+    public function setInvoicedUntil(?DateTime $value): void {
         $this->invoicedUntil = $value;
     }
 
@@ -226,17 +227,17 @@ class OccupationsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the paidUntil property value. The paidUntil property
-     * @param OccupationsPatchRequestBody_paidUntil|null $value Value to set for the paidUntil property.
+     * @param DateTime|null $value Value to set for the paidUntil property.
     */
-    public function setPaidUntil(?OccupationsPatchRequestBody_paidUntil $value): void {
+    public function setPaidUntil(?DateTime $value): void {
         $this->paidUntil = $value;
     }
 
     /**
      * Sets the price property value. The price property
-     * @param OccupationsPatchRequestBody_price|null $value Value to set for the price property.
+     * @param float|null $value Value to set for the price property.
     */
-    public function setPrice(?OccupationsPatchRequestBody_price $value): void {
+    public function setPrice(?float $value): void {
         $this->price = $value;
     }
 

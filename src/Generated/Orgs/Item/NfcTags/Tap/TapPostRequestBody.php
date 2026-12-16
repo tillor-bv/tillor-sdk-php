@@ -26,9 +26,9 @@ class TapPostRequestBody implements AdditionalDataHolder, Parsable
     private ?float $cardBalance = null;
     
     /**
-     * @var TapPostRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?TapPostRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $installationId The installationId property
@@ -102,9 +102,9 @@ class TapPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return TapPostRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?TapPostRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -117,7 +117,7 @@ class TapPostRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'amount' => fn(ParseNode $n) => $o->setAmount($n->getFloatValue()),
             'cardBalance' => fn(ParseNode $n) => $o->setCardBalance($n->getFloatValue()),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([TapPostRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'installationId' => fn(ParseNode $n) => $o->setInstallationId($n->getStringValue()),
             'occurredAt' => fn(ParseNode $n) => $o->setOccurredAt($n->getDateTimeValue()),
             'requiresCardWrite' => fn(ParseNode $n) => $o->setRequiresCardWrite($n->getBooleanValue()),
@@ -182,7 +182,7 @@ class TapPostRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('amount', $this->getAmount());
         $writer->writeFloatValue('cardBalance', $this->getCardBalance());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('installationId', $this->getInstallationId());
         $writer->writeDateTimeValue('occurredAt', $this->getOccurredAt());
         $writer->writeBooleanValue('requiresCardWrite', $this->getRequiresCardWrite());
@@ -218,9 +218,9 @@ class TapPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param TapPostRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?TapPostRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 

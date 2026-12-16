@@ -20,9 +20,9 @@ class GenerateAiDraftReplyPostResponse implements AdditionalDataHolder, Parsable
     private ?string $reason = null;
     
     /**
-     * @var GenerateAiDraftReplyPostResponse_reply|null $reply The reply property
+     * @var string|null $reply The reply property
     */
-    private ?GenerateAiDraftReplyPostResponse_reply $reply = null;
+    private ?string $reply = null;
     
     /**
      * Instantiates a new GenerateAiDraftReplyPostResponse and sets the default values.
@@ -56,7 +56,7 @@ class GenerateAiDraftReplyPostResponse implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'reason' => fn(ParseNode $n) => $o->setReason($n->getStringValue()),
-            'reply' => fn(ParseNode $n) => $o->setReply($n->getObjectValue([GenerateAiDraftReplyPostResponse_reply::class, 'createFromDiscriminatorValue'])),
+            'reply' => fn(ParseNode $n) => $o->setReply($n->getStringValue()),
         ];
     }
 
@@ -70,9 +70,9 @@ class GenerateAiDraftReplyPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the reply property value. The reply property
-     * @return GenerateAiDraftReplyPostResponse_reply|null
+     * @return string|null
     */
-    public function getReply(): ?GenerateAiDraftReplyPostResponse_reply {
+    public function getReply(): ?string {
         return $this->reply;
     }
 
@@ -82,7 +82,7 @@ class GenerateAiDraftReplyPostResponse implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('reason', $this->getReason());
-        $writer->writeObjectValue('reply', $this->getReply());
+        $writer->writeStringValue('reply', $this->getReply());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +104,9 @@ class GenerateAiDraftReplyPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the reply property value. The reply property
-     * @param GenerateAiDraftReplyPostResponse_reply|null $value Value to set for the reply property.
+     * @param string|null $value Value to set for the reply property.
     */
-    public function setReply(?GenerateAiDraftReplyPostResponse_reply $value): void {
+    public function setReply(?string $value): void {
         $this->reply = $value;
     }
 

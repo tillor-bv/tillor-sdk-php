@@ -37,9 +37,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
     private ?PutRequestBody_customFields $customFields = null;
     
     /**
-     * @var PutRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?PutRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var bool|null $disabled The disabled property
@@ -57,9 +57,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $guardCustomerLedgerBalance = null;
     
     /**
-     * @var PutRequestBody_ledger|null $ledger The ledger property
+     * @var float|null $ledger The ledger property
     */
-    private ?PutRequestBody_ledger $ledger = null;
+    private ?float $ledger = null;
     
     /**
      * @var PutRequestBody_metadata|null $metadata The metadata property
@@ -144,9 +144,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return PutRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?PutRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -169,7 +169,7 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
             'configuredActions' => fn(ParseNode $n) => $o->setConfiguredActions($n->getCollectionOfObjectValues([PutRequestBody_configuredActions::class, 'createFromDiscriminatorValue'])),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([PutRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([PutRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'disabled' => fn(ParseNode $n) => $o->setDisabled($n->getBooleanValue()),
             'guardAdditionalLedgers' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
@@ -180,7 +180,7 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
                 $this->setGuardAdditionalLedgers($val);
             },
             'guardCustomerLedgerBalance' => fn(ParseNode $n) => $o->setGuardCustomerLedgerBalance($n->getBooleanValue()),
-            'ledger' => fn(ParseNode $n) => $o->setLedger($n->getObjectValue([PutRequestBody_ledger::class, 'createFromDiscriminatorValue'])),
+            'ledger' => fn(ParseNode $n) => $o->setLedger($n->getFloatValue()),
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([PutRequestBody_metadata::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'taxPercentage' => fn(ParseNode $n) => $o->setTaxPercentage($n->getFloatValue()),
@@ -207,9 +207,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the ledger property value. The ledger property
-     * @return PutRequestBody_ledger|null
+     * @return float|null
     */
-    public function getLedger(): ?PutRequestBody_ledger {
+    public function getLedger(): ?float {
         return $this->ledger;
     }
 
@@ -262,11 +262,11 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfObjectValues('configuredActions', $this->getConfiguredActions());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeBooleanValue('disabled', $this->getDisabled());
         $writer->writeCollectionOfPrimitiveValues('guardAdditionalLedgers', $this->getGuardAdditionalLedgers());
         $writer->writeBooleanValue('guardCustomerLedgerBalance', $this->getGuardCustomerLedgerBalance());
-        $writer->writeObjectValue('ledger', $this->getLedger());
+        $writer->writeFloatValue('ledger', $this->getLedger());
         $writer->writeObjectValue('metadata', $this->getMetadata());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeFloatValue('taxPercentage', $this->getTaxPercentage());
@@ -317,9 +317,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param PutRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?PutRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
@@ -349,9 +349,9 @@ class PutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the ledger property value. The ledger property
-     * @param PutRequestBody_ledger|null $value Value to set for the ledger property.
+     * @param float|null $value Value to set for the ledger property.
     */
-    public function setLedger(?PutRequestBody_ledger $value): void {
+    public function setLedger(?float $value): void {
         $this->ledger = $value;
     }
 

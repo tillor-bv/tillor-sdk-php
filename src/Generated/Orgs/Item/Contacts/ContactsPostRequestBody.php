@@ -16,9 +16,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ContactsPostRequestBody_address|null $address The address property
+     * @var string|null $address The address property
     */
-    private ?ContactsPostRequestBody_address $address = null;
+    private ?string $address = null;
     
     /**
      * @var DateTime|null $birthday The birthday property
@@ -26,24 +26,29 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?DateTime $birthday = null;
     
     /**
-     * @var ContactsPostRequestBody_birthplace|null $birthplace The birthplace property
+     * @var string|null $birthplace The birthplace property
     */
-    private ?ContactsPostRequestBody_birthplace $birthplace = null;
+    private ?string $birthplace = null;
     
     /**
-     * @var ContactsPostRequestBody_comments|null $comments The comments property
+     * @var string|null $comments The comments property
     */
-    private ?ContactsPostRequestBody_comments $comments = null;
+    private ?string $comments = null;
     
     /**
-     * @var ContactsPostRequestBody_country|null $country The country property
+     * @var string|null $country The country property
     */
-    private ?ContactsPostRequestBody_country $country = null;
+    private ?string $country = null;
     
     /**
      * @var string|null $customerId The customerId property
     */
     private ?string $customerId = null;
+    
+    /**
+     * @var ContactsPostRequestBody_email|null $email The email property
+    */
+    private ?ContactsPostRequestBody_email $email = null;
     
     /**
      * @var string|null $firstName The firstName property
@@ -61,14 +66,14 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $isEmergencyContact = null;
     
     /**
-     * @var ContactsPostRequestBody_lastName|null $lastName The lastName property
+     * @var string|null $lastName The lastName property
     */
-    private ?ContactsPostRequestBody_lastName $lastName = null;
+    private ?string $lastName = null;
     
     /**
-     * @var ContactsPostRequestBody_locale|null $locale The locale property
+     * @var string|null $locale The locale property
     */
-    private ?ContactsPostRequestBody_locale $locale = null;
+    private ?string $locale = null;
     
     /**
      * @var bool|null $mentionOnInvoice The mentionOnInvoice property
@@ -76,14 +81,14 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $mentionOnInvoice = null;
     
     /**
-     * @var ContactsPostRequestBody_personalNumber|null $personalNumber The personalNumber property
+     * @var string|null $personalNumber The personalNumber property
     */
-    private ?ContactsPostRequestBody_personalNumber $personalNumber = null;
+    private ?string $personalNumber = null;
     
     /**
-     * @var ContactsPostRequestBody_phone|null $phone The phone property
+     * @var string|null $phone The phone property
     */
-    private ?ContactsPostRequestBody_phone $phone = null;
+    private ?string $phone = null;
     
     /**
      * @var bool|null $portalAccess The portalAccess property
@@ -91,9 +96,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $portalAccess = null;
     
     /**
-     * @var ContactsPostRequestBody_profession|null $profession The profession property
+     * @var string|null $profession The profession property
     */
-    private ?ContactsPostRequestBody_profession $profession = null;
+    private ?string $profession = null;
     
     /**
      * @var ContactsPostRequestBody_relation|null $relation The relation property
@@ -101,9 +106,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?ContactsPostRequestBody_relation $relation = null;
     
     /**
-     * @var ContactsPostRequestBody_relationOther|null $relationOther The relationOther property
+     * @var string|null $relationOther The relationOther property
     */
-    private ?ContactsPostRequestBody_relationOther $relationOther = null;
+    private ?string $relationOther = null;
     
     /**
      * Instantiates a new ContactsPostRequestBody and sets the default values.
@@ -131,9 +136,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the address property value. The address property
-     * @return ContactsPostRequestBody_address|null
+     * @return string|null
     */
-    public function getAddress(): ?ContactsPostRequestBody_address {
+    public function getAddress(): ?string {
         return $this->address;
     }
 
@@ -147,25 +152,25 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the birthplace property value. The birthplace property
-     * @return ContactsPostRequestBody_birthplace|null
+     * @return string|null
     */
-    public function getBirthplace(): ?ContactsPostRequestBody_birthplace {
+    public function getBirthplace(): ?string {
         return $this->birthplace;
     }
 
     /**
      * Gets the comments property value. The comments property
-     * @return ContactsPostRequestBody_comments|null
+     * @return string|null
     */
-    public function getComments(): ?ContactsPostRequestBody_comments {
+    public function getComments(): ?string {
         return $this->comments;
     }
 
     /**
      * Gets the country property value. The country property
-     * @return ContactsPostRequestBody_country|null
+     * @return string|null
     */
-    public function getCountry(): ?ContactsPostRequestBody_country {
+    public function getCountry(): ?string {
         return $this->country;
     }
 
@@ -178,30 +183,39 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the email property value. The email property
+     * @return ContactsPostRequestBody_email|null
+    */
+    public function getEmail(): ?ContactsPostRequestBody_email {
+        return $this->email;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'address' => fn(ParseNode $n) => $o->setAddress($n->getObjectValue([ContactsPostRequestBody_address::class, 'createFromDiscriminatorValue'])),
+            'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
             'birthday' => fn(ParseNode $n) => $o->setBirthday($n->getDateTimeValue()),
-            'birthplace' => fn(ParseNode $n) => $o->setBirthplace($n->getObjectValue([ContactsPostRequestBody_birthplace::class, 'createFromDiscriminatorValue'])),
-            'comments' => fn(ParseNode $n) => $o->setComments($n->getObjectValue([ContactsPostRequestBody_comments::class, 'createFromDiscriminatorValue'])),
-            'country' => fn(ParseNode $n) => $o->setCountry($n->getObjectValue([ContactsPostRequestBody_country::class, 'createFromDiscriminatorValue'])),
+            'birthplace' => fn(ParseNode $n) => $o->setBirthplace($n->getStringValue()),
+            'comments' => fn(ParseNode $n) => $o->setComments($n->getStringValue()),
+            'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
+            'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([ContactsPostRequestBody_email::class, 'createFromDiscriminatorValue'])),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'identityDocumentScanId' => fn(ParseNode $n) => $o->setIdentityDocumentScanId($n->getStringValue()),
             'isEmergencyContact' => fn(ParseNode $n) => $o->setIsEmergencyContact($n->getBooleanValue()),
-            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ContactsPostRequestBody_lastName::class, 'createFromDiscriminatorValue'])),
-            'locale' => fn(ParseNode $n) => $o->setLocale($n->getObjectValue([ContactsPostRequestBody_locale::class, 'createFromDiscriminatorValue'])),
+            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
+            'locale' => fn(ParseNode $n) => $o->setLocale($n->getStringValue()),
             'mentionOnInvoice' => fn(ParseNode $n) => $o->setMentionOnInvoice($n->getBooleanValue()),
-            'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getObjectValue([ContactsPostRequestBody_personalNumber::class, 'createFromDiscriminatorValue'])),
-            'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([ContactsPostRequestBody_phone::class, 'createFromDiscriminatorValue'])),
+            'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getStringValue()),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'portalAccess' => fn(ParseNode $n) => $o->setPortalAccess($n->getBooleanValue()),
-            'profession' => fn(ParseNode $n) => $o->setProfession($n->getObjectValue([ContactsPostRequestBody_profession::class, 'createFromDiscriminatorValue'])),
+            'profession' => fn(ParseNode $n) => $o->setProfession($n->getStringValue()),
             'relation' => fn(ParseNode $n) => $o->setRelation($n->getEnumValue(ContactsPostRequestBody_relation::class)),
-            'relationOther' => fn(ParseNode $n) => $o->setRelationOther($n->getObjectValue([ContactsPostRequestBody_relationOther::class, 'createFromDiscriminatorValue'])),
+            'relationOther' => fn(ParseNode $n) => $o->setRelationOther($n->getStringValue()),
         ];
     }
 
@@ -231,17 +245,17 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the lastName property value. The lastName property
-     * @return ContactsPostRequestBody_lastName|null
+     * @return string|null
     */
-    public function getLastName(): ?ContactsPostRequestBody_lastName {
+    public function getLastName(): ?string {
         return $this->lastName;
     }
 
     /**
      * Gets the locale property value. The locale property
-     * @return ContactsPostRequestBody_locale|null
+     * @return string|null
     */
-    public function getLocale(): ?ContactsPostRequestBody_locale {
+    public function getLocale(): ?string {
         return $this->locale;
     }
 
@@ -255,17 +269,17 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the personalNumber property value. The personalNumber property
-     * @return ContactsPostRequestBody_personalNumber|null
+     * @return string|null
     */
-    public function getPersonalNumber(): ?ContactsPostRequestBody_personalNumber {
+    public function getPersonalNumber(): ?string {
         return $this->personalNumber;
     }
 
     /**
      * Gets the phone property value. The phone property
-     * @return ContactsPostRequestBody_phone|null
+     * @return string|null
     */
-    public function getPhone(): ?ContactsPostRequestBody_phone {
+    public function getPhone(): ?string {
         return $this->phone;
     }
 
@@ -279,9 +293,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the profession property value. The profession property
-     * @return ContactsPostRequestBody_profession|null
+     * @return string|null
     */
-    public function getProfession(): ?ContactsPostRequestBody_profession {
+    public function getProfession(): ?string {
         return $this->profession;
     }
 
@@ -295,9 +309,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the relationOther property value. The relationOther property
-     * @return ContactsPostRequestBody_relationOther|null
+     * @return string|null
     */
-    public function getRelationOther(): ?ContactsPostRequestBody_relationOther {
+    public function getRelationOther(): ?string {
         return $this->relationOther;
     }
 
@@ -306,24 +320,25 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('address', $this->getAddress());
+        $writer->writeStringValue('address', $this->getAddress());
         $writer->writeDateTimeValue('birthday', $this->getBirthday());
-        $writer->writeObjectValue('birthplace', $this->getBirthplace());
-        $writer->writeObjectValue('comments', $this->getComments());
-        $writer->writeObjectValue('country', $this->getCountry());
+        $writer->writeStringValue('birthplace', $this->getBirthplace());
+        $writer->writeStringValue('comments', $this->getComments());
+        $writer->writeStringValue('country', $this->getCountry());
         $writer->writeStringValue('customerId', $this->getCustomerId());
+        $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeStringValue('identityDocumentScanId', $this->getIdentityDocumentScanId());
         $writer->writeBooleanValue('isEmergencyContact', $this->getIsEmergencyContact());
-        $writer->writeObjectValue('lastName', $this->getLastName());
-        $writer->writeObjectValue('locale', $this->getLocale());
+        $writer->writeStringValue('lastName', $this->getLastName());
+        $writer->writeStringValue('locale', $this->getLocale());
         $writer->writeBooleanValue('mentionOnInvoice', $this->getMentionOnInvoice());
-        $writer->writeObjectValue('personalNumber', $this->getPersonalNumber());
-        $writer->writeObjectValue('phone', $this->getPhone());
+        $writer->writeStringValue('personalNumber', $this->getPersonalNumber());
+        $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeBooleanValue('portalAccess', $this->getPortalAccess());
-        $writer->writeObjectValue('profession', $this->getProfession());
+        $writer->writeStringValue('profession', $this->getProfession());
         $writer->writeEnumValue('relation', $this->getRelation());
-        $writer->writeObjectValue('relationOther', $this->getRelationOther());
+        $writer->writeStringValue('relationOther', $this->getRelationOther());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -337,9 +352,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the address property value. The address property
-     * @param ContactsPostRequestBody_address|null $value Value to set for the address property.
+     * @param string|null $value Value to set for the address property.
     */
-    public function setAddress(?ContactsPostRequestBody_address $value): void {
+    public function setAddress(?string $value): void {
         $this->address = $value;
     }
 
@@ -353,25 +368,25 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the birthplace property value. The birthplace property
-     * @param ContactsPostRequestBody_birthplace|null $value Value to set for the birthplace property.
+     * @param string|null $value Value to set for the birthplace property.
     */
-    public function setBirthplace(?ContactsPostRequestBody_birthplace $value): void {
+    public function setBirthplace(?string $value): void {
         $this->birthplace = $value;
     }
 
     /**
      * Sets the comments property value. The comments property
-     * @param ContactsPostRequestBody_comments|null $value Value to set for the comments property.
+     * @param string|null $value Value to set for the comments property.
     */
-    public function setComments(?ContactsPostRequestBody_comments $value): void {
+    public function setComments(?string $value): void {
         $this->comments = $value;
     }
 
     /**
      * Sets the country property value. The country property
-     * @param ContactsPostRequestBody_country|null $value Value to set for the country property.
+     * @param string|null $value Value to set for the country property.
     */
-    public function setCountry(?ContactsPostRequestBody_country $value): void {
+    public function setCountry(?string $value): void {
         $this->country = $value;
     }
 
@@ -381,6 +396,14 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
     */
     public function setCustomerId(?string $value): void {
         $this->customerId = $value;
+    }
+
+    /**
+     * Sets the email property value. The email property
+     * @param ContactsPostRequestBody_email|null $value Value to set for the email property.
+    */
+    public function setEmail(?ContactsPostRequestBody_email $value): void {
+        $this->email = $value;
     }
 
     /**
@@ -409,17 +432,17 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the lastName property value. The lastName property
-     * @param ContactsPostRequestBody_lastName|null $value Value to set for the lastName property.
+     * @param string|null $value Value to set for the lastName property.
     */
-    public function setLastName(?ContactsPostRequestBody_lastName $value): void {
+    public function setLastName(?string $value): void {
         $this->lastName = $value;
     }
 
     /**
      * Sets the locale property value. The locale property
-     * @param ContactsPostRequestBody_locale|null $value Value to set for the locale property.
+     * @param string|null $value Value to set for the locale property.
     */
-    public function setLocale(?ContactsPostRequestBody_locale $value): void {
+    public function setLocale(?string $value): void {
         $this->locale = $value;
     }
 
@@ -433,17 +456,17 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the personalNumber property value. The personalNumber property
-     * @param ContactsPostRequestBody_personalNumber|null $value Value to set for the personalNumber property.
+     * @param string|null $value Value to set for the personalNumber property.
     */
-    public function setPersonalNumber(?ContactsPostRequestBody_personalNumber $value): void {
+    public function setPersonalNumber(?string $value): void {
         $this->personalNumber = $value;
     }
 
     /**
      * Sets the phone property value. The phone property
-     * @param ContactsPostRequestBody_phone|null $value Value to set for the phone property.
+     * @param string|null $value Value to set for the phone property.
     */
-    public function setPhone(?ContactsPostRequestBody_phone $value): void {
+    public function setPhone(?string $value): void {
         $this->phone = $value;
     }
 
@@ -457,9 +480,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the profession property value. The profession property
-     * @param ContactsPostRequestBody_profession|null $value Value to set for the profession property.
+     * @param string|null $value Value to set for the profession property.
     */
-    public function setProfession(?ContactsPostRequestBody_profession $value): void {
+    public function setProfession(?string $value): void {
         $this->profession = $value;
     }
 
@@ -473,9 +496,9 @@ class ContactsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the relationOther property value. The relationOther property
-     * @param ContactsPostRequestBody_relationOther|null $value Value to set for the relationOther property.
+     * @param string|null $value Value to set for the relationOther property.
     */
-    public function setRelationOther(?ContactsPostRequestBody_relationOther $value): void {
+    public function setRelationOther(?string $value): void {
         $this->relationOther = $value;
     }
 

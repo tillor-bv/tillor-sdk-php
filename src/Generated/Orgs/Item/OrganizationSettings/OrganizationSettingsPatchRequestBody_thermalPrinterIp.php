@@ -5,19 +5,13 @@ namespace Tillor\Generated\Orgs\Item\OrganizationSettings;
 use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Composed type wrapper for classes OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1, string
+ * Composed type wrapper for classes string
 */
 class OrganizationSettingsPatchRequestBody_thermalPrinterIp implements ComposedTypeWrapper, Parsable 
 {
-    /**
-     * @var OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1|null $organizationSettingsPatchRequestBody_thermalPrinterIpMember1 Composed type representation for type OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1
-    */
-    private ?OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1 $organizationSettingsPatchRequestBody_thermalPrinterIpMember1 = null;
-    
     /**
      * @var string|null $string Composed type representation for type string
     */
@@ -32,8 +26,6 @@ class OrganizationSettingsPatchRequestBody_thermalPrinterIp implements ComposedT
         $result = new OrganizationSettingsPatchRequestBody_thermalPrinterIp();
         if ($parseNode->getStringValue() !== null) {
             $result->setString($parseNode->getStringValue());
-        } else {
-            $result->setOrganizationSettingsPatchRequestBodyThermalPrinterIpMember1(new OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1());
         }
         return $result;
     }
@@ -43,18 +35,7 @@ class OrganizationSettingsPatchRequestBody_thermalPrinterIp implements ComposedT
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getOrganizationSettingsPatchRequestBodyThermalPrinterIpMember1() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getOrganizationSettingsPatchRequestBodyThermalPrinterIpMember1());
-        }
         return [];
-    }
-
-    /**
-     * Gets the organizationSettingsPatchRequestBody_thermalPrinterIpMember1 property value. Composed type representation for type OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1
-     * @return OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1|null
-    */
-    public function getOrganizationSettingsPatchRequestBodyThermalPrinterIpMember1(): ?OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1 {
-        return $this->organizationSettingsPatchRequestBody_thermalPrinterIpMember1;
     }
 
     /**
@@ -72,17 +53,7 @@ class OrganizationSettingsPatchRequestBody_thermalPrinterIp implements ComposedT
     public function serialize(SerializationWriter $writer): void {
         if ($this->getString() !== null) {
             $writer->writeStringValue(null, $this->getString());
-        } else {
-            $writer->writeObjectValue(null, $this->getOrganizationSettingsPatchRequestBodyThermalPrinterIpMember1());
         }
-    }
-
-    /**
-     * Sets the organizationSettingsPatchRequestBody_thermalPrinterIpMember1 property value. Composed type representation for type OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1
-     * @param OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1|null $value Value to set for the organizationSettingsPatchRequestBody_thermalPrinterIpMember1 property.
-    */
-    public function setOrganizationSettingsPatchRequestBodyThermalPrinterIpMember1(?OrganizationSettingsPatchRequestBody_thermalPrinterIpMember1 $value): void {
-        $this->organizationSettingsPatchRequestBody_thermalPrinterIpMember1 = $value;
     }
 
     /**

@@ -20,14 +20,14 @@ class TimeTrackerPutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var TimeTrackerPutRequestBody_note|null $note The note property
+     * @var string|null $note The note property
     */
-    private ?TimeTrackerPutRequestBody_note $note = null;
+    private ?string $note = null;
     
     /**
-     * @var TimeTrackerPutRequestBody_runningSince|null $runningSince The runningSince property
+     * @var int|null $runningSince The runningSince property
     */
-    private ?TimeTrackerPutRequestBody_runningSince $runningSince = null;
+    private ?int $runningSince = null;
     
     /**
      * @var string|null $taskId The taskId property
@@ -74,25 +74,25 @@ class TimeTrackerPutRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'accumulatedMs' => fn(ParseNode $n) => $o->setAccumulatedMs($n->getIntegerValue()),
-            'note' => fn(ParseNode $n) => $o->setNote($n->getObjectValue([TimeTrackerPutRequestBody_note::class, 'createFromDiscriminatorValue'])),
-            'runningSince' => fn(ParseNode $n) => $o->setRunningSince($n->getObjectValue([TimeTrackerPutRequestBody_runningSince::class, 'createFromDiscriminatorValue'])),
+            'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
+            'runningSince' => fn(ParseNode $n) => $o->setRunningSince($n->getIntegerValue()),
             'taskId' => fn(ParseNode $n) => $o->setTaskId($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the note property value. The note property
-     * @return TimeTrackerPutRequestBody_note|null
+     * @return string|null
     */
-    public function getNote(): ?TimeTrackerPutRequestBody_note {
+    public function getNote(): ?string {
         return $this->note;
     }
 
     /**
      * Gets the runningSince property value. The runningSince property
-     * @return TimeTrackerPutRequestBody_runningSince|null
+     * @return int|null
     */
-    public function getRunningSince(): ?TimeTrackerPutRequestBody_runningSince {
+    public function getRunningSince(): ?int {
         return $this->runningSince;
     }
 
@@ -110,8 +110,8 @@ class TimeTrackerPutRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeIntegerValue('accumulatedMs', $this->getAccumulatedMs());
-        $writer->writeObjectValue('note', $this->getNote());
-        $writer->writeObjectValue('runningSince', $this->getRunningSince());
+        $writer->writeStringValue('note', $this->getNote());
+        $writer->writeIntegerValue('runningSince', $this->getRunningSince());
         $writer->writeStringValue('taskId', $this->getTaskId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -134,17 +134,17 @@ class TimeTrackerPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the note property value. The note property
-     * @param TimeTrackerPutRequestBody_note|null $value Value to set for the note property.
+     * @param string|null $value Value to set for the note property.
     */
-    public function setNote(?TimeTrackerPutRequestBody_note $value): void {
+    public function setNote(?string $value): void {
         $this->note = $value;
     }
 
     /**
      * Sets the runningSince property value. The runningSince property
-     * @param TimeTrackerPutRequestBody_runningSince|null $value Value to set for the runningSince property.
+     * @param int|null $value Value to set for the runningSince property.
     */
-    public function setRunningSince(?TimeTrackerPutRequestBody_runningSince $value): void {
+    public function setRunningSince(?int $value): void {
         $this->runningSince = $value;
     }
 

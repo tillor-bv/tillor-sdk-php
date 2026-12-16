@@ -26,9 +26,9 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $customerId = null;
     
     /**
-     * @var MovePostRequestBody_fromGroupValue|null $fromGroupValue The fromGroupValue property
+     * @var string|null $fromGroupValue The fromGroupValue property
     */
-    private ?MovePostRequestBody_fromGroupValue $fromGroupValue = null;
+    private ?string $fromGroupValue = null;
     
     /**
      * @var MovePostRequestBody_groupBy|null $groupBy The groupBy property
@@ -36,14 +36,14 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
     private ?MovePostRequestBody_groupBy $groupBy = null;
     
     /**
-     * @var MovePostRequestBody_groupValue|null $groupValue The groupValue property
+     * @var string|null $groupValue The groupValue property
     */
-    private ?MovePostRequestBody_groupValue $groupValue = null;
+    private ?string $groupValue = null;
     
     /**
-     * @var MovePostRequestBody_laneId|null $laneId The laneId property
+     * @var string|null $laneId The laneId property
     */
-    private ?MovePostRequestBody_laneId $laneId = null;
+    private ?string $laneId = null;
     
     /**
      * @var array<string>|null $orderedIds The orderedIds property
@@ -110,10 +110,10 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'assigneeId' => fn(ParseNode $n) => $o->setAssigneeId($n->getStringValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
-            'fromGroupValue' => fn(ParseNode $n) => $o->setFromGroupValue($n->getObjectValue([MovePostRequestBody_fromGroupValue::class, 'createFromDiscriminatorValue'])),
+            'fromGroupValue' => fn(ParseNode $n) => $o->setFromGroupValue($n->getStringValue()),
             'groupBy' => fn(ParseNode $n) => $o->setGroupBy($n->getEnumValue(MovePostRequestBody_groupBy::class)),
-            'groupValue' => fn(ParseNode $n) => $o->setGroupValue($n->getObjectValue([MovePostRequestBody_groupValue::class, 'createFromDiscriminatorValue'])),
-            'laneId' => fn(ParseNode $n) => $o->setLaneId($n->getObjectValue([MovePostRequestBody_laneId::class, 'createFromDiscriminatorValue'])),
+            'groupValue' => fn(ParseNode $n) => $o->setGroupValue($n->getStringValue()),
+            'laneId' => fn(ParseNode $n) => $o->setLaneId($n->getStringValue()),
             'orderedIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -129,9 +129,9 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the fromGroupValue property value. The fromGroupValue property
-     * @return MovePostRequestBody_fromGroupValue|null
+     * @return string|null
     */
-    public function getFromGroupValue(): ?MovePostRequestBody_fromGroupValue {
+    public function getFromGroupValue(): ?string {
         return $this->fromGroupValue;
     }
 
@@ -145,17 +145,17 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the groupValue property value. The groupValue property
-     * @return MovePostRequestBody_groupValue|null
+     * @return string|null
     */
-    public function getGroupValue(): ?MovePostRequestBody_groupValue {
+    public function getGroupValue(): ?string {
         return $this->groupValue;
     }
 
     /**
      * Gets the laneId property value. The laneId property
-     * @return MovePostRequestBody_laneId|null
+     * @return string|null
     */
-    public function getLaneId(): ?MovePostRequestBody_laneId {
+    public function getLaneId(): ?string {
         return $this->laneId;
     }
 
@@ -190,10 +190,10 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('assigneeId', $this->getAssigneeId());
         $writer->writeStringValue('customerId', $this->getCustomerId());
-        $writer->writeObjectValue('fromGroupValue', $this->getFromGroupValue());
+        $writer->writeStringValue('fromGroupValue', $this->getFromGroupValue());
         $writer->writeEnumValue('groupBy', $this->getGroupBy());
-        $writer->writeObjectValue('groupValue', $this->getGroupValue());
-        $writer->writeObjectValue('laneId', $this->getLaneId());
+        $writer->writeStringValue('groupValue', $this->getGroupValue());
+        $writer->writeStringValue('laneId', $this->getLaneId());
         $writer->writeCollectionOfPrimitiveValues('orderedIds', $this->getOrderedIds());
         $writer->writeIntegerValue('sortOrder', $this->getSortOrder());
         $writer->writeStringValue('viewId', $this->getViewId());
@@ -226,9 +226,9 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the fromGroupValue property value. The fromGroupValue property
-     * @param MovePostRequestBody_fromGroupValue|null $value Value to set for the fromGroupValue property.
+     * @param string|null $value Value to set for the fromGroupValue property.
     */
-    public function setFromGroupValue(?MovePostRequestBody_fromGroupValue $value): void {
+    public function setFromGroupValue(?string $value): void {
         $this->fromGroupValue = $value;
     }
 
@@ -242,17 +242,17 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the groupValue property value. The groupValue property
-     * @param MovePostRequestBody_groupValue|null $value Value to set for the groupValue property.
+     * @param string|null $value Value to set for the groupValue property.
     */
-    public function setGroupValue(?MovePostRequestBody_groupValue $value): void {
+    public function setGroupValue(?string $value): void {
         $this->groupValue = $value;
     }
 
     /**
      * Sets the laneId property value. The laneId property
-     * @param MovePostRequestBody_laneId|null $value Value to set for the laneId property.
+     * @param string|null $value Value to set for the laneId property.
     */
-    public function setLaneId(?MovePostRequestBody_laneId $value): void {
+    public function setLaneId(?string $value): void {
         $this->laneId = $value;
     }
 

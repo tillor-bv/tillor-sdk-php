@@ -25,9 +25,9 @@ class TabletSessionPostResponse implements AdditionalDataHolder, Parsable
     private ?string $signerName = null;
     
     /**
-     * @var TabletSessionPostResponse_signerRole|null $signerRole The signerRole property
+     * @var string|null $signerRole The signerRole property
     */
-    private ?TabletSessionPostResponse_signerRole $signerRole = null;
+    private ?string $signerRole = null;
     
     /**
      * @var string|null $url The url property
@@ -67,7 +67,7 @@ class TabletSessionPostResponse implements AdditionalDataHolder, Parsable
         return  [
             'requestTitle' => fn(ParseNode $n) => $o->setRequestTitle($n->getStringValue()),
             'signerName' => fn(ParseNode $n) => $o->setSignerName($n->getStringValue()),
-            'signerRole' => fn(ParseNode $n) => $o->setSignerRole($n->getObjectValue([TabletSessionPostResponse_signerRole::class, 'createFromDiscriminatorValue'])),
+            'signerRole' => fn(ParseNode $n) => $o->setSignerRole($n->getStringValue()),
             'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
     }
@@ -90,9 +90,9 @@ class TabletSessionPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the signerRole property value. The signerRole property
-     * @return TabletSessionPostResponse_signerRole|null
+     * @return string|null
     */
-    public function getSignerRole(): ?TabletSessionPostResponse_signerRole {
+    public function getSignerRole(): ?string {
         return $this->signerRole;
     }
 
@@ -111,7 +111,7 @@ class TabletSessionPostResponse implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('requestTitle', $this->getRequestTitle());
         $writer->writeStringValue('signerName', $this->getSignerName());
-        $writer->writeObjectValue('signerRole', $this->getSignerRole());
+        $writer->writeStringValue('signerRole', $this->getSignerRole());
         $writer->writeStringValue('url', $this->getUrl());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -142,9 +142,9 @@ class TabletSessionPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the signerRole property value. The signerRole property
-     * @param TabletSessionPostResponse_signerRole|null $value Value to set for the signerRole property.
+     * @param string|null $value Value to set for the signerRole property.
     */
-    public function setSignerRole(?TabletSessionPostResponse_signerRole $value): void {
+    public function setSignerRole(?string $value): void {
         $this->signerRole = $value;
     }
 

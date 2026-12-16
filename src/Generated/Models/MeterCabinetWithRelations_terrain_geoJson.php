@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Composed type wrapper for classes MeterCabinetWithRelations_terrain_geoJsonMember1, MeterCabinetWithRelations_terrain_geoJsonMember2, MeterCabinetWithRelations_terrain_geoJsonMember3, MeterCabinetWithRelations_terrain_geoJsonMember4
+ * Composed type wrapper for classes MeterCabinetWithRelations_terrain_geoJsonMember1, MeterCabinetWithRelations_terrain_geoJsonMember2, MeterCabinetWithRelations_terrain_geoJsonMember3, MeterCabinetWithRelations_terrain_geoJsonMember4, MeterCabinetWithRelations_terrain_geoJsonMember5, MeterCabinetWithRelations_terrain_geoJsonMember6, MeterCabinetWithRelations_terrain_geoJsonMember7, MeterCabinetWithRelations_terrain_geoJsonMember8, MeterCabinetWithRelations_terrain_geoJsonMember9
 */
 class MeterCabinetWithRelations_terrain_geoJson implements ComposedTypeWrapper, Parsable 
 {
@@ -34,6 +34,31 @@ class MeterCabinetWithRelations_terrain_geoJson implements ComposedTypeWrapper, 
     private ?MeterCabinetWithRelations_terrain_geoJsonMember4 $meterCabinetWithRelations_terrain_geoJsonMember4 = null;
     
     /**
+     * @var MeterCabinetWithRelations_terrain_geoJsonMember5|null $meterCabinetWithRelations_terrain_geoJsonMember5 Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember5
+    */
+    private ?MeterCabinetWithRelations_terrain_geoJsonMember5 $meterCabinetWithRelations_terrain_geoJsonMember5 = null;
+    
+    /**
+     * @var MeterCabinetWithRelations_terrain_geoJsonMember6|null $meterCabinetWithRelations_terrain_geoJsonMember6 Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember6
+    */
+    private ?MeterCabinetWithRelations_terrain_geoJsonMember6 $meterCabinetWithRelations_terrain_geoJsonMember6 = null;
+    
+    /**
+     * @var MeterCabinetWithRelations_terrain_geoJsonMember7|null $meterCabinetWithRelations_terrain_geoJsonMember7 Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember7
+    */
+    private ?MeterCabinetWithRelations_terrain_geoJsonMember7 $meterCabinetWithRelations_terrain_geoJsonMember7 = null;
+    
+    /**
+     * @var MeterCabinetWithRelations_terrain_geoJsonMember8|null $meterCabinetWithRelations_terrain_geoJsonMember8 Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember8
+    */
+    private ?MeterCabinetWithRelations_terrain_geoJsonMember8 $meterCabinetWithRelations_terrain_geoJsonMember8 = null;
+    
+    /**
+     * @var MeterCabinetWithRelations_terrain_geoJsonMember9|null $meterCabinetWithRelations_terrain_geoJsonMember9 Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember9
+    */
+    private ?MeterCabinetWithRelations_terrain_geoJsonMember9 $meterCabinetWithRelations_terrain_geoJsonMember9 = null;
+    
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return MeterCabinetWithRelations_terrain_geoJson
@@ -44,6 +69,11 @@ class MeterCabinetWithRelations_terrain_geoJson implements ComposedTypeWrapper, 
         $result->setMeterCabinetWithRelationsTerrainGeoJsonMember2(new MeterCabinetWithRelations_terrain_geoJsonMember2());
         $result->setMeterCabinetWithRelationsTerrainGeoJsonMember3(new MeterCabinetWithRelations_terrain_geoJsonMember3());
         $result->setMeterCabinetWithRelationsTerrainGeoJsonMember4(new MeterCabinetWithRelations_terrain_geoJsonMember4());
+        $result->setMeterCabinetWithRelationsTerrainGeoJsonMember5(new MeterCabinetWithRelations_terrain_geoJsonMember5());
+        $result->setMeterCabinetWithRelationsTerrainGeoJsonMember6(new MeterCabinetWithRelations_terrain_geoJsonMember6());
+        $result->setMeterCabinetWithRelationsTerrainGeoJsonMember7(new MeterCabinetWithRelations_terrain_geoJsonMember7());
+        $result->setMeterCabinetWithRelationsTerrainGeoJsonMember8(new MeterCabinetWithRelations_terrain_geoJsonMember8());
+        $result->setMeterCabinetWithRelationsTerrainGeoJsonMember9(new MeterCabinetWithRelations_terrain_geoJsonMember9());
         return $result;
     }
 
@@ -52,8 +82,8 @@ class MeterCabinetWithRelations_terrain_geoJson implements ComposedTypeWrapper, 
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getMeterCabinetWithRelationsTerrainGeoJsonMember1() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember2() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember3() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember4() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getMeterCabinetWithRelationsTerrainGeoJsonMember1(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember2(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember3(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember4());
+        if ($this->getMeterCabinetWithRelationsTerrainGeoJsonMember1() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember2() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember3() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember4() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember5() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember6() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember7() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember8() !== null || $this->getMeterCabinetWithRelationsTerrainGeoJsonMember9() !== null) {
+            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getMeterCabinetWithRelationsTerrainGeoJsonMember1(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember2(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember3(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember4(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember5(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember6(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember7(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember8(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember9());
         }
         return [];
     }
@@ -91,11 +121,51 @@ class MeterCabinetWithRelations_terrain_geoJson implements ComposedTypeWrapper, 
     }
 
     /**
+     * Gets the MeterCabinetWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember5
+     * @return MeterCabinetWithRelations_terrain_geoJsonMember5|null
+    */
+    public function getMeterCabinetWithRelationsTerrainGeoJsonMember5(): ?MeterCabinetWithRelations_terrain_geoJsonMember5 {
+        return $this->meterCabinetWithRelations_terrain_geoJsonMember5;
+    }
+
+    /**
+     * Gets the MeterCabinetWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember6
+     * @return MeterCabinetWithRelations_terrain_geoJsonMember6|null
+    */
+    public function getMeterCabinetWithRelationsTerrainGeoJsonMember6(): ?MeterCabinetWithRelations_terrain_geoJsonMember6 {
+        return $this->meterCabinetWithRelations_terrain_geoJsonMember6;
+    }
+
+    /**
+     * Gets the MeterCabinetWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember7
+     * @return MeterCabinetWithRelations_terrain_geoJsonMember7|null
+    */
+    public function getMeterCabinetWithRelationsTerrainGeoJsonMember7(): ?MeterCabinetWithRelations_terrain_geoJsonMember7 {
+        return $this->meterCabinetWithRelations_terrain_geoJsonMember7;
+    }
+
+    /**
+     * Gets the MeterCabinetWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember8
+     * @return MeterCabinetWithRelations_terrain_geoJsonMember8|null
+    */
+    public function getMeterCabinetWithRelationsTerrainGeoJsonMember8(): ?MeterCabinetWithRelations_terrain_geoJsonMember8 {
+        return $this->meterCabinetWithRelations_terrain_geoJsonMember8;
+    }
+
+    /**
+     * Gets the MeterCabinetWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember9
+     * @return MeterCabinetWithRelations_terrain_geoJsonMember9|null
+    */
+    public function getMeterCabinetWithRelationsTerrainGeoJsonMember9(): ?MeterCabinetWithRelations_terrain_geoJsonMember9 {
+        return $this->meterCabinetWithRelations_terrain_geoJsonMember9;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getMeterCabinetWithRelationsTerrainGeoJsonMember1(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember2(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember3(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember4());
+        $writer->writeObjectValue(null, $this->getMeterCabinetWithRelationsTerrainGeoJsonMember1(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember2(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember3(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember4(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember5(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember6(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember7(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember8(), $this->getMeterCabinetWithRelationsTerrainGeoJsonMember9());
     }
 
     /**
@@ -128,6 +198,46 @@ class MeterCabinetWithRelations_terrain_geoJson implements ComposedTypeWrapper, 
     */
     public function setMeterCabinetWithRelationsTerrainGeoJsonMember4(?MeterCabinetWithRelations_terrain_geoJsonMember4 $value): void {
         $this->meterCabinetWithRelations_terrain_geoJsonMember4 = $value;
+    }
+
+    /**
+     * Sets the MeterCabinetWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember5
+     * @param MeterCabinetWithRelations_terrain_geoJsonMember5|null $value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember5 property.
+    */
+    public function setMeterCabinetWithRelationsTerrainGeoJsonMember5(?MeterCabinetWithRelations_terrain_geoJsonMember5 $value): void {
+        $this->meterCabinetWithRelations_terrain_geoJsonMember5 = $value;
+    }
+
+    /**
+     * Sets the MeterCabinetWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember6
+     * @param MeterCabinetWithRelations_terrain_geoJsonMember6|null $value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember6 property.
+    */
+    public function setMeterCabinetWithRelationsTerrainGeoJsonMember6(?MeterCabinetWithRelations_terrain_geoJsonMember6 $value): void {
+        $this->meterCabinetWithRelations_terrain_geoJsonMember6 = $value;
+    }
+
+    /**
+     * Sets the MeterCabinetWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember7
+     * @param MeterCabinetWithRelations_terrain_geoJsonMember7|null $value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember7 property.
+    */
+    public function setMeterCabinetWithRelationsTerrainGeoJsonMember7(?MeterCabinetWithRelations_terrain_geoJsonMember7 $value): void {
+        $this->meterCabinetWithRelations_terrain_geoJsonMember7 = $value;
+    }
+
+    /**
+     * Sets the MeterCabinetWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember8
+     * @param MeterCabinetWithRelations_terrain_geoJsonMember8|null $value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember8 property.
+    */
+    public function setMeterCabinetWithRelationsTerrainGeoJsonMember8(?MeterCabinetWithRelations_terrain_geoJsonMember8 $value): void {
+        $this->meterCabinetWithRelations_terrain_geoJsonMember8 = $value;
+    }
+
+    /**
+     * Sets the MeterCabinetWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type MeterCabinetWithRelations_terrain_geoJsonMember9
+     * @param MeterCabinetWithRelations_terrain_geoJsonMember9|null $value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember9 property.
+    */
+    public function setMeterCabinetWithRelationsTerrainGeoJsonMember9(?MeterCabinetWithRelations_terrain_geoJsonMember9 $value): void {
+        $this->meterCabinetWithRelations_terrain_geoJsonMember9 = $value;
     }
 
 }

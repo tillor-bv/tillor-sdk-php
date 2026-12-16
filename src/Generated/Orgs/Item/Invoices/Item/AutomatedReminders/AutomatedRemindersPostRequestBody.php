@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\Date;
 
 class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, Parsable 
 {
@@ -20,9 +21,9 @@ class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, Parsabl
     private ?bool $excludeFromAutomatedReminders = null;
     
     /**
-     * @var AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil|null $excludeFromAutomatedRemindersUntil The excludeFromAutomatedRemindersUntil property
+     * @var Date|null $excludeFromAutomatedRemindersUntil The excludeFromAutomatedRemindersUntil property
     */
-    private ?AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil $excludeFromAutomatedRemindersUntil = null;
+    private ?Date $excludeFromAutomatedRemindersUntil = null;
     
     /**
      * Instantiates a new AutomatedRemindersPostRequestBody and sets the default values.
@@ -58,9 +59,9 @@ class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the excludeFromAutomatedRemindersUntil property value. The excludeFromAutomatedRemindersUntil property
-     * @return AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil|null
+     * @return Date|null
     */
-    public function getExcludeFromAutomatedRemindersUntil(): ?AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil {
+    public function getExcludeFromAutomatedRemindersUntil(): ?Date {
         return $this->excludeFromAutomatedRemindersUntil;
     }
 
@@ -72,7 +73,7 @@ class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, Parsabl
         $o = $this;
         return  [
             'excludeFromAutomatedReminders' => fn(ParseNode $n) => $o->setExcludeFromAutomatedReminders($n->getBooleanValue()),
-            'excludeFromAutomatedRemindersUntil' => fn(ParseNode $n) => $o->setExcludeFromAutomatedRemindersUntil($n->getObjectValue([AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil::class, 'createFromDiscriminatorValue'])),
+            'excludeFromAutomatedRemindersUntil' => fn(ParseNode $n) => $o->setExcludeFromAutomatedRemindersUntil($n->getDateValue()),
         ];
     }
 
@@ -82,7 +83,7 @@ class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, Parsabl
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('excludeFromAutomatedReminders', $this->getExcludeFromAutomatedReminders());
-        $writer->writeObjectValue('excludeFromAutomatedRemindersUntil', $this->getExcludeFromAutomatedRemindersUntil());
+        $writer->writeDateValue('excludeFromAutomatedRemindersUntil', $this->getExcludeFromAutomatedRemindersUntil());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +105,9 @@ class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the excludeFromAutomatedRemindersUntil property value. The excludeFromAutomatedRemindersUntil property
-     * @param AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil|null $value Value to set for the excludeFromAutomatedRemindersUntil property.
+     * @param Date|null $value Value to set for the excludeFromAutomatedRemindersUntil property.
     */
-    public function setExcludeFromAutomatedRemindersUntil(?AutomatedRemindersPostRequestBody_excludeFromAutomatedRemindersUntil $value): void {
+    public function setExcludeFromAutomatedRemindersUntil(?Date $value): void {
         $this->excludeFromAutomatedRemindersUntil = $value;
     }
 

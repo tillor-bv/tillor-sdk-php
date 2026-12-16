@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\Contacts\Item;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -15,29 +16,34 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ContactsPatchRequestBody_address|null $address The address property
+     * @var string|null $address The address property
     */
-    private ?ContactsPatchRequestBody_address $address = null;
+    private ?string $address = null;
     
     /**
-     * @var ContactsPatchRequestBody_birthday|null $birthday The birthday property
+     * @var DateTime|null $birthday The birthday property
     */
-    private ?ContactsPatchRequestBody_birthday $birthday = null;
+    private ?DateTime $birthday = null;
     
     /**
-     * @var ContactsPatchRequestBody_birthplace|null $birthplace The birthplace property
+     * @var string|null $birthplace The birthplace property
     */
-    private ?ContactsPatchRequestBody_birthplace $birthplace = null;
+    private ?string $birthplace = null;
     
     /**
-     * @var ContactsPatchRequestBody_comments|null $comments The comments property
+     * @var string|null $comments The comments property
     */
-    private ?ContactsPatchRequestBody_comments $comments = null;
+    private ?string $comments = null;
     
     /**
-     * @var ContactsPatchRequestBody_country|null $country The country property
+     * @var string|null $country The country property
     */
-    private ?ContactsPatchRequestBody_country $country = null;
+    private ?string $country = null;
+    
+    /**
+     * @var ContactsPatchRequestBody_email|null $email The email property
+    */
+    private ?ContactsPatchRequestBody_email $email = null;
     
     /**
      * @var string|null $firstName The firstName property
@@ -50,14 +56,14 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $isEmergencyContact = null;
     
     /**
-     * @var ContactsPatchRequestBody_lastName|null $lastName The lastName property
+     * @var string|null $lastName The lastName property
     */
-    private ?ContactsPatchRequestBody_lastName $lastName = null;
+    private ?string $lastName = null;
     
     /**
-     * @var ContactsPatchRequestBody_locale|null $locale The locale property
+     * @var string|null $locale The locale property
     */
-    private ?ContactsPatchRequestBody_locale $locale = null;
+    private ?string $locale = null;
     
     /**
      * @var bool|null $mentionOnInvoice The mentionOnInvoice property
@@ -65,14 +71,14 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $mentionOnInvoice = null;
     
     /**
-     * @var ContactsPatchRequestBody_personalNumber|null $personalNumber The personalNumber property
+     * @var string|null $personalNumber The personalNumber property
     */
-    private ?ContactsPatchRequestBody_personalNumber $personalNumber = null;
+    private ?string $personalNumber = null;
     
     /**
-     * @var ContactsPatchRequestBody_phone|null $phone The phone property
+     * @var string|null $phone The phone property
     */
-    private ?ContactsPatchRequestBody_phone $phone = null;
+    private ?string $phone = null;
     
     /**
      * @var bool|null $portalAccess The portalAccess property
@@ -80,9 +86,9 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $portalAccess = null;
     
     /**
-     * @var ContactsPatchRequestBody_profession|null $profession The profession property
+     * @var string|null $profession The profession property
     */
-    private ?ContactsPatchRequestBody_profession $profession = null;
+    private ?string $profession = null;
     
     /**
      * @var ContactsPatchRequestBody_relation|null $relation The relation property
@@ -90,9 +96,9 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?ContactsPatchRequestBody_relation $relation = null;
     
     /**
-     * @var ContactsPatchRequestBody_relationOther|null $relationOther The relationOther property
+     * @var string|null $relationOther The relationOther property
     */
-    private ?ContactsPatchRequestBody_relationOther $relationOther = null;
+    private ?string $relationOther = null;
     
     /**
      * Instantiates a new ContactsPatchRequestBody and sets the default values.
@@ -120,42 +126,50 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the address property value. The address property
-     * @return ContactsPatchRequestBody_address|null
+     * @return string|null
     */
-    public function getAddress(): ?ContactsPatchRequestBody_address {
+    public function getAddress(): ?string {
         return $this->address;
     }
 
     /**
      * Gets the birthday property value. The birthday property
-     * @return ContactsPatchRequestBody_birthday|null
+     * @return DateTime|null
     */
-    public function getBirthday(): ?ContactsPatchRequestBody_birthday {
+    public function getBirthday(): ?DateTime {
         return $this->birthday;
     }
 
     /**
      * Gets the birthplace property value. The birthplace property
-     * @return ContactsPatchRequestBody_birthplace|null
+     * @return string|null
     */
-    public function getBirthplace(): ?ContactsPatchRequestBody_birthplace {
+    public function getBirthplace(): ?string {
         return $this->birthplace;
     }
 
     /**
      * Gets the comments property value. The comments property
-     * @return ContactsPatchRequestBody_comments|null
+     * @return string|null
     */
-    public function getComments(): ?ContactsPatchRequestBody_comments {
+    public function getComments(): ?string {
         return $this->comments;
     }
 
     /**
      * Gets the country property value. The country property
-     * @return ContactsPatchRequestBody_country|null
+     * @return string|null
     */
-    public function getCountry(): ?ContactsPatchRequestBody_country {
+    public function getCountry(): ?string {
         return $this->country;
+    }
+
+    /**
+     * Gets the email property value. The email property
+     * @return ContactsPatchRequestBody_email|null
+    */
+    public function getEmail(): ?ContactsPatchRequestBody_email {
+        return $this->email;
     }
 
     /**
@@ -165,22 +179,23 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'address' => fn(ParseNode $n) => $o->setAddress($n->getObjectValue([ContactsPatchRequestBody_address::class, 'createFromDiscriminatorValue'])),
-            'birthday' => fn(ParseNode $n) => $o->setBirthday($n->getObjectValue([ContactsPatchRequestBody_birthday::class, 'createFromDiscriminatorValue'])),
-            'birthplace' => fn(ParseNode $n) => $o->setBirthplace($n->getObjectValue([ContactsPatchRequestBody_birthplace::class, 'createFromDiscriminatorValue'])),
-            'comments' => fn(ParseNode $n) => $o->setComments($n->getObjectValue([ContactsPatchRequestBody_comments::class, 'createFromDiscriminatorValue'])),
-            'country' => fn(ParseNode $n) => $o->setCountry($n->getObjectValue([ContactsPatchRequestBody_country::class, 'createFromDiscriminatorValue'])),
+            'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
+            'birthday' => fn(ParseNode $n) => $o->setBirthday($n->getDateTimeValue()),
+            'birthplace' => fn(ParseNode $n) => $o->setBirthplace($n->getStringValue()),
+            'comments' => fn(ParseNode $n) => $o->setComments($n->getStringValue()),
+            'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
+            'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([ContactsPatchRequestBody_email::class, 'createFromDiscriminatorValue'])),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'isEmergencyContact' => fn(ParseNode $n) => $o->setIsEmergencyContact($n->getBooleanValue()),
-            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ContactsPatchRequestBody_lastName::class, 'createFromDiscriminatorValue'])),
-            'locale' => fn(ParseNode $n) => $o->setLocale($n->getObjectValue([ContactsPatchRequestBody_locale::class, 'createFromDiscriminatorValue'])),
+            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
+            'locale' => fn(ParseNode $n) => $o->setLocale($n->getStringValue()),
             'mentionOnInvoice' => fn(ParseNode $n) => $o->setMentionOnInvoice($n->getBooleanValue()),
-            'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getObjectValue([ContactsPatchRequestBody_personalNumber::class, 'createFromDiscriminatorValue'])),
-            'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([ContactsPatchRequestBody_phone::class, 'createFromDiscriminatorValue'])),
+            'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getStringValue()),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'portalAccess' => fn(ParseNode $n) => $o->setPortalAccess($n->getBooleanValue()),
-            'profession' => fn(ParseNode $n) => $o->setProfession($n->getObjectValue([ContactsPatchRequestBody_profession::class, 'createFromDiscriminatorValue'])),
-            'relation' => fn(ParseNode $n) => $o->setRelation($n->getObjectValue([ContactsPatchRequestBody_relation::class, 'createFromDiscriminatorValue'])),
-            'relationOther' => fn(ParseNode $n) => $o->setRelationOther($n->getObjectValue([ContactsPatchRequestBody_relationOther::class, 'createFromDiscriminatorValue'])),
+            'profession' => fn(ParseNode $n) => $o->setProfession($n->getStringValue()),
+            'relation' => fn(ParseNode $n) => $o->setRelation($n->getEnumValue(ContactsPatchRequestBody_relation::class)),
+            'relationOther' => fn(ParseNode $n) => $o->setRelationOther($n->getStringValue()),
         ];
     }
 
@@ -202,17 +217,17 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the lastName property value. The lastName property
-     * @return ContactsPatchRequestBody_lastName|null
+     * @return string|null
     */
-    public function getLastName(): ?ContactsPatchRequestBody_lastName {
+    public function getLastName(): ?string {
         return $this->lastName;
     }
 
     /**
      * Gets the locale property value. The locale property
-     * @return ContactsPatchRequestBody_locale|null
+     * @return string|null
     */
-    public function getLocale(): ?ContactsPatchRequestBody_locale {
+    public function getLocale(): ?string {
         return $this->locale;
     }
 
@@ -226,17 +241,17 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the personalNumber property value. The personalNumber property
-     * @return ContactsPatchRequestBody_personalNumber|null
+     * @return string|null
     */
-    public function getPersonalNumber(): ?ContactsPatchRequestBody_personalNumber {
+    public function getPersonalNumber(): ?string {
         return $this->personalNumber;
     }
 
     /**
      * Gets the phone property value. The phone property
-     * @return ContactsPatchRequestBody_phone|null
+     * @return string|null
     */
-    public function getPhone(): ?ContactsPatchRequestBody_phone {
+    public function getPhone(): ?string {
         return $this->phone;
     }
 
@@ -250,9 +265,9 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the profession property value. The profession property
-     * @return ContactsPatchRequestBody_profession|null
+     * @return string|null
     */
-    public function getProfession(): ?ContactsPatchRequestBody_profession {
+    public function getProfession(): ?string {
         return $this->profession;
     }
 
@@ -266,9 +281,9 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the relationOther property value. The relationOther property
-     * @return ContactsPatchRequestBody_relationOther|null
+     * @return string|null
     */
-    public function getRelationOther(): ?ContactsPatchRequestBody_relationOther {
+    public function getRelationOther(): ?string {
         return $this->relationOther;
     }
 
@@ -277,22 +292,23 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('address', $this->getAddress());
-        $writer->writeObjectValue('birthday', $this->getBirthday());
-        $writer->writeObjectValue('birthplace', $this->getBirthplace());
-        $writer->writeObjectValue('comments', $this->getComments());
-        $writer->writeObjectValue('country', $this->getCountry());
+        $writer->writeStringValue('address', $this->getAddress());
+        $writer->writeDateTimeValue('birthday', $this->getBirthday());
+        $writer->writeStringValue('birthplace', $this->getBirthplace());
+        $writer->writeStringValue('comments', $this->getComments());
+        $writer->writeStringValue('country', $this->getCountry());
+        $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeBooleanValue('isEmergencyContact', $this->getIsEmergencyContact());
-        $writer->writeObjectValue('lastName', $this->getLastName());
-        $writer->writeObjectValue('locale', $this->getLocale());
+        $writer->writeStringValue('lastName', $this->getLastName());
+        $writer->writeStringValue('locale', $this->getLocale());
         $writer->writeBooleanValue('mentionOnInvoice', $this->getMentionOnInvoice());
-        $writer->writeObjectValue('personalNumber', $this->getPersonalNumber());
-        $writer->writeObjectValue('phone', $this->getPhone());
+        $writer->writeStringValue('personalNumber', $this->getPersonalNumber());
+        $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeBooleanValue('portalAccess', $this->getPortalAccess());
-        $writer->writeObjectValue('profession', $this->getProfession());
-        $writer->writeObjectValue('relation', $this->getRelation());
-        $writer->writeObjectValue('relationOther', $this->getRelationOther());
+        $writer->writeStringValue('profession', $this->getProfession());
+        $writer->writeEnumValue('relation', $this->getRelation());
+        $writer->writeStringValue('relationOther', $this->getRelationOther());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -306,42 +322,50 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the address property value. The address property
-     * @param ContactsPatchRequestBody_address|null $value Value to set for the address property.
+     * @param string|null $value Value to set for the address property.
     */
-    public function setAddress(?ContactsPatchRequestBody_address $value): void {
+    public function setAddress(?string $value): void {
         $this->address = $value;
     }
 
     /**
      * Sets the birthday property value. The birthday property
-     * @param ContactsPatchRequestBody_birthday|null $value Value to set for the birthday property.
+     * @param DateTime|null $value Value to set for the birthday property.
     */
-    public function setBirthday(?ContactsPatchRequestBody_birthday $value): void {
+    public function setBirthday(?DateTime $value): void {
         $this->birthday = $value;
     }
 
     /**
      * Sets the birthplace property value. The birthplace property
-     * @param ContactsPatchRequestBody_birthplace|null $value Value to set for the birthplace property.
+     * @param string|null $value Value to set for the birthplace property.
     */
-    public function setBirthplace(?ContactsPatchRequestBody_birthplace $value): void {
+    public function setBirthplace(?string $value): void {
         $this->birthplace = $value;
     }
 
     /**
      * Sets the comments property value. The comments property
-     * @param ContactsPatchRequestBody_comments|null $value Value to set for the comments property.
+     * @param string|null $value Value to set for the comments property.
     */
-    public function setComments(?ContactsPatchRequestBody_comments $value): void {
+    public function setComments(?string $value): void {
         $this->comments = $value;
     }
 
     /**
      * Sets the country property value. The country property
-     * @param ContactsPatchRequestBody_country|null $value Value to set for the country property.
+     * @param string|null $value Value to set for the country property.
     */
-    public function setCountry(?ContactsPatchRequestBody_country $value): void {
+    public function setCountry(?string $value): void {
         $this->country = $value;
+    }
+
+    /**
+     * Sets the email property value. The email property
+     * @param ContactsPatchRequestBody_email|null $value Value to set for the email property.
+    */
+    public function setEmail(?ContactsPatchRequestBody_email $value): void {
+        $this->email = $value;
     }
 
     /**
@@ -362,17 +386,17 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the lastName property value. The lastName property
-     * @param ContactsPatchRequestBody_lastName|null $value Value to set for the lastName property.
+     * @param string|null $value Value to set for the lastName property.
     */
-    public function setLastName(?ContactsPatchRequestBody_lastName $value): void {
+    public function setLastName(?string $value): void {
         $this->lastName = $value;
     }
 
     /**
      * Sets the locale property value. The locale property
-     * @param ContactsPatchRequestBody_locale|null $value Value to set for the locale property.
+     * @param string|null $value Value to set for the locale property.
     */
-    public function setLocale(?ContactsPatchRequestBody_locale $value): void {
+    public function setLocale(?string $value): void {
         $this->locale = $value;
     }
 
@@ -386,17 +410,17 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the personalNumber property value. The personalNumber property
-     * @param ContactsPatchRequestBody_personalNumber|null $value Value to set for the personalNumber property.
+     * @param string|null $value Value to set for the personalNumber property.
     */
-    public function setPersonalNumber(?ContactsPatchRequestBody_personalNumber $value): void {
+    public function setPersonalNumber(?string $value): void {
         $this->personalNumber = $value;
     }
 
     /**
      * Sets the phone property value. The phone property
-     * @param ContactsPatchRequestBody_phone|null $value Value to set for the phone property.
+     * @param string|null $value Value to set for the phone property.
     */
-    public function setPhone(?ContactsPatchRequestBody_phone $value): void {
+    public function setPhone(?string $value): void {
         $this->phone = $value;
     }
 
@@ -410,9 +434,9 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the profession property value. The profession property
-     * @param ContactsPatchRequestBody_profession|null $value Value to set for the profession property.
+     * @param string|null $value Value to set for the profession property.
     */
-    public function setProfession(?ContactsPatchRequestBody_profession $value): void {
+    public function setProfession(?string $value): void {
         $this->profession = $value;
     }
 
@@ -426,9 +450,9 @@ class ContactsPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the relationOther property value. The relationOther property
-     * @param ContactsPatchRequestBody_relationOther|null $value Value to set for the relationOther property.
+     * @param string|null $value Value to set for the relationOther property.
     */
-    public function setRelationOther(?ContactsPatchRequestBody_relationOther $value): void {
+    public function setRelationOther(?string $value): void {
         $this->relationOther = $value;
     }
 

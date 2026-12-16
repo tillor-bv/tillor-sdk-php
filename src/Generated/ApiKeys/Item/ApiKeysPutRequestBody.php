@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable 
 {
@@ -25,14 +26,14 @@ class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var ApiKeysPutRequestBody_organizationIds|null $organizationIds The organizationIds property
+     * @var array<string>|null $organizationIds The organizationIds property
     */
-    private ?ApiKeysPutRequestBody_organizationIds $organizationIds = null;
+    private ?array $organizationIds = null;
     
     /**
-     * @var ApiKeysPutRequestBody_scopes|null $scopes The scopes property
+     * @var array<string>|null $scopes The scopes property
     */
-    private ?ApiKeysPutRequestBody_scopes $scopes = null;
+    private ?array $scopes = null;
     
     /**
      * Instantiates a new ApiKeysPutRequestBody and sets the default values.
@@ -75,8 +76,22 @@ class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'organizationIds' => fn(ParseNode $n) => $o->setOrganizationIds($n->getObjectValue([ApiKeysPutRequestBody_organizationIds::class, 'createFromDiscriminatorValue'])),
-            'scopes' => fn(ParseNode $n) => $o->setScopes($n->getObjectValue([ApiKeysPutRequestBody_scopes::class, 'createFromDiscriminatorValue'])),
+            'organizationIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setOrganizationIds($val);
+            },
+            'scopes' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setScopes($val);
+            },
         ];
     }
 
@@ -90,17 +105,17 @@ class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the organizationIds property value. The organizationIds property
-     * @return ApiKeysPutRequestBody_organizationIds|null
+     * @return array<string>|null
     */
-    public function getOrganizationIds(): ?ApiKeysPutRequestBody_organizationIds {
+    public function getOrganizationIds(): ?array {
         return $this->organizationIds;
     }
 
     /**
      * Gets the scopes property value. The scopes property
-     * @return ApiKeysPutRequestBody_scopes|null
+     * @return array<string>|null
     */
-    public function getScopes(): ?ApiKeysPutRequestBody_scopes {
+    public function getScopes(): ?array {
         return $this->scopes;
     }
 
@@ -111,8 +126,8 @@ class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('organizationIds', $this->getOrganizationIds());
-        $writer->writeObjectValue('scopes', $this->getScopes());
+        $writer->writeCollectionOfPrimitiveValues('organizationIds', $this->getOrganizationIds());
+        $writer->writeCollectionOfPrimitiveValues('scopes', $this->getScopes());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -142,17 +157,17 @@ class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the organizationIds property value. The organizationIds property
-     * @param ApiKeysPutRequestBody_organizationIds|null $value Value to set for the organizationIds property.
+     * @param array<string>|null $value Value to set for the organizationIds property.
     */
-    public function setOrganizationIds(?ApiKeysPutRequestBody_organizationIds $value): void {
+    public function setOrganizationIds(?array $value): void {
         $this->organizationIds = $value;
     }
 
     /**
      * Sets the scopes property value. The scopes property
-     * @param ApiKeysPutRequestBody_scopes|null $value Value to set for the scopes property.
+     * @param array<string>|null $value Value to set for the scopes property.
     */
-    public function setScopes(?ApiKeysPutRequestBody_scopes $value): void {
+    public function setScopes(?array $value): void {
         $this->scopes = $value;
     }
 

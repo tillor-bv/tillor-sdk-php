@@ -40,9 +40,9 @@ class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var TerrainsPutRequestBody_terrainTypeId|null $terrainTypeId The terrainTypeId property
+     * @var string|null $terrainTypeId The terrainTypeId property
     */
-    private ?TerrainsPutRequestBody_terrainTypeId $terrainTypeId = null;
+    private ?string $terrainTypeId = null;
     
     /**
      * Instantiates a new TerrainsPutRequestBody and sets the default values.
@@ -104,7 +104,7 @@ class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'geoJson' => fn(ParseNode $n) => $o->setGeoJson($n->getObjectValue([TerrainsPutRequestBody_geoJson::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getObjectValue([TerrainsPutRequestBody_terrainTypeId::class, 'createFromDiscriminatorValue'])),
+            'terrainTypeId' => fn(ParseNode $n) => $o->setTerrainTypeId($n->getStringValue()),
         ];
     }
 
@@ -126,9 +126,9 @@ class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the terrainTypeId property value. The terrainTypeId property
-     * @return TerrainsPutRequestBody_terrainTypeId|null
+     * @return string|null
     */
-    public function getTerrainTypeId(): ?TerrainsPutRequestBody_terrainTypeId {
+    public function getTerrainTypeId(): ?string {
         return $this->terrainTypeId;
     }
 
@@ -142,7 +142,7 @@ class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeObjectValue('geoJson', $this->getGeoJson());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('terrainTypeId', $this->getTerrainTypeId());
+        $writer->writeStringValue('terrainTypeId', $this->getTerrainTypeId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -196,9 +196,9 @@ class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the terrainTypeId property value. The terrainTypeId property
-     * @param TerrainsPutRequestBody_terrainTypeId|null $value Value to set for the terrainTypeId property.
+     * @param string|null $value Value to set for the terrainTypeId property.
     */
-    public function setTerrainTypeId(?TerrainsPutRequestBody_terrainTypeId $value): void {
+    public function setTerrainTypeId(?string $value): void {
         $this->terrainTypeId = $value;
     }
 

@@ -15,9 +15,9 @@ class FavoritePutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var FavoritePutRequestBody_viewId|null $viewId The viewId property
+     * @var string|null $viewId The viewId property
     */
-    private ?FavoritePutRequestBody_viewId $viewId = null;
+    private ?string $viewId = null;
     
     /**
      * Instantiates a new FavoritePutRequestBody and sets the default values.
@@ -50,15 +50,15 @@ class FavoritePutRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'viewId' => fn(ParseNode $n) => $o->setViewId($n->getObjectValue([FavoritePutRequestBody_viewId::class, 'createFromDiscriminatorValue'])),
+            'viewId' => fn(ParseNode $n) => $o->setViewId($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the viewId property value. The viewId property
-     * @return FavoritePutRequestBody_viewId|null
+     * @return string|null
     */
-    public function getViewId(): ?FavoritePutRequestBody_viewId {
+    public function getViewId(): ?string {
         return $this->viewId;
     }
 
@@ -67,7 +67,7 @@ class FavoritePutRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('viewId', $this->getViewId());
+        $writer->writeStringValue('viewId', $this->getViewId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -81,9 +81,9 @@ class FavoritePutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the viewId property value. The viewId property
-     * @param FavoritePutRequestBody_viewId|null $value Value to set for the viewId property.
+     * @param string|null $value Value to set for the viewId property.
     */
-    public function setViewId(?FavoritePutRequestBody_viewId $value): void {
+    public function setViewId(?string $value): void {
         $this->viewId = $value;
     }
 

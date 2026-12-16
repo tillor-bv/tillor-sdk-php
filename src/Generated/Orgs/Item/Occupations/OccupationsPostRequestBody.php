@@ -26,14 +26,14 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?OccupationsPostRequestBody_customFields $customFields = null;
     
     /**
-     * @var OccupationsPostRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?OccupationsPostRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var OccupationsPostRequestBody_extendProductId|null $extendProductId The extendProductId property
+     * @var string|null $extendProductId The extendProductId property
     */
-    private ?OccupationsPostRequestBody_extendProductId $extendProductId = null;
+    private ?string $extendProductId = null;
     
     /**
      * @var DateTime|null $invoicedUntil The invoicedUntil property
@@ -51,9 +51,9 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?DateTime $paidUntil = null;
     
     /**
-     * @var OccupationsPostRequestBody_price|null $price The price property
+     * @var float|null $price The price property
     */
-    private ?OccupationsPostRequestBody_price $price = null;
+    private ?float $price = null;
     
     /**
      * @var OccupationsPostRequestBody_rentPeriod|null $rentPeriod The rentPeriod property
@@ -112,17 +112,17 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return OccupationsPostRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?OccupationsPostRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
     /**
      * Gets the extendProductId property value. The extendProductId property
-     * @return OccupationsPostRequestBody_extendProductId|null
+     * @return string|null
     */
-    public function getExtendProductId(): ?OccupationsPostRequestBody_extendProductId {
+    public function getExtendProductId(): ?string {
         return $this->extendProductId;
     }
 
@@ -135,12 +135,12 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([OccupationsPostRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([OccupationsPostRequestBody_description::class, 'createFromDiscriminatorValue'])),
-            'extendProductId' => fn(ParseNode $n) => $o->setExtendProductId($n->getObjectValue([OccupationsPostRequestBody_extendProductId::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'extendProductId' => fn(ParseNode $n) => $o->setExtendProductId($n->getStringValue()),
             'invoicedUntil' => fn(ParseNode $n) => $o->setInvoicedUntil($n->getDateTimeValue()),
             'occupationType' => fn(ParseNode $n) => $o->setOccupationType($n->getEnumValue(OccupationsPostRequestBody_occupationType::class)),
             'paidUntil' => fn(ParseNode $n) => $o->setPaidUntil($n->getDateTimeValue()),
-            'price' => fn(ParseNode $n) => $o->setPrice($n->getObjectValue([OccupationsPostRequestBody_price::class, 'createFromDiscriminatorValue'])),
+            'price' => fn(ParseNode $n) => $o->setPrice($n->getFloatValue()),
             'rentPeriod' => fn(ParseNode $n) => $o->setRentPeriod($n->getObjectValue([OccupationsPostRequestBody_rentPeriod::class, 'createFromDiscriminatorValue'])),
             'startReadings' => fn(ParseNode $n) => $o->setStartReadings($n->getCollectionOfObjectValues([OccupationsPostRequestBody_startReadings::class, 'createFromDiscriminatorValue'])),
             'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getStringValue()),
@@ -173,9 +173,9 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the price property value. The price property
-     * @return OccupationsPostRequestBody_price|null
+     * @return float|null
     */
-    public function getPrice(): ?OccupationsPostRequestBody_price {
+    public function getPrice(): ?float {
         return $this->price;
     }
 
@@ -210,12 +210,12 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('customerId', $this->getCustomerId());
         $writer->writeObjectValue('customFields', $this->getCustomFields());
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('extendProductId', $this->getExtendProductId());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeStringValue('extendProductId', $this->getExtendProductId());
         $writer->writeDateTimeValue('invoicedUntil', $this->getInvoicedUntil());
         $writer->writeEnumValue('occupationType', $this->getOccupationType());
         $writer->writeDateTimeValue('paidUntil', $this->getPaidUntil());
-        $writer->writeObjectValue('price', $this->getPrice());
+        $writer->writeFloatValue('price', $this->getPrice());
         $writer->writeObjectValue('rentPeriod', $this->getRentPeriod());
         $writer->writeCollectionOfObjectValues('startReadings', $this->getStartReadings());
         $writer->writeStringValue('terrainId', $this->getTerrainId());
@@ -248,17 +248,17 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param OccupationsPostRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?OccupationsPostRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the extendProductId property value. The extendProductId property
-     * @param OccupationsPostRequestBody_extendProductId|null $value Value to set for the extendProductId property.
+     * @param string|null $value Value to set for the extendProductId property.
     */
-    public function setExtendProductId(?OccupationsPostRequestBody_extendProductId $value): void {
+    public function setExtendProductId(?string $value): void {
         $this->extendProductId = $value;
     }
 
@@ -288,9 +288,9 @@ class OccupationsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the price property value. The price property
-     * @param OccupationsPostRequestBody_price|null $value Value to set for the price property.
+     * @param float|null $value Value to set for the price property.
     */
-    public function setPrice(?OccupationsPostRequestBody_price $value): void {
+    public function setPrice(?float $value): void {
         $this->price = $value;
     }
 

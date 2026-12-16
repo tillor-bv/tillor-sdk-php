@@ -16,9 +16,9 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_amount|null $amount The amount property
+     * @var float|null $amount The amount property
     */
-    private ?CatalogGetResponse_promoCodes_amount $amount = null;
+    private ?float $amount = null;
     
     /**
      * @var bool|null $appliesToExtras The appliesToExtras property
@@ -41,9 +41,9 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
     private ?string $code = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?CatalogGetResponse_promoCodes_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var bool|null $enabled The enabled property
@@ -61,19 +61,19 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_maxNights|null $maxNights The maxNights property
+     * @var int|null $maxNights The maxNights property
     */
-    private ?CatalogGetResponse_promoCodes_maxNights $maxNights = null;
+    private ?int $maxNights = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_maxUses|null $maxUses The maxUses property
+     * @var int|null $maxUses The maxUses property
     */
-    private ?CatalogGetResponse_promoCodes_maxUses $maxUses = null;
+    private ?int $maxUses = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_maxUsesPerCustomer|null $maxUsesPerCustomer The maxUsesPerCustomer property
+     * @var int|null $maxUsesPerCustomer The maxUsesPerCustomer property
     */
-    private ?CatalogGetResponse_promoCodes_maxUsesPerCustomer $maxUsesPerCustomer = null;
+    private ?int $maxUsesPerCustomer = null;
     
     /**
      * @var int|null $minNights The minNights property
@@ -81,19 +81,19 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
     private ?int $minNights = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_percentage|null $percentage The percentage property
+     * @var float|null $percentage The percentage property
     */
-    private ?CatalogGetResponse_promoCodes_percentage $percentage = null;
+    private ?float $percentage = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_stayFrom|null $stayFrom The stayFrom property
+     * @var string|null $stayFrom The stayFrom property
     */
-    private ?CatalogGetResponse_promoCodes_stayFrom $stayFrom = null;
+    private ?string $stayFrom = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_stayTo|null $stayTo The stayTo property
+     * @var string|null $stayTo The stayTo property
     */
-    private ?CatalogGetResponse_promoCodes_stayTo $stayTo = null;
+    private ?string $stayTo = null;
     
     /**
      * @var array<string>|null $terrainTypeIds The terrainTypeIds property
@@ -106,14 +106,14 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
     private ?int $uses = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_validFrom|null $validFrom The validFrom property
+     * @var string|null $validFrom The validFrom property
     */
-    private ?CatalogGetResponse_promoCodes_validFrom $validFrom = null;
+    private ?string $validFrom = null;
     
     /**
-     * @var CatalogGetResponse_promoCodes_validTo|null $validTo The validTo property
+     * @var string|null $validTo The validTo property
     */
-    private ?CatalogGetResponse_promoCodes_validTo $validTo = null;
+    private ?string $validTo = null;
     
     /**
      * Instantiates a new CatalogGetResponse_promoCodes and sets the default values.
@@ -141,9 +141,9 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the amount property value. The amount property
-     * @return CatalogGetResponse_promoCodes_amount|null
+     * @return float|null
     */
-    public function getAmount(): ?CatalogGetResponse_promoCodes_amount {
+    public function getAmount(): ?float {
         return $this->amount;
     }
 
@@ -181,9 +181,9 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return CatalogGetResponse_promoCodes_description|null
+     * @return string|null
     */
-    public function getDescription(): ?CatalogGetResponse_promoCodes_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -202,7 +202,7 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'amount' => fn(ParseNode $n) => $o->setAmount($n->getObjectValue([CatalogGetResponse_promoCodes_amount::class, 'createFromDiscriminatorValue'])),
+            'amount' => fn(ParseNode $n) => $o->setAmount($n->getFloatValue()),
             'appliesToExtras' => fn(ParseNode $n) => $o->setAppliesToExtras($n->getBooleanValue()),
             'appliesToTouristTax' => fn(ParseNode $n) => $o->setAppliesToTouristTax($n->getBooleanValue()),
             'checkInWeekdays' => function (ParseNode $n) {
@@ -214,17 +214,17 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
                 $this->setCheckInWeekdays($val);
             },
             'code' => fn(ParseNode $n) => $o->setCode($n->getStringValue()),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([CatalogGetResponse_promoCodes_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'firstBookingOnly' => fn(ParseNode $n) => $o->setFirstBookingOnly($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getObjectValue([CatalogGetResponse_promoCodes_maxNights::class, 'createFromDiscriminatorValue'])),
-            'maxUses' => fn(ParseNode $n) => $o->setMaxUses($n->getObjectValue([CatalogGetResponse_promoCodes_maxUses::class, 'createFromDiscriminatorValue'])),
-            'maxUsesPerCustomer' => fn(ParseNode $n) => $o->setMaxUsesPerCustomer($n->getObjectValue([CatalogGetResponse_promoCodes_maxUsesPerCustomer::class, 'createFromDiscriminatorValue'])),
+            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getIntegerValue()),
+            'maxUses' => fn(ParseNode $n) => $o->setMaxUses($n->getIntegerValue()),
+            'maxUsesPerCustomer' => fn(ParseNode $n) => $o->setMaxUsesPerCustomer($n->getIntegerValue()),
             'minNights' => fn(ParseNode $n) => $o->setMinNights($n->getIntegerValue()),
-            'percentage' => fn(ParseNode $n) => $o->setPercentage($n->getObjectValue([CatalogGetResponse_promoCodes_percentage::class, 'createFromDiscriminatorValue'])),
-            'stayFrom' => fn(ParseNode $n) => $o->setStayFrom($n->getObjectValue([CatalogGetResponse_promoCodes_stayFrom::class, 'createFromDiscriminatorValue'])),
-            'stayTo' => fn(ParseNode $n) => $o->setStayTo($n->getObjectValue([CatalogGetResponse_promoCodes_stayTo::class, 'createFromDiscriminatorValue'])),
+            'percentage' => fn(ParseNode $n) => $o->setPercentage($n->getFloatValue()),
+            'stayFrom' => fn(ParseNode $n) => $o->setStayFrom($n->getStringValue()),
+            'stayTo' => fn(ParseNode $n) => $o->setStayTo($n->getStringValue()),
             'terrainTypeIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -234,8 +234,8 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
                 $this->setTerrainTypeIds($val);
             },
             'uses' => fn(ParseNode $n) => $o->setUses($n->getIntegerValue()),
-            'validFrom' => fn(ParseNode $n) => $o->setValidFrom($n->getObjectValue([CatalogGetResponse_promoCodes_validFrom::class, 'createFromDiscriminatorValue'])),
-            'validTo' => fn(ParseNode $n) => $o->setValidTo($n->getObjectValue([CatalogGetResponse_promoCodes_validTo::class, 'createFromDiscriminatorValue'])),
+            'validFrom' => fn(ParseNode $n) => $o->setValidFrom($n->getStringValue()),
+            'validTo' => fn(ParseNode $n) => $o->setValidTo($n->getStringValue()),
         ];
     }
 
@@ -257,25 +257,25 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the maxNights property value. The maxNights property
-     * @return CatalogGetResponse_promoCodes_maxNights|null
+     * @return int|null
     */
-    public function getMaxNights(): ?CatalogGetResponse_promoCodes_maxNights {
+    public function getMaxNights(): ?int {
         return $this->maxNights;
     }
 
     /**
      * Gets the maxUses property value. The maxUses property
-     * @return CatalogGetResponse_promoCodes_maxUses|null
+     * @return int|null
     */
-    public function getMaxUses(): ?CatalogGetResponse_promoCodes_maxUses {
+    public function getMaxUses(): ?int {
         return $this->maxUses;
     }
 
     /**
      * Gets the maxUsesPerCustomer property value. The maxUsesPerCustomer property
-     * @return CatalogGetResponse_promoCodes_maxUsesPerCustomer|null
+     * @return int|null
     */
-    public function getMaxUsesPerCustomer(): ?CatalogGetResponse_promoCodes_maxUsesPerCustomer {
+    public function getMaxUsesPerCustomer(): ?int {
         return $this->maxUsesPerCustomer;
     }
 
@@ -289,25 +289,25 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the percentage property value. The percentage property
-     * @return CatalogGetResponse_promoCodes_percentage|null
+     * @return float|null
     */
-    public function getPercentage(): ?CatalogGetResponse_promoCodes_percentage {
+    public function getPercentage(): ?float {
         return $this->percentage;
     }
 
     /**
      * Gets the stayFrom property value. The stayFrom property
-     * @return CatalogGetResponse_promoCodes_stayFrom|null
+     * @return string|null
     */
-    public function getStayFrom(): ?CatalogGetResponse_promoCodes_stayFrom {
+    public function getStayFrom(): ?string {
         return $this->stayFrom;
     }
 
     /**
      * Gets the stayTo property value. The stayTo property
-     * @return CatalogGetResponse_promoCodes_stayTo|null
+     * @return string|null
     */
-    public function getStayTo(): ?CatalogGetResponse_promoCodes_stayTo {
+    public function getStayTo(): ?string {
         return $this->stayTo;
     }
 
@@ -329,17 +329,17 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the validFrom property value. The validFrom property
-     * @return CatalogGetResponse_promoCodes_validFrom|null
+     * @return string|null
     */
-    public function getValidFrom(): ?CatalogGetResponse_promoCodes_validFrom {
+    public function getValidFrom(): ?string {
         return $this->validFrom;
     }
 
     /**
      * Gets the validTo property value. The validTo property
-     * @return CatalogGetResponse_promoCodes_validTo|null
+     * @return string|null
     */
-    public function getValidTo(): ?CatalogGetResponse_promoCodes_validTo {
+    public function getValidTo(): ?string {
         return $this->validTo;
     }
 
@@ -348,26 +348,26 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('amount', $this->getAmount());
+        $writer->writeFloatValue('amount', $this->getAmount());
         $writer->writeBooleanValue('appliesToExtras', $this->getAppliesToExtras());
         $writer->writeBooleanValue('appliesToTouristTax', $this->getAppliesToTouristTax());
         $writer->writeCollectionOfPrimitiveValues('checkInWeekdays', $this->getCheckInWeekdays());
         $writer->writeStringValue('code', $this->getCode());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeBooleanValue('firstBookingOnly', $this->getFirstBookingOnly());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('maxNights', $this->getMaxNights());
-        $writer->writeObjectValue('maxUses', $this->getMaxUses());
-        $writer->writeObjectValue('maxUsesPerCustomer', $this->getMaxUsesPerCustomer());
+        $writer->writeIntegerValue('maxNights', $this->getMaxNights());
+        $writer->writeIntegerValue('maxUses', $this->getMaxUses());
+        $writer->writeIntegerValue('maxUsesPerCustomer', $this->getMaxUsesPerCustomer());
         $writer->writeIntegerValue('minNights', $this->getMinNights());
-        $writer->writeObjectValue('percentage', $this->getPercentage());
-        $writer->writeObjectValue('stayFrom', $this->getStayFrom());
-        $writer->writeObjectValue('stayTo', $this->getStayTo());
+        $writer->writeFloatValue('percentage', $this->getPercentage());
+        $writer->writeStringValue('stayFrom', $this->getStayFrom());
+        $writer->writeStringValue('stayTo', $this->getStayTo());
         $writer->writeCollectionOfPrimitiveValues('terrainTypeIds', $this->getTerrainTypeIds());
         $writer->writeIntegerValue('uses', $this->getUses());
-        $writer->writeObjectValue('validFrom', $this->getValidFrom());
-        $writer->writeObjectValue('validTo', $this->getValidTo());
+        $writer->writeStringValue('validFrom', $this->getValidFrom());
+        $writer->writeStringValue('validTo', $this->getValidTo());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -381,9 +381,9 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the amount property value. The amount property
-     * @param CatalogGetResponse_promoCodes_amount|null $value Value to set for the amount property.
+     * @param float|null $value Value to set for the amount property.
     */
-    public function setAmount(?CatalogGetResponse_promoCodes_amount $value): void {
+    public function setAmount(?float $value): void {
         $this->amount = $value;
     }
 
@@ -421,9 +421,9 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param CatalogGetResponse_promoCodes_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?CatalogGetResponse_promoCodes_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
@@ -453,25 +453,25 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the maxNights property value. The maxNights property
-     * @param CatalogGetResponse_promoCodes_maxNights|null $value Value to set for the maxNights property.
+     * @param int|null $value Value to set for the maxNights property.
     */
-    public function setMaxNights(?CatalogGetResponse_promoCodes_maxNights $value): void {
+    public function setMaxNights(?int $value): void {
         $this->maxNights = $value;
     }
 
     /**
      * Sets the maxUses property value. The maxUses property
-     * @param CatalogGetResponse_promoCodes_maxUses|null $value Value to set for the maxUses property.
+     * @param int|null $value Value to set for the maxUses property.
     */
-    public function setMaxUses(?CatalogGetResponse_promoCodes_maxUses $value): void {
+    public function setMaxUses(?int $value): void {
         $this->maxUses = $value;
     }
 
     /**
      * Sets the maxUsesPerCustomer property value. The maxUsesPerCustomer property
-     * @param CatalogGetResponse_promoCodes_maxUsesPerCustomer|null $value Value to set for the maxUsesPerCustomer property.
+     * @param int|null $value Value to set for the maxUsesPerCustomer property.
     */
-    public function setMaxUsesPerCustomer(?CatalogGetResponse_promoCodes_maxUsesPerCustomer $value): void {
+    public function setMaxUsesPerCustomer(?int $value): void {
         $this->maxUsesPerCustomer = $value;
     }
 
@@ -485,25 +485,25 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the percentage property value. The percentage property
-     * @param CatalogGetResponse_promoCodes_percentage|null $value Value to set for the percentage property.
+     * @param float|null $value Value to set for the percentage property.
     */
-    public function setPercentage(?CatalogGetResponse_promoCodes_percentage $value): void {
+    public function setPercentage(?float $value): void {
         $this->percentage = $value;
     }
 
     /**
      * Sets the stayFrom property value. The stayFrom property
-     * @param CatalogGetResponse_promoCodes_stayFrom|null $value Value to set for the stayFrom property.
+     * @param string|null $value Value to set for the stayFrom property.
     */
-    public function setStayFrom(?CatalogGetResponse_promoCodes_stayFrom $value): void {
+    public function setStayFrom(?string $value): void {
         $this->stayFrom = $value;
     }
 
     /**
      * Sets the stayTo property value. The stayTo property
-     * @param CatalogGetResponse_promoCodes_stayTo|null $value Value to set for the stayTo property.
+     * @param string|null $value Value to set for the stayTo property.
     */
-    public function setStayTo(?CatalogGetResponse_promoCodes_stayTo $value): void {
+    public function setStayTo(?string $value): void {
         $this->stayTo = $value;
     }
 
@@ -525,17 +525,17 @@ class CatalogGetResponse_promoCodes implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the validFrom property value. The validFrom property
-     * @param CatalogGetResponse_promoCodes_validFrom|null $value Value to set for the validFrom property.
+     * @param string|null $value Value to set for the validFrom property.
     */
-    public function setValidFrom(?CatalogGetResponse_promoCodes_validFrom $value): void {
+    public function setValidFrom(?string $value): void {
         $this->validFrom = $value;
     }
 
     /**
      * Sets the validTo property value. The validTo property
-     * @param CatalogGetResponse_promoCodes_validTo|null $value Value to set for the validTo property.
+     * @param string|null $value Value to set for the validTo property.
     */
-    public function setValidTo(?CatalogGetResponse_promoCodes_validTo $value): void {
+    public function setValidTo(?string $value): void {
         $this->validTo = $value;
     }
 

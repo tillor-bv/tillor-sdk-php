@@ -21,24 +21,24 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var WithKindDeleteResponse_address|null $address The address property
+     * @var string|null $address The address property
     */
-    private ?WithKindDeleteResponse_address $address = null;
+    private ?string $address = null;
     
     /**
-     * @var WithKindDeleteResponse_backgroundImage|null $backgroundImage The backgroundImage property
+     * @var string|null $backgroundImage The backgroundImage property
     */
-    private ?WithKindDeleteResponse_backgroundImage $backgroundImage = null;
+    private ?string $backgroundImage = null;
     
     /**
-     * @var WithKindDeleteResponse_bic|null $bic The bic property
+     * @var string|null $bic The bic property
     */
-    private ?WithKindDeleteResponse_bic $bic = null;
+    private ?string $bic = null;
     
     /**
-     * @var WithKindDeleteResponse_city|null $city The city property
+     * @var string|null $city The city property
     */
-    private ?WithKindDeleteResponse_city $city = null;
+    private ?string $city = null;
     
     /**
      * @var string|null $country The country property
@@ -51,14 +51,14 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
     private ?string $currency = null;
     
     /**
-     * @var WithKindDeleteResponse_email|null $email The email property
+     * @var string|null $email The email property
     */
-    private ?WithKindDeleteResponse_email $email = null;
+    private ?string $email = null;
     
     /**
-     * @var WithKindDeleteResponse_iban|null $iban The iban property
+     * @var string|null $iban The iban property
     */
-    private ?WithKindDeleteResponse_iban $iban = null;
+    private ?string $iban = null;
     
     /**
      * @var string|null $id The id property
@@ -66,14 +66,14 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var WithKindDeleteResponse_legalForm|null $legalForm The legalForm property
+     * @var string|null $legalForm The legalForm property
     */
-    private ?WithKindDeleteResponse_legalForm $legalForm = null;
+    private ?string $legalForm = null;
     
     /**
-     * @var WithKindDeleteResponse_legalName|null $legalName The legalName property
+     * @var string|null $legalName The legalName property
     */
-    private ?WithKindDeleteResponse_legalName $legalName = null;
+    private ?string $legalName = null;
     
     /**
      * @var string|null $locale The locale property
@@ -81,9 +81,9 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
     private ?string $locale = null;
     
     /**
-     * @var WithKindDeleteResponse_logo|null $logo The logo property
+     * @var string|null $logo The logo property
     */
-    private ?WithKindDeleteResponse_logo $logo = null;
+    private ?string $logo = null;
     
     /**
      * @var bool|null $maintenanceMode The maintenanceMode property
@@ -96,29 +96,29 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var WithKindDeleteResponse_phone|null $phone The phone property
+     * @var string|null $phone The phone property
     */
-    private ?WithKindDeleteResponse_phone $phone = null;
+    private ?string $phone = null;
     
     /**
-     * @var WithKindDeleteResponse_supportEmail|null $supportEmail The supportEmail property
+     * @var string|null $supportEmail The supportEmail property
     */
-    private ?WithKindDeleteResponse_supportEmail $supportEmail = null;
+    private ?string $supportEmail = null;
     
     /**
-     * @var WithKindDeleteResponse_vatNumber|null $vatNumber The vatNumber property
+     * @var string|null $vatNumber The vatNumber property
     */
-    private ?WithKindDeleteResponse_vatNumber $vatNumber = null;
+    private ?string $vatNumber = null;
     
     /**
-     * @var WithKindDeleteResponse_website|null $website The website property
+     * @var string|null $website The website property
     */
-    private ?WithKindDeleteResponse_website $website = null;
+    private ?string $website = null;
     
     /**
-     * @var WithKindDeleteResponse_zipCode|null $zipCode The zipCode property
+     * @var string|null $zipCode The zipCode property
     */
-    private ?WithKindDeleteResponse_zipCode $zipCode = null;
+    private ?string $zipCode = null;
     
     /**
      * Instantiates a new WithKindDeleteResponse and sets the default values.
@@ -154,33 +154,33 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the address property value. The address property
-     * @return WithKindDeleteResponse_address|null
+     * @return string|null
     */
-    public function getAddress(): ?WithKindDeleteResponse_address {
+    public function getAddress(): ?string {
         return $this->address;
     }
 
     /**
      * Gets the backgroundImage property value. The backgroundImage property
-     * @return WithKindDeleteResponse_backgroundImage|null
+     * @return string|null
     */
-    public function getBackgroundImage(): ?WithKindDeleteResponse_backgroundImage {
+    public function getBackgroundImage(): ?string {
         return $this->backgroundImage;
     }
 
     /**
      * Gets the bic property value. The bic property
-     * @return WithKindDeleteResponse_bic|null
+     * @return string|null
     */
-    public function getBic(): ?WithKindDeleteResponse_bic {
+    public function getBic(): ?string {
         return $this->bic;
     }
 
     /**
      * Gets the city property value. The city property
-     * @return WithKindDeleteResponse_city|null
+     * @return string|null
     */
-    public function getCity(): ?WithKindDeleteResponse_city {
+    public function getCity(): ?string {
         return $this->city;
     }
 
@@ -202,9 +202,9 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the email property value. The email property
-     * @return WithKindDeleteResponse_email|null
+     * @return string|null
     */
-    public function getEmail(): ?WithKindDeleteResponse_email {
+    public function getEmail(): ?string {
         return $this->email;
     }
 
@@ -223,34 +223,34 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setAccountantEmails($val);
             },
-            'address' => fn(ParseNode $n) => $o->setAddress($n->getObjectValue([WithKindDeleteResponse_address::class, 'createFromDiscriminatorValue'])),
-            'backgroundImage' => fn(ParseNode $n) => $o->setBackgroundImage($n->getObjectValue([WithKindDeleteResponse_backgroundImage::class, 'createFromDiscriminatorValue'])),
-            'bic' => fn(ParseNode $n) => $o->setBic($n->getObjectValue([WithKindDeleteResponse_bic::class, 'createFromDiscriminatorValue'])),
-            'city' => fn(ParseNode $n) => $o->setCity($n->getObjectValue([WithKindDeleteResponse_city::class, 'createFromDiscriminatorValue'])),
+            'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
+            'backgroundImage' => fn(ParseNode $n) => $o->setBackgroundImage($n->getStringValue()),
+            'bic' => fn(ParseNode $n) => $o->setBic($n->getStringValue()),
+            'city' => fn(ParseNode $n) => $o->setCity($n->getStringValue()),
             'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
-            'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([WithKindDeleteResponse_email::class, 'createFromDiscriminatorValue'])),
-            'iban' => fn(ParseNode $n) => $o->setIban($n->getObjectValue([WithKindDeleteResponse_iban::class, 'createFromDiscriminatorValue'])),
+            'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
+            'iban' => fn(ParseNode $n) => $o->setIban($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'legalForm' => fn(ParseNode $n) => $o->setLegalForm($n->getObjectValue([WithKindDeleteResponse_legalForm::class, 'createFromDiscriminatorValue'])),
-            'legalName' => fn(ParseNode $n) => $o->setLegalName($n->getObjectValue([WithKindDeleteResponse_legalName::class, 'createFromDiscriminatorValue'])),
+            'legalForm' => fn(ParseNode $n) => $o->setLegalForm($n->getStringValue()),
+            'legalName' => fn(ParseNode $n) => $o->setLegalName($n->getStringValue()),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getStringValue()),
-            'logo' => fn(ParseNode $n) => $o->setLogo($n->getObjectValue([WithKindDeleteResponse_logo::class, 'createFromDiscriminatorValue'])),
+            'logo' => fn(ParseNode $n) => $o->setLogo($n->getStringValue()),
             'maintenanceMode' => fn(ParseNode $n) => $o->setMaintenanceMode($n->getBooleanValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'phone' => fn(ParseNode $n) => $o->setPhone($n->getObjectValue([WithKindDeleteResponse_phone::class, 'createFromDiscriminatorValue'])),
-            'supportEmail' => fn(ParseNode $n) => $o->setSupportEmail($n->getObjectValue([WithKindDeleteResponse_supportEmail::class, 'createFromDiscriminatorValue'])),
-            'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getObjectValue([WithKindDeleteResponse_vatNumber::class, 'createFromDiscriminatorValue'])),
-            'website' => fn(ParseNode $n) => $o->setWebsite($n->getObjectValue([WithKindDeleteResponse_website::class, 'createFromDiscriminatorValue'])),
-            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getObjectValue([WithKindDeleteResponse_zipCode::class, 'createFromDiscriminatorValue'])),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
+            'supportEmail' => fn(ParseNode $n) => $o->setSupportEmail($n->getStringValue()),
+            'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getStringValue()),
+            'website' => fn(ParseNode $n) => $o->setWebsite($n->getStringValue()),
+            'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the iban property value. The iban property
-     * @return WithKindDeleteResponse_iban|null
+     * @return string|null
     */
-    public function getIban(): ?WithKindDeleteResponse_iban {
+    public function getIban(): ?string {
         return $this->iban;
     }
 
@@ -264,17 +264,17 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the legalForm property value. The legalForm property
-     * @return WithKindDeleteResponse_legalForm|null
+     * @return string|null
     */
-    public function getLegalForm(): ?WithKindDeleteResponse_legalForm {
+    public function getLegalForm(): ?string {
         return $this->legalForm;
     }
 
     /**
      * Gets the legalName property value. The legalName property
-     * @return WithKindDeleteResponse_legalName|null
+     * @return string|null
     */
-    public function getLegalName(): ?WithKindDeleteResponse_legalName {
+    public function getLegalName(): ?string {
         return $this->legalName;
     }
 
@@ -288,9 +288,9 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the logo property value. The logo property
-     * @return WithKindDeleteResponse_logo|null
+     * @return string|null
     */
-    public function getLogo(): ?WithKindDeleteResponse_logo {
+    public function getLogo(): ?string {
         return $this->logo;
     }
 
@@ -312,41 +312,41 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the phone property value. The phone property
-     * @return WithKindDeleteResponse_phone|null
+     * @return string|null
     */
-    public function getPhone(): ?WithKindDeleteResponse_phone {
+    public function getPhone(): ?string {
         return $this->phone;
     }
 
     /**
      * Gets the supportEmail property value. The supportEmail property
-     * @return WithKindDeleteResponse_supportEmail|null
+     * @return string|null
     */
-    public function getSupportEmail(): ?WithKindDeleteResponse_supportEmail {
+    public function getSupportEmail(): ?string {
         return $this->supportEmail;
     }
 
     /**
      * Gets the vatNumber property value. The vatNumber property
-     * @return WithKindDeleteResponse_vatNumber|null
+     * @return string|null
     */
-    public function getVatNumber(): ?WithKindDeleteResponse_vatNumber {
+    public function getVatNumber(): ?string {
         return $this->vatNumber;
     }
 
     /**
      * Gets the website property value. The website property
-     * @return WithKindDeleteResponse_website|null
+     * @return string|null
     */
-    public function getWebsite(): ?WithKindDeleteResponse_website {
+    public function getWebsite(): ?string {
         return $this->website;
     }
 
     /**
      * Gets the zipCode property value. The zipCode property
-     * @return WithKindDeleteResponse_zipCode|null
+     * @return string|null
     */
-    public function getZipCode(): ?WithKindDeleteResponse_zipCode {
+    public function getZipCode(): ?string {
         return $this->zipCode;
     }
 
@@ -356,26 +356,26 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('accountantEmails', $this->getAccountantEmails());
-        $writer->writeObjectValue('address', $this->getAddress());
-        $writer->writeObjectValue('backgroundImage', $this->getBackgroundImage());
-        $writer->writeObjectValue('bic', $this->getBic());
-        $writer->writeObjectValue('city', $this->getCity());
+        $writer->writeStringValue('address', $this->getAddress());
+        $writer->writeStringValue('backgroundImage', $this->getBackgroundImage());
+        $writer->writeStringValue('bic', $this->getBic());
+        $writer->writeStringValue('city', $this->getCity());
         $writer->writeStringValue('country', $this->getCountry());
         $writer->writeStringValue('currency', $this->getCurrency());
-        $writer->writeObjectValue('email', $this->getEmail());
-        $writer->writeObjectValue('iban', $this->getIban());
+        $writer->writeStringValue('email', $this->getEmail());
+        $writer->writeStringValue('iban', $this->getIban());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('legalForm', $this->getLegalForm());
-        $writer->writeObjectValue('legalName', $this->getLegalName());
+        $writer->writeStringValue('legalForm', $this->getLegalForm());
+        $writer->writeStringValue('legalName', $this->getLegalName());
         $writer->writeStringValue('locale', $this->getLocale());
-        $writer->writeObjectValue('logo', $this->getLogo());
+        $writer->writeStringValue('logo', $this->getLogo());
         $writer->writeBooleanValue('maintenanceMode', $this->getMaintenanceMode());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('phone', $this->getPhone());
-        $writer->writeObjectValue('supportEmail', $this->getSupportEmail());
-        $writer->writeObjectValue('vatNumber', $this->getVatNumber());
-        $writer->writeObjectValue('website', $this->getWebsite());
-        $writer->writeObjectValue('zipCode', $this->getZipCode());
+        $writer->writeStringValue('phone', $this->getPhone());
+        $writer->writeStringValue('supportEmail', $this->getSupportEmail());
+        $writer->writeStringValue('vatNumber', $this->getVatNumber());
+        $writer->writeStringValue('website', $this->getWebsite());
+        $writer->writeStringValue('zipCode', $this->getZipCode());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -397,33 +397,33 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the address property value. The address property
-     * @param WithKindDeleteResponse_address|null $value Value to set for the address property.
+     * @param string|null $value Value to set for the address property.
     */
-    public function setAddress(?WithKindDeleteResponse_address $value): void {
+    public function setAddress(?string $value): void {
         $this->address = $value;
     }
 
     /**
      * Sets the backgroundImage property value. The backgroundImage property
-     * @param WithKindDeleteResponse_backgroundImage|null $value Value to set for the backgroundImage property.
+     * @param string|null $value Value to set for the backgroundImage property.
     */
-    public function setBackgroundImage(?WithKindDeleteResponse_backgroundImage $value): void {
+    public function setBackgroundImage(?string $value): void {
         $this->backgroundImage = $value;
     }
 
     /**
      * Sets the bic property value. The bic property
-     * @param WithKindDeleteResponse_bic|null $value Value to set for the bic property.
+     * @param string|null $value Value to set for the bic property.
     */
-    public function setBic(?WithKindDeleteResponse_bic $value): void {
+    public function setBic(?string $value): void {
         $this->bic = $value;
     }
 
     /**
      * Sets the city property value. The city property
-     * @param WithKindDeleteResponse_city|null $value Value to set for the city property.
+     * @param string|null $value Value to set for the city property.
     */
-    public function setCity(?WithKindDeleteResponse_city $value): void {
+    public function setCity(?string $value): void {
         $this->city = $value;
     }
 
@@ -445,17 +445,17 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the email property value. The email property
-     * @param WithKindDeleteResponse_email|null $value Value to set for the email property.
+     * @param string|null $value Value to set for the email property.
     */
-    public function setEmail(?WithKindDeleteResponse_email $value): void {
+    public function setEmail(?string $value): void {
         $this->email = $value;
     }
 
     /**
      * Sets the iban property value. The iban property
-     * @param WithKindDeleteResponse_iban|null $value Value to set for the iban property.
+     * @param string|null $value Value to set for the iban property.
     */
-    public function setIban(?WithKindDeleteResponse_iban $value): void {
+    public function setIban(?string $value): void {
         $this->iban = $value;
     }
 
@@ -469,17 +469,17 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the legalForm property value. The legalForm property
-     * @param WithKindDeleteResponse_legalForm|null $value Value to set for the legalForm property.
+     * @param string|null $value Value to set for the legalForm property.
     */
-    public function setLegalForm(?WithKindDeleteResponse_legalForm $value): void {
+    public function setLegalForm(?string $value): void {
         $this->legalForm = $value;
     }
 
     /**
      * Sets the legalName property value. The legalName property
-     * @param WithKindDeleteResponse_legalName|null $value Value to set for the legalName property.
+     * @param string|null $value Value to set for the legalName property.
     */
-    public function setLegalName(?WithKindDeleteResponse_legalName $value): void {
+    public function setLegalName(?string $value): void {
         $this->legalName = $value;
     }
 
@@ -493,9 +493,9 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the logo property value. The logo property
-     * @param WithKindDeleteResponse_logo|null $value Value to set for the logo property.
+     * @param string|null $value Value to set for the logo property.
     */
-    public function setLogo(?WithKindDeleteResponse_logo $value): void {
+    public function setLogo(?string $value): void {
         $this->logo = $value;
     }
 
@@ -517,41 +517,41 @@ class WithKindDeleteResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the phone property value. The phone property
-     * @param WithKindDeleteResponse_phone|null $value Value to set for the phone property.
+     * @param string|null $value Value to set for the phone property.
     */
-    public function setPhone(?WithKindDeleteResponse_phone $value): void {
+    public function setPhone(?string $value): void {
         $this->phone = $value;
     }
 
     /**
      * Sets the supportEmail property value. The supportEmail property
-     * @param WithKindDeleteResponse_supportEmail|null $value Value to set for the supportEmail property.
+     * @param string|null $value Value to set for the supportEmail property.
     */
-    public function setSupportEmail(?WithKindDeleteResponse_supportEmail $value): void {
+    public function setSupportEmail(?string $value): void {
         $this->supportEmail = $value;
     }
 
     /**
      * Sets the vatNumber property value. The vatNumber property
-     * @param WithKindDeleteResponse_vatNumber|null $value Value to set for the vatNumber property.
+     * @param string|null $value Value to set for the vatNumber property.
     */
-    public function setVatNumber(?WithKindDeleteResponse_vatNumber $value): void {
+    public function setVatNumber(?string $value): void {
         $this->vatNumber = $value;
     }
 
     /**
      * Sets the website property value. The website property
-     * @param WithKindDeleteResponse_website|null $value Value to set for the website property.
+     * @param string|null $value Value to set for the website property.
     */
-    public function setWebsite(?WithKindDeleteResponse_website $value): void {
+    public function setWebsite(?string $value): void {
         $this->website = $value;
     }
 
     /**
      * Sets the zipCode property value. The zipCode property
-     * @param WithKindDeleteResponse_zipCode|null $value Value to set for the zipCode property.
+     * @param string|null $value Value to set for the zipCode property.
     */
-    public function setZipCode(?WithKindDeleteResponse_zipCode $value): void {
+    public function setZipCode(?string $value): void {
         $this->zipCode = $value;
     }
 

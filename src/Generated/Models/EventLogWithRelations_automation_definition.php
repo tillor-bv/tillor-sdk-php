@@ -2,53 +2,63 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes EventLogWithRelations_automation_definitionMember1, EventLogWithRelations_automation_definitionMember2
-*/
-class EventLogWithRelations_automation_definition implements ComposedTypeWrapper, Parsable 
+class EventLogWithRelations_automation_definition implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var EventLogWithRelations_automation_definitionMember1|null $eventLogWithRelations_automation_definitionMember1 Composed type representation for type EventLogWithRelations_automation_definitionMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?EventLogWithRelations_automation_definitionMember1 $eventLogWithRelations_automation_definitionMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var EventLogWithRelations_automation_definitionMember2|null $eventLogWithRelations_automation_definitionMember2 Composed type representation for type EventLogWithRelations_automation_definitionMember2
+     * @var array<EventLogWithRelations_automation_definition_edges>|null $edges The edges property
     */
-    private ?EventLogWithRelations_automation_definitionMember2 $eventLogWithRelations_automation_definitionMember2 = null;
+    private ?array $edges = null;
     
+    /**
+     * @var array<EventLogWithRelations_automation_definition_nodes>|null $nodes The nodes property
+    */
+    private ?array $nodes = null;
+    
+    /**
+     * @var array<EventLogWithRelations_automation_definition_notes>|null $notes The notes property
+    */
+    private ?array $notes = null;
+    
+    /**
+     * Instantiates a new EventLogWithRelations_automation_definition and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return EventLogWithRelations_automation_definition
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): EventLogWithRelations_automation_definition {
-        $result = new EventLogWithRelations_automation_definition();
-        $result->setEventLogWithRelationsAutomationDefinitionMember1(new EventLogWithRelations_automation_definitionMember1());
-        $result->setEventLogWithRelationsAutomationDefinitionMember2(new EventLogWithRelations_automation_definitionMember2());
-        return $result;
+        return new EventLogWithRelations_automation_definition();
     }
 
     /**
-     * Gets the EventLogWithRelations_automation_definitionMember1 property value. Composed type representation for type EventLogWithRelations_automation_definitionMember1
-     * @return EventLogWithRelations_automation_definitionMember1|null
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
     */
-    public function getEventLogWithRelationsAutomationDefinitionMember1(): ?EventLogWithRelations_automation_definitionMember1 {
-        return $this->eventLogWithRelations_automation_definitionMember1;
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
-     * Gets the EventLogWithRelations_automation_definitionMember2 property value. Composed type representation for type EventLogWithRelations_automation_definitionMember2
-     * @return EventLogWithRelations_automation_definitionMember2|null
+     * Gets the edges property value. The edges property
+     * @return array<EventLogWithRelations_automation_definition_edges>|null
     */
-    public function getEventLogWithRelationsAutomationDefinitionMember2(): ?EventLogWithRelations_automation_definitionMember2 {
-        return $this->eventLogWithRelations_automation_definitionMember2;
+    public function getEdges(): ?array {
+        return $this->edges;
     }
 
     /**
@@ -56,10 +66,28 @@ class EventLogWithRelations_automation_definition implements ComposedTypeWrapper
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getEventLogWithRelationsAutomationDefinitionMember1() !== null || $this->getEventLogWithRelationsAutomationDefinitionMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getEventLogWithRelationsAutomationDefinitionMember1(), $this->getEventLogWithRelationsAutomationDefinitionMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'edges' => fn(ParseNode $n) => $o->setEdges($n->getCollectionOfObjectValues([EventLogWithRelations_automation_definition_edges::class, 'createFromDiscriminatorValue'])),
+            'nodes' => fn(ParseNode $n) => $o->setNodes($n->getCollectionOfObjectValues([EventLogWithRelations_automation_definition_nodes::class, 'createFromDiscriminatorValue'])),
+            'notes' => fn(ParseNode $n) => $o->setNotes($n->getCollectionOfObjectValues([EventLogWithRelations_automation_definition_notes::class, 'createFromDiscriminatorValue'])),
+        ];
+    }
+
+    /**
+     * Gets the nodes property value. The nodes property
+     * @return array<EventLogWithRelations_automation_definition_nodes>|null
+    */
+    public function getNodes(): ?array {
+        return $this->nodes;
+    }
+
+    /**
+     * Gets the notes property value. The notes property
+     * @return array<EventLogWithRelations_automation_definition_notes>|null
+    */
+    public function getNotes(): ?array {
+        return $this->notes;
     }
 
     /**
@@ -67,23 +95,42 @@ class EventLogWithRelations_automation_definition implements ComposedTypeWrapper
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getEventLogWithRelationsAutomationDefinitionMember1(), $this->getEventLogWithRelationsAutomationDefinitionMember2());
+        $writer->writeCollectionOfObjectValues('edges', $this->getEdges());
+        $writer->writeCollectionOfObjectValues('nodes', $this->getNodes());
+        $writer->writeCollectionOfObjectValues('notes', $this->getNotes());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the EventLogWithRelations_automation_definitionMember1 property value. Composed type representation for type EventLogWithRelations_automation_definitionMember1
-     * @param EventLogWithRelations_automation_definitionMember1|null $value Value to set for the EventLogWithRelations_automation_definitionMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setEventLogWithRelationsAutomationDefinitionMember1(?EventLogWithRelations_automation_definitionMember1 $value): void {
-        $this->eventLogWithRelations_automation_definitionMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the EventLogWithRelations_automation_definitionMember2 property value. Composed type representation for type EventLogWithRelations_automation_definitionMember2
-     * @param EventLogWithRelations_automation_definitionMember2|null $value Value to set for the EventLogWithRelations_automation_definitionMember2 property.
+     * Sets the edges property value. The edges property
+     * @param array<EventLogWithRelations_automation_definition_edges>|null $value Value to set for the edges property.
     */
-    public function setEventLogWithRelationsAutomationDefinitionMember2(?EventLogWithRelations_automation_definitionMember2 $value): void {
-        $this->eventLogWithRelations_automation_definitionMember2 = $value;
+    public function setEdges(?array $value): void {
+        $this->edges = $value;
+    }
+
+    /**
+     * Sets the nodes property value. The nodes property
+     * @param array<EventLogWithRelations_automation_definition_nodes>|null $value Value to set for the nodes property.
+    */
+    public function setNodes(?array $value): void {
+        $this->nodes = $value;
+    }
+
+    /**
+     * Sets the notes property value. The notes property
+     * @param array<EventLogWithRelations_automation_definition_notes>|null $value Value to set for the notes property.
+    */
+    public function setNotes(?array $value): void {
+        $this->notes = $value;
     }
 
 }

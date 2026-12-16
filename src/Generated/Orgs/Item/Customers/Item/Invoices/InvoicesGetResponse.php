@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\Date;
 
 class InvoicesGetResponse implements AdditionalDataHolder, Parsable 
 {
@@ -15,14 +16,14 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var InvoicesGetResponse_autoGenerateUtilityInvoicesDayOfMonth|null $autoGenerateUtilityInvoicesDayOfMonth Day of the month (1-31) on which utility invoices will be automatically generated and sent. If 31 is chosen and the month is shorter, invoices are sent on the last day.
+     * @var float|null $autoGenerateUtilityInvoicesDayOfMonth Day of the month (1-31) on which utility invoices will be automatically generated and sent. If 31 is chosen and the month is shorter, invoices are sent on the last day.
     */
-    private ?InvoicesGetResponse_autoGenerateUtilityInvoicesDayOfMonth $autoGenerateUtilityInvoicesDayOfMonth = null;
+    private ?float $autoGenerateUtilityInvoicesDayOfMonth = null;
     
     /**
-     * @var InvoicesGetResponse_autoGenerateUtilityInvoicesMinimumAmount|null $autoGenerateUtilityInvoicesMinimumAmount Minimum outstanding utility amount required before an invoice is automatically generated. Leave empty to invoice any outstanding amount.
+     * @var float|null $autoGenerateUtilityInvoicesMinimumAmount Minimum outstanding utility amount required before an invoice is automatically generated. Leave empty to invoice any outstanding amount.
     */
-    private ?InvoicesGetResponse_autoGenerateUtilityInvoicesMinimumAmount $autoGenerateUtilityInvoicesMinimumAmount = null;
+    private ?float $autoGenerateUtilityInvoicesMinimumAmount = null;
     
     /**
      * @var bool|null $excludeFromAutomatedReminders When true, automations do not send overdue-invoice reminders to this customer. Manual reminders still work.
@@ -30,9 +31,9 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
     private ?bool $excludeFromAutomatedReminders = null;
     
     /**
-     * @var InvoicesGetResponse_excludeFromAutomatedRemindersUntil|null $excludeFromAutomatedRemindersUntil Last calendar day this customer stays out of automated reminders, in the organization timezone. Empty means the exclusion has no end date.
+     * @var Date|null $excludeFromAutomatedRemindersUntil Last calendar day this customer stays out of automated reminders, in the organization timezone. Empty means the exclusion has no end date.
     */
-    private ?InvoicesGetResponse_excludeFromAutomatedRemindersUntil $excludeFromAutomatedRemindersUntil = null;
+    private ?Date $excludeFromAutomatedRemindersUntil = null;
     
     /**
      * @var string|null $peppolRecipientId The peppolRecipientId property
@@ -40,9 +41,9 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
     private ?string $peppolRecipientId = null;
     
     /**
-     * @var InvoicesGetResponse_utilityBillMandateId|null $utilityBillMandateId The utilityBillMandateId property
+     * @var string|null $utilityBillMandateId The utilityBillMandateId property
     */
-    private ?InvoicesGetResponse_utilityBillMandateId $utilityBillMandateId = null;
+    private ?string $utilityBillMandateId = null;
     
     /**
      * Instantiates a new InvoicesGetResponse and sets the default values.
@@ -70,17 +71,17 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the autoGenerateUtilityInvoicesDayOfMonth property value. Day of the month (1-31) on which utility invoices will be automatically generated and sent. If 31 is chosen and the month is shorter, invoices are sent on the last day.
-     * @return InvoicesGetResponse_autoGenerateUtilityInvoicesDayOfMonth|null
+     * @return float|null
     */
-    public function getAutoGenerateUtilityInvoicesDayOfMonth(): ?InvoicesGetResponse_autoGenerateUtilityInvoicesDayOfMonth {
+    public function getAutoGenerateUtilityInvoicesDayOfMonth(): ?float {
         return $this->autoGenerateUtilityInvoicesDayOfMonth;
     }
 
     /**
      * Gets the autoGenerateUtilityInvoicesMinimumAmount property value. Minimum outstanding utility amount required before an invoice is automatically generated. Leave empty to invoice any outstanding amount.
-     * @return InvoicesGetResponse_autoGenerateUtilityInvoicesMinimumAmount|null
+     * @return float|null
     */
-    public function getAutoGenerateUtilityInvoicesMinimumAmount(): ?InvoicesGetResponse_autoGenerateUtilityInvoicesMinimumAmount {
+    public function getAutoGenerateUtilityInvoicesMinimumAmount(): ?float {
         return $this->autoGenerateUtilityInvoicesMinimumAmount;
     }
 
@@ -94,9 +95,9 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the excludeFromAutomatedRemindersUntil property value. Last calendar day this customer stays out of automated reminders, in the organization timezone. Empty means the exclusion has no end date.
-     * @return InvoicesGetResponse_excludeFromAutomatedRemindersUntil|null
+     * @return Date|null
     */
-    public function getExcludeFromAutomatedRemindersUntil(): ?InvoicesGetResponse_excludeFromAutomatedRemindersUntil {
+    public function getExcludeFromAutomatedRemindersUntil(): ?Date {
         return $this->excludeFromAutomatedRemindersUntil;
     }
 
@@ -107,12 +108,12 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'autoGenerateUtilityInvoicesDayOfMonth' => fn(ParseNode $n) => $o->setAutoGenerateUtilityInvoicesDayOfMonth($n->getObjectValue([InvoicesGetResponse_autoGenerateUtilityInvoicesDayOfMonth::class, 'createFromDiscriminatorValue'])),
-            'autoGenerateUtilityInvoicesMinimumAmount' => fn(ParseNode $n) => $o->setAutoGenerateUtilityInvoicesMinimumAmount($n->getObjectValue([InvoicesGetResponse_autoGenerateUtilityInvoicesMinimumAmount::class, 'createFromDiscriminatorValue'])),
+            'autoGenerateUtilityInvoicesDayOfMonth' => fn(ParseNode $n) => $o->setAutoGenerateUtilityInvoicesDayOfMonth($n->getFloatValue()),
+            'autoGenerateUtilityInvoicesMinimumAmount' => fn(ParseNode $n) => $o->setAutoGenerateUtilityInvoicesMinimumAmount($n->getFloatValue()),
             'excludeFromAutomatedReminders' => fn(ParseNode $n) => $o->setExcludeFromAutomatedReminders($n->getBooleanValue()),
-            'excludeFromAutomatedRemindersUntil' => fn(ParseNode $n) => $o->setExcludeFromAutomatedRemindersUntil($n->getObjectValue([InvoicesGetResponse_excludeFromAutomatedRemindersUntil::class, 'createFromDiscriminatorValue'])),
+            'excludeFromAutomatedRemindersUntil' => fn(ParseNode $n) => $o->setExcludeFromAutomatedRemindersUntil($n->getDateValue()),
             'peppolRecipientId' => fn(ParseNode $n) => $o->setPeppolRecipientId($n->getStringValue()),
-            'utilityBillMandateId' => fn(ParseNode $n) => $o->setUtilityBillMandateId($n->getObjectValue([InvoicesGetResponse_utilityBillMandateId::class, 'createFromDiscriminatorValue'])),
+            'utilityBillMandateId' => fn(ParseNode $n) => $o->setUtilityBillMandateId($n->getStringValue()),
         ];
     }
 
@@ -126,9 +127,9 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the utilityBillMandateId property value. The utilityBillMandateId property
-     * @return InvoicesGetResponse_utilityBillMandateId|null
+     * @return string|null
     */
-    public function getUtilityBillMandateId(): ?InvoicesGetResponse_utilityBillMandateId {
+    public function getUtilityBillMandateId(): ?string {
         return $this->utilityBillMandateId;
     }
 
@@ -137,12 +138,12 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('autoGenerateUtilityInvoicesDayOfMonth', $this->getAutoGenerateUtilityInvoicesDayOfMonth());
-        $writer->writeObjectValue('autoGenerateUtilityInvoicesMinimumAmount', $this->getAutoGenerateUtilityInvoicesMinimumAmount());
+        $writer->writeFloatValue('autoGenerateUtilityInvoicesDayOfMonth', $this->getAutoGenerateUtilityInvoicesDayOfMonth());
+        $writer->writeFloatValue('autoGenerateUtilityInvoicesMinimumAmount', $this->getAutoGenerateUtilityInvoicesMinimumAmount());
         $writer->writeBooleanValue('excludeFromAutomatedReminders', $this->getExcludeFromAutomatedReminders());
-        $writer->writeObjectValue('excludeFromAutomatedRemindersUntil', $this->getExcludeFromAutomatedRemindersUntil());
+        $writer->writeDateValue('excludeFromAutomatedRemindersUntil', $this->getExcludeFromAutomatedRemindersUntil());
         $writer->writeStringValue('peppolRecipientId', $this->getPeppolRecipientId());
-        $writer->writeObjectValue('utilityBillMandateId', $this->getUtilityBillMandateId());
+        $writer->writeStringValue('utilityBillMandateId', $this->getUtilityBillMandateId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -156,17 +157,17 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the autoGenerateUtilityInvoicesDayOfMonth property value. Day of the month (1-31) on which utility invoices will be automatically generated and sent. If 31 is chosen and the month is shorter, invoices are sent on the last day.
-     * @param InvoicesGetResponse_autoGenerateUtilityInvoicesDayOfMonth|null $value Value to set for the autoGenerateUtilityInvoicesDayOfMonth property.
+     * @param float|null $value Value to set for the autoGenerateUtilityInvoicesDayOfMonth property.
     */
-    public function setAutoGenerateUtilityInvoicesDayOfMonth(?InvoicesGetResponse_autoGenerateUtilityInvoicesDayOfMonth $value): void {
+    public function setAutoGenerateUtilityInvoicesDayOfMonth(?float $value): void {
         $this->autoGenerateUtilityInvoicesDayOfMonth = $value;
     }
 
     /**
      * Sets the autoGenerateUtilityInvoicesMinimumAmount property value. Minimum outstanding utility amount required before an invoice is automatically generated. Leave empty to invoice any outstanding amount.
-     * @param InvoicesGetResponse_autoGenerateUtilityInvoicesMinimumAmount|null $value Value to set for the autoGenerateUtilityInvoicesMinimumAmount property.
+     * @param float|null $value Value to set for the autoGenerateUtilityInvoicesMinimumAmount property.
     */
-    public function setAutoGenerateUtilityInvoicesMinimumAmount(?InvoicesGetResponse_autoGenerateUtilityInvoicesMinimumAmount $value): void {
+    public function setAutoGenerateUtilityInvoicesMinimumAmount(?float $value): void {
         $this->autoGenerateUtilityInvoicesMinimumAmount = $value;
     }
 
@@ -180,9 +181,9 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the excludeFromAutomatedRemindersUntil property value. Last calendar day this customer stays out of automated reminders, in the organization timezone. Empty means the exclusion has no end date.
-     * @param InvoicesGetResponse_excludeFromAutomatedRemindersUntil|null $value Value to set for the excludeFromAutomatedRemindersUntil property.
+     * @param Date|null $value Value to set for the excludeFromAutomatedRemindersUntil property.
     */
-    public function setExcludeFromAutomatedRemindersUntil(?InvoicesGetResponse_excludeFromAutomatedRemindersUntil $value): void {
+    public function setExcludeFromAutomatedRemindersUntil(?Date $value): void {
         $this->excludeFromAutomatedRemindersUntil = $value;
     }
 
@@ -196,9 +197,9 @@ class InvoicesGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the utilityBillMandateId property value. The utilityBillMandateId property
-     * @param InvoicesGetResponse_utilityBillMandateId|null $value Value to set for the utilityBillMandateId property.
+     * @param string|null $value Value to set for the utilityBillMandateId property.
     */
-    public function setUtilityBillMandateId(?InvoicesGetResponse_utilityBillMandateId $value): void {
+    public function setUtilityBillMandateId(?string $value): void {
         $this->utilityBillMandateId = $value;
     }
 

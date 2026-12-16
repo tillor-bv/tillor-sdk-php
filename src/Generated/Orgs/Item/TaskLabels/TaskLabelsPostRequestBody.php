@@ -20,9 +20,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?TaskLabelsPostRequestBody_color $color = null;
     
     /**
-     * @var TaskLabelsPostRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?TaskLabelsPostRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $name The name property
@@ -30,9 +30,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var TaskLabelsPostRequestBody_targetDays|null $targetDays The targetDays property
+     * @var int|null $targetDays The targetDays property
     */
-    private ?TaskLabelsPostRequestBody_targetDays $targetDays = null;
+    private ?int $targetDays = null;
     
     /**
      * Instantiates a new TaskLabelsPostRequestBody and sets the default values.
@@ -68,9 +68,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return TaskLabelsPostRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?TaskLabelsPostRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -82,9 +82,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'color' => fn(ParseNode $n) => $o->setColor($n->getEnumValue(TaskLabelsPostRequestBody_color::class)),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([TaskLabelsPostRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'targetDays' => fn(ParseNode $n) => $o->setTargetDays($n->getObjectValue([TaskLabelsPostRequestBody_targetDays::class, 'createFromDiscriminatorValue'])),
+            'targetDays' => fn(ParseNode $n) => $o->setTargetDays($n->getIntegerValue()),
         ];
     }
 
@@ -98,9 +98,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the targetDays property value. The targetDays property
-     * @return TaskLabelsPostRequestBody_targetDays|null
+     * @return int|null
     */
-    public function getTargetDays(): ?TaskLabelsPostRequestBody_targetDays {
+    public function getTargetDays(): ?int {
         return $this->targetDays;
     }
 
@@ -110,9 +110,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeEnumValue('color', $this->getColor());
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('targetDays', $this->getTargetDays());
+        $writer->writeIntegerValue('targetDays', $this->getTargetDays());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -134,9 +134,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param TaskLabelsPostRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?TaskLabelsPostRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
@@ -150,9 +150,9 @@ class TaskLabelsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the targetDays property value. The targetDays property
-     * @param TaskLabelsPostRequestBody_targetDays|null $value Value to set for the targetDays property.
+     * @param int|null $value Value to set for the targetDays property.
     */
-    public function setTargetDays(?TaskLabelsPostRequestBody_targetDays $value): void {
+    public function setTargetDays(?int $value): void {
         $this->targetDays = $value;
     }
 

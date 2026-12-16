@@ -26,9 +26,9 @@ class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $fields = null;
     
     /**
-     * @var WithRequestPatchRequestBody_message|null $message The message property
+     * @var string|null $message The message property
     */
-    private ?WithRequestPatchRequestBody_message $message = null;
+    private ?string $message = null;
     
     /**
      * @var int|null $reminderAfterDays The reminderAfterDays property
@@ -86,7 +86,7 @@ class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'expiresAt' => fn(ParseNode $n) => $o->setExpiresAt($n->getDateTimeValue()),
             'fields' => fn(ParseNode $n) => $o->setFields($n->getCollectionOfObjectValues([WithRequestPatchRequestBody_fields::class, 'createFromDiscriminatorValue'])),
-            'message' => fn(ParseNode $n) => $o->setMessage($n->getObjectValue([WithRequestPatchRequestBody_message::class, 'createFromDiscriminatorValue'])),
+            'message' => fn(ParseNode $n) => $o->setMessage($n->getStringValue()),
             'reminderAfterDays' => fn(ParseNode $n) => $o->setReminderAfterDays($n->getIntegerValue()),
             'signers' => fn(ParseNode $n) => $o->setSigners($n->getCollectionOfObjectValues([WithRequestPatchRequestBody_signers::class, 'createFromDiscriminatorValue'])),
             'title' => fn(ParseNode $n) => $o->setTitle($n->getStringValue()),
@@ -103,9 +103,9 @@ class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the message property value. The message property
-     * @return WithRequestPatchRequestBody_message|null
+     * @return string|null
     */
-    public function getMessage(): ?WithRequestPatchRequestBody_message {
+    public function getMessage(): ?string {
         return $this->message;
     }
 
@@ -140,7 +140,7 @@ class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeDateTimeValue('expiresAt', $this->getExpiresAt());
         $writer->writeCollectionOfObjectValues('fields', $this->getFields());
-        $writer->writeObjectValue('message', $this->getMessage());
+        $writer->writeStringValue('message', $this->getMessage());
         $writer->writeIntegerValue('reminderAfterDays', $this->getReminderAfterDays());
         $writer->writeCollectionOfObjectValues('signers', $this->getSigners());
         $writer->writeStringValue('title', $this->getTitle());
@@ -173,9 +173,9 @@ class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the message property value. The message property
-     * @param WithRequestPatchRequestBody_message|null $value Value to set for the message property.
+     * @param string|null $value Value to set for the message property.
     */
-    public function setMessage(?WithRequestPatchRequestBody_message $value): void {
+    public function setMessage(?string $value): void {
         $this->message = $value;
     }
 

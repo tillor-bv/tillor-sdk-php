@@ -21,9 +21,9 @@ class TimeEntriesPostRequestBody implements AdditionalDataHolder, Parsable
     private ?int $minutes = null;
     
     /**
-     * @var TimeEntriesPostRequestBody_note|null $note The note property
+     * @var string|null $note The note property
     */
-    private ?TimeEntriesPostRequestBody_note $note = null;
+    private ?string $note = null;
     
     /**
      * @var int|null $seconds The seconds property
@@ -68,7 +68,7 @@ class TimeEntriesPostRequestBody implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'minutes' => fn(ParseNode $n) => $o->setMinutes($n->getIntegerValue()),
-            'note' => fn(ParseNode $n) => $o->setNote($n->getObjectValue([TimeEntriesPostRequestBody_note::class, 'createFromDiscriminatorValue'])),
+            'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
             'seconds' => fn(ParseNode $n) => $o->setSeconds($n->getIntegerValue()),
             'spentOn' => fn(ParseNode $n) => $o->setSpentOn($n->getDateValue()),
         ];
@@ -84,9 +84,9 @@ class TimeEntriesPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the note property value. The note property
-     * @return TimeEntriesPostRequestBody_note|null
+     * @return string|null
     */
-    public function getNote(): ?TimeEntriesPostRequestBody_note {
+    public function getNote(): ?string {
         return $this->note;
     }
 
@@ -112,7 +112,7 @@ class TimeEntriesPostRequestBody implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeIntegerValue('minutes', $this->getMinutes());
-        $writer->writeObjectValue('note', $this->getNote());
+        $writer->writeStringValue('note', $this->getNote());
         $writer->writeIntegerValue('seconds', $this->getSeconds());
         $writer->writeDateValue('spentOn', $this->getSpentOn());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -136,9 +136,9 @@ class TimeEntriesPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the note property value. The note property
-     * @param TimeEntriesPostRequestBody_note|null $value Value to set for the note property.
+     * @param string|null $value Value to set for the note property.
     */
-    public function setNote(?TimeEntriesPostRequestBody_note $value): void {
+    public function setNote(?string $value): void {
         $this->note = $value;
     }
 

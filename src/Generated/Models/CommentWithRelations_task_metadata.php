@@ -2,53 +2,45 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes CommentWithRelations_task_metadataMember1, CommentWithRelations_task_metadataMember2
-*/
-class CommentWithRelations_task_metadata implements ComposedTypeWrapper, Parsable 
+class CommentWithRelations_task_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var CommentWithRelations_task_metadataMember1|null $commentWithRelations_task_metadataMember1 Composed type representation for type CommentWithRelations_task_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?CommentWithRelations_task_metadataMember1 $commentWithRelations_task_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var CommentWithRelations_task_metadataMember2|null $commentWithRelations_task_metadataMember2 Composed type representation for type CommentWithRelations_task_metadataMember2
+     * @var bool|null $followUp The followUp property
     */
-    private ?CommentWithRelations_task_metadataMember2 $commentWithRelations_task_metadataMember2 = null;
+    private ?bool $followUp = null;
     
+    /**
+     * Instantiates a new CommentWithRelations_task_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return CommentWithRelations_task_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): CommentWithRelations_task_metadata {
-        $result = new CommentWithRelations_task_metadata();
-        $result->setCommentWithRelationsTaskMetadataMember1(new CommentWithRelations_task_metadataMember1());
-        $result->setCommentWithRelationsTaskMetadataMember2(new CommentWithRelations_task_metadataMember2());
-        return $result;
+        return new CommentWithRelations_task_metadata();
     }
 
     /**
-     * Gets the CommentWithRelations_task_metadataMember1 property value. Composed type representation for type CommentWithRelations_task_metadataMember1
-     * @return CommentWithRelations_task_metadataMember1|null
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
     */
-    public function getCommentWithRelationsTaskMetadataMember1(): ?CommentWithRelations_task_metadataMember1 {
-        return $this->commentWithRelations_task_metadataMember1;
-    }
-
-    /**
-     * Gets the CommentWithRelations_task_metadataMember2 property value. Composed type representation for type CommentWithRelations_task_metadataMember2
-     * @return CommentWithRelations_task_metadataMember2|null
-    */
-    public function getCommentWithRelationsTaskMetadataMember2(): ?CommentWithRelations_task_metadataMember2 {
-        return $this->commentWithRelations_task_metadataMember2;
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -56,10 +48,18 @@ class CommentWithRelations_task_metadata implements ComposedTypeWrapper, Parsabl
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getCommentWithRelationsTaskMetadataMember1() !== null || $this->getCommentWithRelationsTaskMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getCommentWithRelationsTaskMetadataMember1(), $this->getCommentWithRelationsTaskMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'followUp' => fn(ParseNode $n) => $o->setFollowUp($n->getBooleanValue()),
+        ];
+    }
+
+    /**
+     * Gets the followUp property value. The followUp property
+     * @return bool|null
+    */
+    public function getFollowUp(): ?bool {
+        return $this->followUp;
     }
 
     /**
@@ -67,23 +67,24 @@ class CommentWithRelations_task_metadata implements ComposedTypeWrapper, Parsabl
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getCommentWithRelationsTaskMetadataMember1(), $this->getCommentWithRelationsTaskMetadataMember2());
+        $writer->writeBooleanValue('followUp', $this->getFollowUp());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the CommentWithRelations_task_metadataMember1 property value. Composed type representation for type CommentWithRelations_task_metadataMember1
-     * @param CommentWithRelations_task_metadataMember1|null $value Value to set for the CommentWithRelations_task_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setCommentWithRelationsTaskMetadataMember1(?CommentWithRelations_task_metadataMember1 $value): void {
-        $this->commentWithRelations_task_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the CommentWithRelations_task_metadataMember2 property value. Composed type representation for type CommentWithRelations_task_metadataMember2
-     * @param CommentWithRelations_task_metadataMember2|null $value Value to set for the CommentWithRelations_task_metadataMember2 property.
+     * Sets the followUp property value. The followUp property
+     * @param bool|null $value Value to set for the followUp property.
     */
-    public function setCommentWithRelationsTaskMetadataMember2(?CommentWithRelations_task_metadataMember2 $value): void {
-        $this->commentWithRelations_task_metadataMember2 = $value;
+    public function setFollowUp(?bool $value): void {
+        $this->followUp = $value;
     }
 
 }

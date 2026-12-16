@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class ApiOperations_parameters implements AdditionalDataHolder, Parsable 
 {
@@ -15,14 +16,14 @@ class ApiOperations_parameters implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ApiOperations_parameters_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?ApiOperations_parameters_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var ApiOperations_parameters_enum|null $enum The enum property
+     * @var array<string>|null $enum The enum property
     */
-    private ?ApiOperations_parameters_enum $enum = null;
+    private ?array $enum = null;
     
     /**
      * @var ApiOperations_parameters_in|null $in The in property
@@ -70,17 +71,17 @@ class ApiOperations_parameters implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return ApiOperations_parameters_description|null
+     * @return string|null
     */
-    public function getDescription(): ?ApiOperations_parameters_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
     /**
      * Gets the enum property value. The enum property
-     * @return ApiOperations_parameters_enum|null
+     * @return array<string>|null
     */
-    public function getEnum(): ?ApiOperations_parameters_enum {
+    public function getEnum(): ?array {
         return $this->enum;
     }
 
@@ -91,8 +92,15 @@ class ApiOperations_parameters implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([ApiOperations_parameters_description::class, 'createFromDiscriminatorValue'])),
-            'enum' => fn(ParseNode $n) => $o->setEnum($n->getObjectValue([ApiOperations_parameters_enum::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'enum' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setEnum($val);
+            },
             'in' => fn(ParseNode $n) => $o->setIn($n->getEnumValue(ApiOperations_parameters_in::class)),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'required' => fn(ParseNode $n) => $o->setRequired($n->getBooleanValue()),
@@ -137,8 +145,8 @@ class ApiOperations_parameters implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('enum', $this->getEnum());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeCollectionOfPrimitiveValues('enum', $this->getEnum());
         $writer->writeEnumValue('in', $this->getIn());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeBooleanValue('required', $this->getRequired());
@@ -156,17 +164,17 @@ class ApiOperations_parameters implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param ApiOperations_parameters_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?ApiOperations_parameters_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the enum property value. The enum property
-     * @param ApiOperations_parameters_enum|null $value Value to set for the enum property.
+     * @param array<string>|null $value Value to set for the enum property.
     */
-    public function setEnum(?ApiOperations_parameters_enum $value): void {
+    public function setEnum(?array $value): void {
         $this->enum = $value;
     }
 

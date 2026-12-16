@@ -81,9 +81,9 @@ class ReservationsPostRequestBody_newCustomer implements AdditionalDataHolder, P
     private ?string $identityDocumentScanId = null;
     
     /**
-     * @var ReservationsPostRequestBody_newCustomer_lastName|null $lastName The lastName property
+     * @var string|null $lastName The lastName property
     */
-    private ?ReservationsPostRequestBody_newCustomer_lastName $lastName = null;
+    private ?string $lastName = null;
     
     /**
      * @var string|null $locale The locale property
@@ -262,7 +262,7 @@ class ReservationsPostRequestBody_newCustomer implements AdditionalDataHolder, P
             'email' => fn(ParseNode $n) => $o->setEmail($n->getObjectValue([ReservationsPostRequestBody_newCustomer_email::class, 'createFromDiscriminatorValue'])),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'identityDocumentScanId' => fn(ParseNode $n) => $o->setIdentityDocumentScanId($n->getStringValue()),
-            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getObjectValue([ReservationsPostRequestBody_newCustomer_lastName::class, 'createFromDiscriminatorValue'])),
+            'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getStringValue()),
             'notes' => fn(ParseNode $n) => $o->setNotes($n->getStringValue()),
             'personalNumber' => fn(ParseNode $n) => $o->setPersonalNumber($n->getStringValue()),
@@ -293,9 +293,9 @@ class ReservationsPostRequestBody_newCustomer implements AdditionalDataHolder, P
 
     /**
      * Gets the lastName property value. The lastName property
-     * @return ReservationsPostRequestBody_newCustomer_lastName|null
+     * @return string|null
     */
-    public function getLastName(): ?ReservationsPostRequestBody_newCustomer_lastName {
+    public function getLastName(): ?string {
         return $this->lastName;
     }
 
@@ -389,7 +389,7 @@ class ReservationsPostRequestBody_newCustomer implements AdditionalDataHolder, P
         $writer->writeObjectValue('email', $this->getEmail());
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeStringValue('identityDocumentScanId', $this->getIdentityDocumentScanId());
-        $writer->writeObjectValue('lastName', $this->getLastName());
+        $writer->writeStringValue('lastName', $this->getLastName());
         $writer->writeStringValue('locale', $this->getLocale());
         $writer->writeStringValue('notes', $this->getNotes());
         $writer->writeStringValue('personalNumber', $this->getPersonalNumber());
@@ -516,9 +516,9 @@ class ReservationsPostRequestBody_newCustomer implements AdditionalDataHolder, P
 
     /**
      * Sets the lastName property value. The lastName property
-     * @param ReservationsPostRequestBody_newCustomer_lastName|null $value Value to set for the lastName property.
+     * @param string|null $value Value to set for the lastName property.
     */
-    public function setLastName(?ReservationsPostRequestBody_newCustomer_lastName $value): void {
+    public function setLastName(?string $value): void {
         $this->lastName = $value;
     }
 

@@ -15,6 +15,11 @@ class TerrainsPutRequestBody_geoJsonMember3_features implements AdditionalDataHo
     private ?array $additionalData = null;
     
     /**
+     * @var TerrainsPutRequestBody_geoJsonMember3_features_geometry|null $geometry The geometry property
+    */
+    private ?TerrainsPutRequestBody_geoJsonMember3_features_geometry $geometry = null;
+    
+    /**
      * @var TerrainsPutRequestBody_geoJsonMember3_features_id|null $id The id property
     */
     private ?TerrainsPutRequestBody_geoJsonMember3_features_id $id = null;
@@ -55,9 +60,18 @@ class TerrainsPutRequestBody_geoJsonMember3_features implements AdditionalDataHo
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'geometry' => fn(ParseNode $n) => $o->setGeometry($n->getObjectValue([TerrainsPutRequestBody_geoJsonMember3_features_geometry::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getObjectValue([TerrainsPutRequestBody_geoJsonMember3_features_id::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the geometry property value. The geometry property
+     * @return TerrainsPutRequestBody_geoJsonMember3_features_geometry|null
+    */
+    public function getGeometry(): ?TerrainsPutRequestBody_geoJsonMember3_features_geometry {
+        return $this->geometry;
     }
 
     /**
@@ -81,6 +95,7 @@ class TerrainsPutRequestBody_geoJsonMember3_features implements AdditionalDataHo
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('geometry', $this->getGeometry());
         $writer->writeObjectValue('id', $this->getId());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -92,6 +107,14 @@ class TerrainsPutRequestBody_geoJsonMember3_features implements AdditionalDataHo
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the geometry property value. The geometry property
+     * @param TerrainsPutRequestBody_geoJsonMember3_features_geometry|null $value Value to set for the geometry property.
+    */
+    public function setGeometry(?TerrainsPutRequestBody_geoJsonMember3_features_geometry $value): void {
+        $this->geometry = $value;
     }
 
     /**

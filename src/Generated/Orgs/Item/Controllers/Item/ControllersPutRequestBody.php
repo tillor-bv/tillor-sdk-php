@@ -25,9 +25,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var ControllersPutRequestBody_paymentPointId|null $paymentPointId The paymentPointId property
+     * @var string|null $paymentPointId The paymentPointId property
     */
-    private ?ControllersPutRequestBody_paymentPointId $paymentPointId = null;
+    private ?string $paymentPointId = null;
     
     /**
      * @var ControllersPutRequestBody_settings|null $settings The settings property
@@ -35,9 +35,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
     private ?ControllersPutRequestBody_settings $settings = null;
     
     /**
-     * @var ControllersPutRequestBody_tariffPlanId|null $tariffPlanId The tariffPlanId property
+     * @var string|null $tariffPlanId The tariffPlanId property
     */
-    private ?ControllersPutRequestBody_tariffPlanId $tariffPlanId = null;
+    private ?string $tariffPlanId = null;
     
     /**
      * @var ControllersPutRequestBody_type|null $type The type property
@@ -85,9 +85,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'controllerGroupId' => fn(ParseNode $n) => $o->setControllerGroupId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'paymentPointId' => fn(ParseNode $n) => $o->setPaymentPointId($n->getObjectValue([ControllersPutRequestBody_paymentPointId::class, 'createFromDiscriminatorValue'])),
+            'paymentPointId' => fn(ParseNode $n) => $o->setPaymentPointId($n->getStringValue()),
             'settings' => fn(ParseNode $n) => $o->setSettings($n->getObjectValue([ControllersPutRequestBody_settings::class, 'createFromDiscriminatorValue'])),
-            'tariffPlanId' => fn(ParseNode $n) => $o->setTariffPlanId($n->getObjectValue([ControllersPutRequestBody_tariffPlanId::class, 'createFromDiscriminatorValue'])),
+            'tariffPlanId' => fn(ParseNode $n) => $o->setTariffPlanId($n->getStringValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getEnumValue(ControllersPutRequestBody_type::class)),
         ];
     }
@@ -102,9 +102,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the paymentPointId property value. The paymentPointId property
-     * @return ControllersPutRequestBody_paymentPointId|null
+     * @return string|null
     */
-    public function getPaymentPointId(): ?ControllersPutRequestBody_paymentPointId {
+    public function getPaymentPointId(): ?string {
         return $this->paymentPointId;
     }
 
@@ -118,9 +118,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the tariffPlanId property value. The tariffPlanId property
-     * @return ControllersPutRequestBody_tariffPlanId|null
+     * @return string|null
     */
-    public function getTariffPlanId(): ?ControllersPutRequestBody_tariffPlanId {
+    public function getTariffPlanId(): ?string {
         return $this->tariffPlanId;
     }
 
@@ -139,9 +139,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('controllerGroupId', $this->getControllerGroupId());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('paymentPointId', $this->getPaymentPointId());
+        $writer->writeStringValue('paymentPointId', $this->getPaymentPointId());
         $writer->writeObjectValue('settings', $this->getSettings());
-        $writer->writeObjectValue('tariffPlanId', $this->getTariffPlanId());
+        $writer->writeStringValue('tariffPlanId', $this->getTariffPlanId());
         $writer->writeEnumValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -172,9 +172,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the paymentPointId property value. The paymentPointId property
-     * @param ControllersPutRequestBody_paymentPointId|null $value Value to set for the paymentPointId property.
+     * @param string|null $value Value to set for the paymentPointId property.
     */
-    public function setPaymentPointId(?ControllersPutRequestBody_paymentPointId $value): void {
+    public function setPaymentPointId(?string $value): void {
         $this->paymentPointId = $value;
     }
 
@@ -188,9 +188,9 @@ class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the tariffPlanId property value. The tariffPlanId property
-     * @param ControllersPutRequestBody_tariffPlanId|null $value Value to set for the tariffPlanId property.
+     * @param string|null $value Value to set for the tariffPlanId property.
     */
-    public function setTariffPlanId(?ControllersPutRequestBody_tariffPlanId $value): void {
+    public function setTariffPlanId(?string $value): void {
         $this->tariffPlanId = $value;
     }
 

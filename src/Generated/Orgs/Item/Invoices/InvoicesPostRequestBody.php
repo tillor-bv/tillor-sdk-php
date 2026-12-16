@@ -36,9 +36,9 @@ class InvoicesPostRequestBody implements AdditionalDataHolder, Parsable
     private ?DateTime $invoiceDate = null;
     
     /**
-     * @var InvoicesPostRequestBody_mandateId|null $mandateId The mandateId property
+     * @var string|null $mandateId The mandateId property
     */
-    private ?InvoicesPostRequestBody_mandateId $mandateId = null;
+    private ?string $mandateId = null;
     
     /**
      * Instantiates a new InvoicesPostRequestBody and sets the default values.
@@ -99,7 +99,7 @@ class InvoicesPostRequestBody implements AdditionalDataHolder, Parsable
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
             'dueDate' => fn(ParseNode $n) => $o->setDueDate($n->getDateTimeValue()),
             'invoiceDate' => fn(ParseNode $n) => $o->setInvoiceDate($n->getDateTimeValue()),
-            'mandateId' => fn(ParseNode $n) => $o->setMandateId($n->getObjectValue([InvoicesPostRequestBody_mandateId::class, 'createFromDiscriminatorValue'])),
+            'mandateId' => fn(ParseNode $n) => $o->setMandateId($n->getStringValue()),
         ];
     }
 
@@ -113,9 +113,9 @@ class InvoicesPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the mandateId property value. The mandateId property
-     * @return InvoicesPostRequestBody_mandateId|null
+     * @return string|null
     */
-    public function getMandateId(): ?InvoicesPostRequestBody_mandateId {
+    public function getMandateId(): ?string {
         return $this->mandateId;
     }
 
@@ -128,7 +128,7 @@ class InvoicesPostRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('customerId', $this->getCustomerId());
         $writer->writeDateTimeValue('dueDate', $this->getDueDate());
         $writer->writeDateTimeValue('invoiceDate', $this->getInvoiceDate());
-        $writer->writeObjectValue('mandateId', $this->getMandateId());
+        $writer->writeStringValue('mandateId', $this->getMandateId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -174,9 +174,9 @@ class InvoicesPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the mandateId property value. The mandateId property
-     * @param InvoicesPostRequestBody_mandateId|null $value Value to set for the mandateId property.
+     * @param string|null $value Value to set for the mandateId property.
     */
-    public function setMandateId(?InvoicesPostRequestBody_mandateId $value): void {
+    public function setMandateId(?string $value): void {
         $this->mandateId = $value;
     }
 

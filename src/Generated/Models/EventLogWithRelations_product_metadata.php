@@ -2,53 +2,45 @@
 
 namespace Tillor\Generated\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes EventLogWithRelations_product_metadataMember1, EventLogWithRelations_product_metadataMember2
-*/
-class EventLogWithRelations_product_metadata implements ComposedTypeWrapper, Parsable 
+class EventLogWithRelations_product_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var EventLogWithRelations_product_metadataMember1|null $eventLogWithRelations_product_metadataMember1 Composed type representation for type EventLogWithRelations_product_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?EventLogWithRelations_product_metadataMember1 $eventLogWithRelations_product_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var EventLogWithRelations_product_metadataMember2|null $eventLogWithRelations_product_metadataMember2 Composed type representation for type EventLogWithRelations_product_metadataMember2
+     * @var EventLogWithRelations_product_metadata_invoiceBundle|null $invoiceBundle The invoiceBundle property
     */
-    private ?EventLogWithRelations_product_metadataMember2 $eventLogWithRelations_product_metadataMember2 = null;
+    private ?EventLogWithRelations_product_metadata_invoiceBundle $invoiceBundle = null;
     
+    /**
+     * Instantiates a new EventLogWithRelations_product_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return EventLogWithRelations_product_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): EventLogWithRelations_product_metadata {
-        $result = new EventLogWithRelations_product_metadata();
-        $result->setEventLogWithRelationsProductMetadataMember1(new EventLogWithRelations_product_metadataMember1());
-        $result->setEventLogWithRelationsProductMetadataMember2(new EventLogWithRelations_product_metadataMember2());
-        return $result;
+        return new EventLogWithRelations_product_metadata();
     }
 
     /**
-     * Gets the EventLogWithRelations_product_metadataMember1 property value. Composed type representation for type EventLogWithRelations_product_metadataMember1
-     * @return EventLogWithRelations_product_metadataMember1|null
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
     */
-    public function getEventLogWithRelationsProductMetadataMember1(): ?EventLogWithRelations_product_metadataMember1 {
-        return $this->eventLogWithRelations_product_metadataMember1;
-    }
-
-    /**
-     * Gets the EventLogWithRelations_product_metadataMember2 property value. Composed type representation for type EventLogWithRelations_product_metadataMember2
-     * @return EventLogWithRelations_product_metadataMember2|null
-    */
-    public function getEventLogWithRelationsProductMetadataMember2(): ?EventLogWithRelations_product_metadataMember2 {
-        return $this->eventLogWithRelations_product_metadataMember2;
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -56,10 +48,18 @@ class EventLogWithRelations_product_metadata implements ComposedTypeWrapper, Par
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getEventLogWithRelationsProductMetadataMember1() !== null || $this->getEventLogWithRelationsProductMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getEventLogWithRelationsProductMetadataMember1(), $this->getEventLogWithRelationsProductMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'invoiceBundle' => fn(ParseNode $n) => $o->setInvoiceBundle($n->getObjectValue([EventLogWithRelations_product_metadata_invoiceBundle::class, 'createFromDiscriminatorValue'])),
+        ];
+    }
+
+    /**
+     * Gets the invoiceBundle property value. The invoiceBundle property
+     * @return EventLogWithRelations_product_metadata_invoiceBundle|null
+    */
+    public function getInvoiceBundle(): ?EventLogWithRelations_product_metadata_invoiceBundle {
+        return $this->invoiceBundle;
     }
 
     /**
@@ -67,23 +67,24 @@ class EventLogWithRelations_product_metadata implements ComposedTypeWrapper, Par
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getEventLogWithRelationsProductMetadataMember1(), $this->getEventLogWithRelationsProductMetadataMember2());
+        $writer->writeObjectValue('invoiceBundle', $this->getInvoiceBundle());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the EventLogWithRelations_product_metadataMember1 property value. Composed type representation for type EventLogWithRelations_product_metadataMember1
-     * @param EventLogWithRelations_product_metadataMember1|null $value Value to set for the EventLogWithRelations_product_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setEventLogWithRelationsProductMetadataMember1(?EventLogWithRelations_product_metadataMember1 $value): void {
-        $this->eventLogWithRelations_product_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the EventLogWithRelations_product_metadataMember2 property value. Composed type representation for type EventLogWithRelations_product_metadataMember2
-     * @param EventLogWithRelations_product_metadataMember2|null $value Value to set for the EventLogWithRelations_product_metadataMember2 property.
+     * Sets the invoiceBundle property value. The invoiceBundle property
+     * @param EventLogWithRelations_product_metadata_invoiceBundle|null $value Value to set for the invoiceBundle property.
     */
-    public function setEventLogWithRelationsProductMetadataMember2(?EventLogWithRelations_product_metadataMember2 $value): void {
-        $this->eventLogWithRelations_product_metadataMember2 = $value;
+    public function setInvoiceBundle(?EventLogWithRelations_product_metadata_invoiceBundle $value): void {
+        $this->invoiceBundle = $value;
     }
 
 }

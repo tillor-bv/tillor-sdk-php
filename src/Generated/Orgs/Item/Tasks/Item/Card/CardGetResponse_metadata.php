@@ -2,53 +2,45 @@
 
 namespace Tillor\Generated\Orgs\Item\Tasks\Item\Card;
 
-use Microsoft\Kiota\Abstractions\Serialization\ComposedTypeWrapper;
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
-use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-/**
- * Composed type wrapper for classes CardGetResponse_metadataMember1, CardGetResponse_metadataMember2
-*/
-class CardGetResponse_metadata implements ComposedTypeWrapper, Parsable 
+class CardGetResponse_metadata implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var CardGetResponse_metadataMember1|null $cardGetResponse_metadataMember1 Composed type representation for type CardGetResponse_metadataMember1
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
-    private ?CardGetResponse_metadataMember1 $cardGetResponse_metadataMember1 = null;
+    private ?array $additionalData = null;
     
     /**
-     * @var CardGetResponse_metadataMember2|null $cardGetResponse_metadataMember2 Composed type representation for type CardGetResponse_metadataMember2
+     * @var bool|null $followUp The followUp property
     */
-    private ?CardGetResponse_metadataMember2 $cardGetResponse_metadataMember2 = null;
+    private ?bool $followUp = null;
     
+    /**
+     * Instantiates a new CardGetResponse_metadata and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return CardGetResponse_metadata
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): CardGetResponse_metadata {
-        $result = new CardGetResponse_metadata();
-        $result->setCardGetResponseMetadataMember1(new CardGetResponse_metadataMember1());
-        $result->setCardGetResponseMetadataMember2(new CardGetResponse_metadataMember2());
-        return $result;
+        return new CardGetResponse_metadata();
     }
 
     /**
-     * Gets the cardGetResponse_metadataMember1 property value. Composed type representation for type CardGetResponse_metadataMember1
-     * @return CardGetResponse_metadataMember1|null
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
     */
-    public function getCardGetResponseMetadataMember1(): ?CardGetResponse_metadataMember1 {
-        return $this->cardGetResponse_metadataMember1;
-    }
-
-    /**
-     * Gets the cardGetResponse_metadataMember2 property value. Composed type representation for type CardGetResponse_metadataMember2
-     * @return CardGetResponse_metadataMember2|null
-    */
-    public function getCardGetResponseMetadataMember2(): ?CardGetResponse_metadataMember2 {
-        return $this->cardGetResponse_metadataMember2;
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
@@ -56,10 +48,18 @@ class CardGetResponse_metadata implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getCardGetResponseMetadataMember1() !== null || $this->getCardGetResponseMetadataMember2() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getCardGetResponseMetadataMember1(), $this->getCardGetResponseMetadataMember2());
-        }
-        return [];
+        $o = $this;
+        return  [
+            'followUp' => fn(ParseNode $n) => $o->setFollowUp($n->getBooleanValue()),
+        ];
+    }
+
+    /**
+     * Gets the followUp property value. The followUp property
+     * @return bool|null
+    */
+    public function getFollowUp(): ?bool {
+        return $this->followUp;
     }
 
     /**
@@ -67,23 +67,24 @@ class CardGetResponse_metadata implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getCardGetResponseMetadataMember1(), $this->getCardGetResponseMetadataMember2());
+        $writer->writeBooleanValue('followUp', $this->getFollowUp());
+        $writer->writeAdditionalData($this->getAdditionalData());
     }
 
     /**
-     * Sets the cardGetResponse_metadataMember1 property value. Composed type representation for type CardGetResponse_metadataMember1
-     * @param CardGetResponse_metadataMember1|null $value Value to set for the cardGetResponse_metadataMember1 property.
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
     */
-    public function setCardGetResponseMetadataMember1(?CardGetResponse_metadataMember1 $value): void {
-        $this->cardGetResponse_metadataMember1 = $value;
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
-     * Sets the cardGetResponse_metadataMember2 property value. Composed type representation for type CardGetResponse_metadataMember2
-     * @param CardGetResponse_metadataMember2|null $value Value to set for the cardGetResponse_metadataMember2 property.
+     * Sets the followUp property value. The followUp property
+     * @param bool|null $value Value to set for the followUp property.
     */
-    public function setCardGetResponseMetadataMember2(?CardGetResponse_metadataMember2 $value): void {
-        $this->cardGetResponse_metadataMember2 = $value;
+    public function setFollowUp(?bool $value): void {
+        $this->followUp = $value;
     }
 
 }

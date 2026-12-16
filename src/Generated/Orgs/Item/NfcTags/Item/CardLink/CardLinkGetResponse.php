@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\NfcTags\Item\CardLink;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -15,19 +16,19 @@ class CardLinkGetResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CardLinkGetResponse_ndefUrl|null $ndefUrl The ndefUrl property
+     * @var string|null $ndefUrl The ndefUrl property
     */
-    private ?CardLinkGetResponse_ndefUrl $ndefUrl = null;
+    private ?string $ndefUrl = null;
     
     /**
-     * @var CardLinkGetResponse_ndefUrlSeenAt|null $ndefUrlSeenAt The ndefUrlSeenAt property
+     * @var DateTime|null $ndefUrlSeenAt The ndefUrlSeenAt property
     */
-    private ?CardLinkGetResponse_ndefUrlSeenAt $ndefUrlSeenAt = null;
+    private ?DateTime $ndefUrlSeenAt = null;
     
     /**
-     * @var CardLinkGetResponse_personalUrl|null $personalUrl The personalUrl property
+     * @var string|null $personalUrl The personalUrl property
     */
-    private ?CardLinkGetResponse_personalUrl $personalUrl = null;
+    private ?string $personalUrl = null;
     
     /**
      * Instantiates a new CardLinkGetResponse and sets the default values.
@@ -60,33 +61,33 @@ class CardLinkGetResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'ndefUrl' => fn(ParseNode $n) => $o->setNdefUrl($n->getObjectValue([CardLinkGetResponse_ndefUrl::class, 'createFromDiscriminatorValue'])),
-            'ndefUrlSeenAt' => fn(ParseNode $n) => $o->setNdefUrlSeenAt($n->getObjectValue([CardLinkGetResponse_ndefUrlSeenAt::class, 'createFromDiscriminatorValue'])),
-            'personalUrl' => fn(ParseNode $n) => $o->setPersonalUrl($n->getObjectValue([CardLinkGetResponse_personalUrl::class, 'createFromDiscriminatorValue'])),
+            'ndefUrl' => fn(ParseNode $n) => $o->setNdefUrl($n->getStringValue()),
+            'ndefUrlSeenAt' => fn(ParseNode $n) => $o->setNdefUrlSeenAt($n->getDateTimeValue()),
+            'personalUrl' => fn(ParseNode $n) => $o->setPersonalUrl($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the ndefUrl property value. The ndefUrl property
-     * @return CardLinkGetResponse_ndefUrl|null
+     * @return string|null
     */
-    public function getNdefUrl(): ?CardLinkGetResponse_ndefUrl {
+    public function getNdefUrl(): ?string {
         return $this->ndefUrl;
     }
 
     /**
      * Gets the ndefUrlSeenAt property value. The ndefUrlSeenAt property
-     * @return CardLinkGetResponse_ndefUrlSeenAt|null
+     * @return DateTime|null
     */
-    public function getNdefUrlSeenAt(): ?CardLinkGetResponse_ndefUrlSeenAt {
+    public function getNdefUrlSeenAt(): ?DateTime {
         return $this->ndefUrlSeenAt;
     }
 
     /**
      * Gets the personalUrl property value. The personalUrl property
-     * @return CardLinkGetResponse_personalUrl|null
+     * @return string|null
     */
-    public function getPersonalUrl(): ?CardLinkGetResponse_personalUrl {
+    public function getPersonalUrl(): ?string {
         return $this->personalUrl;
     }
 
@@ -95,9 +96,9 @@ class CardLinkGetResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('ndefUrl', $this->getNdefUrl());
-        $writer->writeObjectValue('ndefUrlSeenAt', $this->getNdefUrlSeenAt());
-        $writer->writeObjectValue('personalUrl', $this->getPersonalUrl());
+        $writer->writeStringValue('ndefUrl', $this->getNdefUrl());
+        $writer->writeDateTimeValue('ndefUrlSeenAt', $this->getNdefUrlSeenAt());
+        $writer->writeStringValue('personalUrl', $this->getPersonalUrl());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -111,25 +112,25 @@ class CardLinkGetResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the ndefUrl property value. The ndefUrl property
-     * @param CardLinkGetResponse_ndefUrl|null $value Value to set for the ndefUrl property.
+     * @param string|null $value Value to set for the ndefUrl property.
     */
-    public function setNdefUrl(?CardLinkGetResponse_ndefUrl $value): void {
+    public function setNdefUrl(?string $value): void {
         $this->ndefUrl = $value;
     }
 
     /**
      * Sets the ndefUrlSeenAt property value. The ndefUrlSeenAt property
-     * @param CardLinkGetResponse_ndefUrlSeenAt|null $value Value to set for the ndefUrlSeenAt property.
+     * @param DateTime|null $value Value to set for the ndefUrlSeenAt property.
     */
-    public function setNdefUrlSeenAt(?CardLinkGetResponse_ndefUrlSeenAt $value): void {
+    public function setNdefUrlSeenAt(?DateTime $value): void {
         $this->ndefUrlSeenAt = $value;
     }
 
     /**
      * Sets the personalUrl property value. The personalUrl property
-     * @param CardLinkGetResponse_personalUrl|null $value Value to set for the personalUrl property.
+     * @param string|null $value Value to set for the personalUrl property.
     */
-    public function setPersonalUrl(?CardLinkGetResponse_personalUrl $value): void {
+    public function setPersonalUrl(?string $value): void {
         $this->personalUrl = $value;
     }
 

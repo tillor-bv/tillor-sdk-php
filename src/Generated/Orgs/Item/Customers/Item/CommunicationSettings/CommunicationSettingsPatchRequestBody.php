@@ -20,9 +20,9 @@ class CommunicationSettingsPatchRequestBody implements AdditionalDataHolder, Par
     private ?bool $autoVoicemailCalls = null;
     
     /**
-     * @var CommunicationSettingsPatchRequestBody_staticCallDestination|null $staticCallDestination Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
+     * @var string|null $staticCallDestination Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
     */
-    private ?CommunicationSettingsPatchRequestBody_staticCallDestination $staticCallDestination = null;
+    private ?string $staticCallDestination = null;
     
     /**
      * Instantiates a new CommunicationSettingsPatchRequestBody and sets the default values.
@@ -64,15 +64,15 @@ class CommunicationSettingsPatchRequestBody implements AdditionalDataHolder, Par
         $o = $this;
         return  [
             'autoVoicemailCalls' => fn(ParseNode $n) => $o->setAutoVoicemailCalls($n->getBooleanValue()),
-            'staticCallDestination' => fn(ParseNode $n) => $o->setStaticCallDestination($n->getObjectValue([CommunicationSettingsPatchRequestBody_staticCallDestination::class, 'createFromDiscriminatorValue'])),
+            'staticCallDestination' => fn(ParseNode $n) => $o->setStaticCallDestination($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the staticCallDestination property value. Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
-     * @return CommunicationSettingsPatchRequestBody_staticCallDestination|null
+     * @return string|null
     */
-    public function getStaticCallDestination(): ?CommunicationSettingsPatchRequestBody_staticCallDestination {
+    public function getStaticCallDestination(): ?string {
         return $this->staticCallDestination;
     }
 
@@ -82,7 +82,7 @@ class CommunicationSettingsPatchRequestBody implements AdditionalDataHolder, Par
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('autoVoicemailCalls', $this->getAutoVoicemailCalls());
-        $writer->writeObjectValue('staticCallDestination', $this->getStaticCallDestination());
+        $writer->writeStringValue('staticCallDestination', $this->getStaticCallDestination());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -104,9 +104,9 @@ class CommunicationSettingsPatchRequestBody implements AdditionalDataHolder, Par
 
     /**
      * Sets the staticCallDestination property value. Voys account number, internal extension, or phone number. Inbound calls from this customer's phone are routed here. Null disables static routing.
-     * @param CommunicationSettingsPatchRequestBody_staticCallDestination|null $value Value to set for the staticCallDestination property.
+     * @param string|null $value Value to set for the staticCallDestination property.
     */
-    public function setStaticCallDestination(?CommunicationSettingsPatchRequestBody_staticCallDestination $value): void {
+    public function setStaticCallDestination(?string $value): void {
         $this->staticCallDestination = $value;
     }
 

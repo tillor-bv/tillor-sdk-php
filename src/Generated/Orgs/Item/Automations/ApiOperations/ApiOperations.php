@@ -15,9 +15,9 @@ class ApiOperations implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var ApiOperations_body|null $body The body property
+     * @var string|null $body The body property
     */
-    private ?ApiOperations_body $body = null;
+    private ?string $body = null;
     
     /**
      * @var array<ApiOperations_bodyFields>|null $bodyFields The bodyFields property
@@ -80,9 +80,9 @@ class ApiOperations implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the body property value. The body property
-     * @return ApiOperations_body|null
+     * @return string|null
     */
-    public function getBody(): ?ApiOperations_body {
+    public function getBody(): ?string {
         return $this->body;
     }
 
@@ -101,7 +101,7 @@ class ApiOperations implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'body' => fn(ParseNode $n) => $o->setBody($n->getObjectValue([ApiOperations_body::class, 'createFromDiscriminatorValue'])),
+            'body' => fn(ParseNode $n) => $o->setBody($n->getStringValue()),
             'bodyFields' => fn(ParseNode $n) => $o->setBodyFields($n->getCollectionOfObjectValues([ApiOperations_bodyFields::class, 'createFromDiscriminatorValue'])),
             'method' => fn(ParseNode $n) => $o->setMethod($n->getEnumValue(ApiOperations_method::class)),
             'parameters' => fn(ParseNode $n) => $o->setParameters($n->getCollectionOfObjectValues([ApiOperations_parameters::class, 'createFromDiscriminatorValue'])),
@@ -165,7 +165,7 @@ class ApiOperations implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('body', $this->getBody());
+        $writer->writeStringValue('body', $this->getBody());
         $writer->writeCollectionOfObjectValues('bodyFields', $this->getBodyFields());
         $writer->writeEnumValue('method', $this->getMethod());
         $writer->writeCollectionOfObjectValues('parameters', $this->getParameters());
@@ -186,9 +186,9 @@ class ApiOperations implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the body property value. The body property
-     * @param ApiOperations_body|null $value Value to set for the body property.
+     * @param string|null $value Value to set for the body property.
     */
-    public function setBody(?ApiOperations_body $value): void {
+    public function setBody(?string $value): void {
         $this->body = $value;
     }
 

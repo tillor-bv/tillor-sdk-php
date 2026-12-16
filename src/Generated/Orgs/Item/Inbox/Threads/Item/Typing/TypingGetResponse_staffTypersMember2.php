@@ -15,9 +15,9 @@ class TypingGetResponse_staffTypersMember2 implements AdditionalDataHolder, Pars
     private ?array $additionalData = null;
     
     /**
-     * @var TypingGetResponse_staffTypersMember2_image|null $image The image property
+     * @var string|null $image The image property
     */
-    private ?TypingGetResponse_staffTypersMember2_image $image = null;
+    private ?string $image = null;
     
     /**
      * @var string|null $kind The kind property
@@ -25,9 +25,9 @@ class TypingGetResponse_staffTypersMember2 implements AdditionalDataHolder, Pars
     private ?string $kind = null;
     
     /**
-     * @var TypingGetResponse_staffTypersMember2_name|null $name The name property
+     * @var string|null $name The name property
     */
-    private ?TypingGetResponse_staffTypersMember2_name $name = null;
+    private ?string $name = null;
     
     /**
      * @var string|null $userId The userId property
@@ -65,18 +65,18 @@ class TypingGetResponse_staffTypersMember2 implements AdditionalDataHolder, Pars
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'image' => fn(ParseNode $n) => $o->setImage($n->getObjectValue([TypingGetResponse_staffTypersMember2_image::class, 'createFromDiscriminatorValue'])),
+            'image' => fn(ParseNode $n) => $o->setImage($n->getStringValue()),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getStringValue()),
-            'name' => fn(ParseNode $n) => $o->setName($n->getObjectValue([TypingGetResponse_staffTypersMember2_name::class, 'createFromDiscriminatorValue'])),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'userId' => fn(ParseNode $n) => $o->setUserId($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the image property value. The image property
-     * @return TypingGetResponse_staffTypersMember2_image|null
+     * @return string|null
     */
-    public function getImage(): ?TypingGetResponse_staffTypersMember2_image {
+    public function getImage(): ?string {
         return $this->image;
     }
 
@@ -90,9 +90,9 @@ class TypingGetResponse_staffTypersMember2 implements AdditionalDataHolder, Pars
 
     /**
      * Gets the name property value. The name property
-     * @return TypingGetResponse_staffTypersMember2_name|null
+     * @return string|null
     */
-    public function getName(): ?TypingGetResponse_staffTypersMember2_name {
+    public function getName(): ?string {
         return $this->name;
     }
 
@@ -109,9 +109,9 @@ class TypingGetResponse_staffTypersMember2 implements AdditionalDataHolder, Pars
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('image', $this->getImage());
+        $writer->writeStringValue('image', $this->getImage());
         $writer->writeStringValue('kind', $this->getKind());
-        $writer->writeObjectValue('name', $this->getName());
+        $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('userId', $this->getUserId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -126,9 +126,9 @@ class TypingGetResponse_staffTypersMember2 implements AdditionalDataHolder, Pars
 
     /**
      * Sets the image property value. The image property
-     * @param TypingGetResponse_staffTypersMember2_image|null $value Value to set for the image property.
+     * @param string|null $value Value to set for the image property.
     */
-    public function setImage(?TypingGetResponse_staffTypersMember2_image $value): void {
+    public function setImage(?string $value): void {
         $this->image = $value;
     }
 
@@ -142,9 +142,9 @@ class TypingGetResponse_staffTypersMember2 implements AdditionalDataHolder, Pars
 
     /**
      * Sets the name property value. The name property
-     * @param TypingGetResponse_staffTypersMember2_name|null $value Value to set for the name property.
+     * @param string|null $value Value to set for the name property.
     */
-    public function setName(?TypingGetResponse_staffTypersMember2_name $value): void {
+    public function setName(?string $value): void {
         $this->name = $value;
     }
 

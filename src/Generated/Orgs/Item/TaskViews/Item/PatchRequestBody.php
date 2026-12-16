@@ -26,14 +26,14 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
     private ?PatchRequestBody_definition $definition = null;
     
     /**
-     * @var PatchRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?PatchRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
-     * @var PatchRequestBody_icon|null $icon The icon property
+     * @var string|null $icon The icon property
     */
-    private ?PatchRequestBody_icon $icon = null;
+    private ?string $icon = null;
     
     /**
      * @var PatchRequestBody_kind|null $kind The kind property
@@ -102,9 +102,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return PatchRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?PatchRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -115,10 +115,10 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'color' => fn(ParseNode $n) => $o->setColor($n->getObjectValue([PatchRequestBody_color::class, 'createFromDiscriminatorValue'])),
+            'color' => fn(ParseNode $n) => $o->setColor($n->getEnumValue(PatchRequestBody_color::class)),
             'definition' => fn(ParseNode $n) => $o->setDefinition($n->getObjectValue([PatchRequestBody_definition::class, 'createFromDiscriminatorValue'])),
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([PatchRequestBody_description::class, 'createFromDiscriminatorValue'])),
-            'icon' => fn(ParseNode $n) => $o->setIcon($n->getObjectValue([PatchRequestBody_icon::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'icon' => fn(ParseNode $n) => $o->setIcon($n->getStringValue()),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(PatchRequestBody_kind::class)),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'scope' => fn(ParseNode $n) => $o->setScope($n->getEnumValue(PatchRequestBody_scope::class)),
@@ -143,9 +143,9 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the icon property value. The icon property
-     * @return PatchRequestBody_icon|null
+     * @return string|null
     */
-    public function getIcon(): ?PatchRequestBody_icon {
+    public function getIcon(): ?string {
         return $this->icon;
     }
 
@@ -194,10 +194,10 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('color', $this->getColor());
+        $writer->writeEnumValue('color', $this->getColor());
         $writer->writeObjectValue('definition', $this->getDefinition());
-        $writer->writeObjectValue('description', $this->getDescription());
-        $writer->writeObjectValue('icon', $this->getIcon());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeStringValue('icon', $this->getIcon());
         $writer->writeEnumValue('kind', $this->getKind());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeEnumValue('scope', $this->getScope());
@@ -232,17 +232,17 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param PatchRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?PatchRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
     /**
      * Sets the icon property value. The icon property
-     * @param PatchRequestBody_icon|null $value Value to set for the icon property.
+     * @param string|null $value Value to set for the icon property.
     */
-    public function setIcon(?PatchRequestBody_icon $value): void {
+    public function setIcon(?string $value): void {
         $this->icon = $value;
     }
 

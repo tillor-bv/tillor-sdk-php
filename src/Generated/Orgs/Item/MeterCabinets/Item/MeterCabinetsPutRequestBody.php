@@ -15,9 +15,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var MeterCabinetsPutRequestBody_description|null $description The description property
+     * @var string|null $description The description property
     */
-    private ?MeterCabinetsPutRequestBody_description $description = null;
+    private ?string $description = null;
     
     /**
      * @var string|null $name The name property
@@ -25,9 +25,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var MeterCabinetsPutRequestBody_terrainId|null $terrainId The terrainId property
+     * @var string|null $terrainId The terrainId property
     */
-    private ?MeterCabinetsPutRequestBody_terrainId $terrainId = null;
+    private ?string $terrainId = null;
     
     /**
      * Instantiates a new MeterCabinetsPutRequestBody and sets the default values.
@@ -55,9 +55,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the description property value. The description property
-     * @return MeterCabinetsPutRequestBody_description|null
+     * @return string|null
     */
-    public function getDescription(): ?MeterCabinetsPutRequestBody_description {
+    public function getDescription(): ?string {
         return $this->description;
     }
 
@@ -68,9 +68,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'description' => fn(ParseNode $n) => $o->setDescription($n->getObjectValue([MeterCabinetsPutRequestBody_description::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getObjectValue([MeterCabinetsPutRequestBody_terrainId::class, 'createFromDiscriminatorValue'])),
+            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getStringValue()),
         ];
     }
 
@@ -84,9 +84,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the terrainId property value. The terrainId property
-     * @return MeterCabinetsPutRequestBody_terrainId|null
+     * @return string|null
     */
-    public function getTerrainId(): ?MeterCabinetsPutRequestBody_terrainId {
+    public function getTerrainId(): ?string {
         return $this->terrainId;
     }
 
@@ -95,9 +95,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('description', $this->getDescription());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('terrainId', $this->getTerrainId());
+        $writer->writeStringValue('terrainId', $this->getTerrainId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -111,9 +111,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the description property value. The description property
-     * @param MeterCabinetsPutRequestBody_description|null $value Value to set for the description property.
+     * @param string|null $value Value to set for the description property.
     */
-    public function setDescription(?MeterCabinetsPutRequestBody_description $value): void {
+    public function setDescription(?string $value): void {
         $this->description = $value;
     }
 
@@ -127,9 +127,9 @@ class MeterCabinetsPutRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the terrainId property value. The terrainId property
-     * @param MeterCabinetsPutRequestBody_terrainId|null $value Value to set for the terrainId property.
+     * @param string|null $value Value to set for the terrainId property.
     */
-    public function setTerrainId(?MeterCabinetsPutRequestBody_terrainId $value): void {
+    public function setTerrainId(?string $value): void {
         $this->terrainId = $value;
     }
 

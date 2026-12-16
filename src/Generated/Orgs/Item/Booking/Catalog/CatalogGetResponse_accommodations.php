@@ -21,9 +21,9 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
     private ?array $amenities = null;
     
     /**
-     * @var CatalogGetResponse_accommodations_basePricePerNight|null $basePricePerNight The basePricePerNight property
+     * @var float|null $basePricePerNight The basePricePerNight property
     */
-    private ?CatalogGetResponse_accommodations_basePricePerNight $basePricePerNight = null;
+    private ?float $basePricePerNight = null;
     
     /**
      * @var bool|null $bookableOnline The bookableOnline property
@@ -51,14 +51,14 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
     private ?int $includedPersons = null;
     
     /**
-     * @var CatalogGetResponse_accommodations_maxNights|null $maxNights The maxNights property
+     * @var int|null $maxNights The maxNights property
     */
-    private ?CatalogGetResponse_accommodations_maxNights $maxNights = null;
+    private ?int $maxNights = null;
     
     /**
-     * @var CatalogGetResponse_accommodations_maxPersons|null $maxPersons The maxPersons property
+     * @var int|null $maxPersons The maxPersons property
     */
-    private ?CatalogGetResponse_accommodations_maxPersons $maxPersons = null;
+    private ?int $maxPersons = null;
     
     /**
      * @var int|null $minNights The minNights property
@@ -86,9 +86,9 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
     private ?float $pricePerChildPerNight = null;
     
     /**
-     * @var CatalogGetResponse_accommodations_publicDescription|null $publicDescription The publicDescription property
+     * @var string|null $publicDescription The publicDescription property
     */
-    private ?CatalogGetResponse_accommodations_publicDescription $publicDescription = null;
+    private ?string $publicDescription = null;
     
     /**
      * @var int|null $sortOrder The sortOrder property
@@ -139,9 +139,9 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the basePricePerNight property value. The basePricePerNight property
-     * @return CatalogGetResponse_accommodations_basePricePerNight|null
+     * @return float|null
     */
-    public function getBasePricePerNight(): ?CatalogGetResponse_accommodations_basePricePerNight {
+    public function getBasePricePerNight(): ?float {
         return $this->basePricePerNight;
     }
 
@@ -176,7 +176,7 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
                 /** @var array<string>|null $val */
                 $this->setAmenities($val);
             },
-            'basePricePerNight' => fn(ParseNode $n) => $o->setBasePricePerNight($n->getObjectValue([CatalogGetResponse_accommodations_basePricePerNight::class, 'createFromDiscriminatorValue'])),
+            'basePricePerNight' => fn(ParseNode $n) => $o->setBasePricePerNight($n->getFloatValue()),
             'bookableOnline' => fn(ParseNode $n) => $o->setBookableOnline($n->getBooleanValue()),
             'color' => fn(ParseNode $n) => $o->setColor($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -189,14 +189,14 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
                 $this->setImageUrls($val);
             },
             'includedPersons' => fn(ParseNode $n) => $o->setIncludedPersons($n->getIntegerValue()),
-            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getObjectValue([CatalogGetResponse_accommodations_maxNights::class, 'createFromDiscriminatorValue'])),
-            'maxPersons' => fn(ParseNode $n) => $o->setMaxPersons($n->getObjectValue([CatalogGetResponse_accommodations_maxPersons::class, 'createFromDiscriminatorValue'])),
+            'maxNights' => fn(ParseNode $n) => $o->setMaxNights($n->getIntegerValue()),
+            'maxPersons' => fn(ParseNode $n) => $o->setMaxPersons($n->getIntegerValue()),
             'minNights' => fn(ParseNode $n) => $o->setMinNights($n->getIntegerValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'pricePerAdultPerNight' => fn(ParseNode $n) => $o->setPricePerAdultPerNight($n->getFloatValue()),
             'pricePerAnimalPerNight' => fn(ParseNode $n) => $o->setPricePerAnimalPerNight($n->getFloatValue()),
             'pricePerChildPerNight' => fn(ParseNode $n) => $o->setPricePerChildPerNight($n->getFloatValue()),
-            'publicDescription' => fn(ParseNode $n) => $o->setPublicDescription($n->getObjectValue([CatalogGetResponse_accommodations_publicDescription::class, 'createFromDiscriminatorValue'])),
+            'publicDescription' => fn(ParseNode $n) => $o->setPublicDescription($n->getStringValue()),
             'sortOrder' => fn(ParseNode $n) => $o->setSortOrder($n->getIntegerValue()),
             'taxPercentage' => fn(ParseNode $n) => $o->setTaxPercentage($n->getFloatValue()),
             'unitCount' => fn(ParseNode $n) => $o->setUnitCount($n->getIntegerValue()),
@@ -229,17 +229,17 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the maxNights property value. The maxNights property
-     * @return CatalogGetResponse_accommodations_maxNights|null
+     * @return int|null
     */
-    public function getMaxNights(): ?CatalogGetResponse_accommodations_maxNights {
+    public function getMaxNights(): ?int {
         return $this->maxNights;
     }
 
     /**
      * Gets the maxPersons property value. The maxPersons property
-     * @return CatalogGetResponse_accommodations_maxPersons|null
+     * @return int|null
     */
-    public function getMaxPersons(): ?CatalogGetResponse_accommodations_maxPersons {
+    public function getMaxPersons(): ?int {
         return $this->maxPersons;
     }
 
@@ -285,9 +285,9 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the publicDescription property value. The publicDescription property
-     * @return CatalogGetResponse_accommodations_publicDescription|null
+     * @return string|null
     */
-    public function getPublicDescription(): ?CatalogGetResponse_accommodations_publicDescription {
+    public function getPublicDescription(): ?string {
         return $this->publicDescription;
     }
 
@@ -321,20 +321,20 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('amenities', $this->getAmenities());
-        $writer->writeObjectValue('basePricePerNight', $this->getBasePricePerNight());
+        $writer->writeFloatValue('basePricePerNight', $this->getBasePricePerNight());
         $writer->writeBooleanValue('bookableOnline', $this->getBookableOnline());
         $writer->writeStringValue('color', $this->getColor());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeCollectionOfPrimitiveValues('imageUrls', $this->getImageUrls());
         $writer->writeIntegerValue('includedPersons', $this->getIncludedPersons());
-        $writer->writeObjectValue('maxNights', $this->getMaxNights());
-        $writer->writeObjectValue('maxPersons', $this->getMaxPersons());
+        $writer->writeIntegerValue('maxNights', $this->getMaxNights());
+        $writer->writeIntegerValue('maxPersons', $this->getMaxPersons());
         $writer->writeIntegerValue('minNights', $this->getMinNights());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeFloatValue('pricePerAdultPerNight', $this->getPricePerAdultPerNight());
         $writer->writeFloatValue('pricePerAnimalPerNight', $this->getPricePerAnimalPerNight());
         $writer->writeFloatValue('pricePerChildPerNight', $this->getPricePerChildPerNight());
-        $writer->writeObjectValue('publicDescription', $this->getPublicDescription());
+        $writer->writeStringValue('publicDescription', $this->getPublicDescription());
         $writer->writeIntegerValue('sortOrder', $this->getSortOrder());
         $writer->writeFloatValue('taxPercentage', $this->getTaxPercentage());
         $writer->writeIntegerValue('unitCount', $this->getUnitCount());
@@ -359,9 +359,9 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the basePricePerNight property value. The basePricePerNight property
-     * @param CatalogGetResponse_accommodations_basePricePerNight|null $value Value to set for the basePricePerNight property.
+     * @param float|null $value Value to set for the basePricePerNight property.
     */
-    public function setBasePricePerNight(?CatalogGetResponse_accommodations_basePricePerNight $value): void {
+    public function setBasePricePerNight(?float $value): void {
         $this->basePricePerNight = $value;
     }
 
@@ -407,17 +407,17 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the maxNights property value. The maxNights property
-     * @param CatalogGetResponse_accommodations_maxNights|null $value Value to set for the maxNights property.
+     * @param int|null $value Value to set for the maxNights property.
     */
-    public function setMaxNights(?CatalogGetResponse_accommodations_maxNights $value): void {
+    public function setMaxNights(?int $value): void {
         $this->maxNights = $value;
     }
 
     /**
      * Sets the maxPersons property value. The maxPersons property
-     * @param CatalogGetResponse_accommodations_maxPersons|null $value Value to set for the maxPersons property.
+     * @param int|null $value Value to set for the maxPersons property.
     */
-    public function setMaxPersons(?CatalogGetResponse_accommodations_maxPersons $value): void {
+    public function setMaxPersons(?int $value): void {
         $this->maxPersons = $value;
     }
 
@@ -463,9 +463,9 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the publicDescription property value. The publicDescription property
-     * @param CatalogGetResponse_accommodations_publicDescription|null $value Value to set for the publicDescription property.
+     * @param string|null $value Value to set for the publicDescription property.
     */
-    public function setPublicDescription(?CatalogGetResponse_accommodations_publicDescription $value): void {
+    public function setPublicDescription(?string $value): void {
         $this->publicDescription = $value;
     }
 

@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -15,9 +16,9 @@ class SignPostResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var SignPostResponse_signedAt|null $signedAt The signedAt property
+     * @var DateTime|null $signedAt The signedAt property
     */
-    private ?SignPostResponse_signedAt $signedAt = null;
+    private ?DateTime $signedAt = null;
     
     /**
      * @var string|null $status The status property
@@ -55,16 +56,16 @@ class SignPostResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'signedAt' => fn(ParseNode $n) => $o->setSignedAt($n->getObjectValue([SignPostResponse_signedAt::class, 'createFromDiscriminatorValue'])),
+            'signedAt' => fn(ParseNode $n) => $o->setSignedAt($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
         ];
     }
 
     /**
      * Gets the signedAt property value. The signedAt property
-     * @return SignPostResponse_signedAt|null
+     * @return DateTime|null
     */
-    public function getSignedAt(): ?SignPostResponse_signedAt {
+    public function getSignedAt(): ?DateTime {
         return $this->signedAt;
     }
 
@@ -81,7 +82,7 @@ class SignPostResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('signedAt', $this->getSignedAt());
+        $writer->writeDateTimeValue('signedAt', $this->getSignedAt());
         $writer->writeStringValue('status', $this->getStatus());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -96,9 +97,9 @@ class SignPostResponse implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the signedAt property value. The signedAt property
-     * @param SignPostResponse_signedAt|null $value Value to set for the signedAt property.
+     * @param DateTime|null $value Value to set for the signedAt property.
     */
-    public function setSignedAt(?SignPostResponse_signedAt $value): void {
+    public function setSignedAt(?DateTime $value): void {
         $this->signedAt = $value;
     }
 

@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class MetersGetResponse_items_terrain_geoJsonMember1 implements AdditionalDataHolder, Parsable 
 {
@@ -15,9 +16,9 @@ class MetersGetResponse_items_terrain_geoJsonMember1 implements AdditionalDataHo
     private ?array $additionalData = null;
     
     /**
-     * @var array<MetersGetResponse_items_terrain_geoJsonMember1_geometries>|null $geometries The geometries property
+     * @var array<float>|null $coordinates The coordinates property
     */
-    private ?array $geometries = null;
+    private ?array $coordinates = null;
     
     /**
      * @var string|null $type The type property
@@ -49,23 +50,30 @@ class MetersGetResponse_items_terrain_geoJsonMember1 implements AdditionalDataHo
     }
 
     /**
+     * Gets the coordinates property value. The coordinates property
+     * @return array<float>|null
+    */
+    public function getCoordinates(): ?array {
+        return $this->coordinates;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'geometries' => fn(ParseNode $n) => $o->setGeometries($n->getCollectionOfObjectValues([MetersGetResponse_items_terrain_geoJsonMember1_geometries::class, 'createFromDiscriminatorValue'])),
+            'coordinates' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'float');
+                }
+                /** @var array<float>|null $val */
+                $this->setCoordinates($val);
+            },
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
-    }
-
-    /**
-     * Gets the geometries property value. The geometries property
-     * @return array<MetersGetResponse_items_terrain_geoJsonMember1_geometries>|null
-    */
-    public function getGeometries(): ?array {
-        return $this->geometries;
     }
 
     /**
@@ -81,7 +89,7 @@ class MetersGetResponse_items_terrain_geoJsonMember1 implements AdditionalDataHo
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeCollectionOfObjectValues('geometries', $this->getGeometries());
+        $writer->writeCollectionOfPrimitiveValues('coordinates', $this->getCoordinates());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -95,11 +103,11 @@ class MetersGetResponse_items_terrain_geoJsonMember1 implements AdditionalDataHo
     }
 
     /**
-     * Sets the geometries property value. The geometries property
-     * @param array<MetersGetResponse_items_terrain_geoJsonMember1_geometries>|null $value Value to set for the geometries property.
+     * Sets the coordinates property value. The coordinates property
+     * @param array<float>|null $value Value to set for the coordinates property.
     */
-    public function setGeometries(?array $value): void {
-        $this->geometries = $value;
+    public function setCoordinates(?array $value): void {
+        $this->coordinates = $value;
     }
 
     /**

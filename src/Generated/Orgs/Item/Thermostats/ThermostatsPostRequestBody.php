@@ -25,9 +25,9 @@ class ThermostatsPostRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var ThermostatsPostRequestBody_terrainId|null $terrainId The terrainId property
+     * @var string|null $terrainId The terrainId property
     */
-    private ?ThermostatsPostRequestBody_terrainId $terrainId = null;
+    private ?string $terrainId = null;
     
     /**
      * Instantiates a new ThermostatsPostRequestBody and sets the default values.
@@ -70,7 +70,7 @@ class ThermostatsPostRequestBody implements AdditionalDataHolder, Parsable
         return  [
             'devEui' => fn(ParseNode $n) => $o->setDevEui($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getObjectValue([ThermostatsPostRequestBody_terrainId::class, 'createFromDiscriminatorValue'])),
+            'terrainId' => fn(ParseNode $n) => $o->setTerrainId($n->getStringValue()),
         ];
     }
 
@@ -84,9 +84,9 @@ class ThermostatsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the terrainId property value. The terrainId property
-     * @return ThermostatsPostRequestBody_terrainId|null
+     * @return string|null
     */
-    public function getTerrainId(): ?ThermostatsPostRequestBody_terrainId {
+    public function getTerrainId(): ?string {
         return $this->terrainId;
     }
 
@@ -97,7 +97,7 @@ class ThermostatsPostRequestBody implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('devEui', $this->getDevEui());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('terrainId', $this->getTerrainId());
+        $writer->writeStringValue('terrainId', $this->getTerrainId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -127,9 +127,9 @@ class ThermostatsPostRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the terrainId property value. The terrainId property
-     * @param ThermostatsPostRequestBody_terrainId|null $value Value to set for the terrainId property.
+     * @param string|null $value Value to set for the terrainId property.
     */
-    public function setTerrainId(?ThermostatsPostRequestBody_terrainId $value): void {
+    public function setTerrainId(?string $value): void {
         $this->terrainId = $value;
     }
 
