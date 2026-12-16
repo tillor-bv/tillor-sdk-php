@@ -314,10 +314,25 @@ final class SmokeTest extends TestCase
     }
 
     #[Test]
-    public function neverSendsCredentialsToTheHostARedirectPointsAt(): void
+    public function throwsTillorApiExceptionWhenAFileDownloadIsRefused(): void
+    {
+        $this->scenario('conflict');
+        try {
+            $this->client(['apiKey' => 'k', 'organization' => 'org_7'])->documents->getPdf('doc_1');
+            $this->fail('no exception');
+        } catch (TillorApiException $e) {
+            $this->assertSame(409, $e->statusCode);
+            $this->assertSame('PAYMENT_GROUP_ASSIGNED', $e->domainCode);
+            $this->assertSame('org_7', $e->organizationId);
+        }
+    }
+
+    #[Test]
+    public function followsARedirectToTheFileWithoutSendingCredentialsToItsHost(): void
     {
         $this->scenario('redirect');
-        $this->client(['apiKey' => 'secret_key', 'organization' => 'o'])->documents->getPdf('doc_1', [], ['headers' => ['X-Custom' => 'c']]);
+        $file = $this->client(['apiKey' => 'secret_key', 'organization' => 'o'])->documents->getPdf('doc_1', [], ['headers' => ['X-Custom' => 'c']]);
+        $this->assertSame('%PDF-1.7', (string) $file);
         $seen = $this->seen();
         $this->assertCount(2, $seen);
         $this->assertSame('secret_key', $seen[0]['headers']['x-api-key']);

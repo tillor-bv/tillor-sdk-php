@@ -9,6 +9,7 @@ use GuzzleHttp\Psr7\Utils;
 use Microsoft\Kiota\Abstractions\ApiException;
 use Microsoft\Kiota\Abstractions\Enum;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
+use Microsoft\Kiota\Abstractions\RequestInformation;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Tillor\FileInput;
 use Tillor\Page;
@@ -35,6 +36,17 @@ final class ClientContext
     public function withOrganization(string $organizationId, Credentials $credentials): self
     {
         return new self($this->adapter, $organizationId, $credentials);
+    }
+
+    /**
+     * Sends a request the API answers with a redirect; the file at its Location comes back (Guzzle follows it).
+     *
+     * @param array<string, array{class-string, string}> $errorMappings
+     */
+    public function file(RequestInformation $info, array $errorMappings): \Http\Promise\Promise
+    {
+        return $this->adapter->sendPrimitiveAsync($info, \Psr\Http\Message\StreamInterface::class, $errorMappings)
+            ->then(static fn ($stream) => $stream ?? Utils::streamFor(''));
     }
 
     /**
