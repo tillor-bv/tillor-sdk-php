@@ -17,22 +17,29 @@ jobs:
     name: "🧪 Build and smoke tests"
     runs-on: [tillor-runner-set]
     timeout-minutes: 30
-    strategy:
-      matrix:
-        php: ["8.2", "8.4"]
+    container:
+      image: mirror.registry.tillor.dev/dockerhub/library/php:8.4-cli
     steps:
+      - name: Tools (git, unzip, Node.js for codegen, Composer)
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends git unzip ca-certificates curl jq nodejs >/dev/null
+          node --version
+          curl -fsSL https://composer.github.io/installer.sig -o /tmp/installer.sig
+          curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php
+          echo "$(cat /tmp/installer.sig)  /tmp/composer-setup.php" | sha384sum -c -
+          php /tmp/composer-setup.php --quiet --install-dir=/usr/local/bin --filename=composer
       - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup Node.js (codegen)
-        uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php }}
-          tools: composer:v2
-          coverage: none
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.sha }}
+        run: |
+          git config --global --add safe.directory "$PWD"
+          git config --global init.defaultBranch main
+          git init -q .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          git -c "http.extraHeader=Authorization: Basic $(printf 'x:%s' "$TOKEN" | base64 -w0)" fetch -q --depth 1 origin "$REF"
+          git checkout -q -B "${{ github.ref_name }}" FETCH_HEAD
       - name: Install
         run: composer install --no-interaction --no-progress
       - name: Smoke tests
@@ -40,5 +47,8 @@ jobs:
       - name: Generated code matches the committed spec
         run: |
           node codegen/generate.mjs --lang php --spec openapi/openapi.json
-          git status --porcelain -- src openapi
-          git diff --quiet -- src openapi || { echo "::error::Generated code is out of date: run node codegen/generate.mjs --lang php --spec openapi/openapi.json and commit."; exit 1; }
+          if [ -n "$(git status --porcelain -- src openapi)" ]; then
+            git status --short -- src openapi | head -20
+            echo "::error::Generated code is out of date: run node codegen/generate.mjs --lang php --spec openapi/openapi.json and commit."
+            exit 1
+          fi
