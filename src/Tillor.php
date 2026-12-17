@@ -39,7 +39,7 @@ use Tillor\Resources\TillorResources;
  */
 class Tillor extends TillorResources
 {
-    public const VERSION = '0.10.0';
+    public const VERSION = '0.10.1';
 
     public const DEFAULT_BASE_URL = 'https://api.tillor.eu';
 

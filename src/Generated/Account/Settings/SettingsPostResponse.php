@@ -22,6 +22,11 @@ class SettingsPostResponse implements AdditionalDataHolder, Parsable, \JsonSeria
     private ?bool $showLedgerInProductSelect = null;
     
     /**
+     * @var SettingsPostResponse_taskCardDensity|null $taskCardDensity The taskCardDensity property
+    */
+    private ?SettingsPostResponse_taskCardDensity $taskCardDensity = null;
+    
+    /**
      * Instantiates a new SettingsPostResponse and sets the default values.
     */
     public function __construct() {
@@ -53,6 +58,7 @@ class SettingsPostResponse implements AdditionalDataHolder, Parsable, \JsonSeria
         $o = $this;
         return  [
             'showLedgerInProductSelect' => fn(ParseNode $n) => $o->setShowLedgerInProductSelect($n->getBooleanValue()),
+            'taskCardDensity' => fn(ParseNode $n) => $o->setTaskCardDensity($n->getEnumValue(SettingsPostResponse_taskCardDensity::class)),
         ];
     }
 
@@ -65,11 +71,20 @@ class SettingsPostResponse implements AdditionalDataHolder, Parsable, \JsonSeria
     }
 
     /**
+     * Gets the taskCardDensity property value. The taskCardDensity property
+     * @return SettingsPostResponse_taskCardDensity|null
+    */
+    public function getTaskCardDensity(): ?SettingsPostResponse_taskCardDensity {
+        return $this->taskCardDensity;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('showLedgerInProductSelect', $this->getShowLedgerInProductSelect());
+        $writer->writeEnumValue('taskCardDensity', $this->getTaskCardDensity());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -87,6 +102,14 @@ class SettingsPostResponse implements AdditionalDataHolder, Parsable, \JsonSeria
     */
     public function setShowLedgerInProductSelect(?bool $value): void {
         $this->showLedgerInProductSelect = $value;
+    }
+
+    /**
+     * Sets the taskCardDensity property value. The taskCardDensity property
+     * @param SettingsPostResponse_taskCardDensity|null $value Value to set for the taskCardDensity property.
+    */
+    public function setTaskCardDensity(?SettingsPostResponse_taskCardDensity $value): void {
+        $this->taskCardDensity = $value;
     }
 
 }
