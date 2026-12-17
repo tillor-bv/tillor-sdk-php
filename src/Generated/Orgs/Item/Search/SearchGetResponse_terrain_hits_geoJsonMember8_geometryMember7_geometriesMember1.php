@@ -67,7 +67,7 @@ class SearchGetResponse_terrain_hits_geoJsonMember8_geometryMember7_geometriesMe
         $o = $this;
         return  [
             'coordinates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

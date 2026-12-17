@@ -66,7 +66,7 @@ class StaffGroupsPatchRequestBody implements AdditionalDataHolder, Parsable, \Js
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'permissionOverrides' => fn(ParseNode $n) => $o->setPermissionOverrides($n->getObjectValue([StaffGroupsPatchRequestBody_permissionOverrides::class, 'createFromDiscriminatorValue'])),
             'userIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

@@ -128,7 +128,7 @@ class RotateSecretPostResponse implements AdditionalDataHolder, Parsable, \JsonS
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'redirectUris' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

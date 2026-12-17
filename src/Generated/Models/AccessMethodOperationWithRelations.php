@@ -233,7 +233,7 @@ class AccessMethodOperationWithRelations implements AdditionalDataHolder, Parsab
             'action' => fn(ParseNode $n) => $o->setAction($n->getEnumValue(AccessMethodOperationWithRelations_action::class)),
             'claimedAt' => fn(ParseNode $n) => $o->setClaimedAt($n->getDateTimeValue()),
             'commands' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -244,7 +244,7 @@ class AccessMethodOperationWithRelations implements AdditionalDataHolder, Parsab
             'executedAt' => fn(ParseNode $n) => $o->setExecutedAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'responses' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

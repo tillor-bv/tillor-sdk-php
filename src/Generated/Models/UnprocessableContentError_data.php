@@ -38,7 +38,7 @@ class UnprocessableContentError_data extends TillorErrorData implements Parsable
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
             'fields' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

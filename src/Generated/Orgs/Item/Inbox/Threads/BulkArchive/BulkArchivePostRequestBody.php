@@ -54,7 +54,7 @@ class BulkArchivePostRequestBody implements AdditionalDataHolder, Parsable, \Jso
         $o = $this;
         return  [
             'ids' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

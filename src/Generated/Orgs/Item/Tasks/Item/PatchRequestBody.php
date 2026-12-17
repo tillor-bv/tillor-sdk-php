@@ -274,7 +274,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
         return  [
             'actions' => fn(ParseNode $n) => $o->setActions($n->getCollectionOfObjectValues([PatchRequestBody_actions::class, 'createFromDiscriminatorValue'])),
             'assigneeGroupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -282,7 +282,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setAssigneeGroupIds($val);
             },
             'assigneeIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -290,7 +290,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setAssigneeIds($val);
             },
             'attachmentIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -298,7 +298,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setAttachmentIds($val);
             },
             'bankAccountTransactionIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -306,7 +306,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setBankAccountTransactionIds($val);
             },
             'blockedByIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -314,7 +314,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setBlockedByIds($val);
             },
             'blockingIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -323,7 +323,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
             },
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([PatchRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'customerIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -333,7 +333,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'dueDate' => fn(ParseNode $n) => $o->setDueDate($n->getDateTimeValue()),
             'inboxThreadIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -341,7 +341,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setInboxThreadIds($val);
             },
             'invoiceIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -349,7 +349,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setInvoiceIds($val);
             },
             'labelIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -357,7 +357,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setLabelIds($val);
             },
             'meterIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -367,7 +367,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'priority' => fn(ParseNode $n) => $o->setPriority($n->getEnumValue(PatchRequestBody_priority::class)),
             'productIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -379,7 +379,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
             'remindByPush' => fn(ParseNode $n) => $o->setRemindByPush($n->getBooleanValue()),
             'remindRrule' => fn(ParseNode $n) => $o->setRemindRrule($n->getStringValue()),
             'reservationIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -388,7 +388,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
             },
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(PatchRequestBody_status::class)),
             'terrainIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -396,7 +396,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setTerrainIds($val);
             },
             'viewIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -404,7 +404,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
                 $this->setViewIds($val);
             },
             'voipCallIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

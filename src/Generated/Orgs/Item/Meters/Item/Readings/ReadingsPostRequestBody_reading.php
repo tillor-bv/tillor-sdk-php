@@ -78,7 +78,7 @@ class ReadingsPostRequestBody_reading implements AdditionalDataHolder, Parsable,
         $o = $this;
         return  [
             'attachmentIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

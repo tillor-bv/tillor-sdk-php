@@ -97,7 +97,7 @@ class LedgerAccounts implements AdditionalDataHolder, Parsable, \JsonSerializabl
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getFloatValue()),
             'openingBalance' => fn(ParseNode $n) => $o->setOpeningBalance($n->getFloatValue()),
             'productNames' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -105,7 +105,7 @@ class LedgerAccounts implements AdditionalDataHolder, Parsable, \JsonSerializabl
                 $this->setProductNames($val);
             },
             'productOptions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

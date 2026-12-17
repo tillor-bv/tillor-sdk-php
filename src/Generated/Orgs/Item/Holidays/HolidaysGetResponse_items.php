@@ -98,7 +98,7 @@ class HolidaysGetResponse_items implements AdditionalDataHolder, Parsable, \Json
         return  [
             'endDate' => fn(ParseNode $n) => $o->setEndDate($n->getStringValue()),
             'groupCodes' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -110,7 +110,7 @@ class HolidaysGetResponse_items implements AdditionalDataHolder, Parsable, \Json
             'nationwide' => fn(ParseNode $n) => $o->setNationwide($n->getBooleanValue()),
             'startDate' => fn(ParseNode $n) => $o->setStartDate($n->getStringValue()),
             'subdivisionCodes' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

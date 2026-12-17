@@ -142,7 +142,7 @@ class AutomationRunsGetResponse_items_inheritedSteps implements AdditionalDataHo
             'error' => fn(ParseNode $n) => $o->setError($n->getStringValue()),
             'forked' => fn(ParseNode $n) => $o->setForked($n->getBooleanValue()),
             'missingVariables' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

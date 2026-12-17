@@ -88,7 +88,7 @@ class OauthClientsPostRequestBody implements AdditionalDataHolder, Parsable, \Js
             'public' => fn(ParseNode $n) => $o->setEscapedPublic($n->getBooleanValue()),
             'clientName' => fn(ParseNode $n) => $o->setClientName($n->getStringValue()),
             'redirectUris' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

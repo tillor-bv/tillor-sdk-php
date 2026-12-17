@@ -225,7 +225,7 @@ class EventLogWithRelations_bookingPromoCode implements AdditionalDataHolder, Pa
             'appliesToExtras' => fn(ParseNode $n) => $o->setAppliesToExtras($n->getBooleanValue()),
             'appliesToTouristTax' => fn(ParseNode $n) => $o->setAppliesToTouristTax($n->getBooleanValue()),
             'checkInWeekdays' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

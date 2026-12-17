@@ -182,7 +182,7 @@ class PutRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializabl
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
             'guestSegments' => fn(ParseNode $n) => $o->setGuestSegments($n->getCollectionOfObjectValues([PutRequestBody_guestSegments::class, 'createFromDiscriminatorValue'])),
             'licensePlates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

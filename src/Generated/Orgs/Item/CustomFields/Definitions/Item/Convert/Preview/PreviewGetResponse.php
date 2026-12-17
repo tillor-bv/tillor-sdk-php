@@ -131,7 +131,7 @@ class PreviewGetResponse implements AdditionalDataHolder, Parsable, \JsonSeriali
             'failures' => fn(ParseNode $n) => $o->setFailures($n->getCollectionOfObjectValues([PreviewGetResponse_failures::class, 'createFromDiscriminatorValue'])),
             'from' => fn(ParseNode $n) => $o->setFrom($n->getEnumValue(PreviewGetResponse_from::class)),
             'newOptions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

@@ -74,7 +74,7 @@ class PatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializa
             'aiAssistantMode' => fn(ParseNode $n) => $o->setAiAssistantMode($n->getEnumValue(PatchRequestBody_aiAssistantMode::class)),
             'hasUnread' => fn(ParseNode $n) => $o->setHasUnread($n->getBooleanValue()),
             'tagIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

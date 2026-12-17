@@ -63,7 +63,7 @@ class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsab
         $o = $this;
         return  [
             'friday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }
@@ -71,7 +71,7 @@ class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsab
                 $this->setFriday($val);
             },
             'monday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }
@@ -79,7 +79,7 @@ class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsab
                 $this->setMonday($val);
             },
             'saturday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }
@@ -87,7 +87,7 @@ class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsab
                 $this->setSaturday($val);
             },
             'sunday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }
@@ -95,7 +95,7 @@ class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsab
                 $this->setSunday($val);
             },
             'thursday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }
@@ -103,7 +103,7 @@ class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsab
                 $this->setThursday($val);
             },
             'tuesday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }
@@ -111,7 +111,7 @@ class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsab
                 $this->setTuesday($val);
             },
             'wednesday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }

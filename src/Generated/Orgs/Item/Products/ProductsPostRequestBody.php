@@ -155,7 +155,7 @@ class ProductsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'disabled' => fn(ParseNode $n) => $o->setDisabled($n->getBooleanValue()),
             'guardAdditionalLedgers' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }

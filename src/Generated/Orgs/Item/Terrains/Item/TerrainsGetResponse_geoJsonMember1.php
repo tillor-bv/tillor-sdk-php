@@ -67,7 +67,7 @@ class TerrainsGetResponse_geoJsonMember1 implements AdditionalDataHolder, Parsab
         $o = $this;
         return  [
             'coordinates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

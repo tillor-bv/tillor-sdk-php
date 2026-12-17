@@ -71,7 +71,7 @@ class WithUserPostResponse implements AdditionalDataHolder, Parsable, \JsonSeria
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

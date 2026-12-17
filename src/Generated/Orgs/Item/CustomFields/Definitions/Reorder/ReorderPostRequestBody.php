@@ -68,7 +68,7 @@ class ReorderPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSer
         return  [
             'entity' => fn(ParseNode $n) => $o->setEntity($n->getEnumValue(ReorderPostRequestBody_entity::class)),
             'ids' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

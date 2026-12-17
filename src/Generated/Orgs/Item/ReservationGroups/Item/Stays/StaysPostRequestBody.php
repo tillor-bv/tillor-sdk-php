@@ -130,7 +130,7 @@ class StaysPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
             'checkOut' => fn(ParseNode $n) => $o->setCheckOut($n->getDateTimeValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
             'licensePlates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

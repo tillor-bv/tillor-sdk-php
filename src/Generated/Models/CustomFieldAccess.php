@@ -64,7 +64,7 @@ class CustomFieldAccess implements AdditionalDataHolder, Parsable, \JsonSerializ
         $o = $this;
         return  [
             'groupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -73,7 +73,7 @@ class CustomFieldAccess implements AdditionalDataHolder, Parsable, \JsonSerializ
             },
             'permissions' => fn(ParseNode $n) => $o->setPermissions($n->getCollectionOfEnumValues(CustomFieldAccess_permissions::class)),
             'userIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

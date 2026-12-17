@@ -203,6 +203,21 @@ function freeJsonAccessors(root, generatedDir, spec) {
 }
 
 /**
+ * Kiota reads a collection of primitives without its element type and only then checks it, so a
+ * whole number in a `number[]` field (`[700000]`) comes back as an int and fails the float check.
+ * Passing the type lets JsonParseNode convert each value.
+ */
+function typedPrimitiveCollections(root, generatedDir, files) {
+  const read = /\$val = \$n->getCollectionOfPrimitiveValues\(\);(\s*if \(is_array\(\$val\)\) \{\s*TypeUtils::validateCollectionValues\(\$val, '(\w+)'\);)/g;
+  for (const file of walkFiles(generatedDir, ".php")) {
+    const rel = relative(root, file.path);
+    const text = files[rel] ?? file.text;
+    const next = text.replace(read, (_, check, type) => `$val = $n->getCollectionOfPrimitiveValues('${type}');${check}`);
+    if (next !== text) files[rel] = next;
+  }
+}
+
+/**
  * Every generated model gets toArray() and JsonSerializable through a hand-written trait
  * (src/Internal/ModelToArray.php): the API's JSON shape as plain PHP values. A union type that can hold a
  * scalar (a string or a number) gets jsonSerialize() only (ModelToJson). A subclass inherits it. Runs on
@@ -302,6 +317,7 @@ export function emit({ ops, spec, root, target }) {
   for (const child of tree.children.values()) emitNode(child);
 
   Object.assign(files, freeJsonAccessors(root, generatedDir, spec));
+  typedPrimitiveCollections(root, generatedDir, files);
   modelTraits(root, generatedDir, files);
 
   files[`${dir}/TillorResources.php`] = [

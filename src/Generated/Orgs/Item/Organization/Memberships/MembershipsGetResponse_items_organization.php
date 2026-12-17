@@ -263,7 +263,7 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
         $o = $this;
         return  [
             'accountantEmails' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -291,7 +291,7 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'supportEmail' => fn(ParseNode $n) => $o->setSupportEmail($n->getStringValue()),
             'tenantIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

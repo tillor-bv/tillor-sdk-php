@@ -250,7 +250,7 @@ class PrintQueueJobWithRelationsForCancel_identityDocumentScan implements Additi
             'nationality' => fn(ParseNode $n) => $o->setNationality($n->getStringValue()),
             'provider' => fn(ParseNode $n) => $o->setProvider($n->getStringValue()),
             's3ObjectKeys' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

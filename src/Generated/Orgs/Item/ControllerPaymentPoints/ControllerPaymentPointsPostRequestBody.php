@@ -67,7 +67,7 @@ class ControllerPaymentPointsPostRequestBody implements AdditionalDataHolder, Pa
         $o = $this;
         return  [
             'controllerIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

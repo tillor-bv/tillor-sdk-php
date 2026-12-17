@@ -64,7 +64,7 @@ class WithClientPutRequestBody_restriction implements AdditionalDataHolder, Pars
         $o = $this;
         return  [
             'groupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -73,7 +73,7 @@ class WithClientPutRequestBody_restriction implements AdditionalDataHolder, Pars
             },
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

@@ -79,7 +79,7 @@ class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable, \JsonSeri
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'organizationIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -87,7 +87,7 @@ class ApiKeysPutRequestBody implements AdditionalDataHolder, Parsable, \JsonSeri
                 $this->setOrganizationIds($val);
             },
             'scopes' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

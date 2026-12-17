@@ -87,7 +87,7 @@ class NativeDevicesPatchRequestBody_config_homeLayout_itemsMember4 implements Ad
         $o = $this;
         return  [
             'accessPointIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

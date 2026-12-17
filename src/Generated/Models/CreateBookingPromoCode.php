@@ -208,7 +208,7 @@ class CreateBookingPromoCode implements AdditionalDataHolder, Parsable, \JsonSer
             'appliesToExtras' => fn(ParseNode $n) => $o->setAppliesToExtras($n->getBooleanValue()),
             'appliesToTouristTax' => fn(ParseNode $n) => $o->setAppliesToTouristTax($n->getBooleanValue()),
             'checkInWeekdays' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -228,7 +228,7 @@ class CreateBookingPromoCode implements AdditionalDataHolder, Parsable, \JsonSer
             'stayFrom' => fn(ParseNode $n) => $o->setStayFrom($n->getStringValue()),
             'stayTo' => fn(ParseNode $n) => $o->setStayTo($n->getStringValue()),
             'terrainTypeIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

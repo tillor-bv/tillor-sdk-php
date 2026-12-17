@@ -67,7 +67,7 @@ class ThermostatWithRelations_terrain_geoJsonMember1 implements AdditionalDataHo
         $o = $this;
         return  [
             'coordinates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

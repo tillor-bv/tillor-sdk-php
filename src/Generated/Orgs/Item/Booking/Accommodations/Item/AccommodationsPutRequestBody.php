@@ -143,7 +143,7 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable, \J
         $o = $this;
         return  [
             'amenities' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -153,7 +153,7 @@ class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsable, \J
             'basePricePerNight' => fn(ParseNode $n) => $o->setBasePricePerNight($n->getFloatValue()),
             'bookableOnline' => fn(ParseNode $n) => $o->setBookableOnline($n->getBooleanValue()),
             'imageUrls' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

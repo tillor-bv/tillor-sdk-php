@@ -137,7 +137,7 @@ class CatalogGetResponse_extras implements AdditionalDataHolder, Parsable, \Json
             'sortOrder' => fn(ParseNode $n) => $o->setSortOrder($n->getIntegerValue()),
             'taxPercentage' => fn(ParseNode $n) => $o->setTaxPercentage($n->getFloatValue()),
             'terrainTypeIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

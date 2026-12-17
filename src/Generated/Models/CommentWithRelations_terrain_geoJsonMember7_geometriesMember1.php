@@ -67,7 +67,7 @@ class CommentWithRelations_terrain_geoJsonMember7_geometriesMember1 implements A
         $o = $this;
         return  [
             'coordinates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

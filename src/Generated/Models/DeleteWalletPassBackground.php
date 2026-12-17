@@ -382,7 +382,7 @@ class DeleteWalletPassBackground implements AdditionalDataHolder, Parsable, \Jso
             'thermalPrinterPaperWidthMm' => fn(ParseNode $n) => $o->setThermalPrinterPaperWidthMm($n->getFloatValue()),
             'timeZone' => fn(ParseNode $n) => $o->setTimeZone($n->getStringValue()),
             'validTaxPercentages' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

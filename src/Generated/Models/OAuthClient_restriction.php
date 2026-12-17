@@ -69,7 +69,7 @@ class OAuthClient_restriction implements AdditionalDataHolder, Parsable, \JsonSe
         $o = $this;
         return  [
             'groupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -79,7 +79,7 @@ class OAuthClient_restriction implements AdditionalDataHolder, Parsable, \JsonSe
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'organizationName' => fn(ParseNode $n) => $o->setOrganizationName($n->getStringValue()),
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

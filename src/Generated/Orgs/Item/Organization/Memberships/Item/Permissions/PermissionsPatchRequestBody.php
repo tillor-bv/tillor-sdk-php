@@ -54,7 +54,7 @@ class PermissionsPatchRequestBody implements AdditionalDataHolder, Parsable, \Js
         $o = $this;
         return  [
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

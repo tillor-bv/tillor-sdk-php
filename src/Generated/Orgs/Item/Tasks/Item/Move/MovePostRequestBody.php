@@ -117,7 +117,7 @@ class MovePostRequestBody implements AdditionalDataHolder, Parsable, \JsonSerial
             'groupValue' => fn(ParseNode $n) => $o->setGroupValue($n->getStringValue()),
             'laneId' => fn(ParseNode $n) => $o->setLaneId($n->getStringValue()),
             'orderedIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

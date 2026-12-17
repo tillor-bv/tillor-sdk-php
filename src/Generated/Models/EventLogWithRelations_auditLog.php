@@ -736,7 +736,7 @@ class EventLogWithRelations_auditLog implements AdditionalDataHolder, Parsable, 
             'bookingPromoCodeId' => fn(ParseNode $n) => $o->setBookingPromoCodeId($n->getStringValue()),
             'bookingRateId' => fn(ParseNode $n) => $o->setBookingRateId($n->getStringValue()),
             'chainHash' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -745,7 +745,7 @@ class EventLogWithRelations_auditLog implements AdditionalDataHolder, Parsable, 
             },
             'chainSequence' => fn(ParseNode $n) => $o->setChainSequence($n->getStringValue()),
             'changedKeys' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -755,7 +755,7 @@ class EventLogWithRelations_auditLog implements AdditionalDataHolder, Parsable, 
             'commentId' => fn(ParseNode $n) => $o->setCommentId($n->getStringValue()),
             'contactId' => fn(ParseNode $n) => $o->setContactId($n->getStringValue()),
             'contentHash' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

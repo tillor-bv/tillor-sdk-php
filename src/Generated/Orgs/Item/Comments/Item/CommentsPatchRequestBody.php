@@ -80,7 +80,7 @@ class CommentsPatchRequestBody implements AdditionalDataHolder, Parsable, \JsonS
         $o = $this;
         return  [
             'attachmentIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

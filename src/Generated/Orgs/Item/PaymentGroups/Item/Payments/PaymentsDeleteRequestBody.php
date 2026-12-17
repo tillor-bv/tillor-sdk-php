@@ -54,7 +54,7 @@ class PaymentsDeleteRequestBody implements AdditionalDataHolder, Parsable, \Json
         $o = $this;
         return  [
             'paymentIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

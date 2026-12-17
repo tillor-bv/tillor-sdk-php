@@ -64,7 +64,7 @@ class DefinitionsPostRequestBody_readAccess implements AdditionalDataHolder, Par
         $o = $this;
         return  [
             'groupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -72,7 +72,7 @@ class DefinitionsPostRequestBody_readAccess implements AdditionalDataHolder, Par
                 $this->setGroupIds($val);
             },
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -80,7 +80,7 @@ class DefinitionsPostRequestBody_readAccess implements AdditionalDataHolder, Par
                 $this->setPermissions($val);
             },
             'userIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

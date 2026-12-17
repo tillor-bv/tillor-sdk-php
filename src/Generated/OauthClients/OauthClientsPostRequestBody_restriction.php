@@ -64,7 +64,7 @@ class OauthClientsPostRequestBody_restriction implements AdditionalDataHolder, P
         $o = $this;
         return  [
             'groupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -73,7 +73,7 @@ class OauthClientsPostRequestBody_restriction implements AdditionalDataHolder, P
             },
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

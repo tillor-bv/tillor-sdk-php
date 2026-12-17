@@ -157,7 +157,7 @@ class PromoCodeDeleteResponse_quote_promo implements AdditionalDataHolder, Parsa
             'appliesToExtras' => fn(ParseNode $n) => $o->setAppliesToExtras($n->getBooleanValue()),
             'appliesToTouristTax' => fn(ParseNode $n) => $o->setAppliesToTouristTax($n->getBooleanValue()),
             'checkInWeekdays' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }

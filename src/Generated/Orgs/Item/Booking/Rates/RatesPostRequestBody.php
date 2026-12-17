@@ -99,7 +99,7 @@ class RatesPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
         $o = $this;
         return  [
             'arrivalDays' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }

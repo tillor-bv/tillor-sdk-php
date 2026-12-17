@@ -86,7 +86,7 @@ class DefinitionsPostRequestBody_definitionMember5_requiredWhenMember1_group_rul
             'operator' => fn(ParseNode $n) => $o->setOperator($n->getEnumValue(DefinitionsPostRequestBody_definitionMember5_requiredWhenMember1_group_rules_operator::class)),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
             'values' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

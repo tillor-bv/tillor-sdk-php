@@ -86,7 +86,7 @@ class DefinitionNodesConfigGroups_rules implements AdditionalDataHolder, Parsabl
             'operator' => fn(ParseNode $n) => $o->setOperator($n->getEnumValue(DefinitionNodesConfigGroups_rules_operator::class)),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
             'values' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

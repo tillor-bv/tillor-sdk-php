@@ -68,7 +68,7 @@ class InvitationsPostRequestBody implements AdditionalDataHolder, Parsable, \Jso
         return  [
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

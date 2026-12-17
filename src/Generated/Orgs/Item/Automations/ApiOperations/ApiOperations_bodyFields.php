@@ -91,7 +91,7 @@ class ApiOperations_bodyFields implements AdditionalDataHolder, Parsable, \JsonS
         return  [
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'enum' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

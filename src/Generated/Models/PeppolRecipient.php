@@ -120,7 +120,7 @@ class PeppolRecipient implements AdditionalDataHolder, Parsable, \JsonSerializab
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'identifier' => fn(ParseNode $n) => $o->setIdentifier($n->getStringValue()),
             'supportedSchemas' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

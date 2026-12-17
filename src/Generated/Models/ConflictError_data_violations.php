@@ -98,7 +98,7 @@ class ConflictError_data_violations implements AdditionalDataHolder, Parsable, \
             'delta' => fn(ParseNode $n) => $o->setDelta($n->getFloatValue()),
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getFloatValue()),
             'ledgers' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -106,7 +106,7 @@ class ConflictError_data_violations implements AdditionalDataHolder, Parsable, \
                 $this->setLedgers($val);
             },
             'productNames' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

@@ -82,7 +82,7 @@ class MembershipsGetResponse_items implements AdditionalDataHolder, Parsable, \J
             'organization' => fn(ParseNode $n) => $o->setOrganization($n->getObjectValue([MembershipsGetResponse_items_organization::class, 'createFromDiscriminatorValue'])),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'permissions' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

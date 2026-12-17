@@ -82,7 +82,7 @@ class ContactPostRequestBody_journey implements AdditionalDataHolder, Parsable, 
             'entryReferrer' => fn(ParseNode $n) => $o->setEntryReferrer($n->getStringValue()),
             'entryUrl' => fn(ParseNode $n) => $o->setEntryUrl($n->getStringValue()),
             'pages' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

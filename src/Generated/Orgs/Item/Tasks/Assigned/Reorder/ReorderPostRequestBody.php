@@ -54,7 +54,7 @@ class ReorderPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSer
         $o = $this;
         return  [
             'orderedIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

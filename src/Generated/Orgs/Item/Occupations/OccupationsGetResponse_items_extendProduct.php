@@ -154,7 +154,7 @@ class OccupationsGetResponse_items_extendProduct implements AdditionalDataHolder
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'disabled' => fn(ParseNode $n) => $o->setDisabled($n->getBooleanValue()),
             'guardAdditionalLedgers' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

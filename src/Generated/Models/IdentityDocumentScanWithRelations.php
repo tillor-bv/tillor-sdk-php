@@ -318,7 +318,7 @@ class IdentityDocumentScanWithRelations implements AdditionalDataHolder, Parsabl
             'printQueueJobs' => fn(ParseNode $n) => $o->setPrintQueueJobs($n->getCollectionOfObjectValues([PrintQueueJob::class, 'createFromDiscriminatorValue'])),
             'provider' => fn(ParseNode $n) => $o->setProvider($n->getStringValue()),
             's3ObjectKeys' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

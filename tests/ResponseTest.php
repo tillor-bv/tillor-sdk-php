@@ -283,4 +283,15 @@ final class ResponseTest extends TestCase
         $get = new \ReflectionMethod(\Tillor\Resources\PaymentGroupsResource::class, 'get');
         $this->assertSame('?' . PaymentGroupWithRelations::class, (string) $get->getReturnType());
     }
+
+    #[Test]
+    public function readsWholeNumbersInANumberListAsFloats(): void
+    {
+        $tillor = $this->answering(200, '{"items":[{"id":"prd_1","amountPerUnit":25,"guardAdditionalLedgers":[700000,700100.5]}],"meta":{"total":1}}');
+
+        $product = iterator_to_array($tillor->products->page())[0];
+
+        self::assertSame(25.0, $product->getAmountPerUnit());
+        self::assertSame([700000.0, 700100.5], $product->getGuardAdditionalLedgers());
+    }
 }

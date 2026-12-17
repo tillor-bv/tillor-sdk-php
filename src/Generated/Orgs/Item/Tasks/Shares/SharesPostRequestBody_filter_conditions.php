@@ -99,7 +99,7 @@ class SharesPostRequestBody_filter_conditions implements AdditionalDataHolder, P
             'to' => fn(ParseNode $n) => $o->setTo($n->getDateTimeValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
             'values' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

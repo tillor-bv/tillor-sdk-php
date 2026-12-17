@@ -67,7 +67,7 @@ class OccupationsGetResponse_items_terrain_geoJsonMember8_geometryMember1 implem
         $o = $this;
         return  [
             'coordinates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

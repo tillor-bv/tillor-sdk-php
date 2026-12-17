@@ -87,7 +87,7 @@ class NativeDeviceConfigHomeLayout_itemsMember1 implements AdditionalDataHolder,
         $o = $this;
         return  [
             'accessPointIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

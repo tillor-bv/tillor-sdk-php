@@ -61,7 +61,7 @@ class ExtendDraftInvoicesPostRequestBody implements AdditionalDataHolder, Parsab
         return  [
             'includeConsumption' => fn(ParseNode $n) => $o->setIncludeConsumption($n->getBooleanValue()),
             'occupationIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

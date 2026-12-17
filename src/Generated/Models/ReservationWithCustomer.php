@@ -334,7 +334,7 @@ class ReservationWithCustomer implements AdditionalDataHolder, Parsable, \JsonSe
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
             'licensePlates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

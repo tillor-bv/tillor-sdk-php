@@ -203,7 +203,7 @@ class AutomationRunsGetResponse_items implements AdditionalDataHolder, Parsable,
             'triggerRunsBaseUrl' => fn(ParseNode $n) => $o->setTriggerRunsBaseUrl($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'waitEventKeys' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

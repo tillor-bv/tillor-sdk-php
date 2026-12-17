@@ -107,7 +107,7 @@ class DetailsPostRequestBody_groups implements AdditionalDataHolder, Parsable, \
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'externalId' => fn(ParseNode $n) => $o->setExternalId($n->getStringValue()),
             'groupTypes' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

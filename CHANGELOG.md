@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 (2026-12-17)
+
+- Fix: a list of numbers (`guardAdditionalLedgers` on a product, GeoJSON coordinates, ...) that holds a whole number (`[700000]`) no longer throws `Collection of type=float contains value of type=int`; every value reads as a float. Codegen passes the element type to Kiota's collection reader, so every sync keeps it.
+
 ## 0.9.0 (2026-12-17)
 
 - Every model has `toArray()` and implements `JsonSerializable`: the API's JSON shape with its field names in the order they came, nested models and lists as arrays, enums as their value, dates as the API's ISO strings, numbers as `json_decode()` reads them. A field that came as `null` stays `null`; a field that did not come (or was never set) is left out. `Page::toArray()` / `json_encode($page)` give the list response (`items`, `meta`). A union that holds a scalar has `jsonSerialize()` only. Wired in by codegen through a trait, so every sync keeps it.

@@ -447,7 +447,7 @@ class ReservationWithRelations implements AdditionalDataHolder, Parsable, \JsonS
             'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
             'invoiceItems' => fn(ParseNode $n) => $o->setInvoiceItems($n->getCollectionOfObjectValues([InvoiceItem::class, 'createFromDiscriminatorValue'])),
             'licensePlates' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

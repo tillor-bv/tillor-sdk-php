@@ -148,7 +148,7 @@ class Automation implements AdditionalDataHolder, Parsable, \JsonSerializable
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'triggerEventKey' => fn(ParseNode $n) => $o->setTriggerEventKey($n->getStringValue()),
             'triggerEventKeys' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

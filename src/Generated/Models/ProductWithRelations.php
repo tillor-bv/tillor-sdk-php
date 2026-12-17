@@ -222,7 +222,7 @@ class ProductWithRelations implements AdditionalDataHolder, Parsable, \JsonSeria
             'eventLogs' => fn(ParseNode $n) => $o->setEventLogs($n->getCollectionOfObjectValues([EventLog::class, 'createFromDiscriminatorValue'])),
             'extendOccupations' => fn(ParseNode $n) => $o->setExtendOccupations($n->getCollectionOfObjectValues([Occupation::class, 'createFromDiscriminatorValue'])),
             'guardAdditionalLedgers' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

@@ -95,7 +95,7 @@ class DefinitionsPatchRequestBody_definitionMember12_config implements Additiona
         $o = $this;
         return  [
             'accept' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

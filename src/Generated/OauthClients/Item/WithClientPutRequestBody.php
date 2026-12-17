@@ -73,7 +73,7 @@ class WithClientPutRequestBody implements AdditionalDataHolder, Parsable, \JsonS
         return  [
             'clientName' => fn(ParseNode $n) => $o->setClientName($n->getStringValue()),
             'redirectUris' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

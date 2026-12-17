@@ -132,7 +132,7 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonS
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'scope' => fn(ParseNode $n) => $o->setScope($n->getEnumValue(TaskViewsPostRequestBody_scope::class)),
             'sharedWithGroupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -140,7 +140,7 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonS
                 $this->setSharedWithGroupIds($val);
             },
             'sharedWithIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -148,7 +148,7 @@ class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonS
                 $this->setSharedWithIds($val);
             },
             'taskIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

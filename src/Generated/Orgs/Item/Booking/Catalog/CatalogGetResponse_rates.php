@@ -102,7 +102,7 @@ class CatalogGetResponse_rates implements AdditionalDataHolder, Parsable, \JsonS
         $o = $this;
         return  [
             'arrivalDays' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('int');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'int');
                 }

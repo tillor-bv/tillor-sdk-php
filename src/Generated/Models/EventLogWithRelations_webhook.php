@@ -108,7 +108,7 @@ class EventLogWithRelations_webhook implements AdditionalDataHolder, Parsable, \
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'signingSecret' => fn(ParseNode $n) => $o->setSigningSecret($n->getStringValue()),
             'subscribedEventKeys' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

@@ -84,7 +84,7 @@ class DeleteWalletPassBackgroundPrintCutoffSchedule implements AdditionalDataHol
         $o = $this;
         return  [
             'friday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -92,7 +92,7 @@ class DeleteWalletPassBackgroundPrintCutoffSchedule implements AdditionalDataHol
                 $this->setFriday($val);
             },
             'monday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -100,7 +100,7 @@ class DeleteWalletPassBackgroundPrintCutoffSchedule implements AdditionalDataHol
                 $this->setMonday($val);
             },
             'saturday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -108,7 +108,7 @@ class DeleteWalletPassBackgroundPrintCutoffSchedule implements AdditionalDataHol
                 $this->setSaturday($val);
             },
             'sunday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -116,7 +116,7 @@ class DeleteWalletPassBackgroundPrintCutoffSchedule implements AdditionalDataHol
                 $this->setSunday($val);
             },
             'thursday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -124,7 +124,7 @@ class DeleteWalletPassBackgroundPrintCutoffSchedule implements AdditionalDataHol
                 $this->setThursday($val);
             },
             'tuesday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -132,7 +132,7 @@ class DeleteWalletPassBackgroundPrintCutoffSchedule implements AdditionalDataHol
                 $this->setTuesday($val);
             },
             'wednesday' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }

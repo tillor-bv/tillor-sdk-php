@@ -79,7 +79,7 @@ class GuardedLedgerBalances implements AdditionalDataHolder, Parsable, \JsonSeri
             'balance' => fn(ParseNode $n) => $o->setBalance($n->getFloatValue()),
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getFloatValue()),
             'ledgers' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('float');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'float');
                 }
@@ -87,7 +87,7 @@ class GuardedLedgerBalances implements AdditionalDataHolder, Parsable, \JsonSeri
                 $this->setLedgers($val);
             },
             'productNames' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

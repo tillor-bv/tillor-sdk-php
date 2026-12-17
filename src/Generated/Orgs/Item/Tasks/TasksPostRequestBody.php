@@ -307,7 +307,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
         return  [
             'actions' => fn(ParseNode $n) => $o->setActions($n->getCollectionOfObjectValues([TasksPostRequestBody_actions::class, 'createFromDiscriminatorValue'])),
             'assigneeGroupIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -315,7 +315,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setAssigneeGroupIds($val);
             },
             'assigneeIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -323,7 +323,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setAssigneeIds($val);
             },
             'attachmentIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -331,7 +331,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setAttachmentIds($val);
             },
             'bankAccountTransactionIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -339,7 +339,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setBankAccountTransactionIds($val);
             },
             'blockedByIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -347,7 +347,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setBlockedByIds($val);
             },
             'blockingIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -357,7 +357,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
             'commentId' => fn(ParseNode $n) => $o->setCommentId($n->getStringValue()),
             'customFields' => fn(ParseNode $n) => $o->setCustomFields($n->getObjectValue([TasksPostRequestBody_customFields::class, 'createFromDiscriminatorValue'])),
             'customerIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -367,7 +367,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'dueDate' => fn(ParseNode $n) => $o->setDueDate($n->getDateTimeValue()),
             'inboxThreadIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -375,7 +375,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setInboxThreadIds($val);
             },
             'invoiceIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -383,7 +383,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setInvoiceIds($val);
             },
             'labelIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -393,7 +393,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
             'laneId' => fn(ParseNode $n) => $o->setLaneId($n->getStringValue()),
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([TasksPostRequestBody_metadata::class, 'createFromDiscriminatorValue'])),
             'meterIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -404,7 +404,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
             'parentId' => fn(ParseNode $n) => $o->setParentId($n->getStringValue()),
             'priority' => fn(ParseNode $n) => $o->setPriority($n->getEnumValue(TasksPostRequestBody_priority::class)),
             'productIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -416,7 +416,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
             'remindByPush' => fn(ParseNode $n) => $o->setRemindByPush($n->getBooleanValue()),
             'remindRrule' => fn(ParseNode $n) => $o->setRemindRrule($n->getStringValue()),
             'reservationIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -426,7 +426,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(TasksPostRequestBody_status::class)),
             'subtasks' => fn(ParseNode $n) => $o->setSubtasks($n->getCollectionOfObjectValues([TasksPostRequestBody_subtasks::class, 'createFromDiscriminatorValue'])),
             'terrainIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -434,7 +434,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setTerrainIds($val);
             },
             'viewIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -442,7 +442,7 @@ class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSeria
                 $this->setViewIds($val);
             },
             'voipCallIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

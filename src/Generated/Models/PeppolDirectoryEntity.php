@@ -106,7 +106,7 @@ class PeppolDirectoryEntity implements AdditionalDataHolder, Parsable, \JsonSeri
             'name' => fn(ParseNode $n) => $o->setName($n->getCollectionOfObjectValues([PeppolDirectoryEntity_name::class, 'createFromDiscriminatorValue'])),
             'regDate' => fn(ParseNode $n) => $o->setRegDate($n->getStringValue()),
             'websites' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

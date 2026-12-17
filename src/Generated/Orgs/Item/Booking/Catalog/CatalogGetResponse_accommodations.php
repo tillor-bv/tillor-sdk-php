@@ -171,7 +171,7 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
         $o = $this;
         return  [
             'amenities' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -183,7 +183,7 @@ class CatalogGetResponse_accommodations implements AdditionalDataHolder, Parsabl
             'color' => fn(ParseNode $n) => $o->setColor($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'imageUrls' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }

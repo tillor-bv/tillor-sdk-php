@@ -228,7 +228,7 @@ class EventLogWithRelations_tillieKnowledgeSource implements AdditionalDataHolde
             'createdById' => fn(ParseNode $n) => $o->setCreatedById($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'excludePaths' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -238,7 +238,7 @@ class EventLogWithRelations_tillieKnowledgeSource implements AdditionalDataHolde
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'ignoreRobotsTxt' => fn(ParseNode $n) => $o->setIgnoreRobotsTxt($n->getBooleanValue()),
             'includePaths' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
@@ -246,7 +246,7 @@ class EventLogWithRelations_tillieKnowledgeSource implements AdditionalDataHolde
                 $this->setIncludePaths($val);
             },
             'languages' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues();
+                $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
                     TypeUtils::validateCollectionValues($val, 'string');
                 }
