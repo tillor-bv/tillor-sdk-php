@@ -59,6 +59,11 @@ class PutRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializabl
     private ?bool $guardCustomerLedgerBalance = null;
     
     /**
+     * @var string|null $invoiceDescription The invoiceDescription property
+    */
+    private ?string $invoiceDescription = null;
+    
+    /**
      * @var float|null $ledger The ledger property
     */
     private ?float $ledger = null;
@@ -182,6 +187,7 @@ class PutRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializabl
                 $this->setGuardAdditionalLedgers($val);
             },
             'guardCustomerLedgerBalance' => fn(ParseNode $n) => $o->setGuardCustomerLedgerBalance($n->getBooleanValue()),
+            'invoiceDescription' => fn(ParseNode $n) => $o->setInvoiceDescription($n->getStringValue()),
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getFloatValue()),
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([PutRequestBody_metadata::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -205,6 +211,14 @@ class PutRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializabl
     */
     public function getGuardCustomerLedgerBalance(): ?bool {
         return $this->guardCustomerLedgerBalance;
+    }
+
+    /**
+     * Gets the invoiceDescription property value. The invoiceDescription property
+     * @return string|null
+    */
+    public function getInvoiceDescription(): ?string {
+        return $this->invoiceDescription;
     }
 
     /**
@@ -268,6 +282,7 @@ class PutRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializabl
         $writer->writeBooleanValue('disabled', $this->getDisabled());
         $writer->writeCollectionOfPrimitiveValues('guardAdditionalLedgers', $this->getGuardAdditionalLedgers());
         $writer->writeBooleanValue('guardCustomerLedgerBalance', $this->getGuardCustomerLedgerBalance());
+        $writer->writeStringValue('invoiceDescription', $this->getInvoiceDescription());
         $writer->writeFloatValue('ledger', $this->getLedger());
         $writer->writeObjectValue('metadata', $this->getMetadata());
         $writer->writeStringValue('name', $this->getName());
@@ -347,6 +362,14 @@ class PutRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializabl
     */
     public function setGuardCustomerLedgerBalance(?bool $value): void {
         $this->guardCustomerLedgerBalance = $value;
+    }
+
+    /**
+     * Sets the invoiceDescription property value. The invoiceDescription property
+     * @param string|null $value Value to set for the invoiceDescription property.
+    */
+    public function setInvoiceDescription(?string $value): void {
+        $this->invoiceDescription = $value;
     }
 
     /**

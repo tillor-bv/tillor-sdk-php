@@ -17,6 +17,11 @@ class OccupationWithCustomer_rentPeriod implements AdditionalDataHolder, Parsabl
     private ?array $additionalData = null;
     
     /**
+     * @var int|null $anchorDay Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it
+    */
+    private ?int $anchorDay = null;
+    
+    /**
      * @var string|null $label The label property
     */
     private ?string $label = null;
@@ -61,12 +66,21 @@ class OccupationWithCustomer_rentPeriod implements AdditionalDataHolder, Parsabl
     }
 
     /**
+     * Gets the anchorDay property value. Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it
+     * @return int|null
+    */
+    public function getAnchorDay(): ?int {
+        return $this->anchorDay;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'anchorDay' => fn(ParseNode $n) => $o->setAnchorDay($n->getIntegerValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'monthCount' => fn(ParseNode $n) => $o->setMonthCount($n->getIntegerValue()),
             'roundToNextPeriod' => fn(ParseNode $n) => $o->setRoundToNextPeriod($n->getBooleanValue()),
@@ -111,6 +125,7 @@ class OccupationWithCustomer_rentPeriod implements AdditionalDataHolder, Parsabl
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeIntegerValue('anchorDay', $this->getAnchorDay());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeIntegerValue('monthCount', $this->getMonthCount());
         $writer->writeBooleanValue('roundToNextPeriod', $this->getRoundToNextPeriod());
@@ -124,6 +139,14 @@ class OccupationWithCustomer_rentPeriod implements AdditionalDataHolder, Parsabl
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the anchorDay property value. Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it
+     * @param int|null $value Value to set for the anchorDay property.
+    */
+    public function setAnchorDay(?int $value): void {
+        $this->anchorDay = $value;
     }
 
     /**

@@ -17,6 +17,11 @@ class ExtendOccupationCreditSources_billingPeriod implements AdditionalDataHolde
     private ?array $additionalData = null;
     
     /**
+     * @var int|null $anchorDay The anchorDay property
+    */
+    private ?int $anchorDay = null;
+    
+    /**
      * @var int|null $monthCount The monthCount property
     */
     private ?int $monthCount = null;
@@ -51,12 +56,21 @@ class ExtendOccupationCreditSources_billingPeriod implements AdditionalDataHolde
     }
 
     /**
+     * Gets the anchorDay property value. The anchorDay property
+     * @return int|null
+    */
+    public function getAnchorDay(): ?int {
+        return $this->anchorDay;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'anchorDay' => fn(ParseNode $n) => $o->setAnchorDay($n->getIntegerValue()),
             'monthCount' => fn(ParseNode $n) => $o->setMonthCount($n->getIntegerValue()),
             'startMonth' => fn(ParseNode $n) => $o->setStartMonth($n->getIntegerValue()),
         ];
@@ -83,6 +97,7 @@ class ExtendOccupationCreditSources_billingPeriod implements AdditionalDataHolde
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeIntegerValue('anchorDay', $this->getAnchorDay());
         $writer->writeIntegerValue('monthCount', $this->getMonthCount());
         $writer->writeIntegerValue('startMonth', $this->getStartMonth());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -94,6 +109,14 @@ class ExtendOccupationCreditSources_billingPeriod implements AdditionalDataHolde
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the anchorDay property value. The anchorDay property
+     * @param int|null $value Value to set for the anchorDay property.
+    */
+    public function setAnchorDay(?int $value): void {
+        $this->anchorDay = $value;
     }
 
     /**

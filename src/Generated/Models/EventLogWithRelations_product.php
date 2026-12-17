@@ -57,6 +57,11 @@ class EventLogWithRelations_product implements AdditionalDataHolder, Parsable, \
     private ?string $id = null;
     
     /**
+     * @var string|null $invoiceDescription The invoiceDescription property
+    */
+    private ?string $invoiceDescription = null;
+    
+    /**
      * @var float|null $ledger The ledger property
     */
     private ?float $ledger = null;
@@ -163,6 +168,7 @@ class EventLogWithRelations_product implements AdditionalDataHolder, Parsable, \
             },
             'guardCustomerLedgerBalance' => fn(ParseNode $n) => $o->setGuardCustomerLedgerBalance($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'invoiceDescription' => fn(ParseNode $n) => $o->setInvoiceDescription($n->getStringValue()),
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getFloatValue()),
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([EventLogWithRelations_product_metadata::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -194,6 +200,14 @@ class EventLogWithRelations_product implements AdditionalDataHolder, Parsable, \
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the invoiceDescription property value. The invoiceDescription property
+     * @return string|null
+    */
+    public function getInvoiceDescription(): ?string {
+        return $this->invoiceDescription;
     }
 
     /**
@@ -256,6 +270,7 @@ class EventLogWithRelations_product implements AdditionalDataHolder, Parsable, \
         $writer->writeCollectionOfPrimitiveValues('guardAdditionalLedgers', $this->getGuardAdditionalLedgers());
         $writer->writeBooleanValue('guardCustomerLedgerBalance', $this->getGuardCustomerLedgerBalance());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('invoiceDescription', $this->getInvoiceDescription());
         $writer->writeFloatValue('ledger', $this->getLedger());
         $writer->writeObjectValue('metadata', $this->getMetadata());
         $writer->writeStringValue('name', $this->getName());
@@ -327,6 +342,14 @@ class EventLogWithRelations_product implements AdditionalDataHolder, Parsable, \
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the invoiceDescription property value. The invoiceDescription property
+     * @param string|null $value Value to set for the invoiceDescription property.
+    */
+    public function setInvoiceDescription(?string $value): void {
+        $this->invoiceDescription = $value;
     }
 
     /**

@@ -74,6 +74,11 @@ class ProductWithRelations implements AdditionalDataHolder, Parsable, \JsonSeria
     private ?string $id = null;
     
     /**
+     * @var string|null $invoiceDescription The invoiceDescription property
+    */
+    private ?string $invoiceDescription = null;
+    
+    /**
      * @var array<InvoiceItem>|null $items Only in the response when the request has `include=items`.
     */
     private ?array $items = null;
@@ -231,6 +236,7 @@ class ProductWithRelations implements AdditionalDataHolder, Parsable, \JsonSeria
             },
             'guardCustomerLedgerBalance' => fn(ParseNode $n) => $o->setGuardCustomerLedgerBalance($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'invoiceDescription' => fn(ParseNode $n) => $o->setInvoiceDescription($n->getStringValue()),
             'items' => fn(ParseNode $n) => $o->setItems($n->getCollectionOfObjectValues([InvoiceItem::class, 'createFromDiscriminatorValue'])),
             'ledger' => fn(ParseNode $n) => $o->setLedger($n->getFloatValue()),
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([ProductWithRelations_metadata::class, 'createFromDiscriminatorValue'])),
@@ -265,6 +271,14 @@ class ProductWithRelations implements AdditionalDataHolder, Parsable, \JsonSeria
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the invoiceDescription property value. The invoiceDescription property
+     * @return string|null
+    */
+    public function getInvoiceDescription(): ?string {
+        return $this->invoiceDescription;
     }
 
     /**
@@ -355,6 +369,7 @@ class ProductWithRelations implements AdditionalDataHolder, Parsable, \JsonSeria
         $writer->writeCollectionOfPrimitiveValues('guardAdditionalLedgers', $this->getGuardAdditionalLedgers());
         $writer->writeBooleanValue('guardCustomerLedgerBalance', $this->getGuardCustomerLedgerBalance());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('invoiceDescription', $this->getInvoiceDescription());
         $writer->writeCollectionOfObjectValues('items', $this->getItems());
         $writer->writeFloatValue('ledger', $this->getLedger());
         $writer->writeObjectValue('metadata', $this->getMetadata());
@@ -461,6 +476,14 @@ class ProductWithRelations implements AdditionalDataHolder, Parsable, \JsonSeria
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the invoiceDescription property value. The invoiceDescription property
+     * @param string|null $value Value to set for the invoiceDescription property.
+    */
+    public function setInvoiceDescription(?string $value): void {
+        $this->invoiceDescription = $value;
     }
 
     /**

@@ -141,6 +141,11 @@ class ProductsRequestBuilderGetQueryParameters
     public ?bool $hasTasks = null;
     
     /**
+     * @var string|null $invoiceDescription 
+    */
+    public ?string $invoiceDescription = null;
+    
+    /**
      * @var string|null $itemId 
     */
     public ?string $itemId = null;
@@ -253,6 +258,7 @@ class ProductsRequestBuilderGetQueryParameters
      * @param bool|null $hasNoTasks 
      * @param bool|null $hasPriceChanges 
      * @param bool|null $hasTasks 
+     * @param string|null $invoiceDescription 
      * @param string|null $itemId 
      * @param float|null $ledger 
      * @param int|null $limit 
@@ -271,7 +277,7 @@ class ProductsRequestBuilderGetQueryParameters
      * @param string|null $updatedAt 
      * @param string|null $vat 
     */
-    public function __construct(?float $amountPerUnit = null, ?string $auditLogId = null, ?string $configuredActionId = null, ?string $configuredActionType = null, ?string $createdAt = null, ?string $customFields = null, ?string $description = null, ?bool $disabled = null, ?array $escapedInclude = null, ?string $eventLogId = null, ?string $extendOccupationId = null, ?bool $guardCustomerLedgerBalance = null, ?bool $hasAuditLogs = null, ?bool $hasConfiguredActions = null, ?bool $hasEventLogs = null, ?bool $hasExtendOccupations = null, ?bool $hasItems = null, ?bool $hasNoAuditLogs = null, ?bool $hasNoConfiguredActions = null, ?bool $hasNoEventLogs = null, ?bool $hasNoExtendOccupations = null, ?bool $hasNoItems = null, ?bool $hasNoPriceChanges = null, ?bool $hasNoTasks = null, ?bool $hasPriceChanges = null, ?bool $hasTasks = null, ?string $itemId = null, ?float $ledger = null, ?int $limit = null, ?string $metadata = null, ?string $meterConsumptionCustomerType = null, ?string $meterConsumptionMeterType = null, ?string $name = null, ?int $page = null, ?string $priceChangeId = null, ?string $search = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $taskId = null, ?float $taxPercentage = null, ?string $taxRegime = null, ?string $updatedAt = null, ?string $vat = null) {
+    public function __construct(?float $amountPerUnit = null, ?string $auditLogId = null, ?string $configuredActionId = null, ?string $configuredActionType = null, ?string $createdAt = null, ?string $customFields = null, ?string $description = null, ?bool $disabled = null, ?array $escapedInclude = null, ?string $eventLogId = null, ?string $extendOccupationId = null, ?bool $guardCustomerLedgerBalance = null, ?bool $hasAuditLogs = null, ?bool $hasConfiguredActions = null, ?bool $hasEventLogs = null, ?bool $hasExtendOccupations = null, ?bool $hasItems = null, ?bool $hasNoAuditLogs = null, ?bool $hasNoConfiguredActions = null, ?bool $hasNoEventLogs = null, ?bool $hasNoExtendOccupations = null, ?bool $hasNoItems = null, ?bool $hasNoPriceChanges = null, ?bool $hasNoTasks = null, ?bool $hasPriceChanges = null, ?bool $hasTasks = null, ?string $invoiceDescription = null, ?string $itemId = null, ?float $ledger = null, ?int $limit = null, ?string $metadata = null, ?string $meterConsumptionCustomerType = null, ?string $meterConsumptionMeterType = null, ?string $name = null, ?int $page = null, ?string $priceChangeId = null, ?string $search = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $taskId = null, ?float $taxPercentage = null, ?string $taxRegime = null, ?string $updatedAt = null, ?string $vat = null) {
         $this->amountPerUnit = $amountPerUnit;
         $this->auditLogId = $auditLogId;
         $this->configuredActionId = $configuredActionId;
@@ -298,6 +304,7 @@ class ProductsRequestBuilderGetQueryParameters
         $this->hasNoTasks = $hasNoTasks;
         $this->hasPriceChanges = $hasPriceChanges;
         $this->hasTasks = $hasTasks;
+        $this->invoiceDescription = $invoiceDescription;
         $this->itemId = $itemId;
         $this->ledger = $ledger;
         $this->limit = $limit;

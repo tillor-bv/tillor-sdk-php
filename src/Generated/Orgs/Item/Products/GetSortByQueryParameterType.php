@@ -17,6 +17,7 @@ class GetSortByQueryParameterType extends Enum {
     public const CUSTOM_FIELDS = "customFields";
     public const CREATED_AT = "createdAt";
     public const UPDATED_AT = "updatedAt";
+    public const INVOICE_DESCRIPTION = "invoiceDescription";
     public const GUARD_CUSTOMER_LEDGER_BALANCE = "guardCustomerLedgerBalance";
     public const GUARD_ADDITIONAL_LEDGERS = "guardAdditionalLedgers";
 }
