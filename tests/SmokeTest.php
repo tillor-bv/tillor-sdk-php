@@ -561,20 +561,25 @@ final class SmokeTest extends TestCase
     #[Test]
     public function runsCallsConcurrentlyAndKeepsTheirKeys(): void
     {
-        $this->scenario('parallel');
         $tillor = $this->client(['apiKey' => 'k', 'organization' => 'o']);
         $other = $tillor->organization('org_2');
-        $results = $tillor->concurrently([
-            'a' => fn () => $tillor->paymentGroups->get('pg_a')?->getId(),
-            'b' => fn () => $tillor->paymentGroups->get('pg_b')?->getId(),
-            7 => fn () => $other->paymentGroups->get('pg_c')?->getId(),
-            'd' => fn () => $tillor->paymentGroups->get('pg_d')?->getId(),
-        ]);
-        $this->assertSame(['a' => 'pg_a', 'b' => 'pg_b', 7 => 'pg_c', 'd' => 'pg_d'], $results);
-        $timings = array_map(fn ($l) => json_decode($l, true), file(self::$dir . '/timings.jsonl', FILE_IGNORE_NEW_LINES));
-        $this->assertCount(4, $timings);
-        // php -S does not always hand every connection to a free worker, so count overlap rather than demand all four.
-        $this->assertGreaterThanOrEqual(2, self::peakOverlap($timings), 'requests were in flight at the same time');
+        // php -S does not always hand every connection to a free worker (now and then it serves all four one
+        // by one), so count overlap rather than demand all four, and give the server three tries. Calls that
+        // ran one after the other would never overlap.
+        for ($try = 1, $overlap = 0; $try <= 3 && $overlap < 2; $try++) {
+            $this->scenario('parallel');
+            $results = $tillor->concurrently([
+                'a' => fn () => $tillor->paymentGroups->get('pg_a')?->getId(),
+                'b' => fn () => $tillor->paymentGroups->get('pg_b')?->getId(),
+                7 => fn () => $other->paymentGroups->get('pg_c')?->getId(),
+                'd' => fn () => $tillor->paymentGroups->get('pg_d')?->getId(),
+            ]);
+            $this->assertSame(['a' => 'pg_a', 'b' => 'pg_b', 7 => 'pg_c', 'd' => 'pg_d'], $results);
+            $timings = array_map(fn ($l) => json_decode($l, true), file(self::$dir . '/timings.jsonl', FILE_IGNORE_NEW_LINES));
+            $this->assertCount(4, $timings);
+            $overlap = self::peakOverlap($timings);
+        }
+        $this->assertGreaterThanOrEqual(2, $overlap, 'requests were in flight at the same time');
         $this->assertContains('/orgs/org_2/payment-groups/pg_c', array_column($timings, 'path'));
 
         // The same client still makes ordinary blocking calls afterwards.
