@@ -7,6 +7,7 @@ use Microsoft\Kiota\Abstractions\Enum;
 class NfcTapResult_rejectReason extends Enum {
     public const INSUFFICIENT_BALANCE = "insufficient_balance";
     public const NO_CUSTOMER = "no_customer";
+    public const NO_TARIFF = "no_tariff";
     public const NOT_ALLOWED_HERE = "not_allowed_here";
     public const TAG_BLOCKED = "tag_blocked";
     public const TAG_EXPIRED = "tag_expired";

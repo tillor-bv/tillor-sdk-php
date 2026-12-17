@@ -10,6 +10,7 @@ class NfcTagTransaction_cancelReason extends Enum {
     public const I_N_S_U_F_F_I_C_I_E_N_T__B_A_L_A_N_C_E = "INSUFFICIENT_BALANCE";
     public const N_O_T__A_L_L_O_W_E_D__H_E_R_E = "NOT_ALLOWED_HERE";
     public const N_O__C_U_S_T_O_M_E_R = "NO_CUSTOMER";
+    public const N_O__T_A_R_I_F_F = "NO_TARIFF";
     public const T_A_G__B_L_O_C_K_E_D = "TAG_BLOCKED";
     public const T_A_G__E_X_P_I_R_E_D = "TAG_EXPIRED";
     public const T_A_G__N_O_T__P_R_O_V_I_S_I_O_N_E_D = "TAG_NOT_PROVISIONED";

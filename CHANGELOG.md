@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 (2026-12-17)
+
+- Sync with API spec ac342bfa996a (info.version 1.0.0).
+- Breaking: 10 change(s) found by oasdiff and in the SDK names, e.g. GET /orgs/{organizationId}/controller-starts: added the new `NO_TARIFF` enum value to the `items/items/refusedReason` response property for the response status `200`.
+
 ## 0.9.1 (2026-12-17)
 
 - Fix: a list of numbers (`guardAdditionalLedgers` on a product, GeoJSON coordinates, ...) that holds a whole number (`[700000]`) no longer throws `Collection of type=float contains value of type=int`; every value reads as a float. Codegen passes the element type to Kiota's collection reader, so every sync keeps it.
