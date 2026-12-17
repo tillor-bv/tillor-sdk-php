@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes CustomFieldDefinitionConfigFieldsCurrency_requiredWhenMember1, CustomFieldDefinitionVisibleWhenGroup
 */
-class CustomFieldDefinitionConfigFieldsCurrency_requiredWhen implements ComposedTypeWrapper, Parsable 
+class CustomFieldDefinitionConfigFieldsCurrency_requiredWhen implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CustomFieldDefinitionConfigFieldsCurrency_requiredWhenMember1|null $customFieldDefinitionConfigFieldsCurrency_requiredWhenMember1 Composed type representation for type CustomFieldDefinitionConfigFieldsCurrency_requiredWhenMember1
     */

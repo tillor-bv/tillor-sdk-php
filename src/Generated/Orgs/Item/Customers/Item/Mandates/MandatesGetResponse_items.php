@@ -12,8 +12,10 @@ use Tillor\Generated\Models\EventLog;
 use Tillor\Generated\Models\Invoice;
 use Tillor\Generated\Models\Payment;
 
-class MandatesGetResponse_items implements AdditionalDataHolder, Parsable 
+class MandatesGetResponse_items implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

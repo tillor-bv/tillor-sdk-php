@@ -29,7 +29,7 @@ final class WalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\Status\StatusGetResponse|null
      */
-    public function getStatus(RequestOptions|array|null $request = null): mixed
+    public function getStatus(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\WalletPass\Status\StatusGetResponse
     {
         return $this->ctx->send(new Operation('walletPass.getStatus', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Status\\StatusRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class WalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getGoogleBrandingLogo(RequestOptions|array|null $request = null): mixed
+    public function getGoogleBrandingLogo(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('walletPass.getGoogleBrandingLogo', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\LogoPng\LogoPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\LogoPng\\LogoPngRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -55,7 +55,7 @@ final class WalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getGoogleBrandingHero(RequestOptions|array|null $request = null): mixed
+    public function getGoogleBrandingHero(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('walletPass.getGoogleBrandingHero', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\HeroPng\HeroPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\HeroPng\\HeroPngRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -68,7 +68,7 @@ final class WalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getGoogleWalletNfcTagPassBrandingHero(RequestOptions|array|null $request = null): mixed
+    public function getGoogleWalletNfcTagPassBrandingHero(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('walletPass.getGoogleWalletNfcTagPassBrandingHero', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\Branding\NfcTagHeroPng\NfcTagHeroPngRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\Branding\\NfcTagHeroPng\\NfcTagHeroPngRequestBuilderGetRequestConfiguration', [], $request);
     }

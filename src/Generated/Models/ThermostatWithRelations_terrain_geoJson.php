@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes ThermostatWithRelations_terrain_geoJsonMember1, ThermostatWithRelations_terrain_geoJsonMember2, ThermostatWithRelations_terrain_geoJsonMember3, ThermostatWithRelations_terrain_geoJsonMember4, ThermostatWithRelations_terrain_geoJsonMember5, ThermostatWithRelations_terrain_geoJsonMember6, ThermostatWithRelations_terrain_geoJsonMember7, ThermostatWithRelations_terrain_geoJsonMember8, ThermostatWithRelations_terrain_geoJsonMember9
 */
-class ThermostatWithRelations_terrain_geoJson implements ComposedTypeWrapper, Parsable 
+class ThermostatWithRelations_terrain_geoJson implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var ThermostatWithRelations_terrain_geoJsonMember1|null $thermostatWithRelations_terrain_geoJsonMember1 Composed type representation for type ThermostatWithRelations_terrain_geoJsonMember1
     */

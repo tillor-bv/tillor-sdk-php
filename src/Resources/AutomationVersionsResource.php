@@ -27,7 +27,7 @@ final class AutomationVersionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Automations\Item\Versions\Versions>|null
      */
-    public function list(string $automationId, RequestOptions|array|null $request = null): mixed
+    public function list(string $automationId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('automationVersions.list', 'GET', true, true, ['automation%2Did'], 'organizationId', []), [$automationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\Versions\VersionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\Versions\\VersionsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class AutomationVersionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\Item\Versions\Item\WithVersionGetResponse|null
      */
-    public function get(string $automationId, string $versionId, RequestOptions|array|null $request = null): mixed
+    public function get(string $automationId, string $versionId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Automations\Item\Versions\Item\WithVersionGetResponse
     {
         return $this->ctx->send(new Operation('automationVersions.get', 'GET', true, true, ['automation%2Did', 'versionId'], 'organizationId', []), [$automationId, $versionId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\Versions\Item\WithVersionItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\Versions\\Item\\WithVersionItemRequestBuilderGetRequestConfiguration', [], $request);
     }

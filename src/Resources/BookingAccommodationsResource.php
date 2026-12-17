@@ -28,7 +28,7 @@ final class BookingAccommodationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TerrainType|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TerrainType
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsPutRequestBody::class);
         return $this->ctx->send(new Operation('booking.accommodations.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Accommodations\Item\AccommodationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Accommodations\\Item\\AccommodationsItemRequestBuilderPutRequestConfiguration', [], $request);

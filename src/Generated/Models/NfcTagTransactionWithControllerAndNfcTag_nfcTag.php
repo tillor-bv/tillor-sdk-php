@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=nfcTag`.
 */
-class NfcTagTransactionWithControllerAndNfcTag_nfcTag implements AdditionalDataHolder, Parsable 
+class NfcTagTransactionWithControllerAndNfcTag_nfcTag implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var DateTime|null $activatedFrom The activatedFrom property
     */

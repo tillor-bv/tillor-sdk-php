@@ -27,7 +27,7 @@ final class TasksTimeTrackersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\TaskTimeTrackerWithUser>|null
      */
-    public function list(string $taskId, RequestOptions|array|null $request = null): mixed
+    public function list(string $taskId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('tasks.timeTrackers.list', 'GET', true, true, ['%2Did'], 'organizationId', []), [$taskId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\TimeTrackers\TimeTrackersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\TimeTrackers\\TimeTrackersRequestBuilderGetRequestConfiguration', [], $request);
     }

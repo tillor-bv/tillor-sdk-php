@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class WalletPass implements AdditionalDataHolder, Parsable 
+class WalletPass implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var string|null $accessMethodId The accessMethodId property
     */

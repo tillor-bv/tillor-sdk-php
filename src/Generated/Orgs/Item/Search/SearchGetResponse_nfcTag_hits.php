@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class SearchGetResponse_nfcTag_hits implements AdditionalDataHolder, Parsable 
+class SearchGetResponse_nfcTag_hits implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var DateTime|null $activatedFrom The activatedFrom property
     */

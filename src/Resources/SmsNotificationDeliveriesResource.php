@@ -56,7 +56,7 @@ final class SmsNotificationDeliveriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SmsNotificationDeliveryWithNotificationDelivery|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\SmsNotificationDeliveryWithNotificationDelivery
     {
         return $this->ctx->send(new Operation('smsNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\Item\SmsNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SmsNotificationDeliveries\\Item\\SmsNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', $query, $request);
     }

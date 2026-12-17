@@ -55,7 +55,7 @@ final class ControllerTariffPlansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansPostRequestBody::class);
         return $this->ctx->send(new Operation('controllerTariffPlans.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\ControllerTariffPlansRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\ControllerTariffPlansRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class ControllerTariffPlansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansGetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansGetResponse
     {
         return $this->ctx->send(new Operation('controllerTariffPlans.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class ControllerTariffPlansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansDeleteResponse
     {
         return $this->ctx->send(new Operation('controllerTariffPlans.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -100,7 +100,7 @@ final class ControllerTariffPlansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansPatchResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansPatchRequestBody::class);
         return $this->ctx->send(new Operation('controllerTariffPlans.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerTariffPlans\Item\ControllerTariffPlansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerTariffPlans\\Item\\ControllerTariffPlansItemRequestBuilderPatchRequestConfiguration', [], $request);

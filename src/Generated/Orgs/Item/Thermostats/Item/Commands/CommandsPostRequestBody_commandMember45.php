@@ -6,8 +6,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class CommandsPostRequestBody_commandMember45 implements Parsable 
+class CommandsPostRequestBody_commandMember45 implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var int|null $endTime The endTime property
     */

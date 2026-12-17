@@ -55,7 +55,7 @@ final class ProductsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Product|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Products\ProductsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Products\ProductsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Product
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Products\ProductsPostRequestBody::class);
         return $this->ctx->send(new Operation('products.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Products\ProductsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Products\\ProductsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class ProductsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ProductWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ProductWithRelations
     {
         return $this->ctx->send(new Operation('products.get', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Products\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Products\\Item\\ItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -86,7 +86,7 @@ final class ProductsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Product|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Products\Item\PutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Products\Item\PutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Product
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Products\Item\PutRequestBody::class);
         return $this->ctx->send(new Operation('products.update', 'PUT', true, true, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Products\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Products\\Item\\ItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -101,7 +101,7 @@ final class ProductsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Product|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Product
     {
         return $this->ctx->send(new Operation('products.delete', 'DELETE', true, true, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Products\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Products\\Item\\ItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

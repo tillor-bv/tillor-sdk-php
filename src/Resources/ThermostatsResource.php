@@ -55,7 +55,7 @@ final class ThermostatsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Thermostat|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Thermostats\ThermostatsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Thermostats\ThermostatsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Thermostat
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Thermostats\ThermostatsPostRequestBody::class);
         return $this->ctx->send(new Operation('thermostats.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\ThermostatsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\ThermostatsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class ThermostatsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ThermostatWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ThermostatWithRelations
     {
         return $this->ctx->send(new Operation('thermostats.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\ThermostatsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\ThermostatsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class ThermostatsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Thermostat|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Thermostat
     {
         return $this->ctx->send(new Operation('thermostats.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\ThermostatsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\ThermostatsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -100,7 +100,7 @@ final class ThermostatsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Thermostat|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Thermostats\Item\ThermostatsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Thermostats\Item\ThermostatsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Thermostat
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Thermostats\Item\ThermostatsPatchRequestBody::class);
         return $this->ctx->send(new Operation('thermostats.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\ThermostatsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\ThermostatsItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -116,7 +116,7 @@ final class ThermostatsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\ThermostatCommand>|null
      */
-    public function sendCommand(string $id, \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function sendCommand(string $id, \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?array
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsPostRequestBody::class);
         return $this->ctx->send(new Operation('thermostats.sendCommand', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\CommandsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\Commands\\CommandsRequestBuilderPostRequestConfiguration', [], $request);
@@ -132,7 +132,7 @@ final class ThermostatsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ThermostatCommand|null
      */
-    public function cancelCommand(string $id, string $commandId, RequestOptions|array|null $request = null): mixed
+    public function cancelCommand(string $id, string $commandId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ThermostatCommand
     {
         return $this->ctx->send(new Operation('thermostats.cancelCommand', 'POST', true, false, ['id', 'commandId'], 'organizationId', []), [$id, $commandId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Thermostats\Item\Commands\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Thermostats\\Item\\Commands\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
     }

@@ -27,7 +27,7 @@ final class BookingExtrasResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingExtra|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CreateBookingExtra
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasPostRequestBody::class);
         return $this->ctx->send(new Operation('booking.extras.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\ExtrasRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\ExtrasRequestBuilderPostRequestConfiguration', [], $request);
@@ -43,7 +43,7 @@ final class BookingExtrasResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingExtra|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CreateBookingExtra
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasPutRequestBody::class);
         return $this->ctx->send(new Operation('booking.extras.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\Item\\ExtrasItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -58,7 +58,7 @@ final class BookingExtrasResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CreateBookingExtra|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CreateBookingExtra
     {
         return $this->ctx->send(new Operation('booking.extras.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Extras\Item\ExtrasItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Extras\\Item\\ExtrasItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

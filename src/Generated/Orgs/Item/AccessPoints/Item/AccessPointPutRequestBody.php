@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class AccessPointPutRequestBody implements AdditionalDataHolder, Parsable 
+class AccessPointPutRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var AccessPointPutRequestBody_actuatorType|null $actuatorType The actuatorType property
     */

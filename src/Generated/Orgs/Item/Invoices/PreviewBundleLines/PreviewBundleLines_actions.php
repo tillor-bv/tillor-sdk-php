@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PreviewBundleLines_actions implements AdditionalDataHolder, Parsable 
+class PreviewBundleLines_actions implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var PreviewBundleLines_actions_actionType|null $actionType The actionType property
     */

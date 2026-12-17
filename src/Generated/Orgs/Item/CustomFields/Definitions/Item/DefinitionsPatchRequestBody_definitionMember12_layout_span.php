@@ -10,8 +10,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes int
 */
-class DefinitionsPatchRequestBody_definitionMember12_layout_span implements ComposedTypeWrapper, Parsable 
+class DefinitionsPatchRequestBody_definitionMember12_layout_span implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToJson;
+
     /**
      * @var int|null $integer Composed type representation for type int
     */

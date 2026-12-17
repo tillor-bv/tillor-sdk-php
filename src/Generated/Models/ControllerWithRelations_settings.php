@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=settings`.
 */
-class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable 
+class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var float|null $aclApiTimeout The aclApiTimeout property
     */

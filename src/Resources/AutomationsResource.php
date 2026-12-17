@@ -55,7 +55,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Automation|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Automations\AutomationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Automations\AutomationsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Automation
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Automations\AutomationsPostRequestBody::class);
         return $this->ctx->send(new Operation('automations.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\AutomationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\AutomationsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Automation|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Automation
     {
         return $this->ctx->send(new Operation('automations.get', 'GET', true, true, ['automation%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\AutomationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\AutomationItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('automations.delete', 'DELETE', true, true, ['automation%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\AutomationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\AutomationItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -100,7 +100,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Automation|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Automations\Item\AutomationPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Automations\Item\AutomationPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Automation
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Automations\Item\AutomationPatchRequestBody::class);
         return $this->ctx->send(new Operation('automations.update', 'PATCH', true, false, ['automation%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\AutomationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\AutomationItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -114,7 +114,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Automations\ApiOperations\ApiOperations>|null
      */
-    public function listApiOperations(RequestOptions|array|null $request = null): mixed
+    public function listApiOperations(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('automations.listApiOperations', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\ApiOperations\ApiOperationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\ApiOperations\\ApiOperationsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -129,7 +129,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\Item\WebhookUrl\WebhookUrlGetResponse|null
      */
-    public function getWebhookUrl(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getWebhookUrl(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Automations\Item\WebhookUrl\WebhookUrlGetResponse
     {
         return $this->ctx->send(new Operation('automations.getWebhookUrl', 'GET', true, true, ['automation%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\Item\WebhookUrl\WebhookUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\Item\\WebhookUrl\\WebhookUrlRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -143,7 +143,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function requestStep(\Tillor\Generated\Orgs\Item\Automations\StepRequests\StepRequestsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function requestStep(\Tillor\Generated\Orgs\Item\Automations\StepRequests\StepRequestsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Automations\StepRequests\StepRequestsPostRequestBody::class);
         return $this->ctx->send(new Operation('automations.requestStep', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\StepRequests\StepRequestsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\StepRequests\\StepRequestsRequestBuilderPostRequestConfiguration', [], $request);
@@ -158,7 +158,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Automations\TestRecords\TestRecords>|null
      */
-    public function listTestRecords(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listTestRecords(array $query, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('automations.listTestRecords', 'GET', true, true, [], 'organizationId', ['eventKey' => false, 'root' => false, 'query' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\TestRecords\TestRecordsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\TestRecords\\TestRecordsRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -172,7 +172,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostResponse|null
      */
-    public function fetchRequestSample(\Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function fetchRequestSample(\Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSamplePostRequestBody::class);
         return $this->ctx->send(new Operation('automations.fetchRequestSample', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\RequestSample\RequestSampleRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\RequestSample\\RequestSampleRequestBuilderPostRequestConfiguration', [], $request);
@@ -187,7 +187,7 @@ final class AutomationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostResponse|null
      */
-    public function loadTestContext(\Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function loadTestContext(\Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextPostRequestBody::class);
         return $this->ctx->send(new Operation('automations.loadTestContext', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Automations\TestContext\TestContextRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Automations\\TestContext\\TestContextRequestBuilderPostRequestConfiguration', [], $request);

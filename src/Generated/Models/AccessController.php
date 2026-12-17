@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class AccessController implements AdditionalDataHolder, Parsable 
+class AccessController implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<AccessController_accessMethodTypes>|null $accessMethodTypes The accessMethodTypes property
     */

@@ -12,8 +12,10 @@ use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 /**
  * Only in the response when the request has `include=auditLog`.
 */
-class EventLogWithRelations_auditLog implements AdditionalDataHolder, Parsable 
+class EventLogWithRelations_auditLog implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var string|null $accessControllerId The accessControllerId property
     */

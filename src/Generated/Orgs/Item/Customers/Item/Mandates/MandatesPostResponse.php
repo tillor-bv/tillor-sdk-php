@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes MandatesPostResponseMember1, MandatesPostResponseMember2
 */
-class MandatesPostResponse implements ComposedTypeWrapper, Parsable 
+class MandatesPostResponse implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var MandatesPostResponseMember1|null $mandatesPostResponseMember1 Composed type representation for type MandatesPostResponseMember1
     */

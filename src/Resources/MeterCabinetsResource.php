@@ -55,7 +55,7 @@ final class MeterCabinetsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsPostRequestBody::class);
         return $this->ctx->send(new Operation('meterCabinets.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\MeterCabinetsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\MeterCabinetsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class MeterCabinetsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MeterCabinetWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MeterCabinetWithRelations
     {
         return $this->ctx->send(new Operation('meterCabinets.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -86,7 +86,7 @@ final class MeterCabinetsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsPutResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsPutResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsPutRequestBody::class);
         return $this->ctx->send(new Operation('meterCabinets.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -101,7 +101,7 @@ final class MeterCabinetsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsDeleteResponse
     {
         return $this->ctx->send(new Operation('meterCabinets.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MeterCabinets\Item\MeterCabinetsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\MeterCabinets\\Item\\MeterCabinetsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

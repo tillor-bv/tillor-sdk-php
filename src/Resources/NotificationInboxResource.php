@@ -54,7 +54,7 @@ final class NotificationInboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NotificationInbox\UnreadCount\UnreadCountGetResponse|null
      */
-    public function getUnreadCount(RequestOptions|array|null $request = null): mixed
+    public function getUnreadCount(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NotificationInbox\UnreadCount\UnreadCountGetResponse
     {
         return $this->ctx->send(new Operation('notificationInbox.getUnreadCount', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NotificationInbox\UnreadCount\UnreadCountRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NotificationInbox\\UnreadCount\\UnreadCountRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -68,7 +68,7 @@ final class NotificationInboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NotificationInbox\Item\NotificationInboxGetResponse|null
      */
-    public function get(string $id, RequestOptions|array|null $request = null): mixed
+    public function get(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NotificationInbox\Item\NotificationInboxGetResponse
     {
         return $this->ctx->send(new Operation('notificationInbox.get', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NotificationInbox\Item\NotificationInboxItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NotificationInbox\\Item\\NotificationInboxItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -82,7 +82,7 @@ final class NotificationInboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NotificationInbox\MarkRead\MarkReadPostResponse|null
      */
-    public function markRead(\Tillor\Generated\Orgs\Item\NotificationInbox\MarkRead\MarkReadPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function markRead(\Tillor\Generated\Orgs\Item\NotificationInbox\MarkRead\MarkReadPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NotificationInbox\MarkRead\MarkReadPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NotificationInbox\MarkRead\MarkReadPostRequestBody::class);
         return $this->ctx->send(new Operation('notificationInbox.markRead', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NotificationInbox\MarkRead\MarkReadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NotificationInbox\\MarkRead\\MarkReadRequestBuilderPostRequestConfiguration', [], $request);
@@ -97,7 +97,7 @@ final class NotificationInboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NotificationInbox\MarkUnread\MarkUnreadPostResponse|null
      */
-    public function markUnread(\Tillor\Generated\Orgs\Item\NotificationInbox\MarkUnread\MarkUnreadPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function markUnread(\Tillor\Generated\Orgs\Item\NotificationInbox\MarkUnread\MarkUnreadPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NotificationInbox\MarkUnread\MarkUnreadPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NotificationInbox\MarkUnread\MarkUnreadPostRequestBody::class);
         return $this->ctx->send(new Operation('notificationInbox.markUnread', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NotificationInbox\MarkUnread\MarkUnreadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NotificationInbox\\MarkUnread\\MarkUnreadRequestBuilderPostRequestConfiguration', [], $request);

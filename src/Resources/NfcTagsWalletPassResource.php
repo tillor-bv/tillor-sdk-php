@@ -26,7 +26,7 @@ final class NfcTagsWalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusGetResponse|null
      */
-    public function getStatus(RequestOptions|array|null $request = null): mixed
+    public function getStatus(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusGetResponse
     {
         return $this->ctx->send(new Operation('nfcTags.walletPass.getStatus', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Status\StatusRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Status\\StatusRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class NfcTagsWalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksGetResponse|null
      */
-    public function listLinks(string $id, RequestOptions|array|null $request = null): mixed
+    public function listLinks(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksGetResponse
     {
         return $this->ctx->send(new Operation('nfcTags.walletPass.listLinks', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Links\LinksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Links\\LinksRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -54,7 +54,7 @@ final class NfcTagsWalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityGetResponse|null
      */
-    public function getActivity(string $id, RequestOptions|array|null $request = null): mixed
+    public function getActivity(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityGetResponse
     {
         return $this->ctx->send(new Operation('nfcTags.walletPass.getActivity', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\NfcTags\Item\Activity\ActivityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\NfcTags\\Item\\Activity\\ActivityRequestBuilderGetRequestConfiguration', [], $request);
     }

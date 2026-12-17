@@ -26,7 +26,7 @@ final class ConnectorsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Connectors\Connectors>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('connectors.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Connectors\ConnectorsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Connectors\\ConnectorsRequestBuilderGetRequestConfiguration', [], $request);
     }

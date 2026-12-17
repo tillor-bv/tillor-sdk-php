@@ -28,7 +28,7 @@ final class MetersReadingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Meters\Item\Readings\Readings>|null
      */
-    public function list(string $meterId, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function list(string $meterId, array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('meters.readings.list', 'GET', true, true, ['meterId'], 'organizationId', ['start' => false, 'end' => false, 'targetDate' => false, 'includeClosestFallback' => false, 'raw' => false]), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Readings\\ReadingsRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -43,7 +43,7 @@ final class MetersReadingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MeterWithLastReading|null
      */
-    public function create(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(string $meterId, \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MeterWithLastReading
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsPostRequestBody::class);
         return $this->ctx->send(new Operation('meters.readings.create', 'POST', true, false, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Readings\ReadingsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Readings\\ReadingsRequestBuilderPostRequestConfiguration', [], $request);
@@ -58,7 +58,7 @@ final class MetersReadingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MeterReading|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MeterReading
     {
         return $this->ctx->send(new Operation('meters.readings.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Readings\Item\ReadingsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Readings\\Item\\ReadingsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -72,7 +72,7 @@ final class MetersReadingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Meters\Item\Readings\Last\LastGetResponse|null
      */
-    public function getLast(string $meterId, RequestOptions|array|null $request = null): mixed
+    public function getLast(string $meterId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Meters\Item\Readings\Last\LastGetResponse
     {
         return $this->ctx->send(new Operation('meters.readings.getLast', 'GET', true, true, ['meterId'], 'organizationId', []), [$meterId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Meters\Item\Readings\Last\LastRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Meters\\Item\\Readings\\Last\\LastRequestBuilderGetRequestConfiguration', [], $request);
     }

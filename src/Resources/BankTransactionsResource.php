@@ -56,7 +56,7 @@ final class BankTransactionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\BankAccountTransactionWithPaymentAndPaymentReportAndTasks
     {
         return $this->ctx->send(new Operation('bankTransactions.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Item\BankTransactionsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Item\\BankTransactionsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -69,7 +69,7 @@ final class BankTransactionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\BankTransactions\Sync\SyncPostResponse|null
      */
-    public function sync(RequestOptions|array|null $request = null): mixed
+    public function sync(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\BankTransactions\Sync\SyncPostResponse
     {
         return $this->ctx->send(new Operation('bankTransactions.sync', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -84,7 +84,7 @@ final class BankTransactionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostResponse|null
      */
-    public function assignToInvoice(string $id, \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function assignToInvoice(string $id, \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoicePostRequestBody::class);
         return $this->ctx->send(new Operation('bankTransactions.assignToInvoice', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankTransactions\Item\AssignInvoice\AssignInvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\BankTransactions\\Item\\AssignInvoice\\AssignInvoiceRequestBuilderPostRequestConfiguration', [], $request);

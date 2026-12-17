@@ -6,8 +6,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class CommandsPostRequestBody_commandMember33 implements Parsable 
+class CommandsPostRequestBody_commandMember33 implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CommandsPostRequestBody_commandMember33_alarmType|null $alarmType The alarmType property
     */

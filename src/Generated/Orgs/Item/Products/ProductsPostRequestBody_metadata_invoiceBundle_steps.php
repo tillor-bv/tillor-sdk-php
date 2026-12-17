@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes ProductsPostRequestBody_metadata_invoiceBundle_stepsMember1, ProductsPostRequestBody_metadata_invoiceBundle_stepsMember2
 */
-class ProductsPostRequestBody_metadata_invoiceBundle_steps implements ComposedTypeWrapper, Parsable 
+class ProductsPostRequestBody_metadata_invoiceBundle_steps implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var ProductsPostRequestBody_metadata_invoiceBundle_stepsMember1|null $productsPostRequestBody_metadata_invoiceBundle_stepsMember1 Composed type representation for type ProductsPostRequestBody_metadata_invoiceBundle_stepsMember1
     */

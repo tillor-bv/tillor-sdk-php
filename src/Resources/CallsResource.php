@@ -55,7 +55,7 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Calls\CallsPostRequestBody::class);
         return $this->ctx->send(new Operation('calls.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\CallsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\VoipCallWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\VoipCallWithRelations
     {
         return $this->ctx->send(new Operation('calls.get', 'GET', true, true, ['call%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\CallItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\CallItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Calls\Item\Retranscribe\RetranscribePostResponse|null
      */
-    public function retranscribe(string $callId, RequestOptions|array|null $request = null): mixed
+    public function retranscribe(string $callId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Calls\Item\Retranscribe\RetranscribePostResponse
     {
         return $this->ctx->send(new Operation('calls.retranscribe', 'POST', true, false, ['call%2Did'], 'organizationId', []), [$callId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\Retranscribe\RetranscribeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\Retranscribe\\RetranscribeRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -99,7 +99,7 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Calls\Item\Resummarize\ResummarizePostResponse|null
      */
-    public function resummarize(string $callId, RequestOptions|array|null $request = null): mixed
+    public function resummarize(string $callId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Calls\Item\Resummarize\ResummarizePostResponse
     {
         return $this->ctx->send(new Operation('calls.resummarize', 'POST', true, false, ['call%2Did'], 'organizationId', []), [$callId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\Resummarize\ResummarizeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\Resummarize\\ResummarizeRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -113,7 +113,7 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getRecording(string $callId, RequestOptions|array|null $request = null): mixed
+    public function getRecording(string $callId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('calls.getRecording', 'GET', true, true, ['call%2Did'], 'organizationId', []), [$callId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\Recording\RecordingRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\Recording\\RecordingRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -128,7 +128,7 @@ final class CallsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostResponse|null
      */
-    public function sendOrganizationDetails(string $callId, \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function sendOrganizationDetails(string $callId, \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsPostRequestBody::class);
         return $this->ctx->send(new Operation('calls.sendOrganizationDetails', 'POST', true, false, ['call%2Did'], 'organizationId', []), [$callId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Calls\Item\SendOrganizationDetails\SendOrganizationDetailsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Calls\\Item\\SendOrganizationDetails\\SendOrganizationDetailsRequestBuilderPostRequestConfiguration', [], $request);

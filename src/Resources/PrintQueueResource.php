@@ -54,7 +54,7 @@ final class PrintQueueResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PrintQueue\Control\ControlGetResponse|null
      */
-    public function getControl(RequestOptions|array|null $request = null): mixed
+    public function getControl(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PrintQueue\Control\ControlGetResponse
     {
         return $this->ctx->send(new Operation('printQueue.getControl', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Control\ControlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Control\\ControlRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -68,7 +68,7 @@ final class PrintQueueResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostResponse|null
      */
-    public function setPaused(\Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function setPaused(\Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PausePostRequestBody::class);
         return $this->ctx->send(new Operation('printQueue.setPaused', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Pause\PauseRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Pause\\PauseRequestBuilderPostRequestConfiguration', [], $request);
@@ -84,7 +84,7 @@ final class PrintQueueResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PrintQueueJobWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PrintQueueJobWithRelations
     {
         return $this->ctx->send(new Operation('printQueue.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\PrintQueueItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\PrintQueueItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -98,7 +98,7 @@ final class PrintQueueResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PrintQueueJobWithRelationsForCancel|null
      */
-    public function retry(string $id, RequestOptions|array|null $request = null): mixed
+    public function retry(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PrintQueueJobWithRelationsForCancel
     {
         return $this->ctx->send(new Operation('printQueue.retry', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\Retry\RetryRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\Retry\\RetryRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -112,7 +112,7 @@ final class PrintQueueResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PrintQueueJobWithRelationsForCancel|null
      */
-    public function cancel(string $id, RequestOptions|array|null $request = null): mixed
+    public function cancel(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PrintQueueJobWithRelationsForCancel
     {
         return $this->ctx->send(new Operation('printQueue.cancel', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -126,7 +126,7 @@ final class PrintQueueResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostResponse|null
      */
-    public function flush(\Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function flush(\Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushPostRequestBody::class);
         return $this->ctx->send(new Operation('printQueue.flush', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PrintQueue\Flush\FlushRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PrintQueue\\Flush\\FlushRequestBuilderPostRequestConfiguration', [], $request);

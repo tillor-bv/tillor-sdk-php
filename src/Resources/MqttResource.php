@@ -30,7 +30,7 @@ final class MqttResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostResponse|null
      */
-    public function createCredentials(\Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function createCredentials(\Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsPostRequestBody::class);
         return $this->ctx->send(new Operation('mqtt.createCredentials', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mqtt\Credentials\CredentialsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mqtt\\Credentials\\CredentialsRequestBuilderPostRequestConfiguration', [], $request);

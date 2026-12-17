@@ -56,6 +56,12 @@ function phpType(type, resolve) {
   return type.replace(/[\\\w]+/g, (t) => (PRIMITIVES.has(t) || t === "null" || t === "list" ? t : `\\${resolve(t)}`));
 }
 
+/** The native return type for a docblock type: `?\\Model`, `?array` for `array<…>`, `?string`. Kiota answers null for 204. */
+function nativeType(docType) {
+  if (/[|<>{}]/.test(docType.replace(/^array<.+>$/, "array"))) throw new Error(`no native PHP type for ${docType}`);
+  return `?${docType.startsWith("array<") ? "array" : docType}`;
+}
+
 function itemType(generatedDir, namespace, responseType) {
   const rel = responseType.replace(/^\\/, "").replace(`${namespace}\\`, "").split("\\");
   const file = join(generatedDir, ...rel) + ".php";
@@ -196,6 +202,24 @@ function freeJsonAccessors(root, generatedDir, spec) {
   return files;
 }
 
+/**
+ * Every generated model gets toArray() and JsonSerializable through a hand-written trait
+ * (src/Internal/ModelToArray.php): the API's JSON shape as plain PHP values. A union type that can hold a
+ * scalar (a string or a number) gets jsonSerialize() only (ModelToJson). A subclass inherits it. Runs on
+ * the files other passes already changed.
+ */
+function modelTraits(root, generatedDir, files) {
+  for (const file of walkFiles(generatedDir, ".php")) {
+    const rel = relative(root, file.path);
+    const text = files[rel] ?? file.text;
+    const m = text.match(/^class (\w+)(?: extends ([\w\\]+))? implements ([^\n{]*\bParsable\b[^\n{]*?)\s*\n\{\n/m);
+    if (!m || (m[2] && m[2] !== "ApiException")) continue;
+    const scalar = /ComposedTypeWrapper/.test(m[3]) && /\$writer->write(?:String|Float|Integer|Boolean|DateTime|Date|Time|Enum|CollectionOfPrimitive|CollectionOfEnum)Values?\(null,/.test(text);
+    const trait = scalar ? "ModelToJson" : "ModelToArray";
+    files[rel] = text.replace(m[0], `${m[0].slice(0, m[0].indexOf(m[3]))}${m[3]}, \\JsonSerializable \n{\n    use \\Tillor\\Internal\\${trait};\n\n`);
+  }
+}
+
 export function emit({ ops, spec, root, target }) {
   const generatedDir = join(root, target.generatedDir);
   attachBuilders(ops, scan(generatedDir));
@@ -226,7 +250,7 @@ export function emit({ ops, spec, root, target }) {
       const binaryBody = k.body && /StreamInterface$/.test(k.body);
       const pathArgs = op.pathParams.map((p) => `string $${safeVar(p)}`);
       const bodyType = !k.body ? null : multipart ? "array" : binaryBody ? "mixed" : `\\${k.body}|array`;
-      const args = [...pathArgs, ...(bodyType ? [`${bodyType} $body`] : []), ...(op.queryParams.length ? ["array $query = []"] : []), "RequestOptions|array|null $request = null"];
+      const args = [...pathArgs, ...(bodyType ? [`${bodyType} $body`] : []), ...(op.queryParams.length ? [op.queryParams.some((q) => q.required) ? "array $query" : "array $query = []"] : []), "RequestOptions|array|null $request = null"];
       const queryNames = `[${op.queryParams.map((q) => `${phpString(q.name)} => ${objectOnly(q.schema)}`).join(", ")}]`;
       const operation = `new Operation(${phpString(op.key)}, '${op.httpMethod.toUpperCase()}', ${op.orgScoped}, ${op.idempotent}, [${op.pathParams.map((p) => phpString(op.placeholder[p])).join(", ")}], ${op.orgScoped ? phpString(op.placeholder.organizationId) : "null"}, ${queryNames})`;
       const hasQuery = op.queryParams.length > 0;
@@ -266,7 +290,7 @@ export function emit({ ops, spec, root, target }) {
           : op.locationRedirect
           ? "string The URL the API redirects to, to open in a browser. It is not fetched."
           : k.returns ? `${k.returns}|null` : "void";
-        const ret = op.fileRedirect ? "\\Psr\\Http\\Message\\StreamInterface" : op.locationRedirect ? "string" : k.returns ? "mixed" : "void";
+        const ret = op.fileRedirect ? "\\Psr\\Http\\Message\\StreamInterface" : op.locationRedirect ? "string" : k.returns ? nativeType(k.returns) : "void";
         const body = `${op.fileRedirect || op.locationRedirect || k.returns ? "return " : ""}$this->ctx->send(${operation}, ${values}, ${build}, ${call}, ${tail});`;
         method(names.call, ret, retDoc, body);
       }
@@ -278,6 +302,7 @@ export function emit({ ops, spec, root, target }) {
   for (const child of tree.children.values()) emitNode(child);
 
   Object.assign(files, freeJsonAccessors(root, generatedDir, spec));
+  modelTraits(root, generatedDir, files);
 
   files[`${dir}/TillorResources.php`] = [
     `<?php`,

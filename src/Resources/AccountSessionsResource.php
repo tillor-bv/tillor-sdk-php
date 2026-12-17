@@ -26,7 +26,7 @@ final class AccountSessionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Account\Sessions\Sessions>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('account.sessions.list', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Sessions\SessionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Sessions\\SessionsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class AccountSessionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\RevokeSession\RevokeSessionPostResponse|null
      */
-    public function revoke(\Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function revoke(\Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Account\RevokeSession\RevokeSessionPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\RevokeSession\RevokeSessionPostRequestBody::class);
         return $this->ctx->send(new Operation('account.sessions.revoke', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\RevokeSession\RevokeSessionRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\RevokeSession\\RevokeSessionRequestBuilderPostRequestConfiguration', [], $request);

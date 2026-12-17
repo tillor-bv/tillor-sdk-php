@@ -55,7 +55,7 @@ final class InboxTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Inbox\Tags\TagsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Inbox\Tags\TagsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Tags\TagsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsPostRequestBody::class);
         return $this->ctx->send(new Operation('inbox.tags.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\TagsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\TagsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class InboxTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsGetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsGetResponse
     {
         return $this->ctx->send(new Operation('inbox.tags.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class InboxTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('inbox.tags.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -100,7 +100,7 @@ final class InboxTagsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsPatchResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsPatchRequestBody::class);
         return $this->ctx->send(new Operation('inbox.tags.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Tags\Item\TagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Tags\\Item\\TagsItemRequestBuilderPatchRequestConfiguration', [], $request);

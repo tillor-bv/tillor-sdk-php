@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes TerrainsGetResponse_items_geoJsonMember7_geometriesMember1, TerrainsGetResponse_items_geoJsonMember7_geometriesMember2, TerrainsGetResponse_items_geoJsonMember7_geometriesMember3, TerrainsGetResponse_items_geoJsonMember7_geometriesMember4, TerrainsGetResponse_items_geoJsonMember7_geometriesMember5, TerrainsGetResponse_items_geoJsonMember7_geometriesMember6
 */
-class TerrainsGetResponse_items_geoJsonMember7_geometries implements ComposedTypeWrapper, Parsable 
+class TerrainsGetResponse_items_geoJsonMember7_geometries implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var TerrainsGetResponse_items_geoJsonMember7_geometriesMember1|null $terrainsGetResponse_items_geoJsonMember7_geometriesMember1 Composed type representation for type TerrainsGetResponse_items_geoJsonMember7_geometriesMember1
     */

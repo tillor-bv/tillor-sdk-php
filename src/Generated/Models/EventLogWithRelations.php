@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class EventLogWithRelations implements AdditionalDataHolder, Parsable 
+class EventLogWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var EventLogWithRelations_accessController|null $accessController Only in the response when the request has `include=accessController`.
     */

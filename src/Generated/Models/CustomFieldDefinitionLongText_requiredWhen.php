@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes CustomFieldDefinitionLongText_requiredWhenMember1, CustomFieldDefinitionVisibleWhenGroup
 */
-class CustomFieldDefinitionLongText_requiredWhen implements ComposedTypeWrapper, Parsable 
+class CustomFieldDefinitionLongText_requiredWhen implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CustomFieldDefinitionLongText_requiredWhenMember1|null $customFieldDefinitionLongText_requiredWhenMember1 Composed type representation for type CustomFieldDefinitionLongText_requiredWhenMember1
     */

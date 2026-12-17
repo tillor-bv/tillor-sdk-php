@@ -26,7 +26,7 @@ final class MandatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethods>|null
      */
-    public function listSupportedMethods(RequestOptions|array|null $request = null): mixed
+    public function listSupportedMethods(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('mandates.listSupportedMethods', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\SupportedMethods\SupportedMethodsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\SupportedMethods\\SupportedMethodsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class MandatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Mandate|null
      */
-    public function get(string $mandateId, RequestOptions|array|null $request = null): mixed
+    public function get(string $mandateId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Mandate
     {
         return $this->ctx->send(new Operation('mandates.get', 'GET', true, true, ['mandateId'], 'organizationId', []), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\WithMandateItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\WithMandateItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -54,7 +54,7 @@ final class MandatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function delete(string $mandateId, RequestOptions|array|null $request = null): mixed
+    public function delete(string $mandateId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('mandates.delete', 'DELETE', true, true, ['mandateId'], 'organizationId', []), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\WithMandateItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\WithMandateItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -69,7 +69,7 @@ final class MandatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
-    public function executePayment(string $mandateId, \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function executePayment(string $mandateId, \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Payment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsPostRequestBody::class);
         return $this->ctx->send(new Operation('mandates.executePayment', 'POST', true, false, ['mandateId'], 'organizationId', []), [$mandateId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Mandates\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Mandates\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);

@@ -28,7 +28,7 @@ final class TasksSubtasksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function reorder(string $parentId, \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function reorder(string $parentId, \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderPostRequestBody::class);
         return $this->ctx->send(new Operation('tasks.subtasks.reorder', 'POST', true, false, ['%2Did'], 'organizationId', []), [$parentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\Subtasks\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\Subtasks\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', [], $request);

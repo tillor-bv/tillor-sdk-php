@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=accessPoint`.
 */
-class AccessPointStateEventsGetResponse_items_accessPoint implements AdditionalDataHolder, Parsable 
+class AccessPointStateEventsGetResponse_items_accessPoint implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var AccessPointStateEventsGetResponse_items_accessPoint_actuatorType|null $actuatorType The actuatorType property
     */

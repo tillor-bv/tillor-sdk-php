@@ -28,7 +28,7 @@ final class OrganizationProfileAssetsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindPostResponse|null
      */
-    public function upload(string $kind, array $body, RequestOptions|array|null $request = null): mixed
+    public function upload(string $kind, array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindPostResponse
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('organizationProfile.assets.upload', 'POST', true, false, ['kind'], 'organizationId', []), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderPostRequestConfiguration', [], $request);
@@ -43,7 +43,7 @@ final class OrganizationProfileAssetsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindDeleteResponse|null
      */
-    public function delete(string $kind, RequestOptions|array|null $request = null): mixed
+    public function delete(string $kind, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindDeleteResponse
     {
         return $this->ctx->send(new Operation('organizationProfile.assets.delete', 'DELETE', true, true, ['kind'], 'organizationId', []), [$kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Assets\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Assets\\Item\\WithKindItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

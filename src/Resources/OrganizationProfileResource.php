@@ -29,7 +29,7 @@ final class OrganizationProfileResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WithOrganizationGetResponse|null
      */
-    public function get(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\WithOrganizationGetResponse
     {
         return $this->ctx->send(new Operation('organizationProfile.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WithOrganizationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WithOrganizationItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class OrganizationProfileResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Profile\ProfileGetResponse|null
      */
-    public function getProfile(RequestOptions|array|null $request = null): mixed
+    public function getProfile(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Profile\ProfileGetResponse
     {
         return $this->ctx->send(new Operation('organizationProfile.getProfile', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Profile\ProfileRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Profile\\ProfileRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -56,7 +56,7 @@ final class OrganizationProfileResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\OrganizationPatchResponse|null
      */
-    public function update(\Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(\Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\OrganizationPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Organization\OrganizationPatchRequestBody::class);
         return $this->ctx->send(new Operation('organizationProfile.update', 'PATCH', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\OrganizationRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\OrganizationRequestBuilderPatchRequestConfiguration', [], $request);

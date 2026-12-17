@@ -6,8 +6,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class CommandsPostRequestBody_commandMember24_entries implements Parsable 
+class CommandsPostRequestBody_commandMember24_entries implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CommandsPostRequestBody_commandMember24_entries_fanMode|null $fanMode The fanMode property
     */

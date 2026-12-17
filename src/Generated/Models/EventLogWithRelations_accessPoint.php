@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=accessPoint`.
 */
-class EventLogWithRelations_accessPoint implements AdditionalDataHolder, Parsable 
+class EventLogWithRelations_accessPoint implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var EventLogWithRelations_accessPoint_actuatorType|null $actuatorType The actuatorType property
     */

@@ -27,7 +27,7 @@ final class AccessMethodsWalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getApple(string $id, RequestOptions|array|null $request = null): mixed
+    public function getApple(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('accessMethods.walletPass.getApple', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -55,7 +55,7 @@ final class AccessMethodsWalletPassResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncPostResponse|null
      */
-    public function sync(string $id, RequestOptions|array|null $request = null): mixed
+    public function sync(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncPostResponse
     {
         return $this->ctx->send(new Operation('accessMethods.walletPass.sync', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\AccessMethods\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\AccessMethods\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
     }

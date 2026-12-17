@@ -28,7 +28,7 @@ final class LedgerOpeningBalancesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerLedgerOpeningBalance|null
      */
-    public function delete(string $id, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesDeleteRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CustomerLedgerOpeningBalance
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesDeleteRequestBody::class);
         return $this->ctx->send(new Operation('ledgerOpeningBalances.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\LedgerOpeningBalances\\Item\\LedgerOpeningBalancesItemRequestBuilderDeleteRequestConfiguration', [], $request);
@@ -44,7 +44,7 @@ final class LedgerOpeningBalancesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerLedgerOpeningBalance|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CustomerLedgerOpeningBalance
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesPatchRequestBody::class);
         return $this->ctx->send(new Operation('ledgerOpeningBalances.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Item\LedgerOpeningBalancesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\LedgerOpeningBalances\\Item\\LedgerOpeningBalancesItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -59,7 +59,7 @@ final class LedgerOpeningBalancesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostResponse|null
      */
-    public function previewImport(\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function previewImport(\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewPostRequestBody::class);
         return $this->ctx->send(new Operation('ledgerOpeningBalances.previewImport', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\LedgerOpeningBalances\\Import\\Preview\\PreviewRequestBuilderPostRequestConfiguration', [], $request);
@@ -74,7 +74,7 @@ final class LedgerOpeningBalancesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostResponse|null
      */
-    public function import(\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function import(\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportPostRequestBody::class);
         return $this->ctx->send(new Operation('ledgerOpeningBalances.import', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\LedgerOpeningBalances\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\LedgerOpeningBalances\\Import\\ImportRequestBuilderPostRequestConfiguration', [], $request);

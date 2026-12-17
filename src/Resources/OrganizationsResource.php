@@ -29,7 +29,7 @@ final class OrganizationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('organizations.list', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Organizations\OrganizationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Organizations\\OrganizationsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -43,7 +43,7 @@ final class OrganizationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Organizations\Item\GetResponse|null
      */
-    public function get(string $id, RequestOptions|array|null $request = null): mixed
+    public function get(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Organizations\Item\GetResponse
     {
         return $this->ctx->send(new Operation('organizations.get', 'GET', false, true, ['%2Did'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Organizations\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Organizations\\Item\\ItemRequestBuilderGetRequestConfiguration', [], $request);
     }

@@ -9,8 +9,10 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-class TasksPostRequestBody implements AdditionalDataHolder, Parsable 
+class TasksPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<TasksPostRequestBody_actions>|null $actions The actions property
     */

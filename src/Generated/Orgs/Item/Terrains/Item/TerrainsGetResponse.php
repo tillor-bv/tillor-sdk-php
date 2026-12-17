@@ -16,8 +16,10 @@ use Tillor\Generated\Models\Reservation;
 use Tillor\Generated\Models\Task;
 use Tillor\Generated\Models\Thermostat;
 
-class TerrainsGetResponse implements AdditionalDataHolder, Parsable 
+class TerrainsGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

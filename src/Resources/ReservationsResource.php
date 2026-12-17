@@ -55,7 +55,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Reservations\ReservationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Reservations\ReservationsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Reservations\ReservationsPostRequestBody::class);
         return $this->ctx->send(new Operation('reservations.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\ReservationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\ReservationsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithRelations
     {
         return $this->ctx->send(new Operation('reservations.get', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\ItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -86,7 +86,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Reservations\Item\PutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Reservations\Item\PutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Reservations\Item\PutRequestBody::class);
         return $this->ctx->send(new Operation('reservations.update', 'PUT', true, true, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\ItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -101,7 +101,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function checkIn(string $id, RequestOptions|array|null $request = null): mixed
+    public function checkIn(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         return $this->ctx->send(new Operation('reservations.checkIn', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\CheckIn\CheckInRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\CheckIn\\CheckInRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -115,7 +115,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function checkOut(string $id, RequestOptions|array|null $request = null): mixed
+    public function checkOut(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         return $this->ctx->send(new Operation('reservations.checkOut', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\CheckOut\CheckOutRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\CheckOut\\CheckOutRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -129,7 +129,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function revertCheckOut(string $id, RequestOptions|array|null $request = null): mixed
+    public function revertCheckOut(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         return $this->ctx->send(new Operation('reservations.revertCheckOut', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\RevertCheckOut\RevertCheckOutRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\RevertCheckOut\\RevertCheckOutRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -143,7 +143,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function revertCheckIn(string $id, RequestOptions|array|null $request = null): mixed
+    public function revertCheckIn(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         return $this->ctx->send(new Operation('reservations.revertCheckIn', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\RevertCheckIn\RevertCheckInRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\RevertCheckIn\\RevertCheckInRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -157,7 +157,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function cancel(string $id, RequestOptions|array|null $request = null): mixed
+    public function cancel(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         return $this->ctx->send(new Operation('reservations.cancel', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -171,7 +171,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function revertCancel(string $id, RequestOptions|array|null $request = null): mixed
+    public function revertCancel(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         return $this->ctx->send(new Operation('reservations.revertCancel', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\RevertCancel\RevertCancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\RevertCancel\\RevertCancelRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -185,7 +185,7 @@ final class ReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Reservations\Item\Group\GroupGetResponse|null
      */
-    public function getGroup(string $id, RequestOptions|array|null $request = null): mixed
+    public function getGroup(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Reservations\Item\Group\GroupGetResponse
     {
         return $this->ctx->send(new Operation('reservations.getGroup', 'GET', true, true, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\Group\GroupRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\Group\\GroupRequestBuilderGetRequestConfiguration', [], $request);
     }

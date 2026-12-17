@@ -39,7 +39,7 @@ use Tillor\Resources\TillorResources;
  */
 class Tillor extends TillorResources
 {
-    public const VERSION = '0.8.0';
+    public const VERSION = '0.9.0';
 
     public const DEFAULT_BASE_URL = 'https://api.tillor.eu';
 
@@ -49,16 +49,17 @@ class Tillor extends TillorResources
      *     accessToken?: string,
      *     credentials?: callable(?string $organizationId, bool $forceRefresh): (AccessToken|string),
      *     organization?: string,
-     *     baseUrl?: string,
+     *     baseUrl?: string|null,
      *     timeout?: float,
      *     connectTimeout?: float,
      *     retry?: array{maxRetries?: int, baseDelay?: float, maxDelay?: float, maxRetryAfter?: float},
-     *     hooks?: array{onRequest?: callable(array): void, onResponse?: callable(array): void, onRetry?: callable(array): void, onError?: callable(array): void},
+     *     hooks?: array{onRequest?: callable(array<string, mixed>): void, onResponse?: callable(array<string, mixed>): void, onRetry?: callable(array<string, mixed>): void, onError?: callable(array<string, mixed>): void},
      *     appInfo?: string,
      *     handler?: callable,
      *     sleep?: callable(float): void,
      * } $options apiKey, accessToken or credentials (a callback per organization);
-     *     organization is an id or a slug; timeout (per attempt), connectTimeout (to set up the connection, per
+     *     organization is an id or a slug; baseUrl is the API root (empty or null: the default, a malformed one throws
+     *     TillorConfigurationException at the first request); timeout (per attempt), connectTimeout (to set up the connection, per
      *     attempt; unset leaves it to the HTTP handler) and retry delays are in seconds;
      *     handler replaces Guzzle's HTTP handler (proxies, tests).
      */
@@ -74,7 +75,16 @@ class Tillor extends TillorResources
         // The default sleep lets other calls run while one waits to retry inside concurrently().
         $sleep = isset($options['sleep']) ? \Closure::fromCallable($options['sleep']) : static fn (float $seconds) => Concurrency::sleep($seconds);
 
-        $baseUrl = self::normalizeBaseUrl($options['baseUrl'] ?? self::DEFAULT_BASE_URL);
+        // A malformed baseUrl fails the first request, not the constructor: a DI container that builds the
+        // client from an incomplete config must not fail every page that never calls the API.
+        $configurationError = null;
+        $givenBase = trim($options['baseUrl'] ?? '');
+        try {
+            $baseUrl = self::normalizeBaseUrl($givenBase === '' ? self::DEFAULT_BASE_URL : $givenBase);
+        } catch (TillorConfigurationException $e) {
+            $configurationError = $e->getMessage();
+            $baseUrl = self::DEFAULT_BASE_URL;
+        }
         // Redirects wrap the Tillor middleware, so every hop is checked and only the API host gets credentials.
         $stack = new HandlerStack($options['handler'] ?? GuzzleUtils::chooseHandler());
         $stack->push(KiotaMiddleware::parameterNamesDecoding(), 'kiotaParameterNamesDecoding');
@@ -105,7 +115,7 @@ class Tillor extends TillorResources
         if ($credentials->isEmpty()) {
             throw new TillorConfigurationException('Pass apiKey, accessToken or credentials to new Tillor().');
         }
-        parent::__construct(new ClientContext($adapter, $options['organization'] ?? null, $credentials));
+        parent::__construct(new ClientContext($adapter, $options['organization'] ?? null, $credentials, $configurationError));
     }
 
     /**
@@ -172,7 +182,7 @@ class Tillor extends TillorResources
     {
         $parts = parse_url($baseUrl);
         if ($parts === false || !in_array($parts['scheme'] ?? '', ['http', 'https'], true) || !isset($parts['host']) || isset($parts['query']) || isset($parts['fragment'])) {
-            throw new TillorConfigurationException("baseUrl must be an http(s) URL without query or fragment, like https://api.tillor.eu; got {$baseUrl}");
+            throw new TillorConfigurationException("baseUrl must be an http(s) URL without query or fragment, like https://api.tillor.eu; got '{$baseUrl}'");
         }
         $base = rtrim($baseUrl, '/');
         $path = rtrim($parts['path'] ?? '', '/');

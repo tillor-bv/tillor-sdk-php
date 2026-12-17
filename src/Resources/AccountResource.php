@@ -29,7 +29,7 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Me\MeGetResponse|null
      */
-    public function get(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): ?\Tillor\Generated\Account\Me\MeGetResponse
     {
         return $this->ctx->send(new Operation('account.get', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Me\MeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Me\\MeRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -43,7 +43,7 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\User|null
      */
-    public function updateLocale(\Tillor\Generated\Account\UpdateLocale\UpdateLocalePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function updateLocale(\Tillor\Generated\Account\UpdateLocale\UpdateLocalePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\User
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\UpdateLocale\UpdateLocalePostRequestBody::class);
         return $this->ctx->send(new Operation('account.updateLocale', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\UpdateLocale\UpdateLocaleRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\UpdateLocale\\UpdateLocaleRequestBuilderPostRequestConfiguration', [], $request);
@@ -58,7 +58,7 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\User|null
      */
-    public function updatePhone(\Tillor\Generated\Account\UpdatePhone\UpdatePhonePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function updatePhone(\Tillor\Generated\Account\UpdatePhone\UpdatePhonePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\User
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\UpdatePhone\UpdatePhonePostRequestBody::class);
         return $this->ctx->send(new Operation('account.updatePhone', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\UpdatePhone\UpdatePhoneRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\UpdatePhone\\UpdatePhoneRequestBuilderPostRequestConfiguration', [], $request);
@@ -72,7 +72,7 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Settings\SettingsGetResponse|null
      */
-    public function getSettings(RequestOptions|array|null $request = null): mixed
+    public function getSettings(RequestOptions|array|null $request = null): ?\Tillor\Generated\Account\Settings\SettingsGetResponse
     {
         return $this->ctx->send(new Operation('account.getSettings', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -86,7 +86,7 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\Settings\SettingsPostResponse|null
      */
-    public function updateSettings(\Tillor\Generated\Account\Settings\SettingsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function updateSettings(\Tillor\Generated\Account\Settings\SettingsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Account\Settings\SettingsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Account\Settings\SettingsPostRequestBody::class);
         return $this->ctx->send(new Operation('account.updateSettings', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\Account\Settings\SettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Account\\Settings\\SettingsRequestBuilderPostRequestConfiguration', [], $request);
@@ -101,7 +101,7 @@ final class AccountResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Account\User\Item\UserGetResponse|null
      */
-    public function getUser(string $id, RequestOptions|array|null $request = null): mixed
+    public function getUser(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Account\User\Item\UserGetResponse
     {
         return $this->ctx->send(new Operation('account.getUser', 'GET', false, true, ['id'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Account\User\Item\UserItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Account\\User\\Item\\UserItemRequestBuilderGetRequestConfiguration', [], $request);
     }

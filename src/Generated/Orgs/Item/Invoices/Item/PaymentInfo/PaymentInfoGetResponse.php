@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Tillor\Generated\Models\Payment;
 
-class PaymentInfoGetResponse implements AdditionalDataHolder, Parsable 
+class PaymentInfoGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var PaymentInfoGetResponse_acceptsPayments|null $acceptsPayments The acceptsPayments property
     */

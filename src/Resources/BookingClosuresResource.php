@@ -27,7 +27,7 @@ final class BookingClosuresResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresPostRequestBody::class);
         return $this->ctx->send(new Operation('booking.closures.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\ClosuresRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\ClosuresRequestBuilderPostRequestConfiguration', [], $request);
@@ -43,7 +43,7 @@ final class BookingClosuresResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresPutRequestBody::class);
         return $this->ctx->send(new Operation('booking.closures.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\Item\\ClosuresItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -58,7 +58,7 @@ final class BookingClosuresResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresDeleteResponse
     {
         return $this->ctx->send(new Operation('booking.closures.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Closures\Item\ClosuresItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Closures\\Item\\ClosuresItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

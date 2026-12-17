@@ -27,7 +27,7 @@ final class SearchResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Search\SearchGetResponse|null
      */
-    public function search(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function search(array $query, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Search\SearchGetResponse
     {
         return $this->ctx->send(new Operation('search.search', 'GET', true, true, [], 'organizationId', ['indexes' => false, 'query' => false, 'skip' => false, 'limit' => false, 'limits' => true, 'data' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Search\SearchRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Search\\SearchRequestBuilderGetRequestConfiguration', $query, $request);
     }

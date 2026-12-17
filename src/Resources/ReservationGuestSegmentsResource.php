@@ -27,7 +27,7 @@ final class ReservationGuestSegmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\ReservationGuestSegment>|null
      */
-    public function list(string $reservationId, RequestOptions|array|null $request = null): mixed
+    public function list(string $reservationId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('reservationGuestSegments.list', 'GET', true, true, ['%2Did'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\GuestSegmentsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\GuestSegments\\GuestSegmentsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class ReservationGuestSegmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGuestSegment|null
      */
-    public function upsert(string $reservationId, \Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\GuestSegmentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function upsert(string $reservationId, \Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\GuestSegmentsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationGuestSegment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\GuestSegmentsPostRequestBody::class);
         return $this->ctx->send(new Operation('reservationGuestSegments.upsert', 'POST', true, false, ['%2Did'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\GuestSegmentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\GuestSegments\\GuestSegmentsRequestBuilderPostRequestConfiguration', [], $request);
@@ -58,7 +58,7 @@ final class ReservationGuestSegmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\Item\GuestSegmentsDeleteResponse|null
      */
-    public function delete(string $reservationId, string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $reservationId, string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\Item\GuestSegmentsDeleteResponse
     {
         return $this->ctx->send(new Operation('reservationGuestSegments.delete', 'DELETE', true, true, ['%2Did', 'id'], 'organizationId', []), [$reservationId, $id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Reservations\Item\GuestSegments\Item\GuestSegmentsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Reservations\\Item\\GuestSegments\\Item\\GuestSegmentsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

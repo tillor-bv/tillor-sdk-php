@@ -55,7 +55,7 @@ final class AuditResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function export(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function export(array $query, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('audit.export', 'GET', true, true, [], 'organizationId', ['from' => false, 'to' => false, 'format' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Audit\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Audit\\Export\\ExportRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -68,7 +68,7 @@ final class AuditResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Audit\Integrity\IntegrityGetResponse|null
      */
-    public function getIntegrity(RequestOptions|array|null $request = null): mixed
+    public function getIntegrity(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Audit\Integrity\IntegrityGetResponse
     {
         return $this->ctx->send(new Operation('audit.getIntegrity', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Audit\Integrity\IntegrityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Audit\\Integrity\\IntegrityRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -82,7 +82,7 @@ final class AuditResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Audit\Entries\Item\Integrity\IntegrityGetResponse|null
      */
-    public function getEntryIntegrity(string $auditLogId, RequestOptions|array|null $request = null): mixed
+    public function getEntryIntegrity(string $auditLogId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Audit\Entries\Item\Integrity\IntegrityGetResponse
     {
         return $this->ctx->send(new Operation('audit.getEntryIntegrity', 'GET', true, true, ['auditLogId'], 'organizationId', []), [$auditLogId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Audit\Entries\Item\Integrity\IntegrityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Audit\\Entries\\Item\\Integrity\\IntegrityRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -97,7 +97,7 @@ final class AuditResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\EventLogWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\EventLogWithRelations
     {
         return $this->ctx->send(new Operation('audit.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Audit\Item\AuditItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Audit\\Item\\AuditItemRequestBuilderGetRequestConfiguration', $query, $request);
     }

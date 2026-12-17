@@ -58,7 +58,7 @@ final class CustomerMandatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Mandates\MandatesPostResponse|null
      */
-    public function create(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Mandates\MandatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Mandates\MandatesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\Mandates\MandatesPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\Mandates\MandatesPostRequestBody::class);
         return $this->ctx->send(new Operation('customerMandates.create', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Mandates\MandatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Mandates\\MandatesRequestBuilderPostRequestConfiguration', [], $request);

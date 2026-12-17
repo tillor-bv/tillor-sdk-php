@@ -2,7 +2,9 @@
 
 // Forked from microsoft/kiota-serialization-json-php 2.3.1 (MIT, Copyright (c) Microsoft Corporation).
 // Change: an enum value this SDK version does not know parses to null instead of throwing, so a
-// value added to the API later does not break every response that carries it.
+// value added to the API later does not break every response that carries it. It also notes which keys
+// each object had on the wire (ModelArray), so toArray() keeps a null that came and leaves out a key
+// that did not.
 
 
 namespace Tillor\Internal;
@@ -159,6 +161,9 @@ final class JsonParseNode implements ParseNode
             $additionalData = $result->getAdditionalData() ?? [];
         }
         if (is_array($this->jsonNode)) {
+            if (!array_is_list($this->jsonNode) || $this->jsonNode === []) {
+                ModelArray::received($result, array_map('strval', array_keys($this->jsonNode)));
+            }
             foreach ($this->jsonNode as $key => $value) {
                 $deserializer = $fieldDeserializers[$key] ?? null;
 

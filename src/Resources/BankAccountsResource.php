@@ -26,7 +26,7 @@ final class BankAccountsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\BankAccounts\BankAccounts>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('bankAccounts.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\BankAccounts\BankAccountsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\BankAccounts\\BankAccountsRequestBuilderGetRequestConfiguration', [], $request);
     }

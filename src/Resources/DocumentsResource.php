@@ -56,7 +56,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DocumentWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\DocumentWithRelations
     {
         return $this->ctx->send(new Operation('documents.get', 'GET', true, true, ['document%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\Item\DocumentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\Item\\DocumentItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -71,7 +71,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Documents\Item\DocumentPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Documents\Item\DocumentPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Document
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Documents\Item\DocumentPutRequestBody::class);
         return $this->ctx->send(new Operation('documents.update', 'PUT', true, true, ['document%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\Item\DocumentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\Item\\DocumentItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -86,7 +86,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('documents.delete', 'DELETE', true, true, ['document%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\Item\DocumentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\Item\\DocumentItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -129,7 +129,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Documents\Item\Preview\PreviewPostResponse|null
      */
-    public function ensurePreview(string $documentId, RequestOptions|array|null $request = null): mixed
+    public function ensurePreview(string $documentId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Documents\Item\Preview\PreviewPostResponse
     {
         return $this->ctx->send(new Operation('documents.ensurePreview', 'POST', true, false, ['document%2Did'], 'organizationId', []), [$documentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\Item\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\Item\\Preview\\PreviewRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -143,7 +143,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
-    public function archive(string $id, RequestOptions|array|null $request = null): mixed
+    public function archive(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Document
     {
         return $this->ctx->send(new Operation('documents.archive', 'POST', true, false, ['document%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\Item\Archive\ArchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\Item\\Archive\\ArchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -157,7 +157,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
-    public function unarchive(string $id, RequestOptions|array|null $request = null): mixed
+    public function unarchive(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Document
     {
         return $this->ctx->send(new Operation('documents.unarchive', 'POST', true, false, ['document%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\Item\Unarchive\UnarchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\Item\\Unarchive\\UnarchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -171,7 +171,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
-    public function upload(array $body, RequestOptions|array|null $request = null): mixed
+    public function upload(array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Document
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('documents.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\Upload\\UploadRequestBuilderPostRequestConfiguration', [], $request);
@@ -186,7 +186,7 @@ final class DocumentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Document|null
      */
-    public function restoreFromTemp(\Tillor\Generated\Orgs\Item\Documents\RestoreFromTemp\RestoreFromTempPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function restoreFromTemp(\Tillor\Generated\Orgs\Item\Documents\RestoreFromTemp\RestoreFromTempPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Document
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Documents\RestoreFromTemp\RestoreFromTempPostRequestBody::class);
         return $this->ctx->send(new Operation('documents.restoreFromTemp', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Documents\RestoreFromTemp\RestoreFromTempRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Documents\\RestoreFromTemp\\RestoreFromTempRequestBuilderPostRequestConfiguration', [], $request);

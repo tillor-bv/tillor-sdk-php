@@ -27,7 +27,7 @@ final class CustomersContactsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Contact>|null
      */
-    public function list(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function list(string $customerId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customers.contacts.list', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Contacts\ContactsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Contacts\\ContactsRequestBuilderGetRequestConfiguration', [], $request);
     }

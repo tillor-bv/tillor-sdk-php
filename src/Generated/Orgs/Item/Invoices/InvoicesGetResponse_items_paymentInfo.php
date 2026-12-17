@@ -11,8 +11,10 @@ use Tillor\Generated\Models\Payment;
 /**
  * Only in the response when the request has `include=paymentInfo`.
 */
-class InvoicesGetResponse_items_paymentInfo implements AdditionalDataHolder, Parsable 
+class InvoicesGetResponse_items_paymentInfo implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var InvoicesGetResponse_items_paymentInfo_acceptsPayments|null $acceptsPayments The acceptsPayments property
     */

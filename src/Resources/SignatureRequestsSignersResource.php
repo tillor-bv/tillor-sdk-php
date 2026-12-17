@@ -27,7 +27,7 @@ final class SignatureRequestsSignersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function remind(string $signerId, RequestOptions|array|null $request = null): mixed
+    public function remind(string $signerId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('signatureRequests.signers.remind', 'POST', true, false, ['signerId'], 'organizationId', []), [$signerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\Remind\RemindRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Signers\\Item\\Remind\\RemindRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class SignatureRequestsSignersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function sendToTablet(string $signerId, \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function sendToTablet(string $signerId, \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletPostRequestBody::class);
         return $this->ctx->send(new Operation('signatureRequests.signers.sendToTablet', 'POST', true, false, ['signerId'], 'organizationId', []), [$signerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\SendToTablet\SendToTabletRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Signers\\Item\\SendToTablet\\SendToTabletRequestBuilderPostRequestConfiguration', [], $request);
@@ -57,7 +57,7 @@ final class SignatureRequestsSignersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\TabletSession\TabletSessionPostResponse|null
      */
-    public function startTabletSession(string $signerId, RequestOptions|array|null $request = null): mixed
+    public function startTabletSession(string $signerId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\TabletSession\TabletSessionPostResponse
     {
         return $this->ctx->send(new Operation('signatureRequests.signers.startTabletSession', 'POST', true, false, ['signerId'], 'organizationId', []), [$signerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Signers\Item\TabletSession\TabletSessionRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Signers\\Item\\TabletSession\\TabletSessionRequestBuilderPostRequestConfiguration', [], $request);
     }

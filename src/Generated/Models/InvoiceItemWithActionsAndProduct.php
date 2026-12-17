@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class InvoiceItemWithActionsAndProduct implements AdditionalDataHolder, Parsable 
+class InvoiceItemWithActionsAndProduct implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<InvoiceItemAction>|null $actions The actions property
     */

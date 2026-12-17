@@ -16,8 +16,10 @@ use Tillor\Generated\Models\MeterConsumptionBatch;
 use Tillor\Generated\Models\MeterReading;
 use Tillor\Generated\Models\Task;
 
-class WithMeterGetResponse implements AdditionalDataHolder, Parsable 
+class WithMeterGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

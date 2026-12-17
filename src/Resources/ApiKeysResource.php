@@ -26,7 +26,7 @@ final class ApiKeysResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\ApiKey>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('apiKeys.list', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\ApiKeys\ApiKeysRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\ApiKeys\\ApiKeysRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class ApiKeysResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Create|null
      */
-    public function create(\Tillor\Generated\ApiKeys\ApiKeysPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\ApiKeys\ApiKeysPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Create
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\ApiKeys\ApiKeysPostRequestBody::class);
         return $this->ctx->send(new Operation('apiKeys.create', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\ApiKeys\ApiKeysRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\ApiKeys\\ApiKeysRequestBuilderPostRequestConfiguration', [], $request);
@@ -56,7 +56,7 @@ final class ApiKeysResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ApiKey|null
      */
-    public function update(string $id, \Tillor\Generated\ApiKeys\Item\ApiKeysPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\ApiKeys\Item\ApiKeysPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ApiKey
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\ApiKeys\Item\ApiKeysPutRequestBody::class);
         return $this->ctx->send(new Operation('apiKeys.update', 'PUT', false, true, ['id'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\ApiKeys\Item\ApiKeysItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\ApiKeys\\Item\\ApiKeysItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class ApiKeysResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\ApiKeys\Item\ApiKeysDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\ApiKeys\Item\ApiKeysDeleteResponse
     {
         return $this->ctx->send(new Operation('apiKeys.delete', 'DELETE', false, true, ['id'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\ApiKeys\Item\ApiKeysItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\ApiKeys\\Item\\ApiKeysItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -85,7 +85,7 @@ final class ApiKeysResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Create|null
      */
-    public function renew(string $id, RequestOptions|array|null $request = null): mixed
+    public function renew(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Create
     {
         return $this->ctx->send(new Operation('apiKeys.renew', 'POST', false, false, ['id'], null, []), [$id], static fn ($a, array $p) => new \Tillor\Generated\ApiKeys\Item\Renew\RenewRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\ApiKeys\\Item\\Renew\\RenewRequestBuilderPostRequestConfiguration', [], $request);
     }

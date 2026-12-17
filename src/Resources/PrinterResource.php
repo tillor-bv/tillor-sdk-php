@@ -27,7 +27,7 @@ final class PrinterResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostResponse|null
      */
-    public function printPdf(\Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function printPdf(\Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody::class);
         return $this->ctx->send(new Operation('printer.printPdf', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Printer\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', [], $request);

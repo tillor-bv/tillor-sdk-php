@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class AccessMethodWithRelations implements AdditionalDataHolder, Parsable 
+class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<AccessLogEntry>|null $accessLogEntries Only in the response when the request has `include=accessLogEntries`.
     */

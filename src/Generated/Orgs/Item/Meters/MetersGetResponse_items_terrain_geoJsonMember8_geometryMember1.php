@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-class MetersGetResponse_items_terrain_geoJsonMember8_geometryMember1 implements AdditionalDataHolder, Parsable 
+class MetersGetResponse_items_terrain_geoJsonMember8_geometryMember1 implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

@@ -27,7 +27,7 @@ final class TasksTimeEntriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\TaskTimeEntryWithUser>|null
      */
-    public function list(string $taskId, RequestOptions|array|null $request = null): mixed
+    public function list(string $taskId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('tasks.timeEntries.list', 'GET', true, true, ['%2Did'], 'organizationId', []), [$taskId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\TimeEntries\\TimeEntriesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class TasksTimeEntriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskTimeEntryWithUser|null
      */
-    public function create(string $taskId, \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(string $taskId, \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskTimeEntryWithUser
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesPostRequestBody::class);
         return $this->ctx->send(new Operation('tasks.timeEntries.create', 'POST', true, false, ['%2Did'], 'organizationId', []), [$taskId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\TimeEntries\TimeEntriesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\TimeEntries\\TimeEntriesRequestBuilderPostRequestConfiguration', [], $request);
@@ -57,7 +57,7 @@ final class TasksTimeEntriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskTimeEntry|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskTimeEntry
     {
         return $this->ctx->send(new Operation('tasks.timeEntries.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\TimeEntries\Item\TimeEntriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\TimeEntries\\Item\\TimeEntriesItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

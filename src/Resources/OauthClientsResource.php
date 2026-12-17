@@ -26,7 +26,7 @@ final class OauthClientsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\OAuthClient>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('oauthClients.list', 'GET', false, true, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\OauthClientsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\OauthClients\\OauthClientsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class OauthClientsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\OauthClients\OauthClientsPostResponse|null
      */
-    public function create(\Tillor\Generated\OauthClients\OauthClientsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\OauthClients\OauthClientsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\OauthClients\OauthClientsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\OauthClients\OauthClientsPostRequestBody::class);
         return $this->ctx->send(new Operation('oauthClients.create', 'POST', false, false, [], null, []), [], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\OauthClientsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\OauthClients\\OauthClientsRequestBuilderPostRequestConfiguration', [], $request);
@@ -56,7 +56,7 @@ final class OauthClientsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\OAuthClient|null
      */
-    public function update(string $clientId, \Tillor\Generated\OauthClients\Item\WithClientPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $clientId, \Tillor\Generated\OauthClients\Item\WithClientPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\OAuthClient
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\OauthClients\Item\WithClientPutRequestBody::class);
         return $this->ctx->send(new Operation('oauthClients.update', 'PUT', false, true, ['clientId'], null, []), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\WithClientItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\OauthClients\\Item\\WithClientItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class OauthClientsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\OauthClients\Item\WithClientDeleteResponse|null
      */
-    public function delete(string $clientId, RequestOptions|array|null $request = null): mixed
+    public function delete(string $clientId, RequestOptions|array|null $request = null): ?\Tillor\Generated\OauthClients\Item\WithClientDeleteResponse
     {
         return $this->ctx->send(new Operation('oauthClients.delete', 'DELETE', false, true, ['clientId'], null, []), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\WithClientItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\OauthClients\\Item\\WithClientItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -85,7 +85,7 @@ final class OauthClientsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\OauthClients\Item\RotateSecret\RotateSecretPostResponse|null
      */
-    public function rotateSecret(string $clientId, RequestOptions|array|null $request = null): mixed
+    public function rotateSecret(string $clientId, RequestOptions|array|null $request = null): ?\Tillor\Generated\OauthClients\Item\RotateSecret\RotateSecretPostResponse
     {
         return $this->ctx->send(new Operation('oauthClients.rotateSecret', 'POST', false, false, ['clientId'], null, []), [$clientId], static fn ($a, array $p) => new \Tillor\Generated\OauthClients\Item\RotateSecret\RotateSecretRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\OauthClients\\Item\\RotateSecret\\RotateSecretRequestBuilderPostRequestConfiguration', [], $request);
     }

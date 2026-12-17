@@ -27,7 +27,7 @@ final class PeppolResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PeppolDirectoryResponse|null
      */
-    public function lookupDirectory(\Tillor\Generated\Orgs\Item\Peppol\Directory\Lookup\LookupPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function lookupDirectory(\Tillor\Generated\Orgs\Item\Peppol\Directory\Lookup\LookupPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PeppolDirectoryResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Peppol\Directory\Lookup\LookupPostRequestBody::class);
         return $this->ctx->send(new Operation('peppol.lookupDirectory', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Peppol\Directory\Lookup\LookupRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Peppol\\Directory\\Lookup\\LookupRequestBuilderPostRequestConfiguration', [], $request);
@@ -42,7 +42,7 @@ final class PeppolResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PeppolDirectoryResponse|null
      */
-    public function lookupDirectoryByCustomer(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function lookupDirectoryByCustomer(array $query, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PeppolDirectoryResponse
     {
         return $this->ctx->send(new Operation('peppol.lookupDirectoryByCustomer', 'GET', true, true, [], 'organizationId', ['customerId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Peppol\Directory\Lookup\Customer\CustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Peppol\\Directory\\Lookup\\Customer\\CustomerRequestBuilderGetRequestConfiguration', $query, $request);
     }

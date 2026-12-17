@@ -27,7 +27,7 @@ final class WeatherResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Weather\WeatherGetResponse|null
      */
-    public function listDaily(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listDaily(array $query, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Weather\WeatherGetResponse
     {
         return $this->ctx->send(new Operation('weather.listDaily', 'GET', true, true, [], 'organizationId', ['from' => false, 'to' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Weather\WeatherRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Weather\\WeatherRequestBuilderGetRequestConfiguration', $query, $request);
     }

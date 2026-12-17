@@ -26,7 +26,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundGetResponse|null
      */
-    public function get(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundGetResponse
     {
         return $this->ctx->send(new Operation('organizationSettings.walletPassBackground.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\WalletPassBackgroundRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
-    public function upload(array $body, RequestOptions|array|null $request = null): mixed
+    public function upload(array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\DeleteWalletPassBackground
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('organizationSettings.walletPassBackground.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\WalletPassBackgroundRequestBuilderPostRequestConfiguration', [], $request);
@@ -55,7 +55,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
-    public function delete(\Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function delete(\Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\DeleteWalletPassBackground
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundDeleteRequestBody::class);
         return $this->ctx->send(new Operation('organizationSettings.walletPassBackground.delete', 'DELETE', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\WalletPassBackgroundRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\WalletPassBackgroundRequestBuilderDeleteRequestConfiguration', [], $request);
@@ -69,7 +69,7 @@ final class OrganizationSettingsWalletPassBackgroundResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getPreview(RequestOptions|array|null $request = null): mixed
+    public function getPreview(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('organizationSettings.walletPassBackground.getPreview', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\WalletPassBackground\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\WalletPassBackground\\Preview\\PreviewRequestBuilderGetRequestConfiguration', [], $request);
     }

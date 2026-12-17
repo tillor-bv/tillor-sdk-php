@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class ConnectionGetResponse_lastHandshake implements Parsable 
+class ConnectionGetResponse_lastHandshake implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var DateTime|null $lastHandshakeAt The lastHandshakeAt property
     */

@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-class OrganizationSettingsPatchRequestBody implements Parsable 
+class OrganizationSettingsPatchRequestBody implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var float|null $autoGenerateUtilityInvoicesMinimumAmount The autoGenerateUtilityInvoicesMinimumAmount property
     */

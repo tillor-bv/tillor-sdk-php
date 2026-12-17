@@ -29,7 +29,7 @@ final class NativeDevicesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\NativeDevices\NativeDevices>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('nativeDevices.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\NativeDevicesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\NativeDevicesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -43,7 +43,7 @@ final class NativeDevicesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesGetResponse|null
      */
-    public function get(string $id, RequestOptions|array|null $request = null): mixed
+    public function get(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesGetResponse
     {
         return $this->ctx->send(new Operation('nativeDevices.get', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -57,7 +57,7 @@ final class NativeDevicesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesDeleteResponse
     {
         return $this->ctx->send(new Operation('nativeDevices.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -72,7 +72,7 @@ final class NativeDevicesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NativeDevice|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\NativeDevice
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesPatchRequestBody::class);
         return $this->ctx->send(new Operation('nativeDevices.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\NativeDevicesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\NativeDevicesItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -87,7 +87,7 @@ final class NativeDevicesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\Screenshot\ScreenshotGetResponse|null
      */
-    public function getScreenshot(string $id, RequestOptions|array|null $request = null): mixed
+    public function getScreenshot(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDevices\Item\Screenshot\ScreenshotGetResponse
     {
         return $this->ctx->send(new Operation('nativeDevices.getScreenshot', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\Screenshot\ScreenshotRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\Screenshot\\ScreenshotRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -101,7 +101,7 @@ final class NativeDevicesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\NativeDevice>|null
      */
-    public function applyConfigToSameKind(string $id, RequestOptions|array|null $request = null): mixed
+    public function applyConfigToSameKind(string $id, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('nativeDevices.applyConfigToSameKind', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\ApplyToSameKind\ApplyToSameKindRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\ApplyToSameKind\\ApplyToSameKindRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -116,7 +116,7 @@ final class NativeDevicesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostResponse|null
      */
-    public function sendCommand(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function sendCommand(string $id, \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandPostRequestBody::class);
         return $this->ctx->send(new Operation('nativeDevices.sendCommand', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Item\Command\CommandRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Item\\Command\\CommandRequestBuilderPostRequestConfiguration', [], $request);

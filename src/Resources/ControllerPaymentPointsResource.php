@@ -55,7 +55,7 @@ final class ControllerPaymentPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsPostRequestBody::class);
         return $this->ctx->send(new Operation('controllerPaymentPoints.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\ControllerPaymentPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\ControllerPaymentPointsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class ControllerPaymentPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsGetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsGetResponse
     {
         return $this->ctx->send(new Operation('controllerPaymentPoints.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class ControllerPaymentPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsDeleteResponse
     {
         return $this->ctx->send(new Operation('controllerPaymentPoints.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -100,7 +100,7 @@ final class ControllerPaymentPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsPatchResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsPatchRequestBody::class);
         return $this->ctx->send(new Operation('controllerPaymentPoints.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerPaymentPoints\Item\ControllerPaymentPointsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerPaymentPoints\\Item\\ControllerPaymentPointsItemRequestBuilderPatchRequestConfiguration', [], $request);

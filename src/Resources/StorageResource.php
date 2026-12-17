@@ -27,7 +27,7 @@ final class StorageResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getPreview(string $token, RequestOptions|array|null $request = null): mixed
+    public function getPreview(string $token, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('storage.getPreview', 'GET', false, true, ['token'], null, []), [$token], static fn ($a, array $p) => new \Tillor\Generated\Storage\Preview\Item\WithTokenItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Storage\\Preview\\Item\\WithTokenItemRequestBuilderGetRequestConfiguration', [], $request);
     }

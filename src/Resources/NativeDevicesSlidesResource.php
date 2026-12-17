@@ -27,7 +27,7 @@ final class NativeDevicesSlidesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDevices\Slides\SlidesPostResponse|null
      */
-    public function upload(array $body, RequestOptions|array|null $request = null): mixed
+    public function upload(array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDevices\Slides\SlidesPostResponse
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('nativeDevices.slides.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDevices\Slides\SlidesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDevices\\Slides\\SlidesRequestBuilderPostRequestConfiguration', [], $request);

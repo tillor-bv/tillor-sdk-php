@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PaymentWithRelations implements AdditionalDataHolder, Parsable 
+class PaymentWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var PaymentWithRelations_accountingSoftwareProvider|null $accountingSoftwareProvider The accountingSoftwareProvider property
     */

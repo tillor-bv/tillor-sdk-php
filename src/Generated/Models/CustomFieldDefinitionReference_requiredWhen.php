@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes CustomFieldDefinitionReference_requiredWhenMember1, CustomFieldDefinitionVisibleWhenGroup
 */
-class CustomFieldDefinitionReference_requiredWhen implements ComposedTypeWrapper, Parsable 
+class CustomFieldDefinitionReference_requiredWhen implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CustomFieldDefinitionReference_requiredWhenMember1|null $customFieldDefinitionReference_requiredWhenMember1 Composed type representation for type CustomFieldDefinitionReference_requiredWhenMember1
     */

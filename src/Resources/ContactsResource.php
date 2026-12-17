@@ -27,7 +27,7 @@ final class ContactsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Contacts\Contacts>|null
      */
-    public function list(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function list(array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('contacts.list', 'GET', true, true, [], 'organizationId', ['search' => false, 'limit' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Contacts\ContactsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Contacts\\ContactsRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -41,7 +41,7 @@ final class ContactsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Contacts\ContactsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Contacts\ContactsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Contact
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Contacts\ContactsPostRequestBody::class);
         return $this->ctx->send(new Operation('contacts.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Contacts\ContactsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Contacts\\ContactsRequestBuilderPostRequestConfiguration', [], $request);
@@ -56,7 +56,7 @@ final class ContactsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsGetResponse|null
      */
-    public function get(string $id, RequestOptions|array|null $request = null): mixed
+    public function get(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Contacts\Item\ContactsGetResponse
     {
         return $this->ctx->send(new Operation('contacts.get', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Contacts\\Item\\ContactsItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -70,7 +70,7 @@ final class ContactsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Contact
     {
         return $this->ctx->send(new Operation('contacts.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Contacts\\Item\\ContactsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -85,7 +85,7 @@ final class ContactsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Contact
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsPatchRequestBody::class);
         return $this->ctx->send(new Operation('contacts.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Contacts\Item\ContactsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Contacts\\Item\\ContactsItemRequestBuilderPatchRequestConfiguration', [], $request);

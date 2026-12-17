@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class AccessControllersPostRequestBody_accessPointLinks implements AdditionalDataHolder, Parsable 
+class AccessControllersPostRequestBody_accessPointLinks implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var string|null $accessPointId The accessPointId property
     */

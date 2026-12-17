@@ -9,8 +9,10 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-class ReservationWithRelations implements AdditionalDataHolder, Parsable 
+class ReservationWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<AccessMethod>|null $accessMethods Only in the response when the request has `include=accessMethods`.
     */

@@ -27,7 +27,7 @@ final class InboxMessagesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function send(\Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function send(\Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesPostRequestBody::class);
         return $this->ctx->send(new Operation('inbox.messages.send', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\MessagesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\MessagesRequestBuilderPostRequestConfiguration', [], $request);
@@ -42,7 +42,7 @@ final class InboxMessagesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         return $this->ctx->send(new Operation('inbox.messages.delete', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\Delete\DeleteRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\Item\\Delete\\DeleteRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -57,7 +57,7 @@ final class InboxMessagesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesPatchRequestBody::class);
         return $this->ctx->send(new Operation('inbox.messages.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Messages\Item\MessagesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Messages\\Item\\MessagesItemRequestBuilderPatchRequestConfiguration', [], $request);

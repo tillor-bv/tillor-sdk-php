@@ -42,7 +42,11 @@ final class JsonBodyWriter implements SerializationWriter
         self::$bodies[$model] = $body;
     }
 
-    /** The JSON of a plain-array body, with dates, enums and models inside it written the way the API reads them. */
+    /**
+     * The JSON of a plain-array body, with dates, enums and models inside it written the way the API reads them.
+     *
+     * @param array<array-key, mixed> $body
+     */
     public static function encode(array $body): string
     {
         try {

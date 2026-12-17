@@ -56,7 +56,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\IdentityDocumentScanWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\IdentityDocumentScanWithRelations
     {
         return $this->ctx->send(new Operation('identityDocumentScans.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\IdentityDocumentScansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\IdentityDocumentScansItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -70,7 +70,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('identityDocumentScans.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\IdentityDocumentScansItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\IdentityDocumentScansItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -85,7 +85,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function download(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function download(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('identityDocumentScans.download', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Download\DownloadRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Download\\DownloadRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -100,7 +100,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getRaster(string $id, string $kind, RequestOptions|array|null $request = null): mixed
+    public function getRaster(string $id, string $kind, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('identityDocumentScans.getRaster', 'GET', true, true, ['id', 'kind'], 'organizationId', []), [$id, $kind], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Raster\Item\WithKindItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Raster\\Item\\WithKindItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -115,7 +115,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getPdf(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getPdf(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('identityDocumentScans.getPdf', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Pdf\\PdfRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -129,7 +129,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\PrintPdf\PrintPdfPostResponse|null
      */
-    public function printPdf(string $id, RequestOptions|array|null $request = null): mixed
+    public function printPdf(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\PrintPdf\PrintPdfPostResponse
     {
         return $this->ctx->send(new Operation('identityDocumentScans.printPdf', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\PrintPdf\PrintPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\PrintPdf\\PrintPdfRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -143,7 +143,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\NameMatchSuggestions\NameMatchSuggestionsGetResponse|null
      */
-    public function getNameMatchSuggestions(string $id, RequestOptions|array|null $request = null): mixed
+    public function getNameMatchSuggestions(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\NameMatchSuggestions\NameMatchSuggestionsGetResponse
     {
         return $this->ctx->send(new Operation('identityDocumentScans.getNameMatchSuggestions', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\NameMatchSuggestions\NameMatchSuggestionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\NameMatchSuggestions\\NameMatchSuggestionsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -158,7 +158,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostResponse|null
      */
-    public function assignToCustomer(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function assignToCustomer(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerPostRequestBody::class);
         return $this->ctx->send(new Operation('identityDocumentScans.assignToCustomer', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignCustomer\AssignCustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\AssignCustomer\\AssignCustomerRequestBuilderPostRequestConfiguration', [], $request);
@@ -174,7 +174,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostResponse|null
      */
-    public function assignToContact(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function assignToContact(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactPostRequestBody::class);
         return $this->ctx->send(new Operation('identityDocumentScans.assignToContact', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\AssignContact\AssignContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\AssignContact\\AssignContactRequestBuilderPostRequestConfiguration', [], $request);
@@ -189,7 +189,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
-    public function createCustomer(string $id, RequestOptions|array|null $request = null): mixed
+    public function createCustomer(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Customer
     {
         return $this->ctx->send(new Operation('identityDocumentScans.createCustomer', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateCustomer\CreateCustomerRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\CreateCustomer\\CreateCustomerRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -204,7 +204,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Contact|null
      */
-    public function createContact(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function createContact(string $id, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Contact
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactPostRequestBody::class);
         return $this->ctx->send(new Operation('identityDocumentScans.createContact', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\CreateContact\CreateContactRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\CreateContact\\CreateContactRequestBuilderPostRequestConfiguration', [], $request);
@@ -219,7 +219,7 @@ final class IdentityDocumentScansResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Unlink\UnlinkPostResponse|null
      */
-    public function unlink(string $id, RequestOptions|array|null $request = null): mixed
+    public function unlink(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Unlink\UnlinkPostResponse
     {
         return $this->ctx->send(new Operation('identityDocumentScans.unlink', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentScans\Item\Unlink\UnlinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentScans\\Item\\Unlink\\UnlinkRequestBuilderPostRequestConfiguration', [], $request);
     }

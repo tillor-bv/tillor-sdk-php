@@ -28,7 +28,7 @@ final class PaymentGroupsPaymentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
-    public function add(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function add(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PaymentGroup
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsPostRequestBody::class);
         return $this->ctx->send(new Operation('paymentGroups.payments.add', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);
@@ -44,7 +44,7 @@ final class PaymentGroupsPaymentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentGroup|null
      */
-    public function remove(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function remove(string $id, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PaymentGroup
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsDeleteRequestBody::class);
         return $this->ctx->send(new Operation('paymentGroups.payments.remove', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentGroups\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\PaymentGroups\\Item\\Payments\\PaymentsRequestBuilderDeleteRequestConfiguration', [], $request);

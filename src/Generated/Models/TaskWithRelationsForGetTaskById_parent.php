@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=parent`.
 */
-class TaskWithRelationsForGetTaskById_parent implements AdditionalDataHolder, Parsable 
+class TaskWithRelationsForGetTaskById_parent implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var DateTime|null $actionChosenAt The actionChosenAt property
     */

@@ -11,8 +11,10 @@ use Tillor\Generated\Models\AuditLog;
 use Tillor\Generated\Models\Controller;
 use Tillor\Generated\Models\EventLog;
 
-class ControllerTariffPlansGetResponse implements AdditionalDataHolder, Parsable 
+class ControllerTariffPlansGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

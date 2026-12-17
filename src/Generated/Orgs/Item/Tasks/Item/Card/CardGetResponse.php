@@ -16,8 +16,10 @@ use Tillor\Generated\Models\TaskViewTaskWithView;
 use Tillor\Generated\Models\TaskVoipCalls;
 use Tillor\Generated\Models\User;
 
-class CardGetResponse implements AdditionalDataHolder, Parsable 
+class CardGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var DateTime|null $actionChosenAt The actionChosenAt property
     */

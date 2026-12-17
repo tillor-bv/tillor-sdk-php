@@ -55,7 +55,7 @@ final class TerrainTypesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TerrainType|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\TerrainTypes\TerrainTypesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\TerrainTypes\TerrainTypesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TerrainType
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TerrainTypes\TerrainTypesPostRequestBody::class);
         return $this->ctx->send(new Operation('terrainTypes.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TerrainTypes\TerrainTypesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TerrainTypes\\TerrainTypesRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class TerrainTypesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesGetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesGetResponse
     {
         return $this->ctx->send(new Operation('terrainTypes.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TerrainTypes\\Item\\TerrainTypesItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -86,7 +86,7 @@ final class TerrainTypesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TerrainType|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TerrainType
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesPutRequestBody::class);
         return $this->ctx->send(new Operation('terrainTypes.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TerrainTypes\\Item\\TerrainTypesItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -101,7 +101,7 @@ final class TerrainTypesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TerrainType|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TerrainType
     {
         return $this->ctx->send(new Operation('terrainTypes.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TerrainTypes\Item\TerrainTypesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TerrainTypes\\Item\\TerrainTypesItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

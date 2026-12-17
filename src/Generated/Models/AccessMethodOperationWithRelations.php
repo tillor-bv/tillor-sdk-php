@@ -9,8 +9,10 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-class AccessMethodOperationWithRelations implements AdditionalDataHolder, Parsable 
+class AccessMethodOperationWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var AccessMethodOperationWithRelations_accessController|null $accessController Only in the response when the request has `include=accessController`.
     */

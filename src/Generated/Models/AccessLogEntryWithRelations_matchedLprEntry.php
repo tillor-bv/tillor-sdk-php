@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=matchedLprEntry`.
 */
-class AccessLogEntryWithRelations_matchedLprEntry implements AdditionalDataHolder, Parsable 
+class AccessLogEntryWithRelations_matchedLprEntry implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var string|null $accessMethodId The accessMethodId property
     */

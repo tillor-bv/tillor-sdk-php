@@ -6,8 +6,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class OrganizationSettingsPatchRequestBody_openingHoursSchedule_exceptions implements Parsable 
+class OrganizationSettingsPatchRequestBody_openingHoursSchedule_exceptions implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<OrganizationSettingsPatchRequestBody_openingHoursSchedule_exceptions_blocks>|null $blocks The blocks property
     */

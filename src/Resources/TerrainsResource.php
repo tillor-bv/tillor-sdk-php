@@ -55,7 +55,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Terrains\TerrainsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Terrains\TerrainsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Terrain
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terrains\TerrainsPostRequestBody::class);
         return $this->ctx->send(new Operation('terrains.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\TerrainsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\TerrainsRequestBuilderPostRequestConfiguration', [], $request);
@@ -70,7 +70,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Terrain>|null
      */
-    public function listAvailable(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listAvailable(array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('terrains.listAvailable', 'GET', true, true, [], 'organizationId', ['checkIn' => false, 'checkOut' => false, 'excludeReservationId' => false, 'includeOccupied' => false, 'includeReserved' => false, 'bookable' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Available\AvailableRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Available\\AvailableRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsGetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsGetResponse
     {
         return $this->ctx->send(new Operation('terrains.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -100,7 +100,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
-    public function replace(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function replace(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Terrain
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPutRequestBody::class);
         return $this->ctx->send(new Operation('terrains.replace', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -115,7 +115,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Terrain
     {
         return $this->ctx->send(new Operation('terrains.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -130,7 +130,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Terrain|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Terrain
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsPatchRequestBody::class);
         return $this->ctx->send(new Operation('terrains.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Item\TerrainsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Item\\TerrainsItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -144,7 +144,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function export(RequestOptions|array|null $request = null): mixed
+    public function export(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('terrains.export', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -158,7 +158,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function exportMapPdf(array $body, RequestOptions|array|null $request = null): mixed
+    public function exportMapPdf(array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('terrains.exportMapPdf', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\MapPdf\MapPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\MapPdf\\MapPdfRequestBuilderPostRequestConfiguration', [], $request);
@@ -173,7 +173,7 @@ final class TerrainsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ImportMeters|null
      */
-    public function import(array $body, RequestOptions|array|null $request = null): mixed
+    public function import(array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ImportMeters
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('terrains.import', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terrains\Import\ImportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terrains\\Import\\ImportRequestBuilderPostRequestConfiguration', [], $request);

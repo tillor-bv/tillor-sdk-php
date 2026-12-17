@@ -56,7 +56,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AttachmentWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AttachmentWithRelations
     {
         return $this->ctx->send(new Operation('attachments.get', 'GET', true, true, ['attachment%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -70,7 +70,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Attachment|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Attachment
     {
         return $this->ctx->send(new Operation('attachments.delete', 'DELETE', true, true, ['attachment%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -85,7 +85,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Attachment|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Attachment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentPatchRequestBody::class);
         return $this->ctx->send(new Operation('attachments.update', 'PATCH', true, false, ['attachment%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\AttachmentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\AttachmentItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -100,7 +100,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Attachments\Upload\UploadPostResponse|null
      */
-    public function upload(array $body, RequestOptions|array|null $request = null): mixed
+    public function upload(array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Attachments\Upload\UploadPostResponse
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('attachments.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Upload\\UploadRequestBuilderPostRequestConfiguration', [], $request);
@@ -115,7 +115,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostResponse|null
      */
-    public function createLink(\Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function createLink(\Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Attachments\Link\LinkPostRequestBody::class);
         return $this->ctx->send(new Operation('attachments.createLink', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Link\LinkRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Link\\LinkRequestBuilderPostRequestConfiguration', [], $request);
@@ -130,7 +130,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function download(string $attachmentId, RequestOptions|array|null $request = null): mixed
+    public function download(string $attachmentId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('attachments.download', 'GET', true, true, ['attachment%2Did'], 'organizationId', []), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Download\DownloadRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Download\\DownloadRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -144,7 +144,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
-    public function preview(string $attachmentId, RequestOptions|array|null $request = null): mixed
+    public function preview(string $attachmentId, RequestOptions|array|null $request = null): ?string
     {
         return $this->ctx->send(new Operation('attachments.preview', 'GET', true, true, ['attachment%2Did'], 'organizationId', []), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Preview\\PreviewRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -158,7 +158,7 @@ final class AttachmentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewPostResponse|null
      */
-    public function ensurePreview(string $attachmentId, RequestOptions|array|null $request = null): mixed
+    public function ensurePreview(string $attachmentId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewPostResponse
     {
         return $this->ctx->send(new Operation('attachments.ensurePreview', 'POST', true, false, ['attachment%2Did'], 'organizationId', []), [$attachmentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Attachments\Item\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Attachments\\Item\\Preview\\PreviewRequestBuilderPostRequestConfiguration', [], $request);
     }

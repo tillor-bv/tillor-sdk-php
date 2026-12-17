@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 (2026-12-17)
+
+- Every model has `toArray()` and implements `JsonSerializable`: the API's JSON shape with its field names in the order they came, nested models and lists as arrays, enums as their value, dates as the API's ISO strings, numbers as `json_decode()` reads them. A field that came as `null` stays `null`; a field that did not come (or was never set) is left out. `Page::toArray()` / `json_encode($page)` give the list response (`items`, `meta`). A union that holds a scalar has `jsonSerialize()` only. Wired in by codegen through a trait, so every sync keeps it.
+- `TillorApiException::getRawBody()` (the body as it came), `getStatusCode()` and `getHeaders()`.
+- Fix: a status the spec has no error class for (418, 502 from a proxy), or an error body Kiota cannot read (HTML on a 503), throws `TillorApiException` with the status and `Tillor API returned HTTP 502: <the API's message, or the start of the body>` instead of Kiota's "no error class is registered" text or a non-SDK exception. A JSON error body on such a status still fills `errorCode`, `domainCode` and `traceId`.
+- Breaking: a list response without `items` throws `TillorUnexpectedResponseException` (a `TillorApiException`, with the status and raw body) instead of reading as an empty page. `items: []` is still an empty page.
+- `new Tillor()` no longer throws for `baseUrl`: an empty string or `null` means the default, and a malformed one throws `TillorConfigurationException` at the first request (nothing is sent) instead of in the constructor.
+- Breaking: resource methods declare native return types (`?Customer`, `?array`, `?string`, `?StreamInterface`, ...) instead of `mixed`, as their docblocks already said. An operation with a required query parameter no longer defaults `$query` to `[]`, so leaving it out fails in PHP instead of with a 400 from the API.
+
 ## 0.8.0 (2026-12-16)
 
 - Sync with API spec 298e5e266ebc (info.version 1.0.0).

@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes CameraSnapshotGetResponseMember1, CameraSnapshotGetResponseMember2, CameraSnapshotGetResponseMember3, CameraSnapshotGetResponseMember4
 */
-class CameraSnapshotGetResponse implements ComposedTypeWrapper, Parsable 
+class CameraSnapshotGetResponse implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CameraSnapshotGetResponseMember1|null $cameraSnapshotGetResponseMember1 Composed type representation for type CameraSnapshotGetResponseMember1
     */

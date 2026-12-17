@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes ReservationWithRelations_preferredTerrain_geoJsonMember1, ReservationWithRelations_preferredTerrain_geoJsonMember2, ReservationWithRelations_preferredTerrain_geoJsonMember3, ReservationWithRelations_preferredTerrain_geoJsonMember4, ReservationWithRelations_preferredTerrain_geoJsonMember5, ReservationWithRelations_preferredTerrain_geoJsonMember6, ReservationWithRelations_preferredTerrain_geoJsonMember7, ReservationWithRelations_preferredTerrain_geoJsonMember8, ReservationWithRelations_preferredTerrain_geoJsonMember9
 */
-class ReservationWithRelations_preferredTerrain_geoJson implements ComposedTypeWrapper, Parsable 
+class ReservationWithRelations_preferredTerrain_geoJson implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var ReservationWithRelations_preferredTerrain_geoJsonMember1|null $reservationWithRelations_preferredTerrain_geoJsonMember1 Composed type representation for type ReservationWithRelations_preferredTerrain_geoJsonMember1
     */

@@ -10,8 +10,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes float, string
 */
-class Accounts_number implements ComposedTypeWrapper, Parsable 
+class Accounts_number implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToJson;
+
     /**
      * @var float|null $double Composed type representation for type float
     */

@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes RetryDeliveriesPostResponseMember1, RetryDeliveriesPostResponseMember2
 */
-class RetryDeliveriesPostResponse implements ComposedTypeWrapper, Parsable 
+class RetryDeliveriesPostResponse implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var RetryDeliveriesPostResponseMember1|null $retryDeliveriesPostResponseMember1 Composed type representation for type RetryDeliveriesPostResponseMember1
     */

@@ -29,7 +29,7 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
-    public function get(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\DeleteWalletPassBackground
     {
         return $this->ctx->send(new Operation('organizationSettings.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\OrganizationSettingsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -43,7 +43,7 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\DeleteWalletPassBackground|null
      */
-    public function update(\Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(\Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\DeleteWalletPassBackground
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsPatchRequestBody::class);
         return $this->ctx->send(new Operation('organizationSettings.update', 'PATCH', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\OrganizationSettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\OrganizationSettingsRequestBuilderPatchRequestConfiguration', [], $request);
@@ -57,7 +57,7 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\FeatureFlags\FeatureFlagsGetResponse|null
      */
-    public function getFeatureFlags(RequestOptions|array|null $request = null): mixed
+    public function getFeatureFlags(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\OrganizationSettings\FeatureFlags\FeatureFlagsGetResponse
     {
         return $this->ctx->send(new Operation('organizationSettings.getFeatureFlags', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\FeatureFlags\FeatureFlagsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\FeatureFlags\\FeatureFlagsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -70,7 +70,7 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<float>|null
      */
-    public function getValidTaxPercentages(RequestOptions|array|null $request = null): mixed
+    public function getValidTaxPercentages(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('organizationSettings.getValidTaxPercentages', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\TaxPercentages\TaxPercentagesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\TaxPercentages\\TaxPercentagesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -83,7 +83,7 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\TerrainTariffFormula\TerrainTariffFormulaGetResponse|null
      */
-    public function getTerrainTariffFormula(RequestOptions|array|null $request = null): mixed
+    public function getTerrainTariffFormula(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\OrganizationSettings\TerrainTariffFormula\TerrainTariffFormulaGetResponse
     {
         return $this->ctx->send(new Operation('organizationSettings.getTerrainTariffFormula', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\TerrainTariffFormula\TerrainTariffFormulaRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\TerrainTariffFormula\\TerrainTariffFormulaRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -97,7 +97,7 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\OpeningHoursGetResponse|null
      */
-    public function listOpeningHours(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listOpeningHours(array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\OpeningHoursGetResponse
     {
         return $this->ctx->send(new Operation('organizationSettings.listOpeningHours', 'GET', true, true, [], 'organizationId', ['date' => false, 'from' => false, 'to' => false, 'languageIsoCode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\OpeningHoursRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\OpeningHours\\OpeningHoursRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -111,7 +111,7 @@ final class OrganizationSettingsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\Overview\OverviewGetResponse|null
      */
-    public function getOpeningHoursOverview(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getOpeningHoursOverview(array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\Overview\OverviewGetResponse
     {
         return $this->ctx->send(new Operation('organizationSettings.getOpeningHoursOverview', 'GET', true, true, [], 'organizationId', ['languageIsoCode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\OrganizationSettings\OpeningHours\Overview\OverviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\OrganizationSettings\\OpeningHours\\Overview\\OverviewRequestBuilderGetRequestConfiguration', $query, $request);
     }

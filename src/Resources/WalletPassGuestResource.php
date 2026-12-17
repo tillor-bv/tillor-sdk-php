@@ -28,7 +28,7 @@ final class WalletPassGuestResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledGetResponse|null
      */
-    public function getAccessMethodInstalled(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getAccessMethodInstalled(string $id, array $query, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledGetResponse
     {
         return $this->ctx->send(new Operation('walletPass.guest.getAccessMethodInstalled', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Installed\InstalledRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Installed\\InstalledRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -43,7 +43,7 @@ final class WalletPassGuestResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getAccessMethod(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getAccessMethod(string $id, array $query, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('walletPass.guest.getAccessMethod', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\AccessMethodsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\AccessMethodsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -58,7 +58,7 @@ final class WalletPassGuestResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string The URL the API redirects to, to open in a browser. It is not fetched.
      */
-    public function getAccessMethodGoogleUrl(string $id, array $query = [], RequestOptions|array|null $request = null): string
+    public function getAccessMethodGoogleUrl(string $id, array $query, RequestOptions|array|null $request = null): string
     {
         return $this->ctx->send(new Operation('walletPass.guest.getAccessMethodGoogleUrl', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\AccessMethods\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->location($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\AccessMethods\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -73,7 +73,7 @@ final class WalletPassGuestResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getNfcTag(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getNfcTag(string $id, array $query, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('walletPass.guest.getNfcTag', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\NfcTagsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\NfcTagsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -88,7 +88,7 @@ final class WalletPassGuestResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string The URL the API redirects to, to open in a browser. It is not fetched.
      */
-    public function getNfcTagGoogleUrl(string $id, array $query = [], RequestOptions|array|null $request = null): string
+    public function getNfcTagGoogleUrl(string $id, array $query, RequestOptions|array|null $request = null): string
     {
         return $this->ctx->send(new Operation('walletPass.guest.getNfcTagGoogleUrl', 'GET', true, true, ['id'], 'organizationId', ['v' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\WalletPass\EscapedPublic\NfcTags\Item\Google\GoogleRequestBuilder($p, $a), fn ($b, $c) => $this->ctx->location($b->toGetRequestInformation($c), ['400' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '401' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '403' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '404' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '409' => [\Tillor\Generated\Models\ConflictError::class, 'createFromDiscriminatorValue'], '410' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '416' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '422' => [\Tillor\Generated\Models\UnprocessableContentError::class, 'createFromDiscriminatorValue'], '429' => [\Tillor\Generated\Models\TooManyRequestsError::class, 'createFromDiscriminatorValue'], '500' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue'], '503' => [\Tillor\Generated\Models\TillorError::class, 'createFromDiscriminatorValue']]), 'Tillor\\Generated\\Orgs\\Item\\WalletPass\\EscapedPublic\\NfcTags\\Item\\Google\\GoogleRequestBuilderGetRequestConfiguration', $query, $request);
     }

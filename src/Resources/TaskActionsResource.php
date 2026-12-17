@@ -29,7 +29,7 @@ final class TaskActionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Task|null
      */
-    public function choose(string $id, string $actionId, \Tillor\Generated\Orgs\Item\Tasks\Item\Actions\Item\Choose\ChoosePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function choose(string $id, string $actionId, \Tillor\Generated\Orgs\Item\Tasks\Item\Actions\Item\Choose\ChoosePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Task
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Item\Actions\Item\Choose\ChoosePostRequestBody::class);
         return $this->ctx->send(new Operation('taskActions.choose', 'POST', true, false, ['%2Did', 'actionId'], 'organizationId', []), [$id, $actionId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Item\Actions\Item\Choose\ChooseRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Item\\Actions\\Item\\Choose\\ChooseRequestBuilderPostRequestConfiguration', [], $request);

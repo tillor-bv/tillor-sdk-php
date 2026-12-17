@@ -10,8 +10,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes string
 */
-class OrganizationPatchRequestBody_iban implements ComposedTypeWrapper, Parsable 
+class OrganizationPatchRequestBody_iban implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToJson;
+
     /**
      * @var string|null $string Composed type representation for type string
     */

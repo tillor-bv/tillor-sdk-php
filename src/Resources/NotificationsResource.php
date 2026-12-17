@@ -56,7 +56,7 @@ final class NotificationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NotificationDeliveryWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\NotificationDeliveryWithRelations
     {
         return $this->ctx->send(new Operation('notifications.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Notifications\Item\NotificationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Notifications\\Item\\NotificationsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -70,7 +70,7 @@ final class NotificationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NotificationDeliveryWithRelationsForCreateExternalNotification|null
      */
-    public function createExternal(\Tillor\Generated\Orgs\Item\Notifications\External\ExternalPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function createExternal(\Tillor\Generated\Orgs\Item\Notifications\External\ExternalPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\NotificationDeliveryWithRelationsForCreateExternalNotification
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Notifications\External\ExternalPostRequestBody::class);
         return $this->ctx->send(new Operation('notifications.createExternal', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Notifications\External\ExternalRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Notifications\\External\\ExternalRequestBuilderPostRequestConfiguration', [], $request);
@@ -85,7 +85,7 @@ final class NotificationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function deleteExternal(string $id, RequestOptions|array|null $request = null): mixed
+    public function deleteExternal(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('notifications.deleteExternal', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Notifications\External\Item\ExternalItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Notifications\\External\\Item\\ExternalItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -100,7 +100,7 @@ final class NotificationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NotificationDeliveryWithRelationsForCreateExternalNotification|null
      */
-    public function updateExternal(string $id, \Tillor\Generated\Orgs\Item\Notifications\External\Item\ExternalPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function updateExternal(string $id, \Tillor\Generated\Orgs\Item\Notifications\External\Item\ExternalPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\NotificationDeliveryWithRelationsForCreateExternalNotification
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Notifications\External\Item\ExternalPatchRequestBody::class);
         return $this->ctx->send(new Operation('notifications.updateExternal', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Notifications\External\Item\ExternalItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Notifications\\External\\Item\\ExternalItemRequestBuilderPatchRequestConfiguration', [], $request);

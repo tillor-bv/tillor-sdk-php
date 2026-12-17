@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PromoCodeDeleteResponse_billing implements AdditionalDataHolder, Parsable 
+class PromoCodeDeleteResponse_billing implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var PromoCodeDeleteResponse_billing_action|null $action The action property
     */

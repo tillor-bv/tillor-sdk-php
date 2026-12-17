@@ -55,7 +55,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\MandateAgreements\MandateAgreementsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\MandateAgreements\MandateAgreementsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MandateAgreement
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\MandateAgreements\MandateAgreementsPostRequestBody::class);
         return $this->ctx->send(new Operation('mandateAgreements.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\MandateAgreementsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\MandateAgreementsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreementWithCustomerAndMandateAndSignedDocument|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MandateAgreementWithCustomerAndMandateAndSignedDocument
     {
         return $this->ctx->send(new Operation('mandateAgreements.get', 'GET', true, true, ['agreement%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\AgreementItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\AgreementItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
-    public function resend(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function resend(string $agreementId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MandateAgreement
     {
         return $this->ctx->send(new Operation('mandateAgreements.resend', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Resend\ResendRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Resend\\ResendRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -99,7 +99,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
-    public function sendReminder(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function sendReminder(string $agreementId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MandateAgreement
     {
         return $this->ctx->send(new Operation('mandateAgreements.sendReminder', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Remind\RemindRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Remind\\RemindRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -113,7 +113,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
-    public function cancel(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function cancel(string $agreementId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MandateAgreement
     {
         return $this->ctx->send(new Operation('mandateAgreements.cancel', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -127,7 +127,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\MandateAgreement|null
      */
-    public function revoke(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function revoke(string $agreementId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\MandateAgreement
     {
         return $this->ctx->send(new Operation('mandateAgreements.revoke', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Revoke\RevokeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Revoke\\RevokeRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -141,7 +141,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\SignedDocumentUrl\SignedDocumentUrlGetResponse|null
      */
-    public function getSignedDocumentUrl(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function getSignedDocumentUrl(string $agreementId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MandateAgreements\Item\SignedDocumentUrl\SignedDocumentUrlGetResponse
     {
         return $this->ctx->send(new Operation('mandateAgreements.getSignedDocumentUrl', 'GET', true, true, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\SignedDocumentUrl\SignedDocumentUrlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\SignedDocumentUrl\\SignedDocumentUrlRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -154,7 +154,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\SigningDevice\SigningDeviceGetResponse|null
      */
-    public function getSigningDeviceAvailability(RequestOptions|array|null $request = null): mixed
+    public function getSigningDeviceAvailability(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MandateAgreements\SigningDevice\SigningDeviceGetResponse
     {
         return $this->ctx->send(new Operation('mandateAgreements.getSigningDeviceAvailability', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\SigningDevice\SigningDeviceRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\SigningDevice\\SigningDeviceRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -168,7 +168,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function sendToDevice(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function sendToDevice(string $agreementId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('mandateAgreements.sendToDevice', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\SendToDevice\SendToDeviceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\SendToDevice\\SendToDeviceRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -182,7 +182,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\DeviceGetResponse|null
      */
-    public function getForDevice(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function getForDevice(string $agreementId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\DeviceGetResponse
     {
         return $this->ctx->send(new Operation('mandateAgreements.getForDevice', 'GET', true, true, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\DeviceRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Device\\DeviceRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -196,7 +196,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\VerificationCode\VerificationCodePostResponse|null
      */
-    public function sendDeviceVerificationCode(string $agreementId, RequestOptions|array|null $request = null): mixed
+    public function sendDeviceVerificationCode(string $agreementId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\VerificationCode\VerificationCodePostResponse
     {
         return $this->ctx->send(new Operation('mandateAgreements.sendDeviceVerificationCode', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\VerificationCode\VerificationCodeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Device\\VerificationCode\\VerificationCodeRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -211,7 +211,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostResponse|null
      */
-    public function signOnDevice(string $agreementId, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function signOnDevice(string $agreementId, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignPostRequestBody::class);
         return $this->ctx->send(new Operation('mandateAgreements.signOnDevice', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Sign\SignRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Device\\Sign\\SignRequestBuilderPostRequestConfiguration', [], $request);
@@ -227,7 +227,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostResponse|null
      */
-    public function startDeviceCheckout(string $agreementId, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function startDeviceCheckout(string $agreementId, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutPostRequestBody::class);
         return $this->ctx->send(new Operation('mandateAgreements.startDeviceCheckout', 'POST', true, false, ['agreement%2Did'], 'organizationId', []), [$agreementId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\CheckoutRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Device\\Checkout\\CheckoutRequestBuilderPostRequestConfiguration', [], $request);
@@ -243,7 +243,7 @@ final class MandateAgreementsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\Item\WithPaymentGetResponse|null
      */
-    public function getDeviceCheckoutState(string $agreementId, string $paymentId, RequestOptions|array|null $request = null): mixed
+    public function getDeviceCheckoutState(string $agreementId, string $paymentId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\Item\WithPaymentGetResponse
     {
         return $this->ctx->send(new Operation('mandateAgreements.getDeviceCheckoutState', 'GET', true, true, ['agreement%2Did', 'paymentId'], 'organizationId', []), [$agreementId, $paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\MandateAgreements\Item\Device\Checkout\Item\WithPaymentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\MandateAgreements\\Item\\Device\\Checkout\\Item\\WithPaymentItemRequestBuilderGetRequestConfiguration', [], $request);
     }

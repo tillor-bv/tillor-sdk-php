@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class ProductsPostRequestBody_configuredActions implements AdditionalDataHolder, Parsable 
+class ProductsPostRequestBody_configuredActions implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var ProductsPostRequestBody_configuredActions_actionType|null $actionType The actionType property
     */

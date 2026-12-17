@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes DefinitionsPatchRequestBody_definitionMember1, DefinitionsPatchRequestBody_definitionMember10, DefinitionsPatchRequestBody_definitionMember11, DefinitionsPatchRequestBody_definitionMember12, DefinitionsPatchRequestBody_definitionMember13, DefinitionsPatchRequestBody_definitionMember2, DefinitionsPatchRequestBody_definitionMember3, DefinitionsPatchRequestBody_definitionMember4, DefinitionsPatchRequestBody_definitionMember5, DefinitionsPatchRequestBody_definitionMember6, DefinitionsPatchRequestBody_definitionMember7, DefinitionsPatchRequestBody_definitionMember8, DefinitionsPatchRequestBody_definitionMember9
 */
-class DefinitionsPatchRequestBody_definition implements ComposedTypeWrapper, Parsable 
+class DefinitionsPatchRequestBody_definition implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var DefinitionsPatchRequestBody_definitionMember1|null $definitionsPatchRequestBody_definitionMember1 Composed type representation for type DefinitionsPatchRequestBody_definitionMember1
     */

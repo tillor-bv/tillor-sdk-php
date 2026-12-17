@@ -59,7 +59,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GetResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.get', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -74,7 +74,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PatchRequestBody::class);
         return $this->ctx->send(new Operation('inbox.threads.update', 'PATCH', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -90,7 +90,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantProfile\ParticipantProfileGetResponse|null
      */
-    public function getParticipantProfile(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getParticipantProfile(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantProfile\ParticipantProfileGetResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.getParticipantProfile', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantProfile\ParticipantProfileRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantProfile\\ParticipantProfileRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -105,7 +105,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getParticipantAvatar(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getParticipantAvatar(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('inbox.threads.getParticipantAvatar', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\ParticipantAvatar\ParticipantAvatarRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\ParticipantAvatar\\ParticipantAvatarRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -119,7 +119,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostResponse|null
      */
-    public function markAllRead(\Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function markAllRead(\Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadPostRequestBody::class);
         return $this->ctx->send(new Operation('inbox.threads.markAllRead', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\MarkAllRead\MarkAllReadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\MarkAllRead\\MarkAllReadRequestBuilderPostRequestConfiguration', [], $request);
@@ -134,7 +134,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostResponse|null
      */
-    public function signalTyping(\Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function signalTyping(\Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingPostRequestBody::class);
         return $this->ctx->send(new Operation('inbox.threads.signalTyping', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Typing\TypingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Typing\\TypingRequestBuilderPostRequestConfiguration', [], $request);
@@ -150,7 +150,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Typing\TypingGetResponse|null
      */
-    public function getTyping(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getTyping(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Typing\TypingGetResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.getTyping', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Typing\TypingRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Typing\\TypingRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -164,7 +164,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Sync\SyncPostResponse|null
      */
-    public function sync(string $id, RequestOptions|array|null $request = null): mixed
+    public function sync(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Sync\SyncPostResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.sync', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Sync\SyncRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Sync\\SyncRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -178,7 +178,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function export(string $id, RequestOptions|array|null $request = null): mixed
+    public function export(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('inbox.threads.export', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -192,7 +192,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function archive(string $id, RequestOptions|array|null $request = null): mixed
+    public function archive(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         return $this->ctx->send(new Operation('inbox.threads.archive', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Archive\ArchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Archive\\ArchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -206,7 +206,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function unarchive(string $id, RequestOptions|array|null $request = null): mixed
+    public function unarchive(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         return $this->ctx->send(new Operation('inbox.threads.unarchive', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Unarchive\UnarchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Unarchive\\UnarchiveRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -220,7 +220,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostResponse|null
      */
-    public function archiveMany(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function archiveMany(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchivePostRequestBody::class);
         return $this->ctx->send(new Operation('inbox.threads.archiveMany', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkArchive\BulkArchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\BulkArchive\\BulkArchiveRequestBuilderPostRequestConfiguration', [], $request);
@@ -235,7 +235,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostResponse|null
      */
-    public function unarchiveMany(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function unarchiveMany(\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchivePostRequestBody::class);
         return $this->ctx->send(new Operation('inbox.threads.unarchiveMany', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\BulkUnarchive\BulkUnarchiveRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\BulkUnarchive\\BulkUnarchiveRequestBuilderPostRequestConfiguration', [], $request);
@@ -250,7 +250,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GenerateAiDraftReply\GenerateAiDraftReplyPostResponse|null
      */
-    public function generateAiDraftReply(string $id, RequestOptions|array|null $request = null): mixed
+    public function generateAiDraftReply(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GenerateAiDraftReply\GenerateAiDraftReplyPostResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.generateAiDraftReply', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\GenerateAiDraftReply\GenerateAiDraftReplyRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\GenerateAiDraftReply\\GenerateAiDraftReplyRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -265,7 +265,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostResponse|null
      */
-    public function previewOutboundTranslation(string $threadId, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function previewOutboundTranslation(string $threadId, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationPostRequestBody::class);
         return $this->ctx->send(new Operation('inbox.threads.previewOutboundTranslation', 'POST', true, false, ['%2Did'], 'organizationId', []), [$threadId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\PreviewOutboundTranslation\PreviewOutboundTranslationRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\PreviewOutboundTranslation\\PreviewOutboundTranslationRequestBuilderPostRequestConfiguration', [], $request);
@@ -280,7 +280,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\EnsureTranslations\EnsureTranslationsPostResponse|null
      */
-    public function ensureTranslations(string $id, RequestOptions|array|null $request = null): mixed
+    public function ensureTranslations(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\EnsureTranslations\EnsureTranslationsPostResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.ensureTranslations', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\EnsureTranslations\EnsureTranslationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\EnsureTranslations\\EnsureTranslationsRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -294,7 +294,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\DetectLanguage\DetectLanguagePostResponse|null
      */
-    public function detectLanguage(string $id, RequestOptions|array|null $request = null): mixed
+    public function detectLanguage(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\DetectLanguage\DetectLanguagePostResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.detectLanguage', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\DetectLanguage\DetectLanguageRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\DetectLanguage\\DetectLanguageRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -308,7 +308,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\MarkInboundDelivered\MarkInboundDeliveredPostResponse|null
      */
-    public function markInboundDelivered(string $id, RequestOptions|array|null $request = null): mixed
+    public function markInboundDelivered(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Threads\Item\MarkInboundDelivered\MarkInboundDeliveredPostResponse
     {
         return $this->ctx->send(new Operation('inbox.threads.markInboundDelivered', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\MarkInboundDelivered\MarkInboundDeliveredRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\MarkInboundDelivered\\MarkInboundDeliveredRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -322,7 +322,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function pin(string $id, RequestOptions|array|null $request = null): mixed
+    public function pin(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         return $this->ctx->send(new Operation('inbox.threads.pin', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Pin\PinRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Pin\\PinRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -336,7 +336,7 @@ final class InboxThreadsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\InboxThreadWithRelations|null
      */
-    public function unpin(string $id, RequestOptions|array|null $request = null): mixed
+    public function unpin(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\InboxThreadWithRelations
     {
         return $this->ctx->send(new Operation('inbox.threads.unpin', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Threads\Item\Unpin\UnpinRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Threads\\Item\\Unpin\\UnpinRequestBuilderPostRequestConfiguration', [], $request);
     }

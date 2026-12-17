@@ -27,7 +27,7 @@ final class AccessPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessPoints\Item\Open\OpenPostResponse|null
      */
-    public function open(string $accessPointId, RequestOptions|array|null $request = null): mixed
+    public function open(string $accessPointId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AccessPoints\Item\Open\OpenPostResponse
     {
         return $this->ctx->send(new Operation('accessPoints.open', 'POST', true, false, ['accessPoint%2Did'], 'organizationId', []), [$accessPointId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\Open\OpenRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\Open\\OpenRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -41,7 +41,7 @@ final class AccessPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessPoints\Item\Close\ClosePostResponse|null
      */
-    public function close(string $accessPointId, RequestOptions|array|null $request = null): mixed
+    public function close(string $accessPointId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AccessPoints\Item\Close\ClosePostResponse
     {
         return $this->ctx->send(new Operation('accessPoints.close', 'POST', true, false, ['accessPoint%2Did'], 'organizationId', []), [$accessPointId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\Close\CloseRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\Close\\CloseRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -83,7 +83,7 @@ final class AccessPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPoint|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessPoint
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsPostRequestBody::class);
         return $this->ctx->send(new Operation('accessPoints.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\AccessPointsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\AccessPointsRequestBuilderPostRequestConfiguration', [], $request);
@@ -97,7 +97,7 @@ final class AccessPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessPoints\UnifiProtectPlayback\UnifiProtectPlaybackGetResponse|null
      */
-    public function getUnifiProtectPlaybackContext(RequestOptions|array|null $request = null): mixed
+    public function getUnifiProtectPlaybackContext(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AccessPoints\UnifiProtectPlayback\UnifiProtectPlaybackGetResponse
     {
         return $this->ctx->send(new Operation('accessPoints.getUnifiProtectPlaybackContext', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\UnifiProtectPlayback\UnifiProtectPlaybackRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\UnifiProtectPlayback\\UnifiProtectPlaybackRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -112,7 +112,7 @@ final class AccessPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPointWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessPointWithRelations
     {
         return $this->ctx->send(new Operation('accessPoints.get', 'GET', true, true, ['accessPoint%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -127,7 +127,7 @@ final class AccessPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPoint|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessPoint
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointPutRequestBody::class);
         return $this->ctx->send(new Operation('accessPoints.update', 'PUT', true, true, ['accessPoint%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -142,7 +142,7 @@ final class AccessPointsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessPoint|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessPoint
     {
         return $this->ctx->send(new Operation('accessPoints.delete', 'DELETE', true, true, ['accessPoint%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessPoints\Item\AccessPointItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessPoints\\Item\\AccessPointItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

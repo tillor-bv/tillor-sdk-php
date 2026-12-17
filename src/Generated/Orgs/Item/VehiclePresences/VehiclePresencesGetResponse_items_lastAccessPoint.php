@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=lastAccessPoint`.
 */
-class VehiclePresencesGetResponse_items_lastAccessPoint implements AdditionalDataHolder, Parsable 
+class VehiclePresencesGetResponse_items_lastAccessPoint implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var VehiclePresencesGetResponse_items_lastAccessPoint_actuatorType|null $actuatorType The actuatorType property
     */

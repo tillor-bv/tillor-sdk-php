@@ -27,7 +27,7 @@ final class IdentityDocumentReaderCertificatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesPostRequestBody::class);
         return $this->ctx->send(new Operation('identityDocumentReader.certificates.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Certificates\CertificatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Certificates\\CertificatesRequestBuilderPostRequestConfiguration', [], $request);

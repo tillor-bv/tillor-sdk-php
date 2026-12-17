@@ -33,7 +33,7 @@ final class InboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\Website\Embed\EmbedGetResponse|null
      */
-    public function getWebsiteEmbed(RequestOptions|array|null $request = null): mixed
+    public function getWebsiteEmbed(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\Website\Embed\EmbedGetResponse
     {
         return $this->ctx->send(new Operation('inbox.getWebsiteEmbed', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\Website\Embed\EmbedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\Website\\Embed\\EmbedRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -46,7 +46,7 @@ final class InboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\ChannelAvailability\ChannelAvailabilityGetResponse|null
      */
-    public function getChannelAvailability(RequestOptions|array|null $request = null): mixed
+    public function getChannelAvailability(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\ChannelAvailability\ChannelAvailabilityGetResponse
     {
         return $this->ctx->send(new Operation('inbox.getChannelAvailability', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\ChannelAvailability\ChannelAvailabilityRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\ChannelAvailability\\ChannelAvailabilityRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -59,7 +59,7 @@ final class InboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\UnreadCount\UnreadCountGetResponse|null
      */
-    public function getUnreadCount(RequestOptions|array|null $request = null): mixed
+    public function getUnreadCount(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\UnreadCount\UnreadCountGetResponse
     {
         return $this->ctx->send(new Operation('inbox.getUnreadCount', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\UnreadCount\UnreadCountRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\UnreadCount\\UnreadCountRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -72,7 +72,7 @@ final class InboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\SyncMessengerConversations\SyncMessengerConversationsPostResponse|null
      */
-    public function syncMessengerConversations(RequestOptions|array|null $request = null): mixed
+    public function syncMessengerConversations(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\SyncMessengerConversations\SyncMessengerConversationsPostResponse
     {
         return $this->ctx->send(new Operation('inbox.syncMessengerConversations', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\SyncMessengerConversations\SyncMessengerConversationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\SyncMessengerConversations\\SyncMessengerConversationsRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -85,7 +85,7 @@ final class InboxResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Inbox\TranslationSettings\TranslationSettingsGetResponse|null
      */
-    public function getTranslationSettings(RequestOptions|array|null $request = null): mixed
+    public function getTranslationSettings(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Inbox\TranslationSettings\TranslationSettingsGetResponse
     {
         return $this->ctx->send(new Operation('inbox.getTranslationSettings', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Inbox\TranslationSettings\TranslationSettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Inbox\\TranslationSettings\\TranslationSettingsRequestBuilderGetRequestConfiguration', [], $request);
     }

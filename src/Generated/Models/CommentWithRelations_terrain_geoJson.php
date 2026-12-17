@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes CommentWithRelations_terrain_geoJsonMember1, CommentWithRelations_terrain_geoJsonMember2, CommentWithRelations_terrain_geoJsonMember3, CommentWithRelations_terrain_geoJsonMember4, CommentWithRelations_terrain_geoJsonMember5, CommentWithRelations_terrain_geoJsonMember6, CommentWithRelations_terrain_geoJsonMember7, CommentWithRelations_terrain_geoJsonMember8, CommentWithRelations_terrain_geoJsonMember9
 */
-class CommentWithRelations_terrain_geoJson implements ComposedTypeWrapper, Parsable 
+class CommentWithRelations_terrain_geoJson implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CommentWithRelations_terrain_geoJsonMember1|null $commentWithRelations_terrain_geoJsonMember1 Composed type representation for type CommentWithRelations_terrain_geoJsonMember1
     */

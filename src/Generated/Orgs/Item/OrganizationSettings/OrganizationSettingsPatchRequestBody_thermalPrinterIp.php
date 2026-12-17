@@ -10,8 +10,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes string
 */
-class OrganizationSettingsPatchRequestBody_thermalPrinterIp implements ComposedTypeWrapper, Parsable 
+class OrganizationSettingsPatchRequestBody_thermalPrinterIp implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToJson;
+
     /**
      * @var string|null $string Composed type representation for type string
     */

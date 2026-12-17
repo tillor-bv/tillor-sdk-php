@@ -27,7 +27,7 @@ final class BookingReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote\QuoteGetResponse|null
      */
-    public function getQuote(string $reservationId, RequestOptions|array|null $request = null): mixed
+    public function getQuote(string $reservationId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote\QuoteGetResponse
     {
         return $this->ctx->send(new Operation('booking.reservations.getQuote', 'GET', true, true, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Quote\QuoteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\Quote\\QuoteRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class BookingReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostResponse|null
      */
-    public function applyPromoCode(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function applyPromoCode(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodePostRequestBody::class);
         return $this->ctx->send(new Operation('booking.reservations.applyPromoCode', 'POST', true, false, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\PromoCode\\PromoCodeRequestBuilderPostRequestConfiguration', [], $request);
@@ -57,7 +57,7 @@ final class BookingReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeDeleteResponse|null
      */
-    public function removePromoCode(string $reservationId, RequestOptions|array|null $request = null): mixed
+    public function removePromoCode(string $reservationId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeDeleteResponse
     {
         return $this->ctx->send(new Operation('booking.reservations.removePromoCode', 'DELETE', true, true, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\PromoCode\PromoCodeRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\PromoCode\\PromoCodeRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -72,7 +72,7 @@ final class BookingReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostResponse|null
      */
-    public function createInvoice(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function createInvoice(string $reservationId, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoicePostRequestBody::class);
         return $this->ctx->send(new Operation('booking.reservations.createInvoice', 'POST', true, false, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\Invoice\InvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\Invoice\\InvoiceRequestBuilderPostRequestConfiguration', [], $request);
@@ -87,7 +87,7 @@ final class BookingReservationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\InvoiceAdjustment\InvoiceAdjustmentPostResponse|null
      */
-    public function createInvoiceAdjustment(string $reservationId, RequestOptions|array|null $request = null): mixed
+    public function createInvoiceAdjustment(string $reservationId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Reservations\Item\InvoiceAdjustment\InvoiceAdjustmentPostResponse
     {
         return $this->ctx->send(new Operation('booking.reservations.createInvoiceAdjustment', 'POST', true, false, ['reservationId'], 'organizationId', []), [$reservationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Reservations\Item\InvoiceAdjustment\InvoiceAdjustmentRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Reservations\\Item\\InvoiceAdjustment\\InvoiceAdjustmentRequestBuilderPostRequestConfiguration', [], $request);
     }

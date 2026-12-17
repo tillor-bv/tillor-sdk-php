@@ -55,7 +55,7 @@ final class OccupationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Occupation|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Occupations\OccupationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Occupations\OccupationsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Occupation
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\OccupationsPostRequestBody::class);
         return $this->ctx->send(new Operation('occupations.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\OccupationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\OccupationsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class OccupationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsGetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsGetResponse
     {
         return $this->ctx->send(new Operation('occupations.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -86,7 +86,7 @@ final class OccupationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Occupation|null
      */
-    public function delete(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsDeleteRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Occupation
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsDeleteRequestBody::class);
         return $this->ctx->send(new Operation('occupations.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderDeleteRequestConfiguration', [], $request);
@@ -102,7 +102,7 @@ final class OccupationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Occupation|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Occupation
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsPatchRequestBody::class);
         return $this->ctx->send(new Operation('occupations.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Item\OccupationsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Item\\OccupationsItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -117,7 +117,7 @@ final class OccupationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainGetResponse|null
      */
-    public function getByTerrain(string $terrainId, RequestOptions|array|null $request = null): mixed
+    public function getByTerrain(string $terrainId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainGetResponse
     {
         return $this->ctx->send(new Operation('occupations.getByTerrain', 'GET', true, true, ['terrainId'], 'organizationId', []), [$terrainId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\Terrains\Item\WithTerrainItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\Terrains\\Item\\WithTerrainItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -131,7 +131,7 @@ final class OccupationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostResponse|null
      */
-    public function createExtendDraftInvoices(\Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function createExtendDraftInvoices(\Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesPostRequestBody::class);
         return $this->ctx->send(new Operation('occupations.createExtendDraftInvoices', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Occupations\ExtendDraftInvoices\ExtendDraftInvoicesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Occupations\\ExtendDraftInvoices\\ExtendDraftInvoicesRequestBuilderPostRequestConfiguration', [], $request);

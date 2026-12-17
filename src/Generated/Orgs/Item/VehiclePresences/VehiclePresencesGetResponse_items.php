@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class VehiclePresencesGetResponse_items implements AdditionalDataHolder, Parsable 
+class VehiclePresencesGetResponse_items implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var VehiclePresencesGetResponse_items_accessMethod|null $accessMethod Only in the response when the request has `include=accessMethod`.
     */

@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class UnifiProtectPlaybackGetResponse implements AdditionalDataHolder, Parsable 
+class UnifiProtectPlaybackGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var UnifiProtectPlaybackGetResponse_accessPointCameras|null $accessPointCameras The accessPointCameras property
     */

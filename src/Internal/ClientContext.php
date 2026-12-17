@@ -22,26 +22,33 @@ use Tillor\TillorApiException;
 use Tillor\TillorConfigurationException;
 use Tillor\TillorConnectionException;
 use Tillor\TillorException;
+use Tillor\TillorUnexpectedResponseException;
 
 /** @internal What a client instance shares with its resources: transport, organization, credentials. */
 final class ClientContext
 {
+    /**
+     * @param string|null $configurationError Why the client cannot send (a malformed baseUrl): thrown by the
+     *     first request instead of by the constructor, so building the client never fails on it.
+     */
     public function __construct(
         public readonly RequestAdapter $adapter,
         public readonly ?string $organizationId,
         public readonly Credentials $credentials,
+        public readonly ?string $configurationError = null,
     ) {
     }
 
     public function withOrganization(string $organizationId, Credentials $credentials): self
     {
-        return new self($this->adapter, $organizationId, $credentials);
+        return new self($this->adapter, $organizationId, $credentials, $this->configurationError);
     }
 
     /**
      * Sends a request the API answers with a redirect; the file at its Location comes back (Guzzle follows it).
      *
-     * @param array<string, array{class-string, string}> $errorMappings
+     * @param array<array-key, array{class-string, string}> $errorMappings
+     * @return \Http\Promise\Promise<\Psr\Http\Message\StreamInterface>
      */
     public function file(RequestInformation $info, array $errorMappings): \Http\Promise\Promise
     {
@@ -53,7 +60,7 @@ final class ClientContext
      * Sends the request without following its redirect and resolves to the URL it points at (a page for a
      * browser). An error status throws as usual; an answer without a redirect throws too.
      *
-     * @param array<string, array{class-string, string}> $errorMappings
+     * @param array<array-key, array{class-string, string}> $errorMappings
      * @return \Http\Promise\Promise<string>
      */
     public function location(RequestInformation $info, array $errorMappings): \Http\Promise\Promise
@@ -88,17 +95,30 @@ final class ClientContext
      * @param list<string> $values
      * @param array<string, mixed> $query
      * @param RequestOptions|array<string, mixed>|null $request
+     * @return Page<mixed>
      */
     public function page(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions|array|null $request): Page
     {
         $options = RequestOptions::from($request);
         $load = function (?int $page) use (&$load, $op, $values, $build, $run, $configClass, $query, $options): Page {
-            $result = $this->execute($op, $values, $build, $run, $configClass, $query, $options, $page);
-            $meta = $result !== null && method_exists($result, 'getMeta') ? $result->getMeta() : null;
+            $result = $this->execute($op, $values, $build, $run, $configClass, $query, $options, $page, $context);
+            $items = $result !== null && method_exists($result, 'getItems') ? $result->getItems() : null;
+            if (!is_array($items)) {
+                // A list without items is not an empty list: say so instead of yielding nothing.
+                $response = $context->response;
+                throw new TillorUnexpectedResponseException(
+                    TillorApiException::describe(sprintf('Tillor API returned HTTP %d without the items of a list (%s)', $response?->getStatusCode() ?? 0, $op->key), $response),
+                    $response?->getStatusCode() ?? 0,
+                    organizationId: $context->organizationId,
+                    headers: $response?->getHeaders() ?? [],
+                    rawBody: TillorApiException::bodyOf($response),
+                );
+            }
+            $meta = method_exists($result, 'getMeta') ? $result->getMeta() : null;
             $int = static fn (string $getter): ?int => $meta !== null && method_exists($meta, $getter) && $meta->$getter() !== null ? (int) $meta->$getter() : null;
             $bool = static fn (string $getter): ?bool => $meta !== null && method_exists($meta, $getter) ? $meta->$getter() : null;
             return new Page(
-                array_values($result?->getItems() ?? []),
+                array_values($items),
                 $int('getPage'),
                 $int('getLimit'),
                 $int('getTotal'),
@@ -108,6 +128,7 @@ final class ClientContext
                 $int('getNextPage'),
                 $int('getPreviousPage'),
                 \Closure::fromCallable($load),
+                $result instanceof Parsable ? $result : null,
             );
         };
         return $load(null);
@@ -117,6 +138,7 @@ final class ClientContext
      * @param list<string> $values
      * @param array<string, mixed> $query
      * @param RequestOptions|array<string, mixed>|null $request
+     * @return PageIterator<mixed>
      */
     public function iterate(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions|array|null $request): PageIterator
     {
@@ -175,9 +197,13 @@ final class ClientContext
     /**
      * @param list<string> $values
      * @param array<string, mixed> $query
+     * @param-out RequestContext $context The call's context, with the API's answer once it came.
      */
-    private function execute(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions $options, ?int $page): mixed
+    private function execute(Operation $op, array $values, \Closure $build, \Closure $run, string $configClass, array $query, RequestOptions $options, ?int $page, ?RequestContext &$context = null): mixed
     {
+        if ($this->configurationError !== null) {
+            throw new TillorConfigurationException($this->configurationError);
+        }
         $organizationId = $this->organizationFor($op, $options);
         $path = [];
         foreach ($op->pathPlaceholders as $i => $placeholder) {
@@ -213,10 +239,24 @@ final class ClientContext
         } catch (TillorException $e) {
             throw $e;
         } catch (ApiException $e) {
-            throw TillorApiException::fromKiota($e, $organizationId);
+            throw TillorApiException::fromKiota($e, $organizationId, self::answered($context, $e->getResponseStatusCode()));
         } catch (TransferException $e) {
             throw new TillorConnectionException("{$op->method} {$op->key}: {$e->getMessage()}", $organizationId, false, $e);
+        } catch (\Throwable $e) {
+            // Kiota could not read an error body (HTML from a proxy, a content type it has no parser for).
+            $response = self::answered($context, null);
+            if ($response === null || $response->getStatusCode() < 400) {
+                throw $e;
+            }
+            throw TillorApiException::fromResponse($response, $organizationId, $e);
         }
+    }
+
+    /** The API's answer this call got, if it is the one with $status (a redirect target's answer is not kept). */
+    private static function answered(RequestContext $context, ?int $status): ?\Psr\Http\Message\ResponseInterface
+    {
+        $response = $context->response;
+        return $response !== null && ($status === null || $status === $response->getStatusCode()) ? $response : null;
     }
 
     private function organizationFor(Operation $op, RequestOptions $options): ?string

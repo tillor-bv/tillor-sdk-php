@@ -33,7 +33,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<string>|null
      */
-    public function listFollowed(RequestOptions|array|null $request = null): mixed
+    public function listFollowed(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('taskViews.listFollowed', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Followed\FollowedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Followed\\FollowedRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -47,7 +47,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function follow(string $viewId, RequestOptions|array|null $request = null): mixed
+    public function follow(string $viewId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('taskViews.follow', 'PUT', true, true, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Follow\FollowRequestBuilder($p, $a), static fn ($b, $c) => $b->put($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Follow\\FollowRequestBuilderPutRequestConfiguration', [], $request);
     }
@@ -61,7 +61,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function unfollow(string $viewId, RequestOptions|array|null $request = null): mixed
+    public function unfollow(string $viewId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('taskViews.unfollow', 'DELETE', true, true, ['%2Did'], 'organizationId', []), [$viewId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Follow\FollowRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Follow\\FollowRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -103,7 +103,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\TaskViews\TaskViewsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\TaskViews\TaskViewsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskView
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsPostRequestBody::class);
         return $this->ctx->send(new Operation('taskViews.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\TaskViewsRequestBuilderPostRequestConfiguration', [], $request);
@@ -117,7 +117,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteGetResponse|null
      */
-    public function getFavorite(RequestOptions|array|null $request = null): mixed
+    public function getFavorite(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteGetResponse
     {
         return $this->ctx->send(new Operation('taskViews.getFavorite', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Favorite\\FavoriteRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -131,7 +131,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutResponse|null
      */
-    public function setFavorite(\Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function setFavorite(\Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoritePutRequestBody::class);
         return $this->ctx->send(new Operation('taskViews.setFavorite', 'PUT', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Favorite\FavoriteRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Favorite\\FavoriteRequestBuilderPutRequestConfiguration', [], $request);
@@ -147,7 +147,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskViewWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskViewWithRelations
     {
         return $this->ctx->send(new Operation('taskViews.get', 'GET', true, true, ['%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -161,7 +161,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskView
     {
         return $this->ctx->send(new Operation('taskViews.delete', 'DELETE', true, true, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -176,7 +176,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\PatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskView
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\PatchRequestBody::class);
         return $this->ctx->send(new Operation('taskViews.update', 'PATCH', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\ItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\ItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -191,7 +191,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function reorder(\Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function reorder(\Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderPostRequestBody::class);
         return $this->ctx->send(new Operation('taskViews.reorder', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', [], $request);
@@ -207,7 +207,7 @@ final class TaskViewsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskView|null
      */
-    public function duplicate(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function duplicate(string $id, \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskView
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicatePostRequestBody::class);
         return $this->ctx->send(new Operation('taskViews.duplicate', 'POST', true, false, ['%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Item\Duplicate\DuplicateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Item\\Duplicate\\DuplicateRequestBuilderPostRequestConfiguration', [], $request);

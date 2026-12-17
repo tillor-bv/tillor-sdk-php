@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember1, TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember2, TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember3, TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember4, TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember5, TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember6
 */
-class TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometries implements ComposedTypeWrapper, Parsable 
+class TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometries implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember1|null $terrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember1 Composed type representation for type TerrainsPutRequestBody_geoJsonMember2_geometryMember7_geometriesMember1
     */

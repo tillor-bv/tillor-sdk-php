@@ -56,7 +56,7 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PaymentReportWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PaymentReportWithRelations
     {
         return $this->ctx->send(new Operation('paymentReports.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\PaymentReportsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\PaymentReportsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -70,7 +70,7 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\Navigation\NavigationGetResponse|null
      */
-    public function getNavigation(string $id, RequestOptions|array|null $request = null): mixed
+    public function getNavigation(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PaymentReports\Item\Navigation\NavigationGetResponse
     {
         return $this->ctx->send(new Operation('paymentReports.getNavigation', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Navigation\NavigationRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Navigation\\NavigationRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -84,7 +84,7 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
-    public function getPdf(string $id, RequestOptions|array|null $request = null): mixed
+    public function getPdf(string $id, RequestOptions|array|null $request = null): ?string
     {
         return $this->ctx->send(new Operation('paymentReports.getPdf', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Pdf\\PdfRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -98,7 +98,7 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintPostResponse|null
      */
-    public function print(string $id, RequestOptions|array|null $request = null): mixed
+    public function print(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintPostResponse
     {
         return $this->ctx->send(new Operation('paymentReports.print', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\EscapedPrint\PrintRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\EscapedPrint\\PrintRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -112,7 +112,7 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingPostResponse|null
      */
-    public function exportToAccounting(string $id, RequestOptions|array|null $request = null): mixed
+    public function exportToAccounting(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingPostResponse
     {
         return $this->ctx->send(new Operation('paymentReports.exportToAccounting', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -126,7 +126,7 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getMonthlyExport(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getMonthlyExport(array $query, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('paymentReports.getMonthlyExport', 'GET', true, true, [], 'organizationId', ['year' => false, 'month' => false, 'period' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Export\Monthly\MonthlyRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Export\\Monthly\\MonthlyRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -140,7 +140,7 @@ final class PaymentReportsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PaymentReports\Item\Recalculate\RecalculatePostResponse|null
      */
-    public function recalculate(string $id, RequestOptions|array|null $request = null): mixed
+    public function recalculate(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PaymentReports\Item\Recalculate\RecalculatePostResponse
     {
         return $this->ctx->send(new Operation('paymentReports.recalculate', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PaymentReports\Item\Recalculate\RecalculateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PaymentReports\\Item\\Recalculate\\RecalculateRequestBuilderPostRequestConfiguration', [], $request);
     }

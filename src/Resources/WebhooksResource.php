@@ -55,7 +55,7 @@ final class WebhooksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Webhook|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Webhooks\WebhooksPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Webhooks\WebhooksPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Webhook
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\WebhooksPostRequestBody::class);
         return $this->ctx->send(new Operation('webhooks.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderPostRequestConfiguration', [], $request);
@@ -69,7 +69,7 @@ final class WebhooksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Webhooks\DeliveryStats\DeliveryStatsGetResponse|null
      */
-    public function getDeliveryStats(RequestOptions|array|null $request = null): mixed
+    public function getDeliveryStats(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Webhooks\DeliveryStats\DeliveryStatsGetResponse
     {
         return $this->ctx->send(new Operation('webhooks.getDeliveryStats', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\DeliveryStats\DeliveryStatsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\DeliveryStats\\DeliveryStatsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -83,7 +83,7 @@ final class WebhooksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostResponse|null
      */
-    public function retryDeliveries(\Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function retryDeliveries(\Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesPostRequestBody::class);
         return $this->ctx->send(new Operation('webhooks.retryDeliveries', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\RetryDeliveries\RetryDeliveriesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\RetryDeliveries\\RetryDeliveriesRequestBuilderPostRequestConfiguration', [], $request);
@@ -99,7 +99,7 @@ final class WebhooksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Webhook|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Webhook
     {
         return $this->ctx->send(new Operation('webhooks.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -114,7 +114,7 @@ final class WebhooksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteResponse|null
      */
-    public function delete(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksDeleteRequestBody::class);
         return $this->ctx->send(new Operation('webhooks.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderDeleteRequestConfiguration', [], $request);
@@ -130,7 +130,7 @@ final class WebhooksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Webhook|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Webhook
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody::class);
         return $this->ctx->send(new Operation('webhooks.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderPatchRequestConfiguration', [], $request);

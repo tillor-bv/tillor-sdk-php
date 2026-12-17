@@ -30,7 +30,7 @@ final class TerminalsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Terminals\Terminals>|null
      */
-    public function list(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function list(array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('terminals.list', 'GET', true, true, [], 'organizationId', ['activeOnly' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\TerminalsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\TerminalsRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -45,7 +45,7 @@ final class TerminalsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
-    public function executePayment(string $terminalId, \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function executePayment(string $terminalId, \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Payment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsPostRequestBody::class);
         return $this->ctx->send(new Operation('terminals.executePayment', 'POST', true, false, ['terminalId'], 'organizationId', []), [$terminalId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Item\\Payments\\PaymentsRequestBuilderPostRequestConfiguration', [], $request);
@@ -61,7 +61,7 @@ final class TerminalsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsPutResponse|null
      */
-    public function setPaymentFollowUps(string $paymentId, \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function setPaymentFollowUps(string $paymentId, \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsPutResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsPutRequestBody::class);
         return $this->ctx->send(new Operation('terminals.setPaymentFollowUps', 'PUT', true, true, ['paymentId'], 'organizationId', []), [$paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\FollowUps\FollowUpsRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Payments\\Item\\FollowUps\\FollowUpsRequestBuilderPutRequestConfiguration', [], $request);

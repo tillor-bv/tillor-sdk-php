@@ -56,7 +56,7 @@ final class ControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ControllerWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ControllerWithRelations
     {
         return $this->ctx->send(new Operation('controllers.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Controllers\\Item\\ControllersItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -71,7 +71,7 @@ final class ControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersPutResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Controllers\Item\ControllersPutResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersPutRequestBody::class);
         return $this->ctx->send(new Operation('controllers.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Controllers\\Item\\ControllersItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -86,7 +86,7 @@ final class ControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Controllers\Item\ControllersDeleteResponse
     {
         return $this->ctx->send(new Operation('controllers.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Controllers\Item\ControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Controllers\\Item\\ControllersItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

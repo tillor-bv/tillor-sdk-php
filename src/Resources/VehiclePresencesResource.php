@@ -55,7 +55,7 @@ final class VehiclePresencesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\VehiclePresences\Trends\TrendsGetResponse|null
      */
-    public function getTrends(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getTrends(array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\VehiclePresences\Trends\TrendsGetResponse
     {
         return $this->ctx->send(new Operation('vehiclePresences.getTrends', 'GET', true, true, [], 'organizationId', ['start' => false, 'end' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\VehiclePresences\Trends\TrendsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\VehiclePresences\\Trends\\TrendsRequestBuilderGetRequestConfiguration', $query, $request);
     }

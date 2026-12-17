@@ -56,7 +56,7 @@ final class EmailNotificationDeliveriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\EmailNotificationDeliveryWithNotificationDelivery|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\EmailNotificationDeliveryWithNotificationDelivery
     {
         return $this->ctx->send(new Operation('emailNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\EmailNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\EmailNotificationDeliveries\\Item\\EmailNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -71,7 +71,7 @@ final class EmailNotificationDeliveriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\Attachments\Item\Url\UrlGetResponse|null
      */
-    public function getAttachmentUrl(string $id, string $index, RequestOptions|array|null $request = null): mixed
+    public function getAttachmentUrl(string $id, string $index, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\Attachments\Item\Url\UrlGetResponse
     {
         return $this->ctx->send(new Operation('emailNotificationDeliveries.getAttachmentUrl', 'GET', true, true, ['id', 'index'], 'organizationId', []), [$id, $index], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\EmailNotificationDeliveries\Item\Attachments\Item\Url\UrlRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\EmailNotificationDeliveries\\Item\\Attachments\\Item\\Url\\UrlRequestBuilderGetRequestConfiguration', [], $request);
     }

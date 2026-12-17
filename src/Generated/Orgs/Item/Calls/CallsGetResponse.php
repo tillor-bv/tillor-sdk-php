@@ -9,8 +9,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Tillor\Generated\Models\PaginationMeta;
 use Tillor\Generated\Models\VoipCallWithRelations;
 
-class CallsGetResponse implements AdditionalDataHolder, Parsable 
+class CallsGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

@@ -29,7 +29,7 @@ final class NativeDeviceSoundsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsGetResponse|null
      */
-    public function get(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsGetResponse
     {
         return $this->ctx->send(new Operation('nativeDeviceSounds.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\NativeDeviceSoundsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -43,7 +43,7 @@ final class NativeDeviceSoundsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutResponse|null
      */
-    public function update(\Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(\Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsPutRequestBody::class);
         return $this->ctx->send(new Operation('nativeDeviceSounds.update', 'PUT', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\NativeDeviceSoundsRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\NativeDeviceSoundsRequestBuilderPutRequestConfiguration', [], $request);
@@ -58,7 +58,7 @@ final class NativeDeviceSoundsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Upload\UploadPostResponse|null
      */
-    public function upload(array $body, RequestOptions|array|null $request = null): mixed
+    public function upload(array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NativeDeviceSounds\Upload\UploadPostResponse
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('nativeDeviceSounds.upload', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NativeDeviceSounds\Upload\UploadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NativeDeviceSounds\\Upload\\UploadRequestBuilderPostRequestConfiguration', [], $request);

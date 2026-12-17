@@ -30,7 +30,7 @@ final class ReservationGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
-    public function get(string $reservationGroupId, RequestOptions|array|null $request = null): mixed
+    public function get(string $reservationGroupId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations
     {
         return $this->ctx->send(new Operation('reservationGroups.get', 'GET', true, true, ['reservationGroupId'], 'organizationId', []), [$reservationGroupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\WithReservationGroupItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\WithReservationGroupItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -45,7 +45,7 @@ final class ReservationGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
-    public function update(string $reservationGroupId, \Tillor\Generated\Orgs\Item\ReservationGroups\Item\WithReservationGroupPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $reservationGroupId, \Tillor\Generated\Orgs\Item\ReservationGroups\Item\WithReservationGroupPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ReservationGroups\Item\WithReservationGroupPatchRequestBody::class);
         return $this->ctx->send(new Operation('reservationGroups.update', 'PATCH', true, false, ['reservationGroupId'], 'organizationId', []), [$reservationGroupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\WithReservationGroupItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\WithReservationGroupItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -60,7 +60,7 @@ final class ReservationGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\ReservationGroups\ReservationGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\ReservationGroups\ReservationGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationGroupWithInvoiceAndLeadCustomerAndReservations
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ReservationGroups\ReservationGroupsPostRequestBody::class);
         return $this->ctx->send(new Operation('reservationGroups.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\ReservationGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\ReservationGroupsRequestBuilderPostRequestConfiguration', [], $request);
@@ -76,7 +76,7 @@ final class ReservationGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\ReservationGroups\Item\Candidates\Candidates>|null
      */
-    public function listCandidates(string $reservationGroupId, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listCandidates(string $reservationGroupId, array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('reservationGroups.listCandidates', 'GET', true, true, ['reservationGroupId'], 'organizationId', ['search' => false]), [$reservationGroupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ReservationGroups\Item\Candidates\CandidatesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ReservationGroups\\Item\\Candidates\\CandidatesRequestBuilderGetRequestConfiguration', $query, $request);
     }

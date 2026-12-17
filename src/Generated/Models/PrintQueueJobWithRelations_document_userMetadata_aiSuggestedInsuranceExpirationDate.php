@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes DateTime, string
 */
-class PrintQueueJobWithRelations_document_userMetadata_aiSuggestedInsuranceExpirationDate implements ComposedTypeWrapper, Parsable 
+class PrintQueueJobWithRelations_document_userMetadata_aiSuggestedInsuranceExpirationDate implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToJson;
+
     /**
      * @var DateTime|null $dateTimeOffset Composed type representation for type DateTime
     */

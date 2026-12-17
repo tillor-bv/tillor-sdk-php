@@ -27,7 +27,7 @@ final class BookingRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Requests\RequestsGetResponse|null
      */
-    public function list(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function list(array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Requests\RequestsGetResponse
     {
         return $this->ctx->send(new Operation('booking.requests.list', 'GET', true, true, [], 'organizationId', ['status' => false, 'limit' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\RequestsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\RequestsRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -41,7 +41,7 @@ final class BookingRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function confirm(string $id, RequestOptions|array|null $request = null): mixed
+    public function confirm(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         return $this->ctx->send(new Operation('booking.requests.confirm', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Confirm\ConfirmRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\Confirm\\ConfirmRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -56,7 +56,7 @@ final class BookingRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function decline(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function decline(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclinePostRequestBody::class);
         return $this->ctx->send(new Operation('booking.requests.decline', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\Decline\DeclineRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\Decline\\DeclineRequestBuilderPostRequestConfiguration', [], $request);
@@ -72,7 +72,7 @@ final class BookingRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ReservationWithCustomer|null
      */
-    public function declineCancellation(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function declineCancellation(string $id, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclinePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ReservationWithCustomer
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclinePostRequestBody::class);
         return $this->ctx->send(new Operation('booking.requests.declineCancellation', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Requests\Item\CancellationRequest\Decline\DeclineRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Requests\\Item\\CancellationRequest\\Decline\\DeclineRequestBuilderPostRequestConfiguration', [], $request);

@@ -30,7 +30,7 @@ foreach ($page as $customer) echo $customer->getId(), PHP_EOL;
 ```
 
 `organization` takes the organization's id or its slug. Request bodies are plain arrays (or the
-generated model); responses are the generated models with getters.
+generated model); responses are the generated models with getters (and `toArray()`, see Models as arrays). Every resource method declares its return type: the model, `?Model` where the API can answer without a body, `array`, `Page`, `PageIterator`, `string`, `StreamInterface` or `void`.
 
 A plain array is sent as you wrote it, JSON-encoded as is: a field you leave out is not sent (the API
 applies its own default), keys keep their order and `25.0` stays `25.0`. Dates in it are sent as UTC
@@ -46,8 +46,11 @@ $tillor->accessMethods->create(['type' => 'QR', 'value' => 'QR-1']);
 `https://api.tillor.eu`; `https://tillor.eu/api` works too. For any other host (staging, a local
 server, a proxy) pass the whole root including its path, e.g. `'baseUrl' => 'https://tillor.test/api'`: the SDK adds nothing to it, so
 `https://tillor.test` calls `https://tillor.test/orgs/...`. The one shortcut is the bare
-`https://tillor.eu`, which gets the `/api` the site serves the API under. A trailing slash is ignored;
-a query or fragment is refused.
+`https://tillor.eu`, which gets the `/api` the site serves the API under. A trailing slash is ignored.
+An empty string or `null` means the default, so `'baseUrl' => config('services.tillor.base_url')` needs
+no fallback. A malformed one (no `http(s)://`, a query or fragment) does not fail `new Tillor()`, so a DI
+container can always build the client: the first request throws `TillorConfigurationException` with
+the reason, and nothing is sent.
 
 ## Organizations and credentials
 
@@ -123,6 +126,49 @@ try {
 describe a validation error; `traceId` is what Tillor support asks for. Network failures and
 timeouts throw `TillorConnectionException` (`timedOut`), setup mistakes
 `TillorConfigurationException`.
+
+`getStatusCode()`, `getHeaders()` and `getRawBody()` give the response as it came, for logging an
+answer that is not a Tillor error (a proxy's HTML page):
+
+```php
+} catch (\Tillor\TillorApiException $e) {
+    $logger->error("Tillor HTTP {$e->getStatusCode()}: {$e->getRawBody()}");
+}
+```
+
+Every error status throws `TillorApiException`, also one the spec has no error for (418, 502 from a
+proxy). Its message is then `Tillor API returned HTTP 502`, followed by the body's `message` when it
+has one, else the start of the body (tags and whitespace stripped, cut at 200 characters). A list
+response without `items` throws `TillorUnexpectedResponseException` (a `TillorApiException`) with the
+status and the raw body, instead of reading as an empty page; `items: []` is an empty page.
+
+## Models as arrays
+
+Every model has `toArray()` and is `JsonSerializable`: the response in the API's JSON shape, ready for
+a cache, a view or `response()->json()`.
+
+```php
+$group = $tillor->paymentGroups->get('pg_1');
+$group->toArray();   // ['id' => 'pg_1', 'status' => 'OPEN', 'createdAt' => '2026-07-01T08:00:00.000Z', ...]
+json_encode($group); // the same, as JSON
+
+$page = $tillor->customers->page(['limit' => 25]);
+$page->toArray();    // ['items' => [[...], ...], 'meta' => ['page' => 1, ...]], as the API sent it
+array_map(fn ($c) => $c->toArray(), $page->items);
+json_encode($tillor->customers->iterate()->toArray(100));
+```
+
+- Keys are the API's field names, in the order the API sent them; nested models and lists are arrays.
+- Enums are their value (`'OPEN'`), dates the API's ISO string (`2026-07-01T08:00:00.000Z` in UTC,
+  `2026-07-01` for a date), free-form JSON (`metadata`) the plain value, a field this SDK version does
+  not know yet is kept as it came. Numbers are as `json_decode()` reads them: `12.5` is a float, `12`
+  an int.
+- A field that came as `null` is `null`. A field that did not come, or that you never set on a model you
+  built yourself, is left out: `toArray()` never invents a `null` the API did not send.
+- `json_decode(json_encode($model), true) === $model->toArray()`, except that a model without fields
+  encodes as `{}`.
+- A union that holds a string or a number (`Terrain_geoJsonMember9_features_id`) has no `toArray()`;
+  `json_encode()` writes its value.
 
 ## Concurrent calls
 

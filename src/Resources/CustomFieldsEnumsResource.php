@@ -26,7 +26,7 @@ final class CustomFieldsEnumsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\CustomEnumWithOptions>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customFields.enums.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\EnumsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class CustomFieldsEnumsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomEnumWithOptions|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CustomEnumWithOptions
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsPostRequestBody::class);
         return $this->ctx->send(new Operation('customFields.enums.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\EnumsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\EnumsRequestBuilderPostRequestConfiguration', [], $request);
@@ -55,7 +55,7 @@ final class CustomFieldsEnumsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsDeleteResponse
     {
         return $this->ctx->send(new Operation('customFields.enums.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\Item\\EnumsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -70,7 +70,7 @@ final class CustomFieldsEnumsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomEnumWithOptions|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CustomEnumWithOptions
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsPatchRequestBody::class);
         return $this->ctx->send(new Operation('customFields.enums.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Enums\Item\EnumsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Enums\\Item\\EnumsItemRequestBuilderPatchRequestConfiguration', [], $request);

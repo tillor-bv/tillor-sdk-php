@@ -26,7 +26,7 @@ final class AdmisolResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Admisol\CustOpenDocs\CustOpenDocsGetResponse|null
      */
-    public function listCustomerOpenDocuments(RequestOptions|array|null $request = null): mixed
+    public function listCustomerOpenDocuments(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Admisol\CustOpenDocs\CustOpenDocsGetResponse
     {
         return $this->ctx->send(new Operation('admisol.listCustomerOpenDocuments', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Admisol\CustOpenDocs\CustOpenDocsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Admisol\\CustOpenDocs\\CustOpenDocsRequestBuilderGetRequestConfiguration', [], $request);
     }

@@ -27,7 +27,7 @@ final class ProductPriceChangesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\ProductPriceChange>|null
      */
-    public function list(string $productId, RequestOptions|array|null $request = null): mixed
+    public function list(string $productId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('productPriceChanges.list', 'GET', true, true, ['%2Did'], 'organizationId', []), [$productId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\PriceChangesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Products\\Item\\PriceChanges\\PriceChangesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class ProductPriceChangesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ProductPriceChange|null
      */
-    public function create(string $productId, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\PriceChangesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(string $productId, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\PriceChangesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ProductPriceChange
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\PriceChangesPostRequestBody::class);
         return $this->ctx->send(new Operation('productPriceChanges.create', 'POST', true, false, ['%2Did'], 'organizationId', []), [$productId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\PriceChangesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Products\\Item\\PriceChanges\\PriceChangesRequestBuilderPostRequestConfiguration', [], $request);
@@ -59,7 +59,7 @@ final class ProductPriceChangesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ProductPriceChange|null
      */
-    public function delete(string $productId, string $id, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\Item\PriceChangesDeleteRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function delete(string $productId, string $id, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\Item\PriceChangesDeleteRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ProductPriceChange
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\Item\PriceChangesDeleteRequestBody::class);
         return $this->ctx->send(new Operation('productPriceChanges.delete', 'DELETE', true, true, ['%2Did', 'id'], 'organizationId', []), [$productId, $id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Products\Item\PriceChanges\Item\PriceChangesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Products\\Item\\PriceChanges\\Item\\PriceChangesItemRequestBuilderDeleteRequestConfiguration', [], $request);

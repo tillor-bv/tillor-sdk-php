@@ -27,7 +27,7 @@ final class BookingPromoCodesRedemptionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\Redemptions\Redemptions>|null
      */
-    public function list(string $id, RequestOptions|array|null $request = null): mixed
+    public function list(string $id, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('booking.promoCodes.redemptions.list', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\PromoCodes\Item\Redemptions\RedemptionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\PromoCodes\\Item\\Redemptions\\RedemptionsRequestBuilderGetRequestConfiguration', [], $request);
     }

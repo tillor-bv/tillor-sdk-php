@@ -27,7 +27,7 @@ final class AddressesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Addresses\Suggestions\SuggestionsGetResponse|null
      */
-    public function listSuggestions(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listSuggestions(array $query, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Addresses\Suggestions\SuggestionsGetResponse
     {
         return $this->ctx->send(new Operation('addresses.listSuggestions', 'GET', true, true, [], 'organizationId', ['query' => false, 'zipCode' => false, 'city' => false, 'countryCode' => false, 'limit' => false, 'mode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Addresses\Suggestions\SuggestionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Addresses\\Suggestions\\SuggestionsRequestBuilderGetRequestConfiguration', $query, $request);
     }

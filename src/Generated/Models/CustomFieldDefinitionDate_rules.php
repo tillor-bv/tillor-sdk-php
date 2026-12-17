@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes CustomFieldDefinitionDate_rulesMember1, CustomFieldDefinitionDate_rulesMember2
 */
-class CustomFieldDefinitionDate_rules implements ComposedTypeWrapper, Parsable 
+class CustomFieldDefinitionDate_rules implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CustomFieldDefinitionDate_rulesMember1|null $customFieldDefinitionDate_rulesMember1 Composed type representation for type CustomFieldDefinitionDate_rulesMember1
     */

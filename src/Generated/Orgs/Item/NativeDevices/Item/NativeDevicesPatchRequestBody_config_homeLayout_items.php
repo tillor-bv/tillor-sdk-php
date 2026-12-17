@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes NativeDevicesPatchRequestBody_config_homeLayout_itemsMember1, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember2, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember3, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember4, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember5, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember6, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember7, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember8, NativeDevicesPatchRequestBody_config_homeLayout_itemsMember9
 */
-class NativeDevicesPatchRequestBody_config_homeLayout_items implements ComposedTypeWrapper, Parsable 
+class NativeDevicesPatchRequestBody_config_homeLayout_items implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var NativeDevicesPatchRequestBody_config_homeLayout_itemsMember1|null $nativeDevicesPatchRequestBody_config_homeLayout_itemsMember1 Composed type representation for type NativeDevicesPatchRequestBody_config_homeLayout_itemsMember1
     */

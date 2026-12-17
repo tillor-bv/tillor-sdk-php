@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
+class AccessPointWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<AccessPointWithRelations_accessControllerLinks>|null $accessControllerLinks Only in the response when the request has `include=accessControllerLinks`.
     */

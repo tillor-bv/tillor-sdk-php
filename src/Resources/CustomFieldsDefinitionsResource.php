@@ -27,7 +27,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Definitions>|null
      */
-    public function list(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function list(array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customFields.definitions.list', 'GET', true, true, [], 'organizationId', ['entity' => false, 'scope' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\DefinitionsRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -41,7 +41,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsPostRequestBody::class);
         return $this->ctx->send(new Operation('customFields.definitions.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\DefinitionsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\DefinitionsRequestBuilderPostRequestConfiguration', [], $request);
@@ -56,7 +56,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsDeleteResponse
     {
         return $this->ctx->send(new Operation('customFields.definitions.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\DefinitionsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -71,7 +71,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsPatchRequestBody::class);
         return $this->ctx->send(new Operation('customFields.definitions.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\DefinitionsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\DefinitionsItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -87,7 +87,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\Preview\PreviewGetResponse|null
      */
-    public function previewConversion(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function previewConversion(string $id, array $query, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\Preview\PreviewGetResponse
     {
         return $this->ctx->send(new Operation('customFields.definitions.previewConversion', 'GET', true, true, ['id'], 'organizationId', ['memberPath' => false, 'type' => false, 'enumId' => false, 'createEnumFromValues' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\Convert\\Preview\\PreviewRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -102,7 +102,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostResponse|null
      */
-    public function convert(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function convert(string $id, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertPostRequestBody::class);
         return $this->ctx->send(new Operation('customFields.definitions.convert', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Item\Convert\ConvertRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Item\\Convert\\ConvertRequestBuilderPostRequestConfiguration', [], $request);
@@ -117,7 +117,7 @@ final class CustomFieldsDefinitionsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\Reorder>|null
      */
-    public function reorder(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function reorder(\Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody|array $body, RequestOptions|array|null $request = null): ?array
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderPostRequestBody::class);
         return $this->ctx->send(new Operation('customFields.definitions.reorder', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\Definitions\Reorder\ReorderRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\Definitions\\Reorder\\ReorderRequestBuilderPostRequestConfiguration', [], $request);

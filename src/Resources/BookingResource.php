@@ -41,7 +41,7 @@ final class BookingResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Embed\EmbedGetResponse|null
      */
-    public function getEmbed(RequestOptions|array|null $request = null): mixed
+    public function getEmbed(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Embed\EmbedGetResponse
     {
         return $this->ctx->send(new Operation('booking.getEmbed', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Embed\EmbedRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Embed\\EmbedRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -54,7 +54,7 @@ final class BookingResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Booking\Catalog\CatalogGetResponse|null
      */
-    public function getCatalog(RequestOptions|array|null $request = null): mixed
+    public function getCatalog(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Booking\Catalog\CatalogGetResponse
     {
         return $this->ctx->send(new Operation('booking.getCatalog', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Catalog\CatalogRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Catalog\\CatalogRequestBuilderGetRequestConfiguration', [], $request);
     }

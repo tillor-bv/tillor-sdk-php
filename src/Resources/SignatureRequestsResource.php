@@ -58,7 +58,7 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
-    public function create(array $body, RequestOptions|array|null $request = null): mixed
+    public function create(array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\SignatureRequest
     {
         $payload = $this->ctx->multipart($body);
         return $this->ctx->send(new Operation('signatureRequests.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\SignatureRequestsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\SignatureRequestsRequestBuilderPostRequestConfiguration', [], $request);
@@ -74,7 +74,7 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequestWithRelations|null
      */
-    public function get(string $requestId, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $requestId, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\SignatureRequestWithRelations
     {
         return $this->ctx->send(new Operation('signatureRequests.get', 'GET', true, true, ['requestId'], 'organizationId', ['include' => false]), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\WithRequestItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -88,7 +88,7 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function delete(string $requestId, RequestOptions|array|null $request = null): mixed
+    public function delete(string $requestId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('signatureRequests.delete', 'DELETE', true, true, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\WithRequestItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -103,7 +103,7 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequestWithCustomerAndFieldsAndSigners|null
      */
-    public function update(string $requestId, \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $requestId, \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\SignatureRequestWithCustomerAndFieldsAndSigners
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestPatchRequestBody::class);
         return $this->ctx->send(new Operation('signatureRequests.update', 'PATCH', true, false, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\WithRequestItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\WithRequestItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -118,7 +118,7 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
-    public function send(string $requestId, RequestOptions|array|null $request = null): mixed
+    public function send(string $requestId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\SignatureRequest
     {
         return $this->ctx->send(new Operation('signatureRequests.send', 'POST', true, false, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\Send\SendRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\Send\\SendRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -132,7 +132,7 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
-    public function revertToDraft(string $requestId, RequestOptions|array|null $request = null): mixed
+    public function revertToDraft(string $requestId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\SignatureRequest
     {
         return $this->ctx->send(new Operation('signatureRequests.revertToDraft', 'POST', true, false, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\RevertToDraft\RevertToDraftRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\RevertToDraft\\RevertToDraftRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -146,7 +146,7 @@ final class SignatureRequestsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\SignatureRequest|null
      */
-    public function cancel(string $requestId, RequestOptions|array|null $request = null): mixed
+    public function cancel(string $requestId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\SignatureRequest
     {
         return $this->ctx->send(new Operation('signatureRequests.cancel', 'POST', true, false, ['requestId'], 'organizationId', []), [$requestId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\SignatureRequests\Item\Cancel\CancelRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\SignatureRequests\\Item\\Cancel\\CancelRequestBuilderPostRequestConfiguration', [], $request);
     }

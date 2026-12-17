@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class AccessControllersPatchRequestBody implements AdditionalDataHolder, Parsable 
+class AccessControllersPatchRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<AccessControllersPatchRequestBody_accessMethodTypes>|null $accessMethodTypes The accessMethodTypes property
     */

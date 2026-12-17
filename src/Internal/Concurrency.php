@@ -15,7 +15,7 @@ use OpenTelemetry\Context\Context;
  */
 final class Concurrency
 {
-    /** @var \WeakMap<\Fiber, true>|null The fibers this class started; only those are suspended. */
+    /** @var \WeakMap<\Fiber<mixed, mixed, mixed, mixed>, true>|null The fibers this class started; only those are suspended. */
     private static ?\WeakMap $fibers = null;
 
     /** Waits for a transfer. Inside concurrently() the call steps aside until it settles. */
@@ -61,7 +61,7 @@ final class Concurrency
         self::$fibers ??= new \WeakMap();
         $context = Context::getCurrent();
         $queue = array_keys($calls);
-        /** @var array<array-key, \Fiber> $running */
+        /** @var array<array-key, \Fiber<mixed, mixed, mixed, mixed>> $running */
         $running = [];
         /** @var array<array-key, PromiseInterface|float> $waiting What each running call waits for. */
         $waiting = [];

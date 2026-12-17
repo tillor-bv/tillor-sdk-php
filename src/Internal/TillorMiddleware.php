@@ -62,8 +62,8 @@ final class TillorMiddleware
         $url = (string) $request->getUri();
         $organizationId = $ctx?->organizationId;
         $maxRetries = $ctx?->retryable ? ($ctx->maxRetries ?? $this->retry['maxRetries']) : 0;
-        $timeout = $ctx?->timeout ?? $this->timeout;
-        $connectTimeout = $ctx?->connectTimeout ?? $this->connectTimeout;
+        $timeout = $ctx->timeout ?? $this->timeout;
+        $connectTimeout = $ctx->connectTimeout ?? $this->connectTimeout;
         $sendOptions = ['timeout' => $timeout] + ($connectTimeout !== null ? ['connect_timeout' => $connectTimeout] : []) + $options;
         if (Concurrency::inCall()) {
             // Guzzle sends a synchronous request on its blocking handler; inside concurrently() it goes to the multi handler.
@@ -80,7 +80,7 @@ final class TillorMiddleware
         for ($attempt = 0; ; $attempt++) {
             $event = ['method' => $method, 'url' => $url, 'organizationId' => $organizationId, 'attempt' => $attempt];
             $req = $request->withHeader('User-Agent', $this->userAgent);
-            foreach ($trusted ? ($ctx?->headers ?? []) : [] as $name => $value) {
+            foreach ($trusted ? ($ctx->headers ?? []) : [] as $name => $value) {
                 $req = $req->withHeader($name, $value);
             }
             if ($ctx !== null && $trusted) {

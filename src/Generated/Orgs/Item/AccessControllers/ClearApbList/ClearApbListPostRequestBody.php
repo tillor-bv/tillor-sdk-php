@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class ClearApbListPostRequestBody implements AdditionalDataHolder, Parsable 
+class ClearApbListPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var ClearApbListPostRequestBody_accessMethodType|null $accessMethodType The accessMethodType property
     */

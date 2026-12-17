@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes EventLogWithRelations_terrain_geoJsonMember1, EventLogWithRelations_terrain_geoJsonMember2, EventLogWithRelations_terrain_geoJsonMember3, EventLogWithRelations_terrain_geoJsonMember4, EventLogWithRelations_terrain_geoJsonMember5, EventLogWithRelations_terrain_geoJsonMember6, EventLogWithRelations_terrain_geoJsonMember7, EventLogWithRelations_terrain_geoJsonMember8, EventLogWithRelations_terrain_geoJsonMember9
 */
-class EventLogWithRelations_terrain_geoJson implements ComposedTypeWrapper, Parsable 
+class EventLogWithRelations_terrain_geoJson implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var EventLogWithRelations_terrain_geoJsonMember1|null $eventLogWithRelations_terrain_geoJsonMember1 Composed type representation for type EventLogWithRelations_terrain_geoJsonMember1
     */

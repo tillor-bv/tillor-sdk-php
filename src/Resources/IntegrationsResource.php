@@ -26,7 +26,7 @@ final class IntegrationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Integrations\Voys\Accounts\Accounts>|null
      */
-    public function listAccounts(RequestOptions|array|null $request = null): mixed
+    public function listAccounts(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('integrations.listAccounts', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Integrations\Voys\Accounts\AccountsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Integrations\\Voys\\Accounts\\AccountsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -39,7 +39,7 @@ final class IntegrationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getPhonebook(RequestOptions|array|null $request = null): mixed
+    public function getPhonebook(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('integrations.getPhonebook', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Integrations\Voys\Phonebook\PhonebookRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Integrations\\Voys\\Phonebook\\PhonebookRequestBuilderGetRequestConfiguration', [], $request);
     }

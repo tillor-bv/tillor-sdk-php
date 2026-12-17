@@ -31,7 +31,7 @@ final class MembersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Permissions\PermissionsGetResponse|null
      */
-    public function getMyPermissions(RequestOptions|array|null $request = null): mixed
+    public function getMyPermissions(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Permissions\PermissionsGetResponse
     {
         return $this->ctx->send(new Operation('members.getMyPermissions', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Permissions\PermissionsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Permissions\\PermissionsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -44,7 +44,7 @@ final class MembersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Organization\Users\Users>|null
      */
-    public function getUsers(RequestOptions|array|null $request = null): mixed
+    public function getUsers(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('members.getUsers', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Users\UsersRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Users\\UsersRequestBuilderGetRequestConfiguration', [], $request);
     }

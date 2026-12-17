@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace Tillor;
 
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Tillor\Internal\ModelArray;
+
 /**
- * One page of a list. Iterate it for its items; nextPage() loads the next one.
+ * One page of a list. Iterate it for its items; nextPage() loads the next one. toArray() and
+ * json_encode() give the list response as the API sent it (`items` and `meta`).
  *
  * @template T
  * @implements \IteratorAggregate<int, T>
  */
-final class Page implements \IteratorAggregate, \Countable
+final class Page implements \IteratorAggregate, \Countable, \JsonSerializable
 {
     /**
      * @param list<T> $items
@@ -27,7 +31,40 @@ final class Page implements \IteratorAggregate, \Countable
         private readonly ?int $next,
         private readonly ?int $previous,
         private readonly \Closure $load,
+        private readonly ?Parsable $response = null,
     ) {
+    }
+
+    /**
+     * The list response in the API's JSON shape: `['items' => [...], 'meta' => [...]]`, each item as its
+     * toArray() gives it.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(): array
+    {
+        if ($this->response !== null) {
+            return ModelArray::toArray($this->response);
+        }
+        $meta = array_filter([
+            'page' => $this->page,
+            'limit' => $this->limit,
+            'total' => $this->total,
+            'pageCount' => $this->pageCount,
+            'hasNextPage' => $this->hasNext,
+            'hasPreviousPage' => $this->hasPrevious,
+            'nextPage' => $this->next,
+            'previousPage' => $this->previous,
+        ], static fn ($value) => $value !== null);
+        return [
+            'items' => array_map(static fn ($item) => $item instanceof Parsable ? ModelArray::toArray($item) : $item, $this->items),
+            'meta' => $meta,
+        ];
+    }
+
+    public function jsonSerialize(): mixed
+    {
+        return $this->response !== null ? ModelArray::toJson($this->response) : $this->toArray();
     }
 
     public function hasNextPage(): bool

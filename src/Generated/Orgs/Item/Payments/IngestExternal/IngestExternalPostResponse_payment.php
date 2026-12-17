@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class IngestExternalPostResponse_payment implements AdditionalDataHolder, Parsable 
+class IngestExternalPostResponse_payment implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var IngestExternalPostResponse_payment_accountingSoftwareProvider|null $accountingSoftwareProvider The accountingSoftwareProvider property
     */

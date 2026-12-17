@@ -27,7 +27,7 @@ final class TerminalsPaymentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Payment|null
      */
-    public function cancel(string $paymentId, RequestOptions|array|null $request = null): mixed
+    public function cancel(string $paymentId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Payment
     {
         return $this->ctx->send(new Operation('terminals.payments.cancel', 'DELETE', true, true, ['paymentId'], 'organizationId', []), [$paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Terminals\Payments\Item\WithPaymentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Terminals\\Payments\\Item\\WithPaymentItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

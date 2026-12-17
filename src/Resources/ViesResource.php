@@ -27,7 +27,7 @@ final class ViesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostResponse|null
      */
-    public function validateVatNumber(\Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function validateVatNumber(\Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Vies\Validate\ValidatePostRequestBody::class);
         return $this->ctx->send(new Operation('vies.validateVatNumber', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Vies\Validate\ValidateRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Vies\\Validate\\ValidateRequestBuilderPostRequestConfiguration', [], $request);

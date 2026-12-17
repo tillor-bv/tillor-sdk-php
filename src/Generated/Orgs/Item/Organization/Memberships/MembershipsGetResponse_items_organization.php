@@ -12,8 +12,10 @@ use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 /**
  * Only in the response when the request has `include=organization`.
 */
-class MembershipsGetResponse_items_organization implements AdditionalDataHolder, Parsable 
+class MembershipsGetResponse_items_organization implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string>|null $accountantEmails The accountantEmails property
     */

@@ -30,7 +30,7 @@ final class MapResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getTile(string $x, string $y, string $z, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getTile(string $x, string $y, string $z, array $query = [], RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('map.getTile', 'GET', false, true, ['x', 'y', 'z'], null, ['style' => false]), [$x, $y, $z], static fn ($a, array $p) => new \Tillor\Generated\Map\Tiles\Item\Item\Item\WithZItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Map\\Tiles\\Item\\Item\\Item\\WithZItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -47,7 +47,7 @@ final class MapResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getOverlayTile(string $x, string $y, string $z, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getOverlayTile(string $x, string $y, string $z, array $query, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('map.getOverlayTile', 'GET', false, true, ['x', 'y', 'z'], null, ['style' => false, 'orgId' => false]), [$x, $y, $z], static fn ($a, array $p) => new \Tillor\Generated\Map\Overlay\Item\Item\Item\WithZItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Map\\Overlay\\Item\\Item\\Item\\WithZItemRequestBuilderGetRequestConfiguration', $query, $request);
     }

@@ -10,8 +10,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Tillor\Generated\Models\InboxEventWithAiHandoff;
 use Tillor\Generated\Models\TaskWithRelations;
 
-class GetResponse implements AdditionalDataHolder, Parsable 
+class GetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

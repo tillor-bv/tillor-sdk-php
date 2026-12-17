@@ -26,7 +26,7 @@ final class MembersInvitationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Organization\Invitations\Invitations>|null
      */
-    public function list(RequestOptions|array|null $request = null): mixed
+    public function list(RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('members.invitations.list', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\InvitationsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class MembersInvitationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsPostRequestBody::class);
         return $this->ctx->send(new Operation('members.invitations.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\InvitationsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\InvitationsRequestBuilderPostRequestConfiguration', [], $request);
@@ -55,7 +55,7 @@ final class MembersInvitationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Invitations\Item\WithInvitationDeleteResponse|null
      */
-    public function delete(string $invitationId, RequestOptions|array|null $request = null): mixed
+    public function delete(string $invitationId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Invitations\Item\WithInvitationDeleteResponse
     {
         return $this->ctx->send(new Operation('members.invitations.delete', 'DELETE', true, true, ['invitationId'], 'organizationId', []), [$invitationId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Invitations\Item\WithInvitationItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Invitations\\Item\\WithInvitationItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

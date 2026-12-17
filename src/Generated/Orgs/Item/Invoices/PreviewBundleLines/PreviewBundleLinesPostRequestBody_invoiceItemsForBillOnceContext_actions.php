@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions implements AdditionalDataHolder, Parsable 
+class PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var PreviewBundleLinesPostRequestBody_invoiceItemsForBillOnceContext_actions_actionType|null $actionType The actionType property
     */

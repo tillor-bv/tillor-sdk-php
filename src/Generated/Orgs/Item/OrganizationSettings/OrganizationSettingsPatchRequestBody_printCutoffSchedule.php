@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsable 
+class OrganizationSettingsPatchRequestBody_printCutoffSchedule implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<int>|null $friday The friday property
     */

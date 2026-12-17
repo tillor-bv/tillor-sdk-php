@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=setupPayment`.
 */
-class MandatesGetResponse_items_setupPayment implements AdditionalDataHolder, Parsable 
+class MandatesGetResponse_items_setupPayment implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var MandatesGetResponse_items_setupPayment_accountingSoftwareProvider|null $accountingSoftwareProvider The accountingSoftwareProvider property
     */

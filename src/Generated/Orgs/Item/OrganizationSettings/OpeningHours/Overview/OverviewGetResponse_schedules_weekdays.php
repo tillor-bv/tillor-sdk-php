@@ -6,8 +6,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class OverviewGetResponse_schedules_weekdays implements Parsable 
+class OverviewGetResponse_schedules_weekdays implements Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<OverviewGetResponse_schedules_weekdays_friday>|null $friday The friday property
     */

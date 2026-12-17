@@ -26,7 +26,7 @@ final class TaskViewsAllTasksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\GetAllTasksView|null
      */
-    public function get(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\GetAllTasksView
     {
         return $this->ctx->send(new Operation('taskViews.allTasks.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class TaskViewsAllTasksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\GetAllTasksView|null
      */
-    public function update(\Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(\Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\GetAllTasksView
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\TaskViews\All\AllPutRequestBody::class);
         return $this->ctx->send(new Operation('taskViews.allTasks.update', 'PUT', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\All\AllRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\All\\AllRequestBuilderPutRequestConfiguration', [], $request);

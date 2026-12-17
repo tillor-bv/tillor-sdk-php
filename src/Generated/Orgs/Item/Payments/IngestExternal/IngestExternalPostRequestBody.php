@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes IngestExternalPostRequestBodyMember1, IngestExternalPostRequestBodyMember2
 */
-class IngestExternalPostRequestBody implements ComposedTypeWrapper, Parsable 
+class IngestExternalPostRequestBody implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var IngestExternalPostRequestBodyMember1|null $ingestExternalPostRequestBodyMember1 Composed type representation for type IngestExternalPostRequestBodyMember1
     */

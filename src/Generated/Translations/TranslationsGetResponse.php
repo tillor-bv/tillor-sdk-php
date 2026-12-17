@@ -12,8 +12,10 @@ use Tillor\Generated\Models\TranslationTree;
 /**
  * Composed type wrapper for classes string, TranslationTree
 */
-class TranslationsGetResponse implements ComposedTypeWrapper, Parsable 
+class TranslationsGetResponse implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToJson;
+
     /**
      * @var string|null $string Composed type representation for type string
     */

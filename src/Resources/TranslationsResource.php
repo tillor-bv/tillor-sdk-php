@@ -27,7 +27,7 @@ final class TranslationsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Translations\TranslationsGetResponse|null
      */
-    public function get(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Translations\TranslationsGetResponse
     {
         return $this->ctx->send(new Operation('translations.get', 'GET', false, true, [], null, ['locale' => false, 'path' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Translations\TranslationsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Translations\\TranslationsRequestBuilderGetRequestConfiguration', $query, $request);
     }

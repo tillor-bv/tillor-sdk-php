@@ -27,7 +27,7 @@ final class PostResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Post\RegisteredQuote\RegisteredQuoteGetResponse|null
      */
-    public function getRegisteredQuote(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getRegisteredQuote(array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Post\RegisteredQuote\RegisteredQuoteGetResponse
     {
         return $this->ctx->send(new Operation('post.getRegisteredQuote', 'GET', true, true, [], 'organizationId', ['country' => false, 'zipCode' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Post\RegisteredQuote\RegisteredQuoteRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Post\\RegisteredQuote\\RegisteredQuoteRequestBuilderGetRequestConfiguration', $query, $request);
     }

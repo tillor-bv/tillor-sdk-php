@@ -55,7 +55,7 @@ final class MembersMembershipsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\WithMembershipDeleteResponse|null
      */
-    public function delete(string $membershipId, RequestOptions|array|null $request = null): mixed
+    public function delete(string $membershipId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Memberships\Item\WithMembershipDeleteResponse
     {
         return $this->ctx->send(new Operation('members.memberships.delete', 'DELETE', true, true, ['membershipId'], 'organizationId', []), [$membershipId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\WithMembershipItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\Item\\WithMembershipItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -70,7 +70,7 @@ final class MembersMembershipsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchResponse|null
      */
-    public function updatePermissions(string $membershipId, \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function updatePermissions(string $membershipId, \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsPatchRequestBody::class);
         return $this->ctx->send(new Operation('members.memberships.updatePermissions', 'PATCH', true, false, ['membershipId'], 'organizationId', []), [$membershipId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Organization\Memberships\Item\Permissions\PermissionsRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Organization\\Memberships\\Item\\Permissions\\PermissionsRequestBuilderPatchRequestConfiguration', [], $request);

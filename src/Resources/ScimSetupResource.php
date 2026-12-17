@@ -26,7 +26,7 @@ final class ScimSetupResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Setup\SetupGetResponse|null
      */
-    public function get(RequestOptions|array|null $request = null): mixed
+    public function get(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Scim\Setup\SetupGetResponse
     {
         return $this->ctx->send(new Operation('scim.setup.get', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -40,7 +40,7 @@ final class ScimSetupResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostResponse|null
      */
-    public function start(\Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function start(\Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Setup\SetupPostRequestBody::class);
         return $this->ctx->send(new Operation('scim.setup.start', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Setup\SetupRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Setup\\SetupRequestBuilderPostRequestConfiguration', [], $request);

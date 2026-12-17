@@ -27,7 +27,7 @@ final class BookingRatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BookingRateWithType|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Booking\Rates\RatesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Booking\Rates\RatesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\BookingRateWithType
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Rates\RatesPostRequestBody::class);
         return $this->ctx->send(new Operation('booking.rates.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\RatesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\RatesRequestBuilderPostRequestConfiguration', [], $request);
@@ -43,7 +43,7 @@ final class BookingRatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BookingRateWithType|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesPutRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesPutRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\BookingRateWithType
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesPutRequestBody::class);
         return $this->ctx->send(new Operation('booking.rates.update', 'PUT', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->put($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\Item\\RatesItemRequestBuilderPutRequestConfiguration', [], $request);
@@ -58,7 +58,7 @@ final class BookingRatesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\BookingRateWithType|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\BookingRateWithType
     {
         return $this->ctx->send(new Operation('booking.rates.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Booking\Rates\Item\RatesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Booking\\Rates\\Item\\RatesItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

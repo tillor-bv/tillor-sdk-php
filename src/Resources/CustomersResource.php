@@ -62,7 +62,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Customers\CustomersPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Customers\CustomersPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Customer
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\CustomersPostRequestBody::class);
         return $this->ctx->send(new Operation('customers.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\CustomersRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\CustomersRequestBuilderPostRequestConfiguration', [], $request);
@@ -78,7 +78,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CustomerGetResponse|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\CustomerGetResponse
     {
         return $this->ctx->send(new Operation('customers.get', 'GET', true, true, ['customer%2Did'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\CustomerItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\CustomerItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -92,7 +92,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Customer
     {
         return $this->ctx->send(new Operation('customers.delete', 'DELETE', true, true, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\CustomerItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\CustomerItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -107,7 +107,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Customer|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\CustomerPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\CustomerPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Customer
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\CustomerPatchRequestBody::class);
         return $this->ctx->send(new Operation('customers.update', 'PATCH', true, false, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\CustomerItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\CustomerItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -122,7 +122,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostResponse|null
      */
-    public function checkExists(\Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function checkExists(\Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsPostRequestBody::class);
         return $this->ctx->send(new Operation('customers.checkExists', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\CheckExists\CheckExistsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\CheckExists\\CheckExistsRequestBuilderPostRequestConfiguration', [], $request);
@@ -137,7 +137,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesGetResponse|null
      */
-    public function getInvoicingSettings(string $id, RequestOptions|array|null $request = null): mixed
+    public function getInvoicingSettings(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesGetResponse
     {
         return $this->ctx->send(new Operation('customers.getInvoicingSettings', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\InvoicesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -152,7 +152,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchResponse|null
      */
-    public function updateInvoicingSettings(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function updateInvoicingSettings(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesPatchRequestBody::class);
         return $this->ctx->send(new Operation('customers.updateInvoicingSettings', 'PATCH', true, false, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\InvoicesRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\InvoicesRequestBuilderPatchRequestConfiguration', [], $request);
@@ -167,7 +167,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsGetResponse|null
      */
-    public function getCommunicationSettings(string $id, RequestOptions|array|null $request = null): mixed
+    public function getCommunicationSettings(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsGetResponse
     {
         return $this->ctx->send(new Operation('customers.getCommunicationSettings', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\CommunicationSettings\\CommunicationSettingsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -182,7 +182,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchResponse|null
      */
-    public function updateCommunicationSettings(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function updateCommunicationSettings(string $id, \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsPatchRequestBody::class);
         return $this->ctx->send(new Operation('customers.updateCommunicationSettings', 'PATCH', true, false, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\CommunicationSettings\CommunicationSettingsRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\CommunicationSettings\\CommunicationSettingsRequestBuilderPatchRequestConfiguration', [], $request);
@@ -197,7 +197,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\VoipCall>|null
      */
-    public function getCommunication(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getCommunication(string $customerId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customers.getCommunication', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Communication\CommunicationRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Communication\\CommunicationRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -211,7 +211,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\CallCard\CallCardGetResponse|null
      */
-    public function getCallCard(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getCallCard(string $customerId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\CallCard\CallCardGetResponse
     {
         return $this->ctx->send(new Operation('customers.getCallCard', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\CallCard\CallCardRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\CallCard\\CallCardRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -225,7 +225,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\KeyInfo\KeyInfoGetResponse|null
      */
-    public function getKeyInfo(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getKeyInfo(string $customerId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\KeyInfo\KeyInfoGetResponse
     {
         return $this->ctx->send(new Operation('customers.getKeyInfo', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\KeyInfo\KeyInfoRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\KeyInfo\\KeyInfoRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -239,7 +239,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\FacePortrait\FacePortraitGetResponse|null
      */
-    public function getFacePortrait(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getFacePortrait(string $customerId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\FacePortrait\FacePortraitGetResponse
     {
         return $this->ctx->send(new Operation('customers.getFacePortrait', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\FacePortrait\FacePortraitRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\FacePortrait\\FacePortraitRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -252,7 +252,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function export(RequestOptions|array|null $request = null): mixed
+    public function export(RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('customers.export', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -266,7 +266,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getInvoiceOverviewPdf(string $id, RequestOptions|array|null $request = null): mixed
+    public function getInvoiceOverviewPdf(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('customers.getInvoiceOverviewPdf', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\InvoiceOverviewPdf\InvoiceOverviewPdfRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\InvoiceOverviewPdf\\InvoiceOverviewPdfRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -280,7 +280,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getInvoiceOverviewXlsx(string $id, RequestOptions|array|null $request = null): mixed
+    public function getInvoiceOverviewXlsx(string $id, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('customers.getInvoiceOverviewXlsx', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\InvoiceOverviewXlsx\InvoiceOverviewXlsxRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\InvoiceOverviewXlsx\\InvoiceOverviewXlsxRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -294,7 +294,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\SendInvoiceOverviewPdfToIpad\SendInvoiceOverviewPdfToIpadPostResponse|null
      */
-    public function sendInvoiceOverviewPdfToIpad(string $id, RequestOptions|array|null $request = null): mixed
+    public function sendInvoiceOverviewPdfToIpad(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\SendInvoiceOverviewPdfToIpad\SendInvoiceOverviewPdfToIpadPostResponse
     {
         return $this->ctx->send(new Operation('customers.sendInvoiceOverviewPdfToIpad', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\SendInvoiceOverviewPdfToIpad\SendInvoiceOverviewPdfToIpadRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\SendInvoiceOverviewPdfToIpad\\SendInvoiceOverviewPdfToIpadRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -308,7 +308,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\ExportToAccounting\ExportToAccountingPostResponse|null
      */
-    public function exportToAccounting(string $id, RequestOptions|array|null $request = null): mixed
+    public function exportToAccounting(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\ExportToAccounting\ExportToAccountingPostResponse
     {
         return $this->ctx->send(new Operation('customers.exportToAccounting', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\ExportToAccounting\ExportToAccountingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\ExportToAccounting\\ExportToAccountingRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -322,7 +322,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\GuardedLedgerBalances\GuardedLedgerBalances>|null
      */
-    public function listGuardedLedgerBalances(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function listGuardedLedgerBalances(string $customerId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customers.listGuardedLedgerBalances', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\GuardedLedgerBalances\GuardedLedgerBalancesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\GuardedLedgerBalances\\GuardedLedgerBalancesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -336,7 +336,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\LedgerAccounts\LedgerAccounts>|null
      */
-    public function listLedgerAccounts(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function listLedgerAccounts(string $customerId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customers.listLedgerAccounts', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\LedgerAccounts\LedgerAccountsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\LedgerAccounts\\LedgerAccountsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -351,7 +351,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\LedgerAccounts\Item\Entries\EntriesGetResponse|null
      */
-    public function listLedgerAccountEntries(string $customerId, string $ledger, RequestOptions|array|null $request = null): mixed
+    public function listLedgerAccountEntries(string $customerId, string $ledger, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\LedgerAccounts\Item\Entries\EntriesGetResponse
     {
         return $this->ctx->send(new Operation('customers.listLedgerAccountEntries', 'GET', true, true, ['customer%2Did', 'ledger'], 'organizationId', []), [$customerId, $ledger], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\LedgerAccounts\Item\Entries\EntriesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\LedgerAccounts\\Item\\Entries\\EntriesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -365,7 +365,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return float|null
      */
-    public function getOutstandingBalance(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getOutstandingBalance(string $customerId, RequestOptions|array|null $request = null): ?float
     {
         return $this->ctx->send(new Operation('customers.getOutstandingBalance', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\Balance\BalanceRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\Balance\\BalanceRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -379,7 +379,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\Product>|null
      */
-    public function getProducts(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getProducts(string $customerId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customers.getProducts', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\Products\ProductsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\Products\\ProductsRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -394,7 +394,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Customers\Item\Invoices\ExtendOccupationCreditSources\ExtendOccupationCreditSources>|null
      */
-    public function listExtendOccupationCreditSources(string $customerId, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listExtendOccupationCreditSources(string $customerId, array $query, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customers.listExtendOccupationCreditSources', 'GET', true, true, ['customer%2Did'], 'organizationId', ['terrainId' => false, 'excludeInvoiceId' => false]), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Invoices\ExtendOccupationCreditSources\ExtendOccupationCreditSourcesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Invoices\\ExtendOccupationCreditSources\\ExtendOccupationCreditSourcesRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -436,7 +436,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerConsumptionSummary|null
      */
-    public function getConsumptionSummary(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function getConsumptionSummary(string $customerId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CustomerConsumptionSummary
     {
         return $this->ctx->send(new Operation('customers.getConsumptionSummary', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\ConsumptionRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Consumption\\ConsumptionRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -451,7 +451,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostResponse|null
      */
-    public function invoiceAllConsumption(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function invoiceAllConsumption(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoicePostRequestBody::class);
         return $this->ctx->send(new Operation('customers.invoiceAllConsumption', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\Invoice\InvoiceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Consumption\\Invoice\\InvoiceRequestBuilderPostRequestConfiguration', [], $request);
@@ -467,7 +467,7 @@ final class CustomersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostResponse|null
      */
-    public function invoiceBookSendAndPrint(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function invoiceBookSendAndPrint(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintPostRequestBody::class);
         return $this->ctx->send(new Operation('customers.invoiceBookSendAndPrint', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\Consumption\InvoiceBookSendPrint\InvoiceBookSendPrintRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\Consumption\\InvoiceBookSendPrint\\InvoiceBookSendPrintRequestBuilderPostRequestConfiguration', [], $request);

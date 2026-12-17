@@ -29,7 +29,7 @@ final class AutomationHooksResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AutomationHooks\Item\Item\WithTokenPostResponse|null
      */
-    public function receiveAutomationWebhook(string $id, string $token, mixed $body, RequestOptions|array|null $request = null): mixed
+    public function receiveAutomationWebhook(string $id, string $token, mixed $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AutomationHooks\Item\Item\WithTokenPostResponse
     {
         $payload = $this->ctx->stream($body);
         return $this->ctx->send(new Operation('automationHooks.receiveAutomationWebhook', 'POST', true, false, ['id', 'token'], 'organizationId', []), [$id, $token], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AutomationHooks\Item\Item\WithTokenItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AutomationHooks\\Item\\Item\\WithTokenItemRequestBuilderPostRequestConfiguration', [], $request);

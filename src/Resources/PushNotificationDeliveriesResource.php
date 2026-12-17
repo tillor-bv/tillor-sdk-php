@@ -56,7 +56,7 @@ final class PushNotificationDeliveriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\PushNotificationDeliveryWithNotificationDelivery
     {
         return $this->ctx->send(new Operation('pushNotificationDeliveries.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\PushNotificationDeliveriesItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\Item\\PushNotificationDeliveriesItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -70,7 +70,7 @@ final class PushNotificationDeliveriesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\Resend\ResendPostResponse|null
      */
-    public function resend(string $id, RequestOptions|array|null $request = null): mixed
+    public function resend(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\Resend\ResendPostResponse
     {
         return $this->ctx->send(new Operation('pushNotificationDeliveries.resend', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\PushNotificationDeliveries\Item\Resend\ResendRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\PushNotificationDeliveries\\Item\\Resend\\ResendRequestBuilderPostRequestConfiguration', [], $request);
     }

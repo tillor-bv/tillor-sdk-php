@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes TypingGetResponse_staffTypersMember1, TypingGetResponse_staffTypersMember2
 */
-class TypingGetResponse_staffTypers implements ComposedTypeWrapper, Parsable 
+class TypingGetResponse_staffTypers implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var TypingGetResponse_staffTypersMember1|null $typingGetResponse_staffTypersMember1 Composed type representation for type TypingGetResponse_staffTypersMember1
     */

@@ -27,7 +27,7 @@ final class TasksSharesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\TaskShareLink>|null
      */
-    public function list(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function list(array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('tasks.shares.list', 'GET', true, true, [], 'organizationId', ['viewId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Shares\\SharesRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -41,7 +41,7 @@ final class TasksSharesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskShareLink|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskShareLink
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesPostRequestBody::class);
         return $this->ctx->send(new Operation('tasks.shares.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Shares\SharesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Shares\\SharesRequestBuilderPostRequestConfiguration', [], $request);
@@ -56,7 +56,7 @@ final class TasksSharesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\TaskShareLink|null
      */
-    public function revoke(string $id, RequestOptions|array|null $request = null): mixed
+    public function revoke(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskShareLink
     {
         return $this->ctx->send(new Operation('tasks.shares.revoke', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Shares\Item\Revoke\RevokeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Shares\\Item\\Revoke\\RevokeRequestBuilderPostRequestConfiguration', [], $request);
     }

@@ -32,7 +32,7 @@ final class CustomFieldsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\CustomFields\References\References>|null
      */
-    public function resolveReferences(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function resolveReferences(array $query, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customFields.resolveReferences', 'GET', true, true, [], 'organizationId', ['target' => false, 'ids' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\CustomFields\References\ReferencesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\CustomFields\\References\\ReferencesRequestBuilderGetRequestConfiguration', $query, $request);
     }

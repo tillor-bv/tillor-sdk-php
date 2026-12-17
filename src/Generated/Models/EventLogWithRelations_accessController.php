@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=accessController`.
 */
-class EventLogWithRelations_accessController implements AdditionalDataHolder, Parsable 
+class EventLogWithRelations_accessController implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<EventLogWithRelations_accessController_accessMethodTypes>|null $accessMethodTypes The accessMethodTypes property
     */

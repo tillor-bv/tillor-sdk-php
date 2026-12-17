@@ -31,7 +31,7 @@ final class IdentityDocumentReaderResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection\ConnectionGetResponse|null
      */
-    public function getConnection(RequestOptions|array|null $request = null): mixed
+    public function getConnection(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection\ConnectionGetResponse
     {
         return $this->ctx->send(new Operation('identityDocumentReader.getConnection', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Connection\ConnectionRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Connection\\ConnectionRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -44,7 +44,7 @@ final class IdentityDocumentReaderResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Authority\Replace\ReplacePostResponse|null
      */
-    public function replaceAuthority(RequestOptions|array|null $request = null): mixed
+    public function replaceAuthority(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\IdentityDocumentReader\Authority\Replace\ReplacePostResponse
     {
         return $this->ctx->send(new Operation('identityDocumentReader.replaceAuthority', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\IdentityDocumentReader\Authority\Replace\ReplaceRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\IdentityDocumentReader\\Authority\\Replace\\ReplaceRequestBuilderPostRequestConfiguration', [], $request);
     }

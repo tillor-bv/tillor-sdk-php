@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=payment`.
 */
-class NotificationDeliveryWithRelations_payment implements AdditionalDataHolder, Parsable 
+class NotificationDeliveryWithRelations_payment implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var NotificationDeliveryWithRelations_payment_accountingSoftwareProvider|null $accountingSoftwareProvider The accountingSoftwareProvider property
     */

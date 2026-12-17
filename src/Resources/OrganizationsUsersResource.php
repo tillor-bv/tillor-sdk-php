@@ -28,7 +28,7 @@ final class OrganizationsUsersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Organizations\Item\Users\Item\WithUserPostResponse|null
      */
-    public function add(string $organizationId, string $userId, RequestOptions|array|null $request = null): mixed
+    public function add(string $organizationId, string $userId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Organizations\Item\Users\Item\WithUserPostResponse
     {
         return $this->ctx->send(new Operation('organizations.users.add', 'POST', false, false, ['%2Did', 'userId'], null, []), [$organizationId, $userId], static fn ($a, array $p) => new \Tillor\Generated\Organizations\Item\Users\Item\WithUserItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Organizations\\Item\\Users\\Item\\WithUserItemRequestBuilderPostRequestConfiguration', [], $request);
     }

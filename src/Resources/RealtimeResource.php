@@ -27,7 +27,7 @@ final class RealtimeResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function subscribe(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function subscribe(array $query = [], RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('realtime.subscribe', 'GET', true, true, [], 'organizationId', ['events' => false, 'channel' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Realtime\Subscribe\SubscribeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Realtime\\Subscribe\\SubscribeRequestBuilderGetRequestConfiguration', $query, $request);
     }

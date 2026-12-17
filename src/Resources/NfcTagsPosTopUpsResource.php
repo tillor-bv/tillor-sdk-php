@@ -27,7 +27,7 @@ final class NfcTagsPosTopUpsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcPosTopUpState|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\NfcPosTopUpState
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsPostRequestBody::class);
         return $this->ctx->send(new Operation('nfcTags.posTopUps.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\PosTopUpsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PosTopUps\\PosTopUpsRequestBuilderPostRequestConfiguration', [], $request);
@@ -42,7 +42,7 @@ final class NfcTagsPosTopUpsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcPosTopUpState|null
      */
-    public function get(string $topupId, RequestOptions|array|null $request = null): mixed
+    public function get(string $topupId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\NfcPosTopUpState
     {
         return $this->ctx->send(new Operation('nfcTags.posTopUps.get', 'GET', true, true, ['topupId'], 'organizationId', []), [$topupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\Item\WithTopupItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PosTopUps\\Item\\WithTopupItemRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -56,7 +56,7 @@ final class NfcTagsPosTopUpsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\NfcPosTopUpState|null
      */
-    public function cancel(string $topupId, RequestOptions|array|null $request = null): mixed
+    public function cancel(string $topupId, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\NfcPosTopUpState
     {
         return $this->ctx->send(new Operation('nfcTags.posTopUps.cancel', 'DELETE', true, true, ['topupId'], 'organizationId', []), [$topupId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\PosTopUps\Item\WithTopupItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\PosTopUps\\Item\\WithTopupItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }

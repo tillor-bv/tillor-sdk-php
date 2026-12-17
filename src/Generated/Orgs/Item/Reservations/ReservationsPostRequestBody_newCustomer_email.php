@@ -10,8 +10,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Composed type wrapper for classes string
 */
-class ReservationsPostRequestBody_newCustomer_email implements ComposedTypeWrapper, Parsable 
+class ReservationsPostRequestBody_newCustomer_email implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToJson;
+
     /**
      * @var string|null $string Composed type representation for type string
     */

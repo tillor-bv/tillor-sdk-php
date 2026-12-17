@@ -55,7 +55,7 @@ final class StaffGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\StaffGroupWithMembers|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\StaffGroupWithMembers
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsPostRequestBody::class);
         return $this->ctx->send(new Operation('staffGroups.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\StaffGroupsRequestBuilderPostRequestConfiguration', [], $request);
@@ -70,7 +70,7 @@ final class StaffGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsDeleteResponse
     {
         return $this->ctx->send(new Operation('staffGroups.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\Item\\StaffGroupsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -85,7 +85,7 @@ final class StaffGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\StaffGroupWithMembers|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\StaffGroupWithMembers
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsPatchRequestBody::class);
         return $this->ctx->send(new Operation('staffGroups.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\StaffGroups\Item\StaffGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\StaffGroups\\Item\\StaffGroupsItemRequestBuilderPatchRequestConfiguration', [], $request);

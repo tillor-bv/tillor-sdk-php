@@ -55,7 +55,7 @@ final class ControllerGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostResponse|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsPostRequestBody::class);
         return $this->ctx->send(new Operation('controllerGroups.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\ControllerGroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\ControllerGroupsRequestBuilderPostRequestConfiguration', [], $request);
@@ -71,7 +71,7 @@ final class ControllerGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\ControllerGroupWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\ControllerGroupWithRelations
     {
         return $this->ctx->send(new Operation('controllerGroups.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class ControllerGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsDeleteResponse|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsDeleteResponse
     {
         return $this->ctx->send(new Operation('controllerGroups.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -100,7 +100,7 @@ final class ControllerGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchResponse|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsPatchRequestBody::class);
         return $this->ctx->send(new Operation('controllerGroups.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ControllerGroups\Item\ControllerGroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\ControllerGroups\\Item\\ControllerGroupsItemRequestBuilderPatchRequestConfiguration', [], $request);

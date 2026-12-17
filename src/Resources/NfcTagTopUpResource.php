@@ -28,7 +28,7 @@ final class NfcTagTopUpResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostResponse|null
      */
-    public function startCheckout(string $nfcTagId, \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function startCheckout(string $nfcTagId, \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpPostRequestBody::class);
         return $this->ctx->send(new Operation('nfcTagTopUp.startCheckout', 'POST', true, false, ['%2Did'], 'organizationId', []), [$nfcTagId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\TopUpRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\TopUp\\TopUpRequestBuilderPostRequestConfiguration', [], $request);
@@ -45,7 +45,7 @@ final class NfcTagTopUpResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\Item\WithPaymentGetResponse|null
      */
-    public function getCheckoutState(string $nfcTagId, string $paymentId, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getCheckoutState(string $nfcTagId, string $paymentId, array $query, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\Item\WithPaymentGetResponse
     {
         return $this->ctx->send(new Operation('nfcTagTopUp.getCheckoutState', 'GET', true, true, ['%2Did', 'paymentId'], 'organizationId', ['verificationCode' => false]), [$nfcTagId, $paymentId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\NfcTags\Item\TopUp\Item\WithPaymentItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\NfcTags\\Item\\TopUp\\Item\\WithPaymentItemRequestBuilderGetRequestConfiguration', $query, $request);
     }

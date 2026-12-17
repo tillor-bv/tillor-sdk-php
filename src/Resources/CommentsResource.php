@@ -28,7 +28,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CommentWithRelations
     {
         return $this->ctx->send(new Operation('comments.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Item\CommentsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Item\\CommentsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -42,7 +42,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\Comment|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Comment
     {
         return $this->ctx->send(new Operation('comments.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Item\CommentsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Item\\CommentsItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -57,7 +57,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\CommentsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\CommentsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CommentWithRelationsForCreateComment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Comments\Item\CommentsPatchRequestBody::class);
         return $this->ctx->send(new Operation('comments.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Item\CommentsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Item\\CommentsItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -100,7 +100,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\Comments\CommentsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\Comments\CommentsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CommentWithRelationsForCreateComment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Comments\CommentsPostRequestBody::class);
         return $this->ctx->send(new Operation('comments.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\CommentsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\CommentsRequestBuilderPostRequestConfiguration', [], $request);
@@ -115,7 +115,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Comments\Tree\Tree>|null
      */
-    public function listAsTree(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function listAsTree(array $query = [], RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('comments.listAsTree', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'inboundEmailId' => false, 'resolvedById' => false, 'customerId' => false, 'invoiceId' => false, 'reservationId' => false, 'paymentId' => false, 'terrainId' => false, 'meterId' => false, 'paymentReportId' => false, 'taskId' => false, 'createdById' => false, 'parentId' => false, 'style' => false, 'pinned' => false, 'createdAt' => false, 'updatedAt' => false, 'resolvedAt' => false, 'content' => false, 'sanitizedContent' => false, 'hasReplies' => false, 'hasNoReplies' => false, 'hasMentionedUsers' => false, 'hasNoMentionedUsers' => false, 'hasAttachments' => false, 'hasNoAttachments' => false, 'hasTasks' => false, 'hasNoTasks' => false, 'hasEmailReplyTokens' => false, 'hasNoEmailReplyTokens' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'replyId' => false, 'mentionedUserId' => false, 'attachmentId' => false, 'emailReplyTokenId' => false, 'eventLogId' => false, 'auditLogId' => false, 'hasResolvedBy' => false, 'hasNoResolvedBy' => false, 'hasCustomer' => false, 'hasNoCustomer' => false, 'hasInvoice' => false, 'hasNoInvoice' => false, 'hasReservation' => false, 'hasNoReservation' => false, 'hasPayment' => false, 'hasNoPayment' => false, 'hasTerrain' => false, 'hasNoTerrain' => false, 'hasMeter' => false, 'hasNoMeter' => false, 'hasPaymentReport' => false, 'hasNoPaymentReport' => false, 'hasTask' => false, 'hasNoTask' => false, 'hasCreatedBy' => false, 'hasNoCreatedBy' => false, 'hasParent' => false, 'hasNoParent' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Tree\TreeRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Tree\\TreeRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -129,7 +129,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function getPdf(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getPdf(array $query = [], RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('comments.getPdf', 'GET', true, true, [], 'organizationId', ['customerId' => false, 'invoiceId' => false, 'reservationId' => false, 'paymentId' => false, 'terrainId' => false, 'meterId' => false, 'paymentReportId' => false, 'taskId' => false, 'rootCommentId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Pdf\PdfRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Pdf\\PdfRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -143,7 +143,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return string|null
      */
-    public function previewPdf(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function previewPdf(array $query = [], RequestOptions|array|null $request = null): ?string
     {
         return $this->ctx->send(new Operation('comments.previewPdf', 'GET', true, true, [], 'organizationId', ['customerId' => false, 'invoiceId' => false, 'reservationId' => false, 'paymentId' => false, 'terrainId' => false, 'meterId' => false, 'paymentReportId' => false, 'taskId' => false, 'rootCommentId' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Pdf\Preview\PreviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Pdf\\Preview\\PreviewRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -158,7 +158,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
-    public function pin(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\Pin\PinPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function pin(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\Pin\PinPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CommentWithRelationsForCreateComment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Comments\Item\Pin\PinPatchRequestBody::class);
         return $this->ctx->send(new Operation('comments.pin', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Item\Pin\PinRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Item\\Pin\\PinRequestBuilderPatchRequestConfiguration', [], $request);
@@ -174,7 +174,7 @@ final class CommentsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CommentWithRelationsForCreateComment|null
      */
-    public function resolve(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\Resolve\ResolvePatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function resolve(string $id, \Tillor\Generated\Orgs\Item\Comments\Item\Resolve\ResolvePatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CommentWithRelationsForCreateComment
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Comments\Item\Resolve\ResolvePatchRequestBody::class);
         return $this->ctx->send(new Operation('comments.resolve', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Comments\Item\Resolve\ResolveRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Comments\\Item\\Resolve\\ResolveRequestBuilderPatchRequestConfiguration', [], $request);

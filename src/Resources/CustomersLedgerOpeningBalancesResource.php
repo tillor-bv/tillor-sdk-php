@@ -27,7 +27,7 @@ final class CustomersLedgerOpeningBalancesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Models\CustomerLedgerOpeningBalance>|null
      */
-    public function list(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function list(string $customerId, RequestOptions|array|null $request = null): ?array
     {
         return $this->ctx->send(new Operation('customers.ledgerOpeningBalances.list', 'GET', true, true, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\LedgerOpeningBalances\\LedgerOpeningBalancesRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class CustomersLedgerOpeningBalancesResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\CustomerLedgerOpeningBalance|null
      */
-    public function create(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(string $customerId, \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\CustomerLedgerOpeningBalance
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesPostRequestBody::class);
         return $this->ctx->send(new Operation('customers.ledgerOpeningBalances.create', 'POST', true, false, ['customer%2Did'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Customers\Item\LedgerOpeningBalances\LedgerOpeningBalancesRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Customers\\Item\\LedgerOpeningBalances\\LedgerOpeningBalancesRequestBuilderPostRequestConfiguration', [], $request);

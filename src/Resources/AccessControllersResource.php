@@ -27,7 +27,7 @@ final class AccessControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostResponse|null
      */
-    public function clearApbList(\Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function clearApbList(\Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListPostRequestBody::class);
         return $this->ctx->send(new Operation('accessControllers.clearApbList', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\ClearApbList\ClearApbListRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\ClearApbList\\ClearApbListRequestBuilderPostRequestConfiguration', [], $request);
@@ -66,7 +66,7 @@ final class AccessControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessController|null
      */
-    public function create(\Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function create(\Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessController
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersPostRequestBody::class);
         return $this->ctx->send(new Operation('accessControllers.create', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\AccessControllersRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\AccessControllersRequestBuilderPostRequestConfiguration', [], $request);
@@ -80,7 +80,7 @@ final class AccessControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessControllerWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessControllerWithRelations
     {
         return $this->ctx->send(new Operation('accessControllers.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -94,7 +94,7 @@ final class AccessControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessController|null
      */
-    public function delete(string $id, RequestOptions|array|null $request = null): mixed
+    public function delete(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessController
     {
         return $this->ctx->send(new Operation('accessControllers.delete', 'DELETE', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->delete($c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderDeleteRequestConfiguration', [], $request);
     }
@@ -109,7 +109,7 @@ final class AccessControllersResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessController|null
      */
-    public function update(string $id, \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function update(string $id, \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessController
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersPatchRequestBody::class);
         return $this->ctx->send(new Operation('accessControllers.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessControllers\Item\AccessControllersItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessControllers\\Item\\AccessControllersItemRequestBuilderPatchRequestConfiguration', [], $request);

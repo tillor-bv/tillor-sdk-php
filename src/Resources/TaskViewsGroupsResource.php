@@ -27,7 +27,7 @@ final class TaskViewsGroupsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsGetResponse|null
      */
-    public function list(array $query = [], RequestOptions|array|null $request = null): mixed
+    public function list(array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsGetResponse
     {
         return $this->ctx->send(new Operation('taskViews.groups.list', 'GET', true, true, [], 'organizationId', ['viewId' => false, 'definition' => true, 'search' => false, 'poolSearch' => false, 'limit' => false, 'page' => false, 'groupKey' => false, 'includeTaskPool' => false, 'dueFrom' => false, 'dueTo' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskViews\Groups\GroupsRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskViews\\Groups\\GroupsRequestBuilderGetRequestConfiguration', $query, $request);
     }

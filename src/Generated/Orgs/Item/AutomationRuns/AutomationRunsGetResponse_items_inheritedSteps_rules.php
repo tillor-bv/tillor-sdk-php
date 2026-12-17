@@ -7,8 +7,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class AutomationRunsGetResponse_items_inheritedSteps_rules implements AdditionalDataHolder, Parsable 
+class AutomationRunsGetResponse_items_inheritedSteps_rules implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var string|null $actual The actual property
     */

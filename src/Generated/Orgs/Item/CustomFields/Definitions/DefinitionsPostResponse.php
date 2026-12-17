@@ -24,8 +24,10 @@ use Tillor\Generated\Models\CustomFieldDefinitionText;
 /**
  * Composed type wrapper for classes CustomFieldDefinitionBoolean, CustomFieldDefinitionCurrency, CustomFieldDefinitionDate, CustomFieldDefinitionFile, CustomFieldDefinitionGroup, CustomFieldDefinitionJson, CustomFieldDefinitionList, CustomFieldDefinitionLongText, CustomFieldDefinitionMultiSelect, CustomFieldDefinitionNumber, CustomFieldDefinitionReference, CustomFieldDefinitionSelect, CustomFieldDefinitionText
 */
-class DefinitionsPostResponse implements ComposedTypeWrapper, Parsable 
+class DefinitionsPostResponse implements ComposedTypeWrapper, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var CustomFieldDefinitionBoolean|null $customFieldDefinitionBoolean Composed type representation for type CustomFieldDefinitionBoolean
     */

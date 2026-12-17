@@ -37,8 +37,10 @@ use Tillor\Generated\Models\Terrain;
 use Tillor\Generated\Models\VehiclePresence;
 use Tillor\Generated\Models\VoipCall;
 
-class CustomerGetResponse implements AdditionalDataHolder, Parsable 
+class CustomerGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<AccessLogEntry>|null $accessLogEntries Only in the response when the request has `include=accessLogEntries`.
     */

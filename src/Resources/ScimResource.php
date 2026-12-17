@@ -29,7 +29,7 @@ final class ScimResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\ScimGetResponse|null
      */
-    public function getProvisioning(RequestOptions|array|null $request = null): mixed
+    public function getProvisioning(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Scim\ScimGetResponse
     {
         return $this->ctx->send(new Operation('scim.getProvisioning', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\ScimRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\ScimRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -42,7 +42,7 @@ final class ScimResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Token\TokenPostResponse|null
      */
-    public function rotateToken(RequestOptions|array|null $request = null): mixed
+    public function rotateToken(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Scim\Token\TokenPostResponse
     {
         return $this->ctx->send(new Operation('scim.rotateToken', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Token\TokenRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Token\\TokenRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -57,7 +57,7 @@ final class ScimResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchResponse|null
      */
-    public function setDirectoryGroupMapping(string $id, \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function setDirectoryGroupMapping(string $id, \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsPatchRequestBody::class);
         return $this->ctx->send(new Operation('scim.setDirectoryGroupMapping', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Groups\Item\GroupsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Groups\\Item\\GroupsItemRequestBuilderPatchRequestConfiguration', [], $request);
@@ -72,7 +72,7 @@ final class ScimResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostResponse|null
      */
-    public function setDirectoryGroupDetails(\Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function setDirectoryGroupDetails(\Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostResponse
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsPostRequestBody::class);
         return $this->ctx->send(new Operation('scim.setDirectoryGroupDetails', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Scim\Groups\Details\DetailsRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Scim\\Groups\\Details\\DetailsRequestBuilderPostRequestConfiguration', [], $request);

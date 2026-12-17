@@ -11,8 +11,10 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=bankAccountTransaction`.
 */
-class PaymentWithRelations_bankAccountTransaction implements AdditionalDataHolder, Parsable 
+class PaymentWithRelations_bankAccountTransaction implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var string|null $accountId The accountId property
     */

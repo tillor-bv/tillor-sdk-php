@@ -11,8 +11,10 @@ use Tillor\Generated\Models\AuditLog;
 use Tillor\Generated\Models\EventLog;
 use Tillor\Generated\Models\InboxThread;
 
-class TagsGetResponse_items implements AdditionalDataHolder, Parsable 
+class TagsGetResponse_items implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */

@@ -56,7 +56,7 @@ final class AccessLogsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Models\AccessLogEntryWithRelations|null
      */
-    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function get(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\AccessLogEntryWithRelations
     {
         return $this->ctx->send(new Operation('accessLogs.get', 'GET', true, true, ['id'], 'organizationId', ['include' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessLogs\Item\AccessLogsItemRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessLogs\\Item\\AccessLogsItemRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -71,7 +71,7 @@ final class AccessLogsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessLogs\Item\CameraSnapshot\CameraSnapshotGetResponse|null
      */
-    public function getCameraSnapshot(string $id, array $query = [], RequestOptions|array|null $request = null): mixed
+    public function getCameraSnapshot(string $id, array $query = [], RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AccessLogs\Item\CameraSnapshot\CameraSnapshotGetResponse
     {
         return $this->ctx->send(new Operation('accessLogs.getCameraSnapshot', 'GET', true, true, ['id'], 'organizationId', ['offsetSeconds' => false, 'exact' => false]), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessLogs\Item\CameraSnapshot\CameraSnapshotRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessLogs\\Item\\CameraSnapshot\\CameraSnapshotRequestBuilderGetRequestConfiguration', $query, $request);
     }
@@ -85,7 +85,7 @@ final class AccessLogsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessLogs\Item\ReadPlateFromRecording\ReadPlateFromRecordingPostResponse|null
      */
-    public function readPlateFromRecording(string $id, RequestOptions|array|null $request = null): mixed
+    public function readPlateFromRecording(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AccessLogs\Item\ReadPlateFromRecording\ReadPlateFromRecordingPostResponse
     {
         return $this->ctx->send(new Operation('accessLogs.readPlateFromRecording', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessLogs\Item\ReadPlateFromRecording\ReadPlateFromRecordingRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessLogs\\Item\\ReadPlateFromRecording\\ReadPlateFromRecordingRequestBuilderPostRequestConfiguration', [], $request);
     }
@@ -99,7 +99,7 @@ final class AccessLogsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Generated\Orgs\Item\AccessLogs\Item\SecondReading\SecondReadingGetResponse|null
      */
-    public function getSecondReading(string $id, RequestOptions|array|null $request = null): mixed
+    public function getSecondReading(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\AccessLogs\Item\SecondReading\SecondReadingGetResponse
     {
         return $this->ctx->send(new Operation('accessLogs.getSecondReading', 'GET', true, true, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessLogs\Item\SecondReading\SecondReadingRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\AccessLogs\\Item\\SecondReading\\SecondReadingRequestBuilderGetRequestConfiguration', [], $request);
     }
@@ -113,7 +113,7 @@ final class AccessLogsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function export(\Tillor\Generated\Orgs\Item\AccessLogs\Export\ExportPostRequestBody|array $body, RequestOptions|array|null $request = null): mixed
+    public function export(\Tillor\Generated\Orgs\Item\AccessLogs\Export\ExportPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\AccessLogs\Export\ExportPostRequestBody::class);
         return $this->ctx->send(new Operation('accessLogs.export', 'POST', true, false, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessLogs\Export\ExportRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\AccessLogs\\Export\\ExportRequestBuilderPostRequestConfiguration', [], $request);
@@ -128,7 +128,7 @@ final class AccessLogsResource extends Resource
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Psr\Http\Message\StreamInterface|null
      */
-    public function exportForCustomer(string $customerId, RequestOptions|array|null $request = null): mixed
+    public function exportForCustomer(string $customerId, RequestOptions|array|null $request = null): ?\Psr\Http\Message\StreamInterface
     {
         return $this->ctx->send(new Operation('accessLogs.exportForCustomer', 'POST', true, false, ['customerId'], 'organizationId', []), [$customerId], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\AccessLogs\Export\Customer\Item\WithCustomerItemRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\AccessLogs\\Export\\Customer\\Item\\WithCustomerItemRequestBuilderPostRequestConfiguration', [], $request);
     }

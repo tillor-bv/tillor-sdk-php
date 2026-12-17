@@ -8,8 +8,10 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable 
+class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
+    use \Tillor\Internal\ModelToArray;
+
     /**
      * @var PrintQueueJobWithRelations_accessMethod|null $accessMethod Only in the response when the request has `include=accessMethod`.
     */
