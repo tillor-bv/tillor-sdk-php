@@ -19,6 +19,8 @@ class GetSortByQueryParameterType extends Enum {
     public const SCHEDULED_AT = "scheduledAt";
     public const ATTEMPT_COUNT = "attemptCount";
     public const LAST_ERROR = "lastError";
+    public const OUTCOME_UNCERTAIN = "outcomeUncertain";
+    public const DISPATCH_REVISION = "dispatchRevision";
     public const CLAIMED_AT = "claimedAt";
     public const FINISHED_AT = "finishedAt";
     public const CREATED_AT = "createdAt";

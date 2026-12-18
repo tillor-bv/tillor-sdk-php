@@ -60,7 +60,7 @@ class PrintQueueRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,dispatchRevision*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,outcomeUncertain*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {

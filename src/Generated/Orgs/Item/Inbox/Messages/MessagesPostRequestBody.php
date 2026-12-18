@@ -28,6 +28,11 @@ class MessagesPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
     private ?string $body = null;
     
     /**
+     * @var string|null $clientMessageId The clientMessageId property
+    */
+    private ?string $clientMessageId = null;
+    
+    /**
      * @var bool|null $forceWhatsAppTemplate The forceWhatsAppTemplate property
     */
     private ?bool $forceWhatsAppTemplate = null;
@@ -98,6 +103,14 @@ class MessagesPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
     }
 
     /**
+     * Gets the clientMessageId property value. The clientMessageId property
+     * @return string|null
+    */
+    public function getClientMessageId(): ?string {
+        return $this->clientMessageId;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -113,6 +126,7 @@ class MessagesPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
                 $this->setAttachmentIds($val);
             },
             'body' => fn(ParseNode $n) => $o->setBody($n->getStringValue()),
+            'clientMessageId' => fn(ParseNode $n) => $o->setClientMessageId($n->getStringValue()),
             'forceWhatsAppTemplate' => fn(ParseNode $n) => $o->setForceWhatsAppTemplate($n->getBooleanValue()),
             'replyToMessageId' => fn(ParseNode $n) => $o->setReplyToMessageId($n->getStringValue()),
             'sourceLocale' => fn(ParseNode $n) => $o->setSourceLocale($n->getStringValue()),
@@ -177,6 +191,7 @@ class MessagesPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('attachmentIds', $this->getAttachmentIds());
         $writer->writeStringValue('body', $this->getBody());
+        $writer->writeStringValue('clientMessageId', $this->getClientMessageId());
         $writer->writeBooleanValue('forceWhatsAppTemplate', $this->getForceWhatsAppTemplate());
         $writer->writeStringValue('replyToMessageId', $this->getReplyToMessageId());
         $writer->writeStringValue('sourceLocale', $this->getSourceLocale());
@@ -208,6 +223,14 @@ class MessagesPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
     */
     public function setBody(?string $value): void {
         $this->body = $value;
+    }
+
+    /**
+     * Sets the clientMessageId property value. The clientMessageId property
+     * @param string|null $value Value to set for the clientMessageId property.
+    */
+    public function setClientMessageId(?string $value): void {
+        $this->clientMessageId = $value;
     }
 
     /**

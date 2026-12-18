@@ -13,4 +13,5 @@ class GetIncludeQueryParameterType extends Enum {
     public const AI_HANDOFFS = "aiHandoffs";
     public const TAGS = "tags";
     public const TASKS = "tasks";
+    public const SEND_OPERATIONS = "sendOperations";
 }

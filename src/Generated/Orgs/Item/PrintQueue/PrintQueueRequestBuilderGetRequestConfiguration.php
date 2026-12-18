@@ -32,6 +32,7 @@ class PrintQueueRequestBuilderGetRequestConfiguration extends BaseRequestConfigu
      * @param float|null $attemptCount 
      * @param string|null $claimedAt 
      * @param string|null $createdAt 
+     * @param float|null $dispatchRevision 
      * @param string|null $documentId 
      * @param array<GetIncludeQueryParameterType>|null $escapedInclude 
      * @param string|null $finishedAt 
@@ -51,6 +52,7 @@ class PrintQueueRequestBuilderGetRequestConfiguration extends BaseRequestConfigu
      * @param string|null $invoiceId 
      * @param string|null $lastError 
      * @param int|null $limit 
+     * @param bool|null $outcomeUncertain 
      * @param int|null $page 
      * @param string|null $paymentReportId 
      * @param string|null $pdfUrl 
@@ -64,8 +66,8 @@ class PrintQueueRequestBuilderGetRequestConfiguration extends BaseRequestConfigu
      * @param string|null $updatedAt 
      * @return PrintQueueRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $accessMethodId = null, ?float $attemptCount = null, ?string $claimedAt = null, ?string $createdAt = null, ?string $documentId = null, ?array $escapedInclude = null, ?string $finishedAt = null, ?bool $hasAccessMethod = null, ?bool $hasDocument = null, ?bool $hasIdentityDocumentScan = null, ?bool $hasInvoice = null, ?bool $hasNoAccessMethod = null, ?bool $hasNoDocument = null, ?bool $hasNoIdentityDocumentScan = null, ?bool $hasNoInvoice = null, ?bool $hasNoPaymentReport = null, ?bool $hasNoTask = null, ?bool $hasPaymentReport = null, ?bool $hasTask = null, ?string $identityDocumentScanId = null, ?string $invoiceId = null, ?string $lastError = null, ?int $limit = null, ?int $page = null, ?string $paymentReportId = null, ?string $pdfUrl = null, ?string $referenceId = null, ?string $scheduledAt = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $status = null, ?string $taskId = null, ?string $type = null, ?string $updatedAt = null): PrintQueueRequestBuilderGetQueryParameters {
-        return new PrintQueueRequestBuilderGetQueryParameters($accessMethodId, $attemptCount, $claimedAt, $createdAt, $documentId, $escapedInclude, $finishedAt, $hasAccessMethod, $hasDocument, $hasIdentityDocumentScan, $hasInvoice, $hasNoAccessMethod, $hasNoDocument, $hasNoIdentityDocumentScan, $hasNoInvoice, $hasNoPaymentReport, $hasNoTask, $hasPaymentReport, $hasTask, $identityDocumentScanId, $invoiceId, $lastError, $limit, $page, $paymentReportId, $pdfUrl, $referenceId, $scheduledAt, $sortBy, $sortDir, $status, $taskId, $type, $updatedAt);
+    public static function createQueryParameters(?string $accessMethodId = null, ?float $attemptCount = null, ?string $claimedAt = null, ?string $createdAt = null, ?float $dispatchRevision = null, ?string $documentId = null, ?array $escapedInclude = null, ?string $finishedAt = null, ?bool $hasAccessMethod = null, ?bool $hasDocument = null, ?bool $hasIdentityDocumentScan = null, ?bool $hasInvoice = null, ?bool $hasNoAccessMethod = null, ?bool $hasNoDocument = null, ?bool $hasNoIdentityDocumentScan = null, ?bool $hasNoInvoice = null, ?bool $hasNoPaymentReport = null, ?bool $hasNoTask = null, ?bool $hasPaymentReport = null, ?bool $hasTask = null, ?string $identityDocumentScanId = null, ?string $invoiceId = null, ?string $lastError = null, ?int $limit = null, ?bool $outcomeUncertain = null, ?int $page = null, ?string $paymentReportId = null, ?string $pdfUrl = null, ?string $referenceId = null, ?string $scheduledAt = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $status = null, ?string $taskId = null, ?string $type = null, ?string $updatedAt = null): PrintQueueRequestBuilderGetQueryParameters {
+        return new PrintQueueRequestBuilderGetQueryParameters($accessMethodId, $attemptCount, $claimedAt, $createdAt, $dispatchRevision, $documentId, $escapedInclude, $finishedAt, $hasAccessMethod, $hasDocument, $hasIdentityDocumentScan, $hasInvoice, $hasNoAccessMethod, $hasNoDocument, $hasNoIdentityDocumentScan, $hasNoInvoice, $hasNoPaymentReport, $hasNoTask, $hasPaymentReport, $hasTask, $identityDocumentScanId, $invoiceId, $lastError, $limit, $outcomeUncertain, $page, $paymentReportId, $pdfUrl, $referenceId, $scheduledAt, $sortBy, $sortDir, $status, $taskId, $type, $updatedAt);
     }
 
 }

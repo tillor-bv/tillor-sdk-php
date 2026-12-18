@@ -38,6 +38,11 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
     private ?DateTime $createdAt = null;
     
     /**
+     * @var float|null $dispatchRevision The dispatchRevision property
+    */
+    private ?float $dispatchRevision = null;
+    
+    /**
      * @var string|null $documentId The documentId property
     */
     private ?string $documentId = null;
@@ -66,6 +71,11 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
      * @var string|null $lastError The lastError property
     */
     private ?string $lastError = null;
+    
+    /**
+     * @var bool|null $outcomeUncertain The outcomeUncertain property
+    */
+    private ?bool $outcomeUncertain = null;
     
     /**
      * @var string|null $paymentReportId The paymentReportId property
@@ -164,6 +174,14 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
     }
 
     /**
+     * Gets the dispatchRevision property value. The dispatchRevision property
+     * @return float|null
+    */
+    public function getDispatchRevision(): ?float {
+        return $this->dispatchRevision;
+    }
+
+    /**
      * Gets the documentId property value. The documentId property
      * @return string|null
     */
@@ -182,12 +200,14 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
             'attemptCount' => fn(ParseNode $n) => $o->setAttemptCount($n->getFloatValue()),
             'claimedAt' => fn(ParseNode $n) => $o->setClaimedAt($n->getDateTimeValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
+            'dispatchRevision' => fn(ParseNode $n) => $o->setDispatchRevision($n->getFloatValue()),
             'documentId' => fn(ParseNode $n) => $o->setDocumentId($n->getStringValue()),
             'finishedAt' => fn(ParseNode $n) => $o->setFinishedAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'identityDocumentScanId' => fn(ParseNode $n) => $o->setIdentityDocumentScanId($n->getStringValue()),
             'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
             'lastError' => fn(ParseNode $n) => $o->setLastError($n->getStringValue()),
+            'outcomeUncertain' => fn(ParseNode $n) => $o->setOutcomeUncertain($n->getBooleanValue()),
             'paymentReportId' => fn(ParseNode $n) => $o->setPaymentReportId($n->getStringValue()),
             'pdfUrl' => fn(ParseNode $n) => $o->setPdfUrl($n->getStringValue()),
             'referenceId' => fn(ParseNode $n) => $o->setReferenceId($n->getStringValue()),
@@ -237,6 +257,14 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function getLastError(): ?string {
         return $this->lastError;
+    }
+
+    /**
+     * Gets the outcomeUncertain property value. The outcomeUncertain property
+     * @return bool|null
+    */
+    public function getOutcomeUncertain(): ?bool {
+        return $this->outcomeUncertain;
     }
 
     /**
@@ -312,12 +340,14 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
         $writer->writeFloatValue('attemptCount', $this->getAttemptCount());
         $writer->writeDateTimeValue('claimedAt', $this->getClaimedAt());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
+        $writer->writeFloatValue('dispatchRevision', $this->getDispatchRevision());
         $writer->writeStringValue('documentId', $this->getDocumentId());
         $writer->writeDateTimeValue('finishedAt', $this->getFinishedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('identityDocumentScanId', $this->getIdentityDocumentScanId());
         $writer->writeStringValue('invoiceId', $this->getInvoiceId());
         $writer->writeStringValue('lastError', $this->getLastError());
+        $writer->writeBooleanValue('outcomeUncertain', $this->getOutcomeUncertain());
         $writer->writeStringValue('paymentReportId', $this->getPaymentReportId());
         $writer->writeStringValue('pdfUrl', $this->getPdfUrl());
         $writer->writeStringValue('referenceId', $this->getReferenceId());
@@ -370,6 +400,14 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
     }
 
     /**
+     * Sets the dispatchRevision property value. The dispatchRevision property
+     * @param float|null $value Value to set for the dispatchRevision property.
+    */
+    public function setDispatchRevision(?float $value): void {
+        $this->dispatchRevision = $value;
+    }
+
+    /**
      * Sets the documentId property value. The documentId property
      * @param string|null $value Value to set for the documentId property.
     */
@@ -415,6 +453,14 @@ class PrintQueueJob implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function setLastError(?string $value): void {
         $this->lastError = $value;
+    }
+
+    /**
+     * Sets the outcomeUncertain property value. The outcomeUncertain property
+     * @param bool|null $value Value to set for the outcomeUncertain property.
+    */
+    public function setOutcomeUncertain(?bool $value): void {
+        $this->outcomeUncertain = $value;
     }
 
     /**

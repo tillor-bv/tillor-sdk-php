@@ -126,6 +126,11 @@ class InboxRequestBuilderGetQueryParameters
     public ?bool $hasNoMessages = null;
     
     /**
+     * @var bool|null $hasNoSendOperations 
+    */
+    public ?bool $hasNoSendOperations = null;
+    
+    /**
      * @var bool|null $hasNoTags 
     */
     public ?bool $hasNoTags = null;
@@ -134,6 +139,11 @@ class InboxRequestBuilderGetQueryParameters
      * @var bool|null $hasNoTasks 
     */
     public ?bool $hasNoTasks = null;
+    
+    /**
+     * @var bool|null $hasSendOperations 
+    */
+    public ?bool $hasSendOperations = null;
     
     /**
      * @var bool|null $hasTags 
@@ -266,6 +276,11 @@ class InboxRequestBuilderGetQueryParameters
     public ?string $search = null;
     
     /**
+     * @var string|null $sendOperationId 
+    */
+    public ?string $sendOperationId = null;
+    
+    /**
      * @var GetSortByQueryParameterType|null $sortBy 
     */
     public ?GetSortByQueryParameterType $sortBy = null;
@@ -325,8 +340,10 @@ class InboxRequestBuilderGetQueryParameters
      * @param bool|null $hasNoEmailReplyTokens 
      * @param bool|null $hasNoEvents 
      * @param bool|null $hasNoMessages 
+     * @param bool|null $hasNoSendOperations 
      * @param bool|null $hasNoTags 
      * @param bool|null $hasNoTasks 
+     * @param bool|null $hasSendOperations 
      * @param bool|null $hasTags 
      * @param bool|null $hasTasks 
      * @param bool|null $hasUnread 
@@ -353,6 +370,7 @@ class InboxRequestBuilderGetQueryParameters
      * @param string|null $participantUserAgent 
      * @param string|null $pinnedAt 
      * @param string|null $search 
+     * @param string|null $sendOperationId 
      * @param GetSortByQueryParameterType|null $sortBy 
      * @param GetSortDirQueryParameterType|null $sortDir 
      * @param string|null $staffTypingExpiresAt 
@@ -361,7 +379,7 @@ class InboxRequestBuilderGetQueryParameters
      * @param string|null $taskId 
      * @param string|null $updatedAt 
     */
-    public function __construct(?string $aiAssistantMode = null, ?string $aiAssistantPausedUntil = null, ?string $aiHandoffId = null, ?string $channel = null, ?string $contactId = null, ?string $createdAt = null, ?string $customerId = null, ?string $emailReplyTokenId = null, ?array $escapedInclude = null, ?string $eventId = null, ?string $externalThreadId = null, ?bool $hasAiHandoffs = null, ?bool $hasContact = null, ?bool $hasCustomer = null, ?bool $hasEmailReplyTokens = null, ?bool $hasEvents = null, ?bool $hasMessages = null, ?bool $hasNoAiHandoffs = null, ?bool $hasNoContact = null, ?bool $hasNoCustomer = null, ?bool $hasNoEmailReplyTokens = null, ?bool $hasNoEvents = null, ?bool $hasNoMessages = null, ?bool $hasNoTags = null, ?bool $hasNoTasks = null, ?bool $hasTags = null, ?bool $hasTasks = null, ?bool $hasUnread = null, ?string $lastMessageAt = null, ?string $lastMessageDirection = null, ?string $lastMessagePreview = null, ?int $limit = null, ?string $messageId = null, ?int $page = null, ?string $participantAvatarS3Folder = null, ?string $participantAvatarS3Key = null, ?string $participantCurrentPageUrl = null, ?string $participantCustomFields = null, ?string $participantDisplayName = null, ?string $participantEmail = null, ?string $participantExternalId = null, ?string $participantIpAddress = null, ?string $participantLastSeenAt = null, ?string $participantLocale = null, ?string $participantPhone = null, ?string $participantTracingData = null, ?string $participantTypingExpiresAt = null, ?string $participantUnreadFollowupEmailSentAt = null, ?string $participantUserAgent = null, ?string $pinnedAt = null, ?string $search = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $staffTypingExpiresAt = null, ?string $status = null, ?string $tagId = null, ?string $taskId = null, ?string $updatedAt = null) {
+    public function __construct(?string $aiAssistantMode = null, ?string $aiAssistantPausedUntil = null, ?string $aiHandoffId = null, ?string $channel = null, ?string $contactId = null, ?string $createdAt = null, ?string $customerId = null, ?string $emailReplyTokenId = null, ?array $escapedInclude = null, ?string $eventId = null, ?string $externalThreadId = null, ?bool $hasAiHandoffs = null, ?bool $hasContact = null, ?bool $hasCustomer = null, ?bool $hasEmailReplyTokens = null, ?bool $hasEvents = null, ?bool $hasMessages = null, ?bool $hasNoAiHandoffs = null, ?bool $hasNoContact = null, ?bool $hasNoCustomer = null, ?bool $hasNoEmailReplyTokens = null, ?bool $hasNoEvents = null, ?bool $hasNoMessages = null, ?bool $hasNoSendOperations = null, ?bool $hasNoTags = null, ?bool $hasNoTasks = null, ?bool $hasSendOperations = null, ?bool $hasTags = null, ?bool $hasTasks = null, ?bool $hasUnread = null, ?string $lastMessageAt = null, ?string $lastMessageDirection = null, ?string $lastMessagePreview = null, ?int $limit = null, ?string $messageId = null, ?int $page = null, ?string $participantAvatarS3Folder = null, ?string $participantAvatarS3Key = null, ?string $participantCurrentPageUrl = null, ?string $participantCustomFields = null, ?string $participantDisplayName = null, ?string $participantEmail = null, ?string $participantExternalId = null, ?string $participantIpAddress = null, ?string $participantLastSeenAt = null, ?string $participantLocale = null, ?string $participantPhone = null, ?string $participantTracingData = null, ?string $participantTypingExpiresAt = null, ?string $participantUnreadFollowupEmailSentAt = null, ?string $participantUserAgent = null, ?string $pinnedAt = null, ?string $search = null, ?string $sendOperationId = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $staffTypingExpiresAt = null, ?string $status = null, ?string $tagId = null, ?string $taskId = null, ?string $updatedAt = null) {
         $this->aiAssistantMode = $aiAssistantMode;
         $this->aiAssistantPausedUntil = $aiAssistantPausedUntil;
         $this->aiHandoffId = $aiHandoffId;
@@ -385,8 +403,10 @@ class InboxRequestBuilderGetQueryParameters
         $this->hasNoEmailReplyTokens = $hasNoEmailReplyTokens;
         $this->hasNoEvents = $hasNoEvents;
         $this->hasNoMessages = $hasNoMessages;
+        $this->hasNoSendOperations = $hasNoSendOperations;
         $this->hasNoTags = $hasNoTags;
         $this->hasNoTasks = $hasNoTasks;
+        $this->hasSendOperations = $hasSendOperations;
         $this->hasTags = $hasTags;
         $this->hasTasks = $hasTasks;
         $this->hasUnread = $hasUnread;
@@ -413,6 +433,7 @@ class InboxRequestBuilderGetQueryParameters
         $this->participantUserAgent = $participantUserAgent;
         $this->pinnedAt = $pinnedAt;
         $this->search = $search;
+        $this->sendOperationId = $sendOperationId;
         $this->sortBy = $sortBy;
         $this->sortDir = $sortDir;
         $this->staffTypingExpiresAt = $staffTypingExpiresAt;

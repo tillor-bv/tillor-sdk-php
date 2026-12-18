@@ -38,7 +38,7 @@ final class TerminalsResource extends Resource
     /**
      * Execute Terminal Payment
      *
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      *
      * @param string $terminalId Id
      * @param \Tillor\Generated\Orgs\Item\Terminals\Item\Payments\PaymentsPostRequestBody|array<string, mixed> $body

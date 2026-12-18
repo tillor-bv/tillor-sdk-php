@@ -43,6 +43,11 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
     private ?DateTime $createdAt = null;
     
     /**
+     * @var float|null $dispatchRevision The dispatchRevision property
+    */
+    private ?float $dispatchRevision = null;
+    
+    /**
      * @var PrintQueueJobWithRelations_document|null $document Only in the response when the request has `include=document`.
     */
     private ?PrintQueueJobWithRelations_document $document = null;
@@ -86,6 +91,11 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
      * @var string|null $lastError The lastError property
     */
     private ?string $lastError = null;
+    
+    /**
+     * @var bool|null $outcomeUncertain The outcomeUncertain property
+    */
+    private ?bool $outcomeUncertain = null;
     
     /**
      * @var PrintQueueJobWithRelations_paymentReport|null $paymentReport Only in the response when the request has `include=paymentReport`.
@@ -202,6 +212,14 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
     }
 
     /**
+     * Gets the dispatchRevision property value. The dispatchRevision property
+     * @return float|null
+    */
+    public function getDispatchRevision(): ?float {
+        return $this->dispatchRevision;
+    }
+
+    /**
      * Gets the document property value. Only in the response when the request has `include=document`.
      * @return PrintQueueJobWithRelations_document|null
     */
@@ -229,6 +247,7 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
             'attemptCount' => fn(ParseNode $n) => $o->setAttemptCount($n->getFloatValue()),
             'claimedAt' => fn(ParseNode $n) => $o->setClaimedAt($n->getDateTimeValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
+            'dispatchRevision' => fn(ParseNode $n) => $o->setDispatchRevision($n->getFloatValue()),
             'document' => fn(ParseNode $n) => $o->setDocument($n->getObjectValue([PrintQueueJobWithRelations_document::class, 'createFromDiscriminatorValue'])),
             'documentId' => fn(ParseNode $n) => $o->setDocumentId($n->getStringValue()),
             'finishedAt' => fn(ParseNode $n) => $o->setFinishedAt($n->getDateTimeValue()),
@@ -238,6 +257,7 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
             'invoice' => fn(ParseNode $n) => $o->setInvoice($n->getObjectValue([PrintQueueJobWithRelations_invoice::class, 'createFromDiscriminatorValue'])),
             'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
             'lastError' => fn(ParseNode $n) => $o->setLastError($n->getStringValue()),
+            'outcomeUncertain' => fn(ParseNode $n) => $o->setOutcomeUncertain($n->getBooleanValue()),
             'paymentReport' => fn(ParseNode $n) => $o->setPaymentReport($n->getObjectValue([PrintQueueJobWithRelations_paymentReport::class, 'createFromDiscriminatorValue'])),
             'paymentReportId' => fn(ParseNode $n) => $o->setPaymentReportId($n->getStringValue()),
             'pdfUrl' => fn(ParseNode $n) => $o->setPdfUrl($n->getStringValue()),
@@ -305,6 +325,14 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
     */
     public function getLastError(): ?string {
         return $this->lastError;
+    }
+
+    /**
+     * Gets the outcomeUncertain property value. The outcomeUncertain property
+     * @return bool|null
+    */
+    public function getOutcomeUncertain(): ?bool {
+        return $this->outcomeUncertain;
     }
 
     /**
@@ -397,6 +425,7 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
         $writer->writeFloatValue('attemptCount', $this->getAttemptCount());
         $writer->writeDateTimeValue('claimedAt', $this->getClaimedAt());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
+        $writer->writeFloatValue('dispatchRevision', $this->getDispatchRevision());
         $writer->writeObjectValue('document', $this->getDocument());
         $writer->writeStringValue('documentId', $this->getDocumentId());
         $writer->writeDateTimeValue('finishedAt', $this->getFinishedAt());
@@ -406,6 +435,7 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
         $writer->writeObjectValue('invoice', $this->getInvoice());
         $writer->writeStringValue('invoiceId', $this->getInvoiceId());
         $writer->writeStringValue('lastError', $this->getLastError());
+        $writer->writeBooleanValue('outcomeUncertain', $this->getOutcomeUncertain());
         $writer->writeObjectValue('paymentReport', $this->getPaymentReport());
         $writer->writeStringValue('paymentReportId', $this->getPaymentReportId());
         $writer->writeStringValue('pdfUrl', $this->getPdfUrl());
@@ -465,6 +495,14 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
     */
     public function setCreatedAt(?DateTime $value): void {
         $this->createdAt = $value;
+    }
+
+    /**
+     * Sets the dispatchRevision property value. The dispatchRevision property
+     * @param float|null $value Value to set for the dispatchRevision property.
+    */
+    public function setDispatchRevision(?float $value): void {
+        $this->dispatchRevision = $value;
     }
 
     /**
@@ -537,6 +575,14 @@ class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsable, \Jso
     */
     public function setLastError(?string $value): void {
         $this->lastError = $value;
+    }
+
+    /**
+     * Sets the outcomeUncertain property value. The outcomeUncertain property
+     * @param bool|null $value Value to set for the outcomeUncertain property.
+    */
+    public function setOutcomeUncertain(?bool $value): void {
+        $this->outcomeUncertain = $value;
     }
 
     /**

@@ -27,6 +27,16 @@ class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
     private ?string $invoiceId = null;
     
     /**
+     * @var string|null $operationId The operationId property
+    */
+    private ?string $operationId = null;
+    
+    /**
+     * @var bool|null $retry The retry property
+    */
+    private ?bool $retry = null;
+    
+    /**
      * Instantiates a new PaymentsPostRequestBody and sets the default values.
     */
     public function __construct() {
@@ -67,6 +77,8 @@ class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
         return  [
             'amount' => fn(ParseNode $n) => $o->setAmount($n->getFloatValue()),
             'invoiceId' => fn(ParseNode $n) => $o->setInvoiceId($n->getStringValue()),
+            'operationId' => fn(ParseNode $n) => $o->setOperationId($n->getStringValue()),
+            'retry' => fn(ParseNode $n) => $o->setRetry($n->getBooleanValue()),
         ];
     }
 
@@ -79,12 +91,30 @@ class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
     }
 
     /**
+     * Gets the operationId property value. The operationId property
+     * @return string|null
+    */
+    public function getOperationId(): ?string {
+        return $this->operationId;
+    }
+
+    /**
+     * Gets the retry property value. The retry property
+     * @return bool|null
+    */
+    public function getRetry(): ?bool {
+        return $this->retry;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('amount', $this->getAmount());
         $writer->writeStringValue('invoiceId', $this->getInvoiceId());
+        $writer->writeStringValue('operationId', $this->getOperationId());
+        $writer->writeBooleanValue('retry', $this->getRetry());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -110,6 +140,22 @@ class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable, \JsonSe
     */
     public function setInvoiceId(?string $value): void {
         $this->invoiceId = $value;
+    }
+
+    /**
+     * Sets the operationId property value. The operationId property
+     * @param string|null $value Value to set for the operationId property.
+    */
+    public function setOperationId(?string $value): void {
+        $this->operationId = $value;
+    }
+
+    /**
+     * Sets the retry property value. The retry property
+     * @param bool|null $value Value to set for the retry property.
+    */
+    public function setRetry(?bool $value): void {
+        $this->retry = $value;
     }
 
 }

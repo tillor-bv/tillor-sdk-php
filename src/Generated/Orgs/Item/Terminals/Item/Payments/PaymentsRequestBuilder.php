@@ -34,7 +34,7 @@ class PaymentsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      * @param PaymentsPostRequestBody $body The request body
      * @param PaymentsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<Payment|null>
@@ -59,7 +59,7 @@ class PaymentsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      * @param PaymentsPostRequestBody $body The request body
      * @param PaymentsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

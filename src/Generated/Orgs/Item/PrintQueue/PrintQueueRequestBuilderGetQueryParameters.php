@@ -30,6 +30,11 @@ class PrintQueueRequestBuilderGetQueryParameters
     public ?string $createdAt = null;
     
     /**
+     * @var float|null $dispatchRevision 
+    */
+    public ?float $dispatchRevision = null;
+    
+    /**
      * @var string|null $documentId 
     */
     public ?string $documentId = null;
@@ -126,6 +131,11 @@ class PrintQueueRequestBuilderGetQueryParameters
     public ?int $limit = null;
     
     /**
+     * @var bool|null $outcomeUncertain 
+    */
+    public ?bool $outcomeUncertain = null;
+    
+    /**
      * @var int|null $page 
     */
     public ?int $page = null;
@@ -186,6 +196,7 @@ class PrintQueueRequestBuilderGetQueryParameters
      * @param float|null $attemptCount 
      * @param string|null $claimedAt 
      * @param string|null $createdAt 
+     * @param float|null $dispatchRevision 
      * @param string|null $documentId 
      * @param array<GetIncludeQueryParameterType>|null $escapedInclude 
      * @param string|null $finishedAt 
@@ -205,6 +216,7 @@ class PrintQueueRequestBuilderGetQueryParameters
      * @param string|null $invoiceId 
      * @param string|null $lastError 
      * @param int|null $limit 
+     * @param bool|null $outcomeUncertain 
      * @param int|null $page 
      * @param string|null $paymentReportId 
      * @param string|null $pdfUrl 
@@ -217,11 +229,12 @@ class PrintQueueRequestBuilderGetQueryParameters
      * @param string|null $type 
      * @param string|null $updatedAt 
     */
-    public function __construct(?string $accessMethodId = null, ?float $attemptCount = null, ?string $claimedAt = null, ?string $createdAt = null, ?string $documentId = null, ?array $escapedInclude = null, ?string $finishedAt = null, ?bool $hasAccessMethod = null, ?bool $hasDocument = null, ?bool $hasIdentityDocumentScan = null, ?bool $hasInvoice = null, ?bool $hasNoAccessMethod = null, ?bool $hasNoDocument = null, ?bool $hasNoIdentityDocumentScan = null, ?bool $hasNoInvoice = null, ?bool $hasNoPaymentReport = null, ?bool $hasNoTask = null, ?bool $hasPaymentReport = null, ?bool $hasTask = null, ?string $identityDocumentScanId = null, ?string $invoiceId = null, ?string $lastError = null, ?int $limit = null, ?int $page = null, ?string $paymentReportId = null, ?string $pdfUrl = null, ?string $referenceId = null, ?string $scheduledAt = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $status = null, ?string $taskId = null, ?string $type = null, ?string $updatedAt = null) {
+    public function __construct(?string $accessMethodId = null, ?float $attemptCount = null, ?string $claimedAt = null, ?string $createdAt = null, ?float $dispatchRevision = null, ?string $documentId = null, ?array $escapedInclude = null, ?string $finishedAt = null, ?bool $hasAccessMethod = null, ?bool $hasDocument = null, ?bool $hasIdentityDocumentScan = null, ?bool $hasInvoice = null, ?bool $hasNoAccessMethod = null, ?bool $hasNoDocument = null, ?bool $hasNoIdentityDocumentScan = null, ?bool $hasNoInvoice = null, ?bool $hasNoPaymentReport = null, ?bool $hasNoTask = null, ?bool $hasPaymentReport = null, ?bool $hasTask = null, ?string $identityDocumentScanId = null, ?string $invoiceId = null, ?string $lastError = null, ?int $limit = null, ?bool $outcomeUncertain = null, ?int $page = null, ?string $paymentReportId = null, ?string $pdfUrl = null, ?string $referenceId = null, ?string $scheduledAt = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $status = null, ?string $taskId = null, ?string $type = null, ?string $updatedAt = null) {
         $this->accessMethodId = $accessMethodId;
         $this->attemptCount = $attemptCount;
         $this->claimedAt = $claimedAt;
         $this->createdAt = $createdAt;
+        $this->dispatchRevision = $dispatchRevision;
         $this->documentId = $documentId;
         $this->escapedInclude = $escapedInclude?? [];
         $this->finishedAt = $finishedAt;
@@ -241,6 +254,7 @@ class PrintQueueRequestBuilderGetQueryParameters
         $this->invoiceId = $invoiceId;
         $this->lastError = $lastError;
         $this->limit = $limit;
+        $this->outcomeUncertain = $outcomeUncertain;
         $this->page = $page;
         $this->paymentReportId = $paymentReportId;
         $this->pdfUrl = $pdfUrl;
