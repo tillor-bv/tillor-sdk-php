@@ -60,4 +60,31 @@ final class TasksSharesResource extends Resource
     {
         return $this->ctx->send(new Operation('tasks.shares.revoke', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Tasks\Shares\Item\Revoke\RevokeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\Tasks\\Shares\\Item\\Revoke\\RevokeRequestBuilderPostRequestConfiguration', [], $request);
     }
+
+    /**
+     * List All Task Shares
+     *
+     * Every calendar feed and public board link of the organization, with its owner and view, without the secret address.
+     *
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return array<\Tillor\Generated\Models\TaskShareSummary>|null
+     */
+    public function listAll(RequestOptions|array|null $request = null): ?array
+    {
+        return $this->ctx->send(new Operation('tasks.shares.listAll', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskShares\TaskSharesRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\TaskShares\\TaskSharesRequestBuilderGetRequestConfiguration', [], $request);
+    }
+
+    /**
+     * Revoke Any Task Share
+     *
+     * Invalidates a share link of any member of the organization.
+     *
+     * @param string $id Id
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return \Tillor\Generated\Models\TaskShareSummary|null
+     */
+    public function revokeAny(string $id, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\TaskShareSummary
+    {
+        return $this->ctx->send(new Operation('tasks.shares.revokeAny', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\TaskShares\Item\Revoke\RevokeRequestBuilder($p, $a), static fn ($b, $c) => $b->post($c), 'Tillor\\Generated\\Orgs\\Item\\TaskShares\\Item\\Revoke\\RevokeRequestBuilderPostRequestConfiguration', [], $request);
+    }
 }

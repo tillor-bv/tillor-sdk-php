@@ -33,7 +33,7 @@ class CardKeyRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
+     * Returns the diversified Ultralight C key of one registered card of the organization under its current master, plus the NXP factory key. Needs nfc-tags:pos:charge or nfc-tags:pos:top-up, or nfc-tags:read from a signed-in person (an API key with only nfc-tags:read is refused). With nfc-tags:pos:provision the UID may be a blank card that is not registered yet, and previousCardKeyHexes holds the card keys under older masters so the card can be re-keyed; for everyone else it is empty. 60 requests per minute per session for POS roles, and 20 for read-only balance checks.
      * @param CardKeyPostRequestBody $body The request body
      * @param CardKeyRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CardKeyPostResponse|null>
@@ -58,7 +58,7 @@ class CardKeyRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
+     * Returns the diversified Ultralight C key of one registered card of the organization under its current master, plus the NXP factory key. Needs nfc-tags:pos:charge or nfc-tags:pos:top-up, or nfc-tags:read from a signed-in person (an API key with only nfc-tags:read is refused). With nfc-tags:pos:provision the UID may be a blank card that is not registered yet, and previousCardKeyHexes holds the card keys under older masters so the card can be re-keyed; for everyone else it is empty. 60 requests per minute per session for POS roles, and 20 for read-only balance checks.
      * @param CardKeyPostRequestBody $body The request body
      * @param CardKeyRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

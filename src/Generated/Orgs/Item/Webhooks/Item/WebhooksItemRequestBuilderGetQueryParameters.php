@@ -5,7 +5,7 @@ namespace Tillor\Generated\Orgs\Item\Webhooks\Item;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Gets a webhook by ID.
+ * Gets a webhook by ID. `signingSecret` holds only its last four characters.
 */
 class WebhooksItemRequestBuilderGetQueryParameters 
 {

@@ -263,6 +263,11 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     private ?DateTime $screenshotAt = null;
     
     /**
+     * @var DateTime|null $settingsPinRotatedAt The settingsPinRotatedAt property
+    */
+    private ?DateTime $settingsPinRotatedAt = null;
+    
+    /**
      * @var bool|null $supportsScreenshot The supportsScreenshot property
     */
     private ?bool $supportsScreenshot = null;
@@ -455,6 +460,7 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
             'runtimeVersion' => fn(ParseNode $n) => $o->setRuntimeVersion($n->getStringValue()),
             'screenAsleep' => fn(ParseNode $n) => $o->setScreenAsleep($n->getBooleanValue()),
             'screenshotAt' => fn(ParseNode $n) => $o->setScreenshotAt($n->getDateTimeValue()),
+            'settingsPinRotatedAt' => fn(ParseNode $n) => $o->setSettingsPinRotatedAt($n->getDateTimeValue()),
             'supportsScreenshot' => fn(ParseNode $n) => $o->setSupportsScreenshot($n->getBooleanValue()),
             'timeZone' => fn(ParseNode $n) => $o->setTimeZone($n->getStringValue()),
             'updateCheckedAt' => fn(ParseNode $n) => $o->setUpdateCheckedAt($n->getDateTimeValue()),
@@ -768,6 +774,14 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     }
 
     /**
+     * Gets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @return DateTime|null
+    */
+    public function getSettingsPinRotatedAt(): ?DateTime {
+        return $this->settingsPinRotatedAt;
+    }
+
+    /**
      * Gets the supportsScreenshot property value. The supportsScreenshot property
      * @return bool|null
     */
@@ -861,6 +875,7 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
         $writer->writeStringValue('runtimeVersion', $this->getRuntimeVersion());
         $writer->writeBooleanValue('screenAsleep', $this->getScreenAsleep());
         $writer->writeDateTimeValue('screenshotAt', $this->getScreenshotAt());
+        $writer->writeDateTimeValue('settingsPinRotatedAt', $this->getSettingsPinRotatedAt());
         $writer->writeBooleanValue('supportsScreenshot', $this->getSupportsScreenshot());
         $writer->writeStringValue('timeZone', $this->getTimeZone());
         $writer->writeDateTimeValue('updateCheckedAt', $this->getUpdateCheckedAt());
@@ -1267,6 +1282,14 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function setScreenshotAt(?DateTime $value): void {
         $this->screenshotAt = $value;
+    }
+
+    /**
+     * Sets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @param DateTime|null $value Value to set for the settingsPinRotatedAt property.
+    */
+    public function setSettingsPinRotatedAt(?DateTime $value): void {
+        $this->settingsPinRotatedAt = $value;
     }
 
     /**

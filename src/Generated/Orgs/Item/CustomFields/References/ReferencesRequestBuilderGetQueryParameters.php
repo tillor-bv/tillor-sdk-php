@@ -3,7 +3,7 @@
 namespace Tillor\Generated\Orgs\Item\CustomFields\References;
 
 /**
- * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+ * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
 */
 class ReferencesRequestBuilderGetQueryParameters 
 {

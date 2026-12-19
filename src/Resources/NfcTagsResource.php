@@ -84,7 +84,7 @@ final class NfcTagsResource extends Resource
     /**
      * Get NFC Card Key
      *
-     * Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
+     * Returns the diversified Ultralight C key of one registered card of the organization under its current master, plus the NXP factory key. Needs nfc-tags:pos:charge or nfc-tags:pos:top-up, or nfc-tags:read from a signed-in person (an API key with only nfc-tags:read is refused). With nfc-tags:pos:provision the UID may be a blank card that is not registered yet, and previousCardKeyHexes holds the card keys under older masters so the card can be re-keyed; for everyone else it is empty. 60 requests per minute per session for POS roles, and 20 for read-only balance checks.
      *
      * @param \Tillor\Generated\Orgs\Item\NfcTags\CardKey\CardKeyPostRequestBody|array<string, mixed> $body
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
@@ -322,9 +322,9 @@ final class NfcTagsResource extends Resource
     }
 
     /**
-     * Set NFC Tag Block Status
+     * Block NFC Tag
      *
-     * Sets whether an NFC tag is blocked or unblocked.
+     * Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
      *
      * @param string $nfcTagId Id
      * @param \Tillor\Generated\Orgs\Item\NfcTags\Item\SelfService\Blocked\BlockedPutRequestBody|array<string, mixed> $body

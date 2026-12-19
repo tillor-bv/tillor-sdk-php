@@ -106,7 +106,7 @@ class NativeDevicesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice.
+     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
      * @param NativeDevicesPatchRequestBody $body The request body
      * @param NativeDevicesItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<NativeDevice|null>
@@ -167,7 +167,7 @@ class NativeDevicesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice.
+     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
      * @param NativeDevicesPatchRequestBody $body The request body
      * @param NativeDevicesItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

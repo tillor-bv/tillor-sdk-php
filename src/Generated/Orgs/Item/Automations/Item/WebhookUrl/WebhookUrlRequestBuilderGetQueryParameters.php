@@ -5,7 +5,7 @@ namespace Tillor\Generated\Orgs\Item\Automations\Item\WebhookUrl;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+ * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.
 */
 class WebhookUrlRequestBuilderGetQueryParameters 
 {

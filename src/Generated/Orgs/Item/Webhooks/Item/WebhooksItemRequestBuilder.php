@@ -13,12 +13,20 @@ use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
 use Tillor\Generated\Models\UnprocessableContentError;
 use Tillor\Generated\Models\Webhook;
+use Tillor\Generated\Orgs\Item\Webhooks\Item\RotateSecret\RotateSecretRequestBuilder;
 
 /**
  * Builds and executes requests for operations under /orgs/{organizationId}/webhooks/{id}
 */
 class WebhooksItemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The rotateSecret property
+    */
+    public function rotateSecret(): RotateSecretRequestBuilder {
+        return new RotateSecretRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Instantiates a new WebhooksItemRequestBuilder and sets the default values.
      * @param array<string, mixed>|string $pathParametersOrRawUrl Path parameters for the request or a String representing the raw URL.
@@ -59,7 +67,7 @@ class WebhooksItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      * @param WebhooksItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<Webhook|null>
      * @throws Exception
@@ -128,7 +136,7 @@ class WebhooksItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      * @param WebhooksItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

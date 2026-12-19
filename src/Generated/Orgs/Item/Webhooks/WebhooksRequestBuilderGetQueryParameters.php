@@ -5,7 +5,7 @@ namespace Tillor\Generated\Orgs\Item\Webhooks;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Lists webhooks for the organization.
+ * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
 */
 class WebhooksRequestBuilderGetQueryParameters 
 {
@@ -86,6 +86,11 @@ class WebhooksRequestBuilderGetQueryParameters
     public ?string $search = null;
     
     /**
+     * @var string|null $signingSecretRotatedAt 
+    */
+    public ?string $signingSecretRotatedAt = null;
+    
+    /**
      * @var GetSortByQueryParameterType|null $sortBy 
     */
     public ?GetSortByQueryParameterType $sortBy = null;
@@ -127,13 +132,14 @@ class WebhooksRequestBuilderGetQueryParameters
      * @param int|null $limit 
      * @param int|null $page 
      * @param string|null $search 
+     * @param string|null $signingSecretRotatedAt 
      * @param GetSortByQueryParameterType|null $sortBy 
      * @param GetSortDirQueryParameterType|null $sortDir 
      * @param string|null $subscribedEventKeys 
      * @param string|null $updatedAt 
      * @param string|null $url 
     */
-    public function __construct(?string $auditLogId = null, ?string $createdAt = null, ?string $deadLetterId = null, ?bool $enabled = null, ?array $escapedInclude = null, ?string $eventLogId = null, ?bool $hasAuditLogs = null, ?bool $hasDeadLetters = null, ?bool $hasEventLogs = null, ?bool $hasNoAuditLogs = null, ?bool $hasNoDeadLetters = null, ?bool $hasNoEventLogs = null, ?int $limit = null, ?int $page = null, ?string $search = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $subscribedEventKeys = null, ?string $updatedAt = null, ?string $url = null) {
+    public function __construct(?string $auditLogId = null, ?string $createdAt = null, ?string $deadLetterId = null, ?bool $enabled = null, ?array $escapedInclude = null, ?string $eventLogId = null, ?bool $hasAuditLogs = null, ?bool $hasDeadLetters = null, ?bool $hasEventLogs = null, ?bool $hasNoAuditLogs = null, ?bool $hasNoDeadLetters = null, ?bool $hasNoEventLogs = null, ?int $limit = null, ?int $page = null, ?string $search = null, ?string $signingSecretRotatedAt = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $subscribedEventKeys = null, ?string $updatedAt = null, ?string $url = null) {
         $this->auditLogId = $auditLogId;
         $this->createdAt = $createdAt;
         $this->deadLetterId = $deadLetterId;
@@ -149,6 +155,7 @@ class WebhooksRequestBuilderGetQueryParameters
         $this->limit = $limit;
         $this->page = $page;
         $this->search = $search;
+        $this->signingSecretRotatedAt = $signingSecretRotatedAt;
         $this->sortBy = $sortBy;
         $this->sortDir = $sortDir;
         $this->subscribedEventKeys = $subscribedEventKeys;

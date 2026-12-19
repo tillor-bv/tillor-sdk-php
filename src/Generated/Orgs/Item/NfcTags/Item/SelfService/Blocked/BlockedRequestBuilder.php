@@ -34,7 +34,7 @@ class BlockedRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Sets whether an NFC tag is blocked or unblocked.
+     * Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
      * @param BlockedPutRequestBody $body The request body
      * @param BlockedRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<NfcTag|null>
@@ -59,7 +59,7 @@ class BlockedRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Sets whether an NFC tag is blocked or unblocked.
+     * Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
      * @param BlockedPutRequestBody $body The request body
      * @param BlockedRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

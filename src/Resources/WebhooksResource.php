@@ -21,29 +21,29 @@ final class WebhooksResource extends Resource
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      *
-     * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'signingSecretRotatedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, signingSecretRotatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\Page<\Tillor\Generated\Models\Webhook>
      */
     public function page(array $query = [], RequestOptions|array|null $request = null): \Tillor\Page
     {
-        return $this->ctx->page(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'enabled' => false, 'createdAt' => false, 'updatedAt' => false, 'url' => false, 'subscribedEventKeys' => false, 'hasDeadLetters' => false, 'hasNoDeadLetters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'deadLetterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->page(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'enabled' => false, 'signingSecretRotatedAt' => false, 'createdAt' => false, 'updatedAt' => false, 'url' => false, 'subscribedEventKeys' => false, 'hasDeadLetters' => false, 'hasNoDeadLetters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'deadLetterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      *
-     * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
+     * @param array{page?: int, limit?: int, sortBy?: 'id'|'url'|'subscribedEventKeys'|'enabled'|'signingSecretRotatedAt'|'createdAt'|'updatedAt', sortDir?: 'asc'|'desc', include?: list<'deadLetters'|'eventLogs'|'auditLogs'>, enabled?: bool, signingSecretRotatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, createdAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, updatedAt?: array{from?: string|\DateTimeInterface, to?: string|\DateTimeInterface}|null, url?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, subscribedEventKeys?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, hasDeadLetters?: bool, hasNoDeadLetters?: bool, hasEventLogs?: bool, hasNoEventLogs?: bool, hasAuditLogs?: bool, hasNoAuditLogs?: bool, deadLetterId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, eventLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, auditLogId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, search?: string} $query
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return \Tillor\PageIterator<\Tillor\Generated\Models\Webhook>
      */
     public function iterate(array $query = [], RequestOptions|array|null $request = null): \Tillor\PageIterator
     {
-        return $this->ctx->iterate(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'enabled' => false, 'createdAt' => false, 'updatedAt' => false, 'url' => false, 'subscribedEventKeys' => false, 'hasDeadLetters' => false, 'hasNoDeadLetters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'deadLetterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', $query, $request);
+        return $this->ctx->iterate(new Operation('webhooks.list', 'GET', true, true, [], 'organizationId', ['page' => false, 'limit' => false, 'sortBy' => false, 'sortDir' => false, 'include' => false, 'enabled' => false, 'signingSecretRotatedAt' => false, 'createdAt' => false, 'updatedAt' => false, 'url' => false, 'subscribedEventKeys' => false, 'hasDeadLetters' => false, 'hasNoDeadLetters' => false, 'hasEventLogs' => false, 'hasNoEventLogs' => false, 'hasAuditLogs' => false, 'hasNoAuditLogs' => false, 'deadLetterId' => false, 'eventLogId' => false, 'auditLogId' => false, 'search' => false]), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\WebhooksRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\WebhooksRequestBuilderGetRequestConfiguration', $query, $request);
     }
 
     /**
@@ -92,7 +92,7 @@ final class WebhooksResource extends Resource
     /**
      * Get Webhook
      *
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      *
      * @param string $id Id
      * @param array{include?: list<'deadLetters'|'eventLogs'|'auditLogs'>} $query
@@ -134,5 +134,21 @@ final class WebhooksResource extends Resource
     {
         $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksPatchRequestBody::class);
         return $this->ctx->send(new Operation('webhooks.update', 'PATCH', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\WebhooksItemRequestBuilder($p, $a), static fn ($b, $c) => $b->patch($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\WebhooksItemRequestBuilderPatchRequestConfiguration', [], $request);
+    }
+
+    /**
+     * Rotate Webhook Signing Secret
+     *
+     * Replaces the webhook's signing secret and returns the new one. This and Create Webhook are the only responses with the full secret; list, get and update return its last four characters. Deliveries are signed with the new secret right away.
+     *
+     * @param string $id Id
+     * @param \Tillor\Generated\Orgs\Item\Webhooks\Item\RotateSecret\RotateSecretPostRequestBody|array<string, mixed> $body
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return \Tillor\Generated\Models\Webhook|null
+     */
+    public function rotateSecret(string $id, \Tillor\Generated\Orgs\Item\Webhooks\Item\RotateSecret\RotateSecretPostRequestBody|array $body, RequestOptions|array|null $request = null): ?\Tillor\Generated\Models\Webhook
+    {
+        $payload = $this->ctx->body($body, \Tillor\Generated\Orgs\Item\Webhooks\Item\RotateSecret\RotateSecretPostRequestBody::class);
+        return $this->ctx->send(new Operation('webhooks.rotateSecret', 'POST', true, false, ['id'], 'organizationId', []), [$id], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\Webhooks\Item\RotateSecret\RotateSecretRequestBuilder($p, $a), static fn ($b, $c) => $b->post($payload, $c), 'Tillor\\Generated\\Orgs\\Item\\Webhooks\\Item\\RotateSecret\\RotateSecretRequestBuilderPostRequestConfiguration', [], $request);
     }
 }

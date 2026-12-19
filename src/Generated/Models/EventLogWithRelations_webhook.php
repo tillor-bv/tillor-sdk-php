@@ -42,6 +42,11 @@ class EventLogWithRelations_webhook implements AdditionalDataHolder, Parsable, \
     private ?string $signingSecret = null;
     
     /**
+     * @var DateTime|null $signingSecretRotatedAt The signingSecretRotatedAt property
+    */
+    private ?DateTime $signingSecretRotatedAt = null;
+    
+    /**
      * @var array<string>|null $subscribedEventKeys The subscribedEventKeys property
     */
     private ?array $subscribedEventKeys = null;
@@ -107,6 +112,7 @@ class EventLogWithRelations_webhook implements AdditionalDataHolder, Parsable, \
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'signingSecret' => fn(ParseNode $n) => $o->setSigningSecret($n->getStringValue()),
+            'signingSecretRotatedAt' => fn(ParseNode $n) => $o->setSigningSecretRotatedAt($n->getDateTimeValue()),
             'subscribedEventKeys' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues('string');
                 if (is_array($val)) {
@@ -134,6 +140,14 @@ class EventLogWithRelations_webhook implements AdditionalDataHolder, Parsable, \
     */
     public function getSigningSecret(): ?string {
         return $this->signingSecret;
+    }
+
+    /**
+     * Gets the signingSecretRotatedAt property value. The signingSecretRotatedAt property
+     * @return DateTime|null
+    */
+    public function getSigningSecretRotatedAt(): ?DateTime {
+        return $this->signingSecretRotatedAt;
     }
 
     /**
@@ -169,6 +183,7 @@ class EventLogWithRelations_webhook implements AdditionalDataHolder, Parsable, \
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('signingSecret', $this->getSigningSecret());
+        $writer->writeDateTimeValue('signingSecretRotatedAt', $this->getSigningSecretRotatedAt());
         $writer->writeCollectionOfPrimitiveValues('subscribedEventKeys', $this->getSubscribedEventKeys());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('url', $this->getUrl());
@@ -213,6 +228,14 @@ class EventLogWithRelations_webhook implements AdditionalDataHolder, Parsable, \
     */
     public function setSigningSecret(?string $value): void {
         $this->signingSecret = $value;
+    }
+
+    /**
+     * Sets the signingSecretRotatedAt property value. The signingSecretRotatedAt property
+     * @param DateTime|null $value Value to set for the signingSecretRotatedAt property.
+    */
+    public function setSigningSecretRotatedAt(?DateTime $value): void {
+        $this->signingSecretRotatedAt = $value;
     }
 
     /**

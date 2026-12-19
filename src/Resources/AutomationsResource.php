@@ -122,7 +122,7 @@ final class AutomationsResource extends Resource
     /**
      * Get Automation Webhook Address
      *
-     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.
      *
      * @param string $id Id
      * @param array{include?: list<'runs'|'taskActions'|'webhookDeliveries'|'eventLogs'|'auditLogs'>} $query

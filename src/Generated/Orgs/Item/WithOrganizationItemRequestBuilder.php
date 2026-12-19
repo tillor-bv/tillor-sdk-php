@@ -90,6 +90,7 @@ use Tillor\Generated\Orgs\Item\SmsNotificationDeliveries\SmsNotificationDeliveri
 use Tillor\Generated\Orgs\Item\StaffGroups\StaffGroupsRequestBuilder;
 use Tillor\Generated\Orgs\Item\TaskLabels\TaskLabelsRequestBuilder;
 use Tillor\Generated\Orgs\Item\TaskLinks\TaskLinksRequestBuilder;
+use Tillor\Generated\Orgs\Item\TaskShares\TaskSharesRequestBuilder;
 use Tillor\Generated\Orgs\Item\TaskViews\TaskViewsRequestBuilder;
 use Tillor\Generated\Orgs\Item\Tasks\TasksRequestBuilder;
 use Tillor\Generated\Orgs\Item\Terminals\TerminalsRequestBuilder;
@@ -659,6 +660,13 @@ class WithOrganizationItemRequestBuilder extends BaseRequestBuilder
     */
     public function tasks(): TasksRequestBuilder {
         return new TasksRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The taskShares property
+    */
+    public function taskShares(): TaskSharesRequestBuilder {
+        return new TaskSharesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

@@ -33,7 +33,7 @@ class WebhookUrlRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.
      * @param WebhookUrlRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<WebhookUrlGetResponse|null>
      * @throws Exception
@@ -57,7 +57,7 @@ class WebhookUrlRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:write: the address starts the flow.
      * @param WebhookUrlRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

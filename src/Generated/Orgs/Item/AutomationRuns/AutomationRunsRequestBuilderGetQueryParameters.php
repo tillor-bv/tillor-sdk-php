@@ -5,7 +5,7 @@ namespace Tillor\Generated\Orgs\Item\AutomationRuns;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+ * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
 */
 class AutomationRunsRequestBuilderGetQueryParameters 
 {

@@ -43,6 +43,7 @@ class WebhooksRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param int|null $limit 
      * @param int|null $page 
      * @param string|null $search 
+     * @param string|null $signingSecretRotatedAt 
      * @param GetSortByQueryParameterType|null $sortBy 
      * @param GetSortDirQueryParameterType|null $sortDir 
      * @param string|null $subscribedEventKeys 
@@ -50,8 +51,8 @@ class WebhooksRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param string|null $url 
      * @return WebhooksRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $auditLogId = null, ?string $createdAt = null, ?string $deadLetterId = null, ?bool $enabled = null, ?array $escapedInclude = null, ?string $eventLogId = null, ?bool $hasAuditLogs = null, ?bool $hasDeadLetters = null, ?bool $hasEventLogs = null, ?bool $hasNoAuditLogs = null, ?bool $hasNoDeadLetters = null, ?bool $hasNoEventLogs = null, ?int $limit = null, ?int $page = null, ?string $search = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $subscribedEventKeys = null, ?string $updatedAt = null, ?string $url = null): WebhooksRequestBuilderGetQueryParameters {
-        return new WebhooksRequestBuilderGetQueryParameters($auditLogId, $createdAt, $deadLetterId, $enabled, $escapedInclude, $eventLogId, $hasAuditLogs, $hasDeadLetters, $hasEventLogs, $hasNoAuditLogs, $hasNoDeadLetters, $hasNoEventLogs, $limit, $page, $search, $sortBy, $sortDir, $subscribedEventKeys, $updatedAt, $url);
+    public static function createQueryParameters(?string $auditLogId = null, ?string $createdAt = null, ?string $deadLetterId = null, ?bool $enabled = null, ?array $escapedInclude = null, ?string $eventLogId = null, ?bool $hasAuditLogs = null, ?bool $hasDeadLetters = null, ?bool $hasEventLogs = null, ?bool $hasNoAuditLogs = null, ?bool $hasNoDeadLetters = null, ?bool $hasNoEventLogs = null, ?int $limit = null, ?int $page = null, ?string $search = null, ?string $signingSecretRotatedAt = null, ?GetSortByQueryParameterType $sortBy = null, ?GetSortDirQueryParameterType $sortDir = null, ?string $subscribedEventKeys = null, ?string $updatedAt = null, ?string $url = null): WebhooksRequestBuilderGetQueryParameters {
+        return new WebhooksRequestBuilderGetQueryParameters($auditLogId, $createdAt, $deadLetterId, $enabled, $escapedInclude, $eventLogId, $hasAuditLogs, $hasDeadLetters, $hasEventLogs, $hasNoAuditLogs, $hasNoDeadLetters, $hasNoEventLogs, $limit, $page, $search, $signingSecretRotatedAt, $sortBy, $sortDir, $subscribedEventKeys, $updatedAt, $url);
     }
 
 }

@@ -53,7 +53,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,signingSecretRotatedAt*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {
@@ -62,7 +62,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      * @param WebhooksRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<WebhooksGetResponse|null>
      * @throws Exception
@@ -111,7 +111,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      * @param WebhooksRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

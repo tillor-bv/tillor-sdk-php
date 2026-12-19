@@ -2,6 +2,7 @@
 
 namespace Tillor\Generated\Orgs\Item\NativeDevices\Item;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -35,6 +36,11 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable, \
      * @var string|null $label The label property
     */
     private ?string $label = null;
+    
+    /**
+     * @var DateTime|null $settingsPinRotatedAt The settingsPinRotatedAt property
+    */
+    private ?DateTime $settingsPinRotatedAt = null;
     
     /**
      * Instantiates a new NativeDevicesPatchRequestBody and sets the default values.
@@ -87,6 +93,7 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable, \
             'config' => fn(ParseNode $n) => $o->setConfig($n->getObjectValue([NativeDevicesPatchRequestBody_config::class, 'createFromDiscriminatorValue'])),
             'kind' => fn(ParseNode $n) => $o->setKind($n->getEnumValue(NativeDevicesPatchRequestBody_kind::class)),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
+            'settingsPinRotatedAt' => fn(ParseNode $n) => $o->setSettingsPinRotatedAt($n->getDateTimeValue()),
         ];
     }
 
@@ -107,6 +114,14 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable, \
     }
 
     /**
+     * Gets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @return DateTime|null
+    */
+    public function getSettingsPinRotatedAt(): ?DateTime {
+        return $this->settingsPinRotatedAt;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -115,6 +130,7 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable, \
         $writer->writeObjectValue('config', $this->getConfig());
         $writer->writeEnumValue('kind', $this->getKind());
         $writer->writeStringValue('label', $this->getLabel());
+        $writer->writeDateTimeValue('settingsPinRotatedAt', $this->getSettingsPinRotatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -156,6 +172,14 @@ class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Parsable, \
     */
     public function setLabel(?string $value): void {
         $this->label = $value;
+    }
+
+    /**
+     * Sets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @param DateTime|null $value Value to set for the settingsPinRotatedAt property.
+    */
+    public function setSettingsPinRotatedAt(?DateTime $value): void {
+        $this->settingsPinRotatedAt = $value;
     }
 
 }

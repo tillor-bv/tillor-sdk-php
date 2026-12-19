@@ -26,7 +26,7 @@ final class CustomFieldsResource extends Resource
     /**
      * Resolve Custom Field References
      *
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      *
      * @param array{target: 'CUSTOMER'|'TERRAIN'|'OCCUPATION'|'METER'|'TASK'|'INVOICE'|'RESERVATION'|'PAYMENT_REPORT'|'VOIP_CALL'|'CONTACT'|'PRODUCT'|'METER_CABINET'|'PAYMENT'|'DOCUMENT'|'NFC_TAG'|'ACCESS_METHOD', ids: list<string>|string} $query
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request

@@ -33,7 +33,7 @@ class AutomationRunsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      * @param AutomationRunsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<AutomationRunsGetResponse|null>
      * @throws Exception
@@ -57,7 +57,7 @@ class AutomationRunsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      * @param AutomationRunsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

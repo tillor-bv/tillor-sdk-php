@@ -33,7 +33,7 @@ class ReferencesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      * @param ReferencesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<References>|null>
      * @throws Exception
@@ -57,7 +57,7 @@ class ReferencesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      * @param ReferencesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -33,7 +33,7 @@ class PrintPdfRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Prints a PDF from a URL to the organization's printer.
+     * Prints a PDF to the organization's printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/<token>`, as returned by the PDF endpoints); at most 20 copies.
      * @param PrintPdfPostRequestBody $body The request body
      * @param PrintPdfRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<PrintPdfPostResponse|null>
@@ -58,7 +58,7 @@ class PrintPdfRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Prints a PDF from a URL to the organization's printer.
+     * Prints a PDF to the organization's printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/<token>`, as returned by the PDF endpoints); at most 20 copies.
      * @param PrintPdfPostRequestBody $body The request body
      * @param PrintPdfRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

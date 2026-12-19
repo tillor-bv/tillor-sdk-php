@@ -27,6 +27,11 @@ class References implements AdditionalDataHolder, Parsable, \JsonSerializable
     private ?string $label = null;
     
     /**
+     * @var bool|null $restricted The restricted property
+    */
+    private ?bool $restricted = null;
+    
+    /**
      * Instantiates a new References and sets the default values.
     */
     public function __construct() {
@@ -59,6 +64,7 @@ class References implements AdditionalDataHolder, Parsable, \JsonSerializable
         return  [
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
+            'restricted' => fn(ParseNode $n) => $o->setRestricted($n->getBooleanValue()),
         ];
     }
 
@@ -79,12 +85,21 @@ class References implements AdditionalDataHolder, Parsable, \JsonSerializable
     }
 
     /**
+     * Gets the restricted property value. The restricted property
+     * @return bool|null
+    */
+    public function getRestricted(): ?bool {
+        return $this->restricted;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('label', $this->getLabel());
+        $writer->writeBooleanValue('restricted', $this->getRestricted());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -110,6 +125,14 @@ class References implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function setLabel(?string $value): void {
         $this->label = $value;
+    }
+
+    /**
+     * Sets the restricted property value. The restricted property
+     * @param bool|null $value Value to set for the restricted property.
+    */
+    public function setRestricted(?bool $value): void {
+        $this->restricted = $value;
     }
 
 }

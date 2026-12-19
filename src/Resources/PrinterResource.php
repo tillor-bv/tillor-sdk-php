@@ -21,7 +21,7 @@ final class PrinterResource extends Resource
     /**
      * Print PDF
      *
-     * Prints a PDF from a URL to the organization's printer.
+     * Prints a PDF to the organization's printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/<token>`, as returned by the PDF endpoints); at most 20 copies.
      *
      * @param \Tillor\Generated\Orgs\Item\Printer\PrintPdf\PrintPdfPostRequestBody|array<string, mixed> $body
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request

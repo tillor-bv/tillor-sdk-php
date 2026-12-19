@@ -274,6 +274,11 @@ class NativeDevicesGetResponse implements AdditionalDataHolder, Parsable, \JsonS
     private ?DateTime $screenshotAt = null;
     
     /**
+     * @var DateTime|null $settingsPinRotatedAt The settingsPinRotatedAt property
+    */
+    private ?DateTime $settingsPinRotatedAt = null;
+    
+    /**
      * @var array<NativeDevicesGetResponse_sleepWindows>|null $sleepWindows The sleepWindows property
     */
     private ?array $sleepWindows = null;
@@ -473,6 +478,7 @@ class NativeDevicesGetResponse implements AdditionalDataHolder, Parsable, \JsonS
             'runtimeVersion' => fn(ParseNode $n) => $o->setRuntimeVersion($n->getStringValue()),
             'screenAsleep' => fn(ParseNode $n) => $o->setScreenAsleep($n->getBooleanValue()),
             'screenshotAt' => fn(ParseNode $n) => $o->setScreenshotAt($n->getDateTimeValue()),
+            'settingsPinRotatedAt' => fn(ParseNode $n) => $o->setSettingsPinRotatedAt($n->getDateTimeValue()),
             'sleepWindows' => fn(ParseNode $n) => $o->setSleepWindows($n->getCollectionOfObjectValues([NativeDevicesGetResponse_sleepWindows::class, 'createFromDiscriminatorValue'])),
             'supportsScreenshot' => fn(ParseNode $n) => $o->setSupportsScreenshot($n->getBooleanValue()),
             'timeZone' => fn(ParseNode $n) => $o->setTimeZone($n->getStringValue()),
@@ -803,6 +809,14 @@ class NativeDevicesGetResponse implements AdditionalDataHolder, Parsable, \JsonS
     }
 
     /**
+     * Gets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @return DateTime|null
+    */
+    public function getSettingsPinRotatedAt(): ?DateTime {
+        return $this->settingsPinRotatedAt;
+    }
+
+    /**
      * Gets the sleepWindows property value. The sleepWindows property
      * @return array<NativeDevicesGetResponse_sleepWindows>|null
     */
@@ -906,6 +920,7 @@ class NativeDevicesGetResponse implements AdditionalDataHolder, Parsable, \JsonS
         $writer->writeStringValue('runtimeVersion', $this->getRuntimeVersion());
         $writer->writeBooleanValue('screenAsleep', $this->getScreenAsleep());
         $writer->writeDateTimeValue('screenshotAt', $this->getScreenshotAt());
+        $writer->writeDateTimeValue('settingsPinRotatedAt', $this->getSettingsPinRotatedAt());
         $writer->writeCollectionOfObjectValues('sleepWindows', $this->getSleepWindows());
         $writer->writeBooleanValue('supportsScreenshot', $this->getSupportsScreenshot());
         $writer->writeStringValue('timeZone', $this->getTimeZone());
@@ -1329,6 +1344,14 @@ class NativeDevicesGetResponse implements AdditionalDataHolder, Parsable, \JsonS
     */
     public function setScreenshotAt(?DateTime $value): void {
         $this->screenshotAt = $value;
+    }
+
+    /**
+     * Sets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @param DateTime|null $value Value to set for the settingsPinRotatedAt property.
+    */
+    public function setSettingsPinRotatedAt(?DateTime $value): void {
+        $this->settingsPinRotatedAt = $value;
     }
 
     /**

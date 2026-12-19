@@ -17,11 +17,6 @@ class CommentWithRelationsForCreateComment_createdBy implements AdditionalDataHo
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $email The email property
-    */
-    private ?string $email = null;
-    
-    /**
      * @var string|null $id The id property
     */
     private ?string $id = null;
@@ -61,21 +56,12 @@ class CommentWithRelationsForCreateComment_createdBy implements AdditionalDataHo
     }
 
     /**
-     * Gets the email property value. The email property
-     * @return string|null
-    */
-    public function getEmail(): ?string {
-        return $this->email;
-    }
-
-    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'image' => fn(ParseNode $n) => $o->setImage($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -111,7 +97,6 @@ class CommentWithRelationsForCreateComment_createdBy implements AdditionalDataHo
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeStringValue('email', $this->getEmail());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('image', $this->getImage());
         $writer->writeStringValue('name', $this->getName());
@@ -124,14 +109,6 @@ class CommentWithRelationsForCreateComment_createdBy implements AdditionalDataHo
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
-    }
-
-    /**
-     * Sets the email property value. The email property
-     * @param string|null $value Value to set for the email property.
-    */
-    public function setEmail(?string $value): void {
-        $this->email = $value;
     }
 
     /**

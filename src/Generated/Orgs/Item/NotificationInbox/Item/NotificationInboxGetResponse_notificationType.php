@@ -50,6 +50,7 @@ class NotificationInboxGetResponse_notificationType extends Enum {
     public const N_A_T_I_V_E__D_E_V_I_C_E__B_A_T_T_E_R_Y__L_O_W__N_O_T_I_F_I_C_A_T_I_O_N = "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION";
     public const N_A_T_I_V_E__D_E_V_I_C_E__N_A_T_I_V_E__U_P_D_A_T_E__N_E_E_D_E_D__N_O_T_I_F_I_C_A_T_I_O_N = "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION";
     public const N_A_T_I_V_E__D_E_V_I_C_E__O_F_F_L_I_N_E__N_O_T_I_F_I_C_A_T_I_O_N = "NATIVE_DEVICE_OFFLINE_NOTIFICATION";
+    public const N_A_T_I_V_E__D_E_V_I_C_E__P_I_N__R_O_T_A_T_I_O_N__N_O_T_I_F_I_C_A_T_I_O_N = "NATIVE_DEVICE_PIN_ROTATION_NOTIFICATION";
     public const N_E_W__I_N_V_O_I_C_E__N_O_T_I_F_I_C_A_T_I_O_N = "NEW_INVOICE_NOTIFICATION";
     public const N_F_C__O_F_F_L_I_N_E__S_Y_N_C__A_N_O_M_A_L_Y__N_O_T_I_F_I_C_A_T_I_O_N = "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION";
     public const N_F_C__T_A_G__L_O_W__B_A_L_A_N_C_E__N_O_T_I_F_I_C_A_T_I_O_N = "NFC_TAG_LOW_BALANCE_NOTIFICATION";
