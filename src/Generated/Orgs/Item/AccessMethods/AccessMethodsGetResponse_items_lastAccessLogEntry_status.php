@@ -1,10 +1,10 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class AccessMethodWithRelations_lastAccessLogEntry_status extends Enum {
+class AccessMethodsGetResponse_items_lastAccessLogEntry_status extends Enum {
     public const A_L_L_O_W_E_D__E_N_T_R_Y = "ALLOWED_ENTRY";
     public const A_L_L_O_W_E_D__E_N_T_R_Y__O_P_E_N__F_A_I_L_E_D = "ALLOWED_ENTRY_OPEN_FAILED";
     public const B_L_O_C_K_E_D__E_N_T_R_Y = "BLOCKED_ENTRY";

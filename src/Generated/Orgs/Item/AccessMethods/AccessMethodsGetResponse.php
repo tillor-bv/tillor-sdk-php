@@ -6,7 +6,6 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
-use Tillor\Generated\Models\AccessMethodWithRelations;
 use Tillor\Generated\Models\PaginationMeta;
 
 class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
@@ -19,7 +18,7 @@ class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable, \JsonS
     private ?array $additionalData = null;
     
     /**
-     * @var array<AccessMethodWithRelations>|null $items The items property
+     * @var array<AccessMethodsGetResponse_items>|null $items The items property
     */
     private ?array $items = null;
     
@@ -59,14 +58,14 @@ class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable, \JsonS
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'items' => fn(ParseNode $n) => $o->setItems($n->getCollectionOfObjectValues([AccessMethodWithRelations::class, 'createFromDiscriminatorValue'])),
+            'items' => fn(ParseNode $n) => $o->setItems($n->getCollectionOfObjectValues([AccessMethodsGetResponse_items::class, 'createFromDiscriminatorValue'])),
             'meta' => fn(ParseNode $n) => $o->setMeta($n->getObjectValue([PaginationMeta::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
     /**
      * Gets the items property value. The items property
-     * @return array<AccessMethodWithRelations>|null
+     * @return array<AccessMethodsGetResponse_items>|null
     */
     public function getItems(): ?array {
         return $this->items;
@@ -100,7 +99,7 @@ class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable, \JsonS
 
     /**
      * Sets the items property value. The items property
-     * @param array<AccessMethodWithRelations>|null $value Value to set for the items property.
+     * @param array<AccessMethodsGetResponse_items>|null $value Value to set for the items property.
     */
     public function setItems(?array $value): void {
         $this->items = $value;

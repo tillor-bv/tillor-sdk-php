@@ -1,10 +1,10 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods\Item;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class AccessMethodWithRelations_lastAccessLogEntry_accessMethodType extends Enum {
+class AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType extends Enum {
     public const L_P_R = "LPR";
     public const N_F_C = "NFC";
     public const P_I_N__C_O_D_E = "PIN_CODE";

@@ -3,7 +3,7 @@
 namespace Tillor\Generated\Orgs\Item\Connector\Credentials;
 
 /**
- * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+ * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
 */
 class CredentialsRequestBuilderGetQueryParameters 
 {

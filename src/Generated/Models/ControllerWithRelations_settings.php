@@ -61,6 +61,11 @@ class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable
     private ?bool $ioReadOnly = null;
     
     /**
+     * @var bool|null $localStatusConsoleWrite The localStatusConsoleWrite property
+    */
+    private ?bool $localStatusConsoleWrite = null;
+    
+    /**
      * @var float|null $relayPort The relayPort property
     */
     private ?float $relayPort = null;
@@ -163,6 +168,7 @@ class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable
             'internetConnectionWifiPassword' => fn(ParseNode $n) => $o->setInternetConnectionWifiPassword($n->getStringValue()),
             'internetConnectionWifiSsid' => fn(ParseNode $n) => $o->setInternetConnectionWifiSsid($n->getStringValue()),
             'ioReadOnly' => fn(ParseNode $n) => $o->setIoReadOnly($n->getBooleanValue()),
+            'localStatusConsoleWrite' => fn(ParseNode $n) => $o->setLocalStatusConsoleWrite($n->getBooleanValue()),
             'relayPort' => fn(ParseNode $n) => $o->setRelayPort($n->getFloatValue()),
             'relayType' => fn(ParseNode $n) => $o->setRelayType($n->getStringValue()),
             'skipOtaUpdates' => fn(ParseNode $n) => $o->setSkipOtaUpdates($n->getBooleanValue()),
@@ -212,6 +218,14 @@ class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable
     */
     public function getIoReadOnly(): ?bool {
         return $this->ioReadOnly;
+    }
+
+    /**
+     * Gets the localStatusConsoleWrite property value. The localStatusConsoleWrite property
+     * @return bool|null
+    */
+    public function getLocalStatusConsoleWrite(): ?bool {
+        return $this->localStatusConsoleWrite;
     }
 
     /**
@@ -291,6 +305,7 @@ class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('internetConnectionWifiPassword', $this->getInternetConnectionWifiPassword());
         $writer->writeStringValue('internetConnectionWifiSsid', $this->getInternetConnectionWifiSsid());
         $writer->writeBooleanValue('ioReadOnly', $this->getIoReadOnly());
+        $writer->writeBooleanValue('localStatusConsoleWrite', $this->getLocalStatusConsoleWrite());
         $writer->writeFloatValue('relayPort', $this->getRelayPort());
         $writer->writeStringValue('relayType', $this->getRelayType());
         $writer->writeBooleanValue('skipOtaUpdates', $this->getSkipOtaUpdates());
@@ -372,6 +387,14 @@ class ControllerWithRelations_settings implements AdditionalDataHolder, Parsable
     */
     public function setIoReadOnly(?bool $value): void {
         $this->ioReadOnly = $value;
+    }
+
+    /**
+     * Sets the localStatusConsoleWrite property value. The localStatusConsoleWrite property
+     * @param bool|null $value Value to set for the localStatusConsoleWrite property.
+    */
+    public function setLocalStatusConsoleWrite(?bool $value): void {
+        $this->localStatusConsoleWrite = $value;
     }
 
     /**

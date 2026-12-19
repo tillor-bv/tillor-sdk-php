@@ -21,7 +21,7 @@ final class ConnectorResource extends Resource
     /**
      * Get Connector MQTT Credentials
      *
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      *
      * @param array{expiresInSeconds?: int|float} $query
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request

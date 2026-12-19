@@ -88,6 +88,7 @@ use Tillor\Internal\Resource;
  * @property-read MqttResource $mqtt The mqtt resource.
  * @property-read ConnectorsResource $connectors The connectors resource.
  * @property-read ConnectorResource $connector The connector resource.
+ * @property-read ConnectorDeviceKeysResource $connectorDeviceKeys The connectorDeviceKeys resource.
  * @property-read IdentityDocumentScansResource $identityDocumentScans The identityDocumentScans resource.
  * @property-read IdentityDocumentReaderResource $identityDocumentReader The identityDocumentReader resource.
  * @property-read AccessLogsResource $accessLogs The accessLogs resource.
@@ -203,6 +204,7 @@ abstract class TillorResources extends Resource
         'mqtt' => MqttResource::class,
         'connectors' => ConnectorsResource::class,
         'connector' => ConnectorResource::class,
+        'connectorDeviceKeys' => ConnectorDeviceKeysResource::class,
         'identityDocumentScans' => IdentityDocumentScansResource::class,
         'identityDocumentReader' => IdentityDocumentReaderResource::class,
         'accessLogs' => AccessLogsResource::class,

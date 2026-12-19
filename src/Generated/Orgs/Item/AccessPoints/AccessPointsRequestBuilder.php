@@ -9,6 +9,7 @@ use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Tillor\Generated\Models\AccessPoint;
+use Tillor\Generated\Models\AccessPointWithRelationsPage;
 use Tillor\Generated\Models\ConflictError;
 use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
@@ -56,7 +57,7 @@ class AccessPointsRequestBuilder extends BaseRequestBuilder
     /**
      * Lists all access points with filtering, sorting, and pagination
      * @param AccessPointsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<AccessPointsGetResponse|null>
+     * @return Promise<AccessPointWithRelationsPage|null>
      * @throws Exception
     */
     public function get(?AccessPointsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
@@ -74,7 +75,7 @@ class AccessPointsRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [AccessPointsGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [AccessPointWithRelationsPage::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

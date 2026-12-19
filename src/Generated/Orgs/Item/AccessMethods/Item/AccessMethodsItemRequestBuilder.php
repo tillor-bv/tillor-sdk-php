@@ -10,7 +10,6 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Psr\Http\Message\StreamInterface;
 use Tillor\Generated\Models\AccessMethod;
-use Tillor\Generated\Models\AccessMethodWithRelations;
 use Tillor\Generated\Models\ConflictError;
 use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
@@ -96,7 +95,7 @@ class AccessMethodsItemRequestBuilder extends BaseRequestBuilder
     /**
      * Gets an access method by its ID
      * @param AccessMethodsItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<AccessMethodWithRelations|null>
+     * @return Promise<AccessMethodsGetResponse|null>
      * @throws Exception
     */
     public function get(?AccessMethodsItemRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
@@ -114,7 +113,7 @@ class AccessMethodsItemRequestBuilder extends BaseRequestBuilder
                 '500' => [TillorError::class, 'createFromDiscriminatorValue'],
                 '503' => [TillorError::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [AccessMethodWithRelations::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [AccessMethodsGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

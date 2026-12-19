@@ -1,10 +1,10 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods\Item;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class AccessMethodWithRelations_reservation_status extends Enum {
+class AccessMethodsGetResponse_reservation_status extends Enum {
     public const B_O_O_K_E_D = "BOOKED";
     public const C_A_N_C_E_L_E_D = "CANCELED";
     public const C_H_E_C_K_E_D__I_N = "CHECKED_IN";

@@ -1,14 +1,21 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods\Item;
 
 use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Tillor\Generated\Models\AccessLogEntry;
+use Tillor\Generated\Models\AccessMethodOperation;
+use Tillor\Generated\Models\AuditLog;
+use Tillor\Generated\Models\EventLog;
+use Tillor\Generated\Models\PrintQueueJob;
+use Tillor\Generated\Models\VehiclePresence;
+use Tillor\Generated\Models\WalletPass;
 
-class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \JsonSerializable 
+class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
     use \Tillor\Internal\ModelToArray;
 
@@ -58,9 +65,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
     private ?DateTime $createdAt = null;
     
     /**
-     * @var AccessMethodWithRelations_customer|null $customer Only in the response when the request has `include=customer`.
+     * @var AccessMethodsGetResponse_customer|null $customer Only in the response when the request has `include=customer`.
     */
-    private ?AccessMethodWithRelations_customer $customer = null;
+    private ?AccessMethodsGetResponse_customer $customer = null;
     
     /**
      * @var string|null $customerId The customerId property
@@ -88,9 +95,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
     private ?DateTime $lastAccessLogAt = null;
     
     /**
-     * @var AccessMethodWithRelations_lastAccessLogEntry|null $lastAccessLogEntry Only in the response when the request has `include=lastAccessLogEntry`.
+     * @var AccessMethodsGetResponse_lastAccessLogEntry|null $lastAccessLogEntry Only in the response when the request has `include=lastAccessLogEntry`.
     */
-    private ?AccessMethodWithRelations_lastAccessLogEntry $lastAccessLogEntry = null;
+    private ?AccessMethodsGetResponse_lastAccessLogEntry $lastAccessLogEntry = null;
     
     /**
      * @var string|null $lastAccessLogEntryId The lastAccessLogEntryId property
@@ -128,9 +135,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
     private ?array $printQueueJobs = null;
     
     /**
-     * @var AccessMethodWithRelations_reservation|null $reservation Only in the response when the request has `include=reservation`.
+     * @var AccessMethodsGetResponse_reservation|null $reservation Only in the response when the request has `include=reservation`.
     */
-    private ?AccessMethodWithRelations_reservation $reservation = null;
+    private ?AccessMethodsGetResponse_reservation $reservation = null;
     
     /**
      * @var string|null $reservationId The reservationId property
@@ -138,14 +145,14 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
     private ?string $reservationId = null;
     
     /**
-     * @var AccessMethodWithRelations_status|null $status The status property
+     * @var AccessMethodsGetResponse_status|null $status The status property
     */
-    private ?AccessMethodWithRelations_status $status = null;
+    private ?AccessMethodsGetResponse_status $status = null;
     
     /**
-     * @var AccessMethodWithRelations_type|null $type The type property
+     * @var AccessMethodsGetResponse_type|null $type The type property
     */
-    private ?AccessMethodWithRelations_type $type = null;
+    private ?AccessMethodsGetResponse_type $type = null;
     
     /**
      * @var DateTime|null $updatedAt The updatedAt property
@@ -168,7 +175,7 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
     private ?array $walletPasses = null;
     
     /**
-     * Instantiates a new AccessMethodWithRelations and sets the default values.
+     * Instantiates a new AccessMethodsGetResponse and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -177,10 +184,10 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return AccessMethodWithRelations
+     * @return AccessMethodsGetResponse
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodWithRelations {
-        return new AccessMethodWithRelations();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodsGetResponse {
+        return new AccessMethodsGetResponse();
     }
 
     /**
@@ -257,9 +264,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Gets the customer property value. Only in the response when the request has `include=customer`.
-     * @return AccessMethodWithRelations_customer|null
+     * @return AccessMethodsGetResponse_customer|null
     */
-    public function getCustomer(): ?AccessMethodWithRelations_customer {
+    public function getCustomer(): ?AccessMethodsGetResponse_customer {
         return $this->customer;
     }
 
@@ -302,13 +309,13 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
             'color' => fn(ParseNode $n) => $o->setColor($n->getStringValue()),
             'comments' => fn(ParseNode $n) => $o->setComments($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
-            'customer' => fn(ParseNode $n) => $o->setCustomer($n->getObjectValue([AccessMethodWithRelations_customer::class, 'createFromDiscriminatorValue'])),
+            'customer' => fn(ParseNode $n) => $o->setCustomer($n->getObjectValue([AccessMethodsGetResponse_customer::class, 'createFromDiscriminatorValue'])),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
             'doNotAutoExtend' => fn(ParseNode $n) => $o->setDoNotAutoExtend($n->getBooleanValue()),
             'eventLogs' => fn(ParseNode $n) => $o->setEventLogs($n->getCollectionOfObjectValues([EventLog::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'lastAccessLogAt' => fn(ParseNode $n) => $o->setLastAccessLogAt($n->getDateTimeValue()),
-            'lastAccessLogEntry' => fn(ParseNode $n) => $o->setLastAccessLogEntry($n->getObjectValue([AccessMethodWithRelations_lastAccessLogEntry::class, 'createFromDiscriminatorValue'])),
+            'lastAccessLogEntry' => fn(ParseNode $n) => $o->setLastAccessLogEntry($n->getObjectValue([AccessMethodsGetResponse_lastAccessLogEntry::class, 'createFromDiscriminatorValue'])),
             'lastAccessLogEntryId' => fn(ParseNode $n) => $o->setLastAccessLogEntryId($n->getStringValue()),
             'lastSyncedAt' => fn(ParseNode $n) => $o->setLastSyncedAt($n->getDateTimeValue()),
             'model' => fn(ParseNode $n) => $o->setModel($n->getStringValue()),
@@ -316,10 +323,10 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
             'periodFrom' => fn(ParseNode $n) => $o->setPeriodFrom($n->getDateTimeValue()),
             'periodTo' => fn(ParseNode $n) => $o->setPeriodTo($n->getDateTimeValue()),
             'printQueueJobs' => fn(ParseNode $n) => $o->setPrintQueueJobs($n->getCollectionOfObjectValues([PrintQueueJob::class, 'createFromDiscriminatorValue'])),
-            'reservation' => fn(ParseNode $n) => $o->setReservation($n->getObjectValue([AccessMethodWithRelations_reservation::class, 'createFromDiscriminatorValue'])),
+            'reservation' => fn(ParseNode $n) => $o->setReservation($n->getObjectValue([AccessMethodsGetResponse_reservation::class, 'createFromDiscriminatorValue'])),
             'reservationId' => fn(ParseNode $n) => $o->setReservationId($n->getStringValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodWithRelations_status::class)),
-            'type' => fn(ParseNode $n) => $o->setType($n->getEnumValue(AccessMethodWithRelations_type::class)),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodsGetResponse_status::class)),
+            'type' => fn(ParseNode $n) => $o->setType($n->getEnumValue(AccessMethodsGetResponse_type::class)),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
             'vehiclePresences' => fn(ParseNode $n) => $o->setVehiclePresences($n->getCollectionOfObjectValues([VehiclePresence::class, 'createFromDiscriminatorValue'])),
@@ -345,9 +352,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Gets the lastAccessLogEntry property value. Only in the response when the request has `include=lastAccessLogEntry`.
-     * @return AccessMethodWithRelations_lastAccessLogEntry|null
+     * @return AccessMethodsGetResponse_lastAccessLogEntry|null
     */
-    public function getLastAccessLogEntry(): ?AccessMethodWithRelations_lastAccessLogEntry {
+    public function getLastAccessLogEntry(): ?AccessMethodsGetResponse_lastAccessLogEntry {
         return $this->lastAccessLogEntry;
     }
 
@@ -409,9 +416,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Gets the reservation property value. Only in the response when the request has `include=reservation`.
-     * @return AccessMethodWithRelations_reservation|null
+     * @return AccessMethodsGetResponse_reservation|null
     */
-    public function getReservation(): ?AccessMethodWithRelations_reservation {
+    public function getReservation(): ?AccessMethodsGetResponse_reservation {
         return $this->reservation;
     }
 
@@ -425,17 +432,17 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Gets the status property value. The status property
-     * @return AccessMethodWithRelations_status|null
+     * @return AccessMethodsGetResponse_status|null
     */
-    public function getStatus(): ?AccessMethodWithRelations_status {
+    public function getStatus(): ?AccessMethodsGetResponse_status {
         return $this->status;
     }
 
     /**
      * Gets the type property value. The type property
-     * @return AccessMethodWithRelations_type|null
+     * @return AccessMethodsGetResponse_type|null
     */
-    public function getType(): ?AccessMethodWithRelations_type {
+    public function getType(): ?AccessMethodsGetResponse_type {
         return $this->type;
     }
 
@@ -583,9 +590,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Sets the customer property value. Only in the response when the request has `include=customer`.
-     * @param AccessMethodWithRelations_customer|null $value Value to set for the customer property.
+     * @param AccessMethodsGetResponse_customer|null $value Value to set for the customer property.
     */
-    public function setCustomer(?AccessMethodWithRelations_customer $value): void {
+    public function setCustomer(?AccessMethodsGetResponse_customer $value): void {
         $this->customer = $value;
     }
 
@@ -631,9 +638,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Sets the lastAccessLogEntry property value. Only in the response when the request has `include=lastAccessLogEntry`.
-     * @param AccessMethodWithRelations_lastAccessLogEntry|null $value Value to set for the lastAccessLogEntry property.
+     * @param AccessMethodsGetResponse_lastAccessLogEntry|null $value Value to set for the lastAccessLogEntry property.
     */
-    public function setLastAccessLogEntry(?AccessMethodWithRelations_lastAccessLogEntry $value): void {
+    public function setLastAccessLogEntry(?AccessMethodsGetResponse_lastAccessLogEntry $value): void {
         $this->lastAccessLogEntry = $value;
     }
 
@@ -695,9 +702,9 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Sets the reservation property value. Only in the response when the request has `include=reservation`.
-     * @param AccessMethodWithRelations_reservation|null $value Value to set for the reservation property.
+     * @param AccessMethodsGetResponse_reservation|null $value Value to set for the reservation property.
     */
-    public function setReservation(?AccessMethodWithRelations_reservation $value): void {
+    public function setReservation(?AccessMethodsGetResponse_reservation $value): void {
         $this->reservation = $value;
     }
 
@@ -711,17 +718,17 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
 
     /**
      * Sets the status property value. The status property
-     * @param AccessMethodWithRelations_status|null $value Value to set for the status property.
+     * @param AccessMethodsGetResponse_status|null $value Value to set for the status property.
     */
-    public function setStatus(?AccessMethodWithRelations_status $value): void {
+    public function setStatus(?AccessMethodsGetResponse_status $value): void {
         $this->status = $value;
     }
 
     /**
      * Sets the type property value. The type property
-     * @param AccessMethodWithRelations_type|null $value Value to set for the type property.
+     * @param AccessMethodsGetResponse_type|null $value Value to set for the type property.
     */
-    public function setType(?AccessMethodWithRelations_type $value): void {
+    public function setType(?AccessMethodsGetResponse_type $value): void {
         $this->type = $value;
     }
 
@@ -755,40 +762,6 @@ class AccessMethodWithRelations implements AdditionalDataHolder, Parsable, \Json
     */
     public function setWalletPasses(?array $value): void {
         $this->walletPasses = $value;
-    }
-
-    /**
-     * Gets the customFields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getCustomFields(): mixed {
-        return $this->additionalData['customFields'] ?? null;
-    }
-
-    /**
-     * Sets the customFields property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the customFields property.
-    */
-    public function setCustomFields(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['customFields'] = $value;
-    }
-
-    /**
-     * Gets the metadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getMetadata(): mixed {
-        return $this->additionalData['metadata'] ?? null;
-    }
-
-    /**
-     * Sets the metadata property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the metadata property.
-    */
-    public function setMetadata(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['metadata'] = $value;
     }
 
 }

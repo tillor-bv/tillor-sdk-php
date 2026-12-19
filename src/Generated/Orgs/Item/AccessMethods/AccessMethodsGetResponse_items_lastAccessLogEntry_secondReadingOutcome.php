@@ -1,10 +1,10 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome extends Enum {
+class AccessMethodsGetResponse_items_lastAccessLogEntry_secondReadingOutcome extends Enum {
     public const C_O_N_F_I_R_M_E_D = "CONFIRMED";
     public const M_I_S_M_A_T_C_H = "MISMATCH";
     public const N_O__P_L_A_T_E = "NO_PLATE";

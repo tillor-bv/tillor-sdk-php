@@ -1,6 +1,6 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods\Item;
 
 use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=lastAccessLogEntry`.
 */
-class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHolder, Parsable, \JsonSerializable 
+class AccessMethodsGetResponse_lastAccessLogEntry implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
     use \Tillor\Internal\ModelToArray;
 
@@ -21,14 +21,14 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
     private ?string $accessMethodId = null;
     
     /**
-     * @var AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus|null $accessMethodStatus The accessMethodStatus property
+     * @var AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus|null $accessMethodStatus The accessMethodStatus property
     */
-    private ?AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus $accessMethodStatus = null;
+    private ?AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus $accessMethodStatus = null;
     
     /**
-     * @var AccessMethodWithRelations_lastAccessLogEntry_accessMethodType|null $accessMethodType The accessMethodType property
+     * @var AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType|null $accessMethodType The accessMethodType property
     */
-    private ?AccessMethodWithRelations_lastAccessLogEntry_accessMethodType $accessMethodType = null;
+    private ?AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType $accessMethodType = null;
     
     /**
      * @var string|null $accessPointId The accessPointId property
@@ -71,9 +71,9 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
     private ?DateTime $secondReadingAt = null;
     
     /**
-     * @var AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome|null $secondReadingOutcome The secondReadingOutcome property
+     * @var AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome|null $secondReadingOutcome The secondReadingOutcome property
     */
-    private ?AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome $secondReadingOutcome = null;
+    private ?AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome $secondReadingOutcome = null;
     
     /**
      * @var string|null $secondReadingPlate The secondReadingPlate property
@@ -81,9 +81,9 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
     private ?string $secondReadingPlate = null;
     
     /**
-     * @var AccessMethodWithRelations_lastAccessLogEntry_status|null $status The status property
+     * @var AccessMethodsGetResponse_lastAccessLogEntry_status|null $status The status property
     */
-    private ?AccessMethodWithRelations_lastAccessLogEntry_status $status = null;
+    private ?AccessMethodsGetResponse_lastAccessLogEntry_status $status = null;
     
     /**
      * @var DateTime|null $updatedAt The updatedAt property
@@ -96,7 +96,7 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
     private ?string $value = null;
     
     /**
-     * Instantiates a new AccessMethodWithRelations_lastAccessLogEntry and sets the default values.
+     * Instantiates a new AccessMethodsGetResponse_lastAccessLogEntry and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -105,10 +105,10 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return AccessMethodWithRelations_lastAccessLogEntry
+     * @return AccessMethodsGetResponse_lastAccessLogEntry
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodWithRelations_lastAccessLogEntry {
-        return new AccessMethodWithRelations_lastAccessLogEntry();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodsGetResponse_lastAccessLogEntry {
+        return new AccessMethodsGetResponse_lastAccessLogEntry();
     }
 
     /**
@@ -121,17 +121,17 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
 
     /**
      * Gets the accessMethodStatus property value. The accessMethodStatus property
-     * @return AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus|null
+     * @return AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus|null
     */
-    public function getAccessMethodStatus(): ?AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus {
+    public function getAccessMethodStatus(): ?AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus {
         return $this->accessMethodStatus;
     }
 
     /**
      * Gets the accessMethodType property value. The accessMethodType property
-     * @return AccessMethodWithRelations_lastAccessLogEntry_accessMethodType|null
+     * @return AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType|null
     */
-    public function getAccessMethodType(): ?AccessMethodWithRelations_lastAccessLogEntry_accessMethodType {
+    public function getAccessMethodType(): ?AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType {
         return $this->accessMethodType;
     }
 
@@ -183,8 +183,8 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
         $o = $this;
         return  [
             'accessMethodId' => fn(ParseNode $n) => $o->setAccessMethodId($n->getStringValue()),
-            'accessMethodStatus' => fn(ParseNode $n) => $o->setAccessMethodStatus($n->getEnumValue(AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus::class)),
-            'accessMethodType' => fn(ParseNode $n) => $o->setAccessMethodType($n->getEnumValue(AccessMethodWithRelations_lastAccessLogEntry_accessMethodType::class)),
+            'accessMethodStatus' => fn(ParseNode $n) => $o->setAccessMethodStatus($n->getEnumValue(AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus::class)),
+            'accessMethodType' => fn(ParseNode $n) => $o->setAccessMethodType($n->getEnumValue(AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType::class)),
             'accessPointId' => fn(ParseNode $n) => $o->setAccessPointId($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
@@ -192,9 +192,9 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'matchedLprEntryId' => fn(ParseNode $n) => $o->setMatchedLprEntryId($n->getStringValue()),
             'secondReadingAt' => fn(ParseNode $n) => $o->setSecondReadingAt($n->getDateTimeValue()),
-            'secondReadingOutcome' => fn(ParseNode $n) => $o->setSecondReadingOutcome($n->getEnumValue(AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome::class)),
+            'secondReadingOutcome' => fn(ParseNode $n) => $o->setSecondReadingOutcome($n->getEnumValue(AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome::class)),
             'secondReadingPlate' => fn(ParseNode $n) => $o->setSecondReadingPlate($n->getStringValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodWithRelations_lastAccessLogEntry_status::class)),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodsGetResponse_lastAccessLogEntry_status::class)),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
@@ -226,9 +226,9 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
 
     /**
      * Gets the secondReadingOutcome property value. The secondReadingOutcome property
-     * @return AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome|null
+     * @return AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome|null
     */
-    public function getSecondReadingOutcome(): ?AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome {
+    public function getSecondReadingOutcome(): ?AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome {
         return $this->secondReadingOutcome;
     }
 
@@ -242,9 +242,9 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
 
     /**
      * Gets the status property value. The status property
-     * @return AccessMethodWithRelations_lastAccessLogEntry_status|null
+     * @return AccessMethodsGetResponse_lastAccessLogEntry_status|null
     */
-    public function getStatus(): ?AccessMethodWithRelations_lastAccessLogEntry_status {
+    public function getStatus(): ?AccessMethodsGetResponse_lastAccessLogEntry_status {
         return $this->status;
     }
 
@@ -297,17 +297,17 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
 
     /**
      * Sets the accessMethodStatus property value. The accessMethodStatus property
-     * @param AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus|null $value Value to set for the accessMethodStatus property.
+     * @param AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus|null $value Value to set for the accessMethodStatus property.
     */
-    public function setAccessMethodStatus(?AccessMethodWithRelations_lastAccessLogEntry_accessMethodStatus $value): void {
+    public function setAccessMethodStatus(?AccessMethodsGetResponse_lastAccessLogEntry_accessMethodStatus $value): void {
         $this->accessMethodStatus = $value;
     }
 
     /**
      * Sets the accessMethodType property value. The accessMethodType property
-     * @param AccessMethodWithRelations_lastAccessLogEntry_accessMethodType|null $value Value to set for the accessMethodType property.
+     * @param AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType|null $value Value to set for the accessMethodType property.
     */
-    public function setAccessMethodType(?AccessMethodWithRelations_lastAccessLogEntry_accessMethodType $value): void {
+    public function setAccessMethodType(?AccessMethodsGetResponse_lastAccessLogEntry_accessMethodType $value): void {
         $this->accessMethodType = $value;
     }
 
@@ -377,9 +377,9 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
 
     /**
      * Sets the secondReadingOutcome property value. The secondReadingOutcome property
-     * @param AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome|null $value Value to set for the secondReadingOutcome property.
+     * @param AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome|null $value Value to set for the secondReadingOutcome property.
     */
-    public function setSecondReadingOutcome(?AccessMethodWithRelations_lastAccessLogEntry_secondReadingOutcome $value): void {
+    public function setSecondReadingOutcome(?AccessMethodsGetResponse_lastAccessLogEntry_secondReadingOutcome $value): void {
         $this->secondReadingOutcome = $value;
     }
 
@@ -393,9 +393,9 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
 
     /**
      * Sets the status property value. The status property
-     * @param AccessMethodWithRelations_lastAccessLogEntry_status|null $value Value to set for the status property.
+     * @param AccessMethodsGetResponse_lastAccessLogEntry_status|null $value Value to set for the status property.
     */
-    public function setStatus(?AccessMethodWithRelations_lastAccessLogEntry_status $value): void {
+    public function setStatus(?AccessMethodsGetResponse_lastAccessLogEntry_status $value): void {
         $this->status = $value;
     }
 
@@ -413,40 +413,6 @@ class AccessMethodWithRelations_lastAccessLogEntry implements AdditionalDataHold
     */
     public function setValue(?string $value): void {
         $this->value = $value;
-    }
-
-    /**
-     * Gets the metadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getMetadata(): mixed {
-        return $this->additionalData['metadata'] ?? null;
-    }
-
-    /**
-     * Sets the metadata property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the metadata property.
-    */
-    public function setMetadata(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['metadata'] = $value;
-    }
-
-    /**
-     * Gets the secondReading property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getSecondReading(): mixed {
-        return $this->additionalData['secondReading'] ?? null;
-    }
-
-    /**
-     * Sets the secondReading property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the secondReading property.
-    */
-    public function setSecondReading(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['secondReading'] = $value;
     }
 
 }

@@ -1,15 +1,13 @@
 <?php
 
-namespace Tillor\Generated\Orgs\Item\AccessPoints;
+namespace Tillor\Generated\Models;
 
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
-use Tillor\Generated\Models\AccessPointWithRelations;
-use Tillor\Generated\Models\PaginationMeta;
 
-class AccessPointsGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable 
+class AccessPointWithRelationsPage implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
     use \Tillor\Internal\ModelToArray;
 
@@ -29,7 +27,7 @@ class AccessPointsGetResponse implements AdditionalDataHolder, Parsable, \JsonSe
     private ?PaginationMeta $meta = null;
     
     /**
-     * Instantiates a new AccessPointsGetResponse and sets the default values.
+     * Instantiates a new AccessPointWithRelationsPage and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -38,10 +36,10 @@ class AccessPointsGetResponse implements AdditionalDataHolder, Parsable, \JsonSe
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return AccessPointsGetResponse
+     * @return AccessPointWithRelationsPage
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessPointsGetResponse {
-        return new AccessPointsGetResponse();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessPointWithRelationsPage {
+        return new AccessPointWithRelationsPage();
     }
 
     /**

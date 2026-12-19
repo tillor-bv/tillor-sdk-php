@@ -1,6 +1,6 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods;
 
 use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 /**
  * Only in the response when the request has `include=customer`.
 */
-class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsable, \JsonSerializable 
+class AccessMethodsGetResponse_items_customer implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
     use \Tillor\Internal\ModelToArray;
 
@@ -61,9 +61,9 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
     private ?DateTime $createdAt = null;
     
     /**
-     * @var AccessMethodWithRelations_customer_customerType|null $customerType The customerType property
+     * @var AccessMethodsGetResponse_items_customer_customerType|null $customerType The customerType property
     */
-    private ?AccessMethodWithRelations_customer_customerType $customerType = null;
+    private ?AccessMethodsGetResponse_items_customer_customerType $customerType = null;
     
     /**
      * @var float|null $displayId The displayId property
@@ -121,9 +121,9 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
     private ?string $state = null;
     
     /**
-     * @var AccessMethodWithRelations_customer_status|null $status The status property
+     * @var AccessMethodsGetResponse_items_customer_status|null $status The status property
     */
-    private ?AccessMethodWithRelations_customer_status $status = null;
+    private ?AccessMethodsGetResponse_items_customer_status $status = null;
     
     /**
      * @var DateTime|null $updatedAt The updatedAt property
@@ -141,7 +141,7 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
     private ?string $zipCode = null;
     
     /**
-     * Instantiates a new AccessMethodWithRelations_customer and sets the default values.
+     * Instantiates a new AccessMethodsGetResponse_items_customer and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -150,10 +150,10 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return AccessMethodWithRelations_customer
+     * @return AccessMethodsGetResponse_items_customer
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodWithRelations_customer {
-        return new AccessMethodWithRelations_customer();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodsGetResponse_items_customer {
+        return new AccessMethodsGetResponse_items_customer();
     }
 
     /**
@@ -230,9 +230,9 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
 
     /**
      * Gets the customerType property value. The customerType property
-     * @return AccessMethodWithRelations_customer_customerType|null
+     * @return AccessMethodsGetResponse_items_customer_customerType|null
     */
-    public function getCustomerType(): ?AccessMethodWithRelations_customer_customerType {
+    public function getCustomerType(): ?AccessMethodsGetResponse_items_customer_customerType {
         return $this->customerType;
     }
 
@@ -267,7 +267,7 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
             'consentToMarketing' => fn(ParseNode $n) => $o->setConsentToMarketing($n->getBooleanValue()),
             'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
-            'customerType' => fn(ParseNode $n) => $o->setCustomerType($n->getEnumValue(AccessMethodWithRelations_customer_customerType::class)),
+            'customerType' => fn(ParseNode $n) => $o->setCustomerType($n->getEnumValue(AccessMethodsGetResponse_items_customer_customerType::class)),
             'displayId' => fn(ParseNode $n) => $o->setDisplayId($n->getFloatValue()),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
@@ -279,7 +279,7 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'profession' => fn(ParseNode $n) => $o->setProfession($n->getStringValue()),
             'state' => fn(ParseNode $n) => $o->setState($n->getStringValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodWithRelations_customer_status::class)),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodsGetResponse_items_customer_status::class)),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getStringValue()),
             'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getStringValue()),
@@ -360,9 +360,9 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
 
     /**
      * Gets the status property value. The status property
-     * @return AccessMethodWithRelations_customer_status|null
+     * @return AccessMethodsGetResponse_items_customer_status|null
     */
-    public function getStatus(): ?AccessMethodWithRelations_customer_status {
+    public function getStatus(): ?AccessMethodsGetResponse_items_customer_status {
         return $this->status;
     }
 
@@ -496,9 +496,9 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the customerType property value. The customerType property
-     * @param AccessMethodWithRelations_customer_customerType|null $value Value to set for the customerType property.
+     * @param AccessMethodsGetResponse_items_customer_customerType|null $value Value to set for the customerType property.
     */
-    public function setCustomerType(?AccessMethodWithRelations_customer_customerType $value): void {
+    public function setCustomerType(?AccessMethodsGetResponse_items_customer_customerType $value): void {
         $this->customerType = $value;
     }
 
@@ -592,9 +592,9 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the status property value. The status property
-     * @param AccessMethodWithRelations_customer_status|null $value Value to set for the status property.
+     * @param AccessMethodsGetResponse_items_customer_status|null $value Value to set for the status property.
     */
-    public function setStatus(?AccessMethodWithRelations_customer_status $value): void {
+    public function setStatus(?AccessMethodsGetResponse_items_customer_status $value): void {
         $this->status = $value;
     }
 
@@ -620,40 +620,6 @@ class AccessMethodWithRelations_customer implements AdditionalDataHolder, Parsab
     */
     public function setZipCode(?string $value): void {
         $this->zipCode = $value;
-    }
-
-    /**
-     * Gets the customFields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getCustomFields(): mixed {
-        return $this->additionalData['customFields'] ?? null;
-    }
-
-    /**
-     * Sets the customFields property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the customFields property.
-    */
-    public function setCustomFields(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['customFields'] = $value;
-    }
-
-    /**
-     * Gets the metadata property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getMetadata(): mixed {
-        return $this->additionalData['metadata'] ?? null;
-    }
-
-    /**
-     * Sets the metadata property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the metadata property.
-    */
-    public function setMetadata(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['metadata'] = $value;
     }
 
 }

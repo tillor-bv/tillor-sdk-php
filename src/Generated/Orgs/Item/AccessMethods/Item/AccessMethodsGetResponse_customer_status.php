@@ -1,10 +1,10 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods\Item;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class AccessMethodWithRelations_customer_status extends Enum {
+class AccessMethodsGetResponse_customer_status extends Enum {
     public const B_L_A_C_K_L_I_S_T_E_D = "BLACKLISTED";
     public const D_E_F_A_U_L_T = "DEFAULT";
     public const P_R_E_F_E_R_R_E_D = "PREFERRED";

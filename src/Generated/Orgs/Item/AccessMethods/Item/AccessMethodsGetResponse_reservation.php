@@ -1,6 +1,6 @@
 <?php
 
-namespace Tillor\Generated\Models;
+namespace Tillor\Generated\Orgs\Item\AccessMethods\Item;
 
 use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 /**
  * Only in the response when the request has `include=reservation`.
 */
-class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Parsable, \JsonSerializable 
+class AccessMethodsGetResponse_reservation implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
     use \Tillor\Internal\ModelToArray;
 
@@ -157,14 +157,14 @@ class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Par
     private ?bool $sendConfirmationEmails = null;
     
     /**
-     * @var AccessMethodWithRelations_reservation_source|null $source The source property
+     * @var AccessMethodsGetResponse_reservation_source|null $source The source property
     */
-    private ?AccessMethodWithRelations_reservation_source $source = null;
+    private ?AccessMethodsGetResponse_reservation_source $source = null;
     
     /**
-     * @var AccessMethodWithRelations_reservation_status|null $status The status property
+     * @var AccessMethodsGetResponse_reservation_status|null $status The status property
     */
-    private ?AccessMethodWithRelations_reservation_status $status = null;
+    private ?AccessMethodsGetResponse_reservation_status $status = null;
     
     /**
      * @var DateTime|null $updatedAt The updatedAt property
@@ -172,7 +172,7 @@ class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Par
     private ?DateTime $updatedAt = null;
     
     /**
-     * Instantiates a new AccessMethodWithRelations_reservation and sets the default values.
+     * Instantiates a new AccessMethodsGetResponse_reservation and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -181,10 +181,10 @@ class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Par
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return AccessMethodWithRelations_reservation
+     * @return AccessMethodsGetResponse_reservation
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodWithRelations_reservation {
-        return new AccessMethodWithRelations_reservation();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): AccessMethodsGetResponse_reservation {
+        return new AccessMethodsGetResponse_reservation();
     }
 
     /**
@@ -340,8 +340,8 @@ class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Par
             'preferredTerrainId' => fn(ParseNode $n) => $o->setPreferredTerrainId($n->getStringValue()),
             'reservationGroupId' => fn(ParseNode $n) => $o->setReservationGroupId($n->getStringValue()),
             'sendConfirmationEmails' => fn(ParseNode $n) => $o->setSendConfirmationEmails($n->getBooleanValue()),
-            'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(AccessMethodWithRelations_reservation_source::class)),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodWithRelations_reservation_status::class)),
+            'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(AccessMethodsGetResponse_reservation_source::class)),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(AccessMethodsGetResponse_reservation_status::class)),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
         ];
     }
@@ -460,17 +460,17 @@ class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Par
 
     /**
      * Gets the source property value. The source property
-     * @return AccessMethodWithRelations_reservation_source|null
+     * @return AccessMethodsGetResponse_reservation_source|null
     */
-    public function getSource(): ?AccessMethodWithRelations_reservation_source {
+    public function getSource(): ?AccessMethodsGetResponse_reservation_source {
         return $this->source;
     }
 
     /**
      * Gets the status property value. The status property
-     * @return AccessMethodWithRelations_reservation_status|null
+     * @return AccessMethodsGetResponse_reservation_status|null
     */
-    public function getStatus(): ?AccessMethodWithRelations_reservation_status {
+    public function getStatus(): ?AccessMethodsGetResponse_reservation_status {
         return $this->status;
     }
 
@@ -746,17 +746,17 @@ class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Par
 
     /**
      * Sets the source property value. The source property
-     * @param AccessMethodWithRelations_reservation_source|null $value Value to set for the source property.
+     * @param AccessMethodsGetResponse_reservation_source|null $value Value to set for the source property.
     */
-    public function setSource(?AccessMethodWithRelations_reservation_source $value): void {
+    public function setSource(?AccessMethodsGetResponse_reservation_source $value): void {
         $this->source = $value;
     }
 
     /**
      * Sets the status property value. The status property
-     * @param AccessMethodWithRelations_reservation_status|null $value Value to set for the status property.
+     * @param AccessMethodsGetResponse_reservation_status|null $value Value to set for the status property.
     */
-    public function setStatus(?AccessMethodWithRelations_reservation_status $value): void {
+    public function setStatus(?AccessMethodsGetResponse_reservation_status $value): void {
         $this->status = $value;
     }
 
@@ -766,40 +766,6 @@ class AccessMethodWithRelations_reservation implements AdditionalDataHolder, Par
     */
     public function setUpdatedAt(?DateTime $value): void {
         $this->updatedAt = $value;
-    }
-
-    /**
-     * Gets the bookingSnapshot property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getBookingSnapshot(): mixed {
-        return $this->additionalData['bookingSnapshot'] ?? null;
-    }
-
-    /**
-     * Sets the bookingSnapshot property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the bookingSnapshot property.
-    */
-    public function setBookingSnapshot(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['bookingSnapshot'] = $value;
-    }
-
-    /**
-     * Gets the customFields property value: free-form JSON as plain PHP values (arrays, strings, numbers, booleans, null).
-     * @return mixed
-    */
-    public function getCustomFields(): mixed {
-        return $this->additionalData['customFields'] ?? null;
-    }
-
-    /**
-     * Sets the customFields property value: any JSON-encodable PHP value.
-     * @param mixed $value Value to set for the customFields property.
-    */
-    public function setCustomFields(mixed $value): void {
-        $this->additionalData ??= [];
-        $this->additionalData['customFields'] = $value;
     }
 
 }
