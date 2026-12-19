@@ -34,7 +34,7 @@ class MandateRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
+     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
      * @param MandatePostRequestBody $body The request body
      * @param MandateRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<Invoice|null>
@@ -59,7 +59,7 @@ class MandateRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
+     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
      * @param MandatePostRequestBody $body The request body
      * @param MandateRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

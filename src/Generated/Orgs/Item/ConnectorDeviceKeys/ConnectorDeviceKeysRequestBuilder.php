@@ -13,12 +13,20 @@ use Tillor\Generated\Models\TillorError;
 use Tillor\Generated\Models\TooManyRequestsError;
 use Tillor\Generated\Models\UnprocessableContentError;
 use Tillor\Generated\Orgs\Item\ConnectorDeviceKeys\Item\ConnectorDeviceKeysItemRequestBuilder;
+use Tillor\Generated\Orgs\Item\ConnectorDeviceKeys\Overview\OverviewRequestBuilder;
 
 /**
  * Builds and executes requests for operations under /orgs/{organizationId}/connector-device-keys
 */
 class ConnectorDeviceKeysRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The overview property
+    */
+    public function overview(): OverviewRequestBuilder {
+        return new OverviewRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Gets an item from the Tillor/Generated.orgs.item.connectorDeviceKeys.item collection
      * @param string $id Unique identifier of the item

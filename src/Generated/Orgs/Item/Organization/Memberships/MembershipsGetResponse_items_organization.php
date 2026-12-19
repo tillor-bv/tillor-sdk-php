@@ -2,7 +2,6 @@
 
 namespace Tillor\Generated\Orgs\Item\Organization\Memberships;
 
-use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -32,11 +31,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     private ?string $address = null;
     
     /**
-     * @var bool|null $autoAssignToOrganization The autoAssignToOrganization property
-    */
-    private ?bool $autoAssignToOrganization = null;
-    
-    /**
      * @var string|null $backgroundImage The backgroundImage property
     */
     private ?string $backgroundImage = null;
@@ -57,11 +51,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     private ?string $country = null;
     
     /**
-     * @var DateTime|null $createdAt The createdAt property
-    */
-    private ?DateTime $createdAt = null;
-    
-    /**
      * @var string|null $currency The currency property
     */
     private ?string $currency = null;
@@ -80,11 +69,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
      * @var string|null $id The id property
     */
     private ?string $id = null;
-    
-    /**
-     * @var bool|null $isDemo The isDemo property
-    */
-    private ?bool $isDemo = null;
     
     /**
      * @var string|null $legalForm The legalForm property
@@ -125,16 +109,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
      * @var string|null $supportEmail The supportEmail property
     */
     private ?string $supportEmail = null;
-    
-    /**
-     * @var array<string>|null $tenantIds The tenantIds property
-    */
-    private ?array $tenantIds = null;
-    
-    /**
-     * @var DateTime|null $updatedAt The updatedAt property
-    */
-    private ?DateTime $updatedAt = null;
     
     /**
      * @var string|null $vatNumber The vatNumber property
@@ -192,14 +166,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     }
 
     /**
-     * Gets the autoAssignToOrganization property value. The autoAssignToOrganization property
-     * @return bool|null
-    */
-    public function getAutoAssignToOrganization(): ?bool {
-        return $this->autoAssignToOrganization;
-    }
-
-    /**
      * Gets the backgroundImage property value. The backgroundImage property
      * @return string|null
     */
@@ -229,14 +195,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     */
     public function getCountry(): ?string {
         return $this->country;
-    }
-
-    /**
-     * Gets the createdAt property value. The createdAt property
-     * @return DateTime|null
-    */
-    public function getCreatedAt(): ?DateTime {
-        return $this->createdAt;
     }
 
     /**
@@ -271,17 +229,14 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
                 $this->setAccountantEmails($val);
             },
             'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
-            'autoAssignToOrganization' => fn(ParseNode $n) => $o->setAutoAssignToOrganization($n->getBooleanValue()),
             'backgroundImage' => fn(ParseNode $n) => $o->setBackgroundImage($n->getStringValue()),
             'bic' => fn(ParseNode $n) => $o->setBic($n->getStringValue()),
             'city' => fn(ParseNode $n) => $o->setCity($n->getStringValue()),
             'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
-            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'iban' => fn(ParseNode $n) => $o->setIban($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
             'legalForm' => fn(ParseNode $n) => $o->setLegalForm($n->getStringValue()),
             'legalName' => fn(ParseNode $n) => $o->setLegalName($n->getStringValue()),
             'locale' => fn(ParseNode $n) => $o->setLocale($n->getStringValue()),
@@ -290,15 +245,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'supportEmail' => fn(ParseNode $n) => $o->setSupportEmail($n->getStringValue()),
-            'tenantIds' => function (ParseNode $n) {
-                $val = $n->getCollectionOfPrimitiveValues('string');
-                if (is_array($val)) {
-                    TypeUtils::validateCollectionValues($val, 'string');
-                }
-                /** @var array<string>|null $val */
-                $this->setTenantIds($val);
-            },
-            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'vatNumber' => fn(ParseNode $n) => $o->setVatNumber($n->getStringValue()),
             'website' => fn(ParseNode $n) => $o->setWebsite($n->getStringValue()),
             'zipCode' => fn(ParseNode $n) => $o->setZipCode($n->getStringValue()),
@@ -319,14 +265,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     */
     public function getId(): ?string {
         return $this->id;
-    }
-
-    /**
-     * Gets the isDemo property value. The isDemo property
-     * @return bool|null
-    */
-    public function getIsDemo(): ?bool {
-        return $this->isDemo;
     }
 
     /**
@@ -394,22 +332,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     }
 
     /**
-     * Gets the tenantIds property value. The tenantIds property
-     * @return array<string>|null
-    */
-    public function getTenantIds(): ?array {
-        return $this->tenantIds;
-    }
-
-    /**
-     * Gets the updatedAt property value. The updatedAt property
-     * @return DateTime|null
-    */
-    public function getUpdatedAt(): ?DateTime {
-        return $this->updatedAt;
-    }
-
-    /**
      * Gets the vatNumber property value. The vatNumber property
      * @return string|null
     */
@@ -440,17 +362,14 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('accountantEmails', $this->getAccountantEmails());
         $writer->writeStringValue('address', $this->getAddress());
-        $writer->writeBooleanValue('autoAssignToOrganization', $this->getAutoAssignToOrganization());
         $writer->writeStringValue('backgroundImage', $this->getBackgroundImage());
         $writer->writeStringValue('bic', $this->getBic());
         $writer->writeStringValue('city', $this->getCity());
         $writer->writeStringValue('country', $this->getCountry());
-        $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('currency', $this->getCurrency());
         $writer->writeStringValue('email', $this->getEmail());
         $writer->writeStringValue('iban', $this->getIban());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeBooleanValue('isDemo', $this->getIsDemo());
         $writer->writeStringValue('legalForm', $this->getLegalForm());
         $writer->writeStringValue('legalName', $this->getLegalName());
         $writer->writeStringValue('locale', $this->getLocale());
@@ -459,8 +378,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeStringValue('supportEmail', $this->getSupportEmail());
-        $writer->writeCollectionOfPrimitiveValues('tenantIds', $this->getTenantIds());
-        $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('vatNumber', $this->getVatNumber());
         $writer->writeStringValue('website', $this->getWebsite());
         $writer->writeStringValue('zipCode', $this->getZipCode());
@@ -489,14 +406,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     */
     public function setAddress(?string $value): void {
         $this->address = $value;
-    }
-
-    /**
-     * Sets the autoAssignToOrganization property value. The autoAssignToOrganization property
-     * @param bool|null $value Value to set for the autoAssignToOrganization property.
-    */
-    public function setAutoAssignToOrganization(?bool $value): void {
-        $this->autoAssignToOrganization = $value;
     }
 
     /**
@@ -532,14 +441,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     }
 
     /**
-     * Sets the createdAt property value. The createdAt property
-     * @param DateTime|null $value Value to set for the createdAt property.
-    */
-    public function setCreatedAt(?DateTime $value): void {
-        $this->createdAt = $value;
-    }
-
-    /**
      * Sets the currency property value. The currency property
      * @param string|null $value Value to set for the currency property.
     */
@@ -569,14 +470,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     */
     public function setId(?string $value): void {
         $this->id = $value;
-    }
-
-    /**
-     * Sets the isDemo property value. The isDemo property
-     * @param bool|null $value Value to set for the isDemo property.
-    */
-    public function setIsDemo(?bool $value): void {
-        $this->isDemo = $value;
     }
 
     /**
@@ -641,22 +534,6 @@ class MembershipsGetResponse_items_organization implements AdditionalDataHolder,
     */
     public function setSupportEmail(?string $value): void {
         $this->supportEmail = $value;
-    }
-
-    /**
-     * Sets the tenantIds property value. The tenantIds property
-     * @param array<string>|null $value Value to set for the tenantIds property.
-    */
-    public function setTenantIds(?array $value): void {
-        $this->tenantIds = $value;
-    }
-
-    /**
-     * Sets the updatedAt property value. The updatedAt property
-     * @param DateTime|null $value Value to set for the updatedAt property.
-    */
-    public function setUpdatedAt(?DateTime $value): void {
-        $this->updatedAt = $value;
     }
 
     /**

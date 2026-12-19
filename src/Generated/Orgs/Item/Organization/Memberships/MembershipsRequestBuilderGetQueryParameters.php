@@ -5,7 +5,7 @@ namespace Tillor\Generated\Orgs\Item\Organization\Memberships;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+ * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
 */
 class MembershipsRequestBuilderGetQueryParameters 
 {

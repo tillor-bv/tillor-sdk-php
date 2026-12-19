@@ -7,6 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class MeGetResponse_session implements AdditionalDataHolder, Parsable, \JsonSerializable 
 {
@@ -46,6 +47,16 @@ class MeGetResponse_session implements AdditionalDataHolder, Parsable, \JsonSeri
      * @var string|null $oauthClientId The oauthClientId property
     */
     private ?string $oauthClientId = null;
+    
+    /**
+     * @var array<string>|null $oauthOrganizationIds The oauthOrganizationIds property
+    */
+    private ?array $oauthOrganizationIds = null;
+    
+    /**
+     * @var array<string>|null $oauthScopes The oauthScopes property
+    */
+    private ?array $oauthScopes = null;
     
     /**
      * @var string|null $token The token property
@@ -120,6 +131,22 @@ class MeGetResponse_session implements AdditionalDataHolder, Parsable, \JsonSeri
             'impersonatedBy' => fn(ParseNode $n) => $o->setImpersonatedBy($n->getStringValue()),
             'ipAddress' => fn(ParseNode $n) => $o->setIpAddress($n->getStringValue()),
             'oauthClientId' => fn(ParseNode $n) => $o->setOauthClientId($n->getStringValue()),
+            'oauthOrganizationIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues('string');
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setOauthOrganizationIds($val);
+            },
+            'oauthScopes' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues('string');
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setOauthScopes($val);
+            },
             'token' => fn(ParseNode $n) => $o->setToken($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'userAgent' => fn(ParseNode $n) => $o->setUserAgent($n->getStringValue()),
@@ -157,6 +184,22 @@ class MeGetResponse_session implements AdditionalDataHolder, Parsable, \JsonSeri
     */
     public function getOauthClientId(): ?string {
         return $this->oauthClientId;
+    }
+
+    /**
+     * Gets the oauthOrganizationIds property value. The oauthOrganizationIds property
+     * @return array<string>|null
+    */
+    public function getOauthOrganizationIds(): ?array {
+        return $this->oauthOrganizationIds;
+    }
+
+    /**
+     * Gets the oauthScopes property value. The oauthScopes property
+     * @return array<string>|null
+    */
+    public function getOauthScopes(): ?array {
+        return $this->oauthScopes;
     }
 
     /**
@@ -202,6 +245,8 @@ class MeGetResponse_session implements AdditionalDataHolder, Parsable, \JsonSeri
         $writer->writeStringValue('impersonatedBy', $this->getImpersonatedBy());
         $writer->writeStringValue('ipAddress', $this->getIpAddress());
         $writer->writeStringValue('oauthClientId', $this->getOauthClientId());
+        $writer->writeCollectionOfPrimitiveValues('oauthOrganizationIds', $this->getOauthOrganizationIds());
+        $writer->writeCollectionOfPrimitiveValues('oauthScopes', $this->getOauthScopes());
         $writer->writeStringValue('token', $this->getToken());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('userAgent', $this->getUserAgent());
@@ -263,6 +308,22 @@ class MeGetResponse_session implements AdditionalDataHolder, Parsable, \JsonSeri
     */
     public function setOauthClientId(?string $value): void {
         $this->oauthClientId = $value;
+    }
+
+    /**
+     * Sets the oauthOrganizationIds property value. The oauthOrganizationIds property
+     * @param array<string>|null $value Value to set for the oauthOrganizationIds property.
+    */
+    public function setOauthOrganizationIds(?array $value): void {
+        $this->oauthOrganizationIds = $value;
+    }
+
+    /**
+     * Sets the oauthScopes property value. The oauthScopes property
+     * @param array<string>|null $value Value to set for the oauthScopes property.
+    */
+    public function setOauthScopes(?array $value): void {
+        $this->oauthScopes = $value;
     }
 
     /**

@@ -57,6 +57,8 @@ class EventLogWithRelations_type extends Enum {
     public const C_O_N_N_E_C_T_O_R__C_O_M_M_A_N_D__F_A_I_L_E_D = "CONNECTOR_COMMAND_FAILED";
     public const C_O_N_N_E_C_T_O_R__C_O_M_M_A_N_D__S_E_N_T = "CONNECTOR_COMMAND_SENT";
     public const C_O_N_N_E_C_T_O_R__D_E_V_I_C_E__K_E_Y__A_D_O_P_T_E_D = "CONNECTOR_DEVICE_KEY_ADOPTED";
+    public const C_O_N_N_E_C_T_O_R__D_E_V_I_C_E__K_E_Y__R_E_Q_U_E_S_T_E_D = "CONNECTOR_DEVICE_KEY_REQUESTED";
+    public const C_O_N_N_E_C_T_O_R__D_E_V_I_C_E__K_E_Y__R_E_Q_U_E_S_T__R_E_J_E_C_T_E_D = "CONNECTOR_DEVICE_KEY_REQUEST_REJECTED";
     public const C_O_N_N_E_C_T_O_R__D_E_V_I_C_E__K_E_Y__R_E_V_O_K_E_D = "CONNECTOR_DEVICE_KEY_REVOKED";
     public const C_O_N_T_A_C_T__C_R_E_A_T_E_D = "CONTACT_CREATED";
     public const C_O_N_T_A_C_T__D_E_L_E_T_E_D = "CONTACT_DELETED";

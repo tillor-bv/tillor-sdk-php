@@ -39,7 +39,7 @@ final class MembersResource extends Resource
     /**
      * List Organization Users
      *
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      *
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
      * @return array<\Tillor\Generated\Orgs\Item\Organization\Users\Users>|null

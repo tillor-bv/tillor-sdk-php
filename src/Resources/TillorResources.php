@@ -89,6 +89,7 @@ use Tillor\Internal\Resource;
  * @property-read ConnectorsResource $connectors The connectors resource.
  * @property-read ConnectorResource $connector The connector resource.
  * @property-read ConnectorDeviceKeysResource $connectorDeviceKeys The connectorDeviceKeys resource.
+ * @property-read ConnectorDeviceKeyRequestsResource $connectorDeviceKeyRequests The connectorDeviceKeyRequests resource.
  * @property-read IdentityDocumentScansResource $identityDocumentScans The identityDocumentScans resource.
  * @property-read IdentityDocumentReaderResource $identityDocumentReader The identityDocumentReader resource.
  * @property-read AccessLogsResource $accessLogs The accessLogs resource.
@@ -205,6 +206,7 @@ abstract class TillorResources extends Resource
         'connectors' => ConnectorsResource::class,
         'connector' => ConnectorResource::class,
         'connectorDeviceKeys' => ConnectorDeviceKeysResource::class,
+        'connectorDeviceKeyRequests' => ConnectorDeviceKeyRequestsResource::class,
         'identityDocumentScans' => IdentityDocumentScansResource::class,
         'identityDocumentReader' => IdentityDocumentReaderResource::class,
         'accessLogs' => AccessLogsResource::class,

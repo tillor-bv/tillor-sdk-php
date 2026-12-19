@@ -53,7 +53,7 @@ class NativeDevicesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param NativeDevicesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<NativeDevices>|null>
      * @throws Exception
@@ -77,7 +77,7 @@ class NativeDevicesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param NativeDevicesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

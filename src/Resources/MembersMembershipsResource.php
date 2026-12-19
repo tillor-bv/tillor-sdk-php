@@ -21,7 +21,7 @@ final class MembersMembershipsResource extends Resource
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'userId'|'organizationId'|'permissions'|'notificationPreferences', sortDir?: 'asc'|'desc', include?: list<'organization'|'user'>, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, organizationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissions?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationPreferences?: array<string, mixed>} $query
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
@@ -35,7 +35,7 @@ final class MembersMembershipsResource extends Resource
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      *
      * @param array{page?: int, limit?: int, sortBy?: 'id'|'userId'|'organizationId'|'permissions'|'notificationPreferences', sortDir?: 'asc'|'desc', include?: list<'organization'|'user'>, userId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, organizationId?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, permissions?: string|list<string>|array{in?: list<string>, contains?: string, startsWith?: string, endsWith?: string, mode?: 'default'|'insensitive'}, notificationPreferences?: array<string, mixed>} $query
      * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request

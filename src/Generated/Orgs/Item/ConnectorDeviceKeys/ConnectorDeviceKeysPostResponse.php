@@ -28,6 +28,11 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
     private ?DateTime $createdAt = null;
     
     /**
+     * @var string|null $deviceId The deviceId property
+    */
+    private ?string $deviceId = null;
+    
+    /**
      * @var string|null $fingerprint The fingerprint property
     */
     private ?string $fingerprint = null;
@@ -36,6 +41,11 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
      * @var string|null $id The id property
     */
     private ?string $id = null;
+    
+    /**
+     * @var DateTime|null $lastHeartbeatAt The lastHeartbeatAt property
+    */
+    private ?DateTime $lastHeartbeatAt = null;
     
     /**
      * @var DateTime|null $lastProofAt The lastProofAt property
@@ -103,6 +113,14 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
     }
 
     /**
+     * Gets the deviceId property value. The deviceId property
+     * @return string|null
+    */
+    public function getDeviceId(): ?string {
+        return $this->deviceId;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -111,8 +129,10 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
         return  [
             'adoptedById' => fn(ParseNode $n) => $o->setAdoptedById($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
+            'deviceId' => fn(ParseNode $n) => $o->setDeviceId($n->getStringValue()),
             'fingerprint' => fn(ParseNode $n) => $o->setFingerprint($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'lastHeartbeatAt' => fn(ParseNode $n) => $o->setLastHeartbeatAt($n->getDateTimeValue()),
             'lastProofAt' => fn(ParseNode $n) => $o->setLastProofAt($n->getDateTimeValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'publicKey' => fn(ParseNode $n) => $o->setPublicKey($n->getStringValue()),
@@ -135,6 +155,14 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the lastHeartbeatAt property value. The lastHeartbeatAt property
+     * @return DateTime|null
+    */
+    public function getLastHeartbeatAt(): ?DateTime {
+        return $this->lastHeartbeatAt;
     }
 
     /**
@@ -184,8 +212,10 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('adoptedById', $this->getAdoptedById());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
+        $writer->writeStringValue('deviceId', $this->getDeviceId());
         $writer->writeStringValue('fingerprint', $this->getFingerprint());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeDateTimeValue('lastHeartbeatAt', $this->getLastHeartbeatAt());
         $writer->writeDateTimeValue('lastProofAt', $this->getLastProofAt());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('publicKey', $this->getPublicKey());
@@ -219,6 +249,14 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
     }
 
     /**
+     * Sets the deviceId property value. The deviceId property
+     * @param string|null $value Value to set for the deviceId property.
+    */
+    public function setDeviceId(?string $value): void {
+        $this->deviceId = $value;
+    }
+
+    /**
      * Sets the fingerprint property value. The fingerprint property
      * @param string|null $value Value to set for the fingerprint property.
     */
@@ -232,6 +270,14 @@ class ConnectorDeviceKeysPostResponse implements AdditionalDataHolder, Parsable,
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the lastHeartbeatAt property value. The lastHeartbeatAt property
+     * @param DateTime|null $value Value to set for the lastHeartbeatAt property.
+    */
+    public function setLastHeartbeatAt(?DateTime $value): void {
+        $this->lastHeartbeatAt = $value;
     }
 
     /**

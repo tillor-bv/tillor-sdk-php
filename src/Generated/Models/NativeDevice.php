@@ -78,6 +78,11 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     private ?float $freeStorageMb = null;
     
     /**
+     * @var bool|null $hasSettingsPin The hasSettingsPin property
+    */
+    private ?bool $hasSettingsPin = null;
+    
+    /**
      * @var string|null $id The id property
     */
     private ?string $id = null;
@@ -226,6 +231,21 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
      * @var string|null $platform The platform property
     */
     private ?string $platform = null;
+    
+    /**
+     * @var string|null $registeredByUserId The registeredByUserId property
+    */
+    private ?string $registeredByUserId = null;
+    
+    /**
+     * @var DateTime|null $reportingAccountBoundAt The reportingAccountBoundAt property
+    */
+    private ?DateTime $reportingAccountBoundAt = null;
+    
+    /**
+     * @var NativeDevice_reportingAccountStatus|null $reportingAccountStatus The reportingAccountStatus property
+    */
+    private ?NativeDevice_reportingAccountStatus $reportingAccountStatus = null;
     
     /**
      * @var string|null $runtimeVersion The runtimeVersion property
@@ -398,6 +418,7 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
             'deviceLocale' => fn(ParseNode $n) => $o->setDeviceLocale($n->getStringValue()),
             'deviceName' => fn(ParseNode $n) => $o->setDeviceName($n->getStringValue()),
             'freeStorageMb' => fn(ParseNode $n) => $o->setFreeStorageMb($n->getFloatValue()),
+            'hasSettingsPin' => fn(ParseNode $n) => $o->setHasSettingsPin($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'installationId' => fn(ParseNode $n) => $o->setInstallationId($n->getStringValue()),
             'isCharging' => fn(ParseNode $n) => $o->setIsCharging($n->getBooleanValue()),
@@ -428,6 +449,9 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'osVersion' => fn(ParseNode $n) => $o->setOsVersion($n->getStringValue()),
             'platform' => fn(ParseNode $n) => $o->setPlatform($n->getStringValue()),
+            'registeredByUserId' => fn(ParseNode $n) => $o->setRegisteredByUserId($n->getStringValue()),
+            'reportingAccountBoundAt' => fn(ParseNode $n) => $o->setReportingAccountBoundAt($n->getDateTimeValue()),
+            'reportingAccountStatus' => fn(ParseNode $n) => $o->setReportingAccountStatus($n->getEnumValue(NativeDevice_reportingAccountStatus::class)),
             'runtimeVersion' => fn(ParseNode $n) => $o->setRuntimeVersion($n->getStringValue()),
             'screenAsleep' => fn(ParseNode $n) => $o->setScreenAsleep($n->getBooleanValue()),
             'screenshotAt' => fn(ParseNode $n) => $o->setScreenshotAt($n->getDateTimeValue()),
@@ -445,6 +469,14 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function getFreeStorageMb(): ?float {
         return $this->freeStorageMb;
+    }
+
+    /**
+     * Gets the hasSettingsPin property value. The hasSettingsPin property
+     * @return bool|null
+    */
+    public function getHasSettingsPin(): ?bool {
+        return $this->hasSettingsPin;
     }
 
     /**
@@ -688,6 +720,30 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     }
 
     /**
+     * Gets the registeredByUserId property value. The registeredByUserId property
+     * @return string|null
+    */
+    public function getRegisteredByUserId(): ?string {
+        return $this->registeredByUserId;
+    }
+
+    /**
+     * Gets the reportingAccountBoundAt property value. The reportingAccountBoundAt property
+     * @return DateTime|null
+    */
+    public function getReportingAccountBoundAt(): ?DateTime {
+        return $this->reportingAccountBoundAt;
+    }
+
+    /**
+     * Gets the reportingAccountStatus property value. The reportingAccountStatus property
+     * @return NativeDevice_reportingAccountStatus|null
+    */
+    public function getReportingAccountStatus(): ?NativeDevice_reportingAccountStatus {
+        return $this->reportingAccountStatus;
+    }
+
+    /**
      * Gets the runtimeVersion property value. The runtimeVersion property
      * @return string|null
     */
@@ -768,6 +824,7 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
         $writer->writeStringValue('deviceLocale', $this->getDeviceLocale());
         $writer->writeStringValue('deviceName', $this->getDeviceName());
         $writer->writeFloatValue('freeStorageMb', $this->getFreeStorageMb());
+        $writer->writeBooleanValue('hasSettingsPin', $this->getHasSettingsPin());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('installationId', $this->getInstallationId());
         $writer->writeBooleanValue('isCharging', $this->getIsCharging());
@@ -798,6 +855,9 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeStringValue('osVersion', $this->getOsVersion());
         $writer->writeStringValue('platform', $this->getPlatform());
+        $writer->writeStringValue('registeredByUserId', $this->getRegisteredByUserId());
+        $writer->writeDateTimeValue('reportingAccountBoundAt', $this->getReportingAccountBoundAt());
+        $writer->writeEnumValue('reportingAccountStatus', $this->getReportingAccountStatus());
         $writer->writeStringValue('runtimeVersion', $this->getRuntimeVersion());
         $writer->writeBooleanValue('screenAsleep', $this->getScreenAsleep());
         $writer->writeDateTimeValue('screenshotAt', $this->getScreenshotAt());
@@ -911,6 +971,14 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function setFreeStorageMb(?float $value): void {
         $this->freeStorageMb = $value;
+    }
+
+    /**
+     * Sets the hasSettingsPin property value. The hasSettingsPin property
+     * @param bool|null $value Value to set for the hasSettingsPin property.
+    */
+    public function setHasSettingsPin(?bool $value): void {
+        $this->hasSettingsPin = $value;
     }
 
     /**
@@ -1151,6 +1219,30 @@ class NativeDevice implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function setPlatform(?string $value): void {
         $this->platform = $value;
+    }
+
+    /**
+     * Sets the registeredByUserId property value. The registeredByUserId property
+     * @param string|null $value Value to set for the registeredByUserId property.
+    */
+    public function setRegisteredByUserId(?string $value): void {
+        $this->registeredByUserId = $value;
+    }
+
+    /**
+     * Sets the reportingAccountBoundAt property value. The reportingAccountBoundAt property
+     * @param DateTime|null $value Value to set for the reportingAccountBoundAt property.
+    */
+    public function setReportingAccountBoundAt(?DateTime $value): void {
+        $this->reportingAccountBoundAt = $value;
+    }
+
+    /**
+     * Sets the reportingAccountStatus property value. The reportingAccountStatus property
+     * @param NativeDevice_reportingAccountStatus|null $value Value to set for the reportingAccountStatus property.
+    */
+    public function setReportingAccountStatus(?NativeDevice_reportingAccountStatus $value): void {
+        $this->reportingAccountStatus = $value;
     }
 
     /**

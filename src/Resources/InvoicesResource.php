@@ -152,7 +152,7 @@ final class InvoicesResource extends Resource
     /**
      * Update Invoice Mandate
      *
-     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
+     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
      *
      * @param string $id Id
      * @param \Tillor\Generated\Orgs\Item\Invoices\Item\Mandate\MandatePostRequestBody|array<string, mixed> $body

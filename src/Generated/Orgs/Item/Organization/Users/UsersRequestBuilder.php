@@ -33,7 +33,7 @@ class UsersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      * @param UsersRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<Users>|null>
      * @throws Exception
@@ -57,7 +57,7 @@ class UsersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      * @param UsersRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

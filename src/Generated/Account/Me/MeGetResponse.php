@@ -17,6 +17,11 @@ class MeGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable
     private ?array $additionalData = null;
     
     /**
+     * @var MeGetResponse_credential|null $credential The credential property
+    */
+    private ?MeGetResponse_credential $credential = null;
+    
+    /**
      * @var MeGetResponse_session|null $session The session property
     */
     private ?MeGetResponse_session $session = null;
@@ -51,12 +56,21 @@ class MeGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable
     }
 
     /**
+     * Gets the credential property value. The credential property
+     * @return MeGetResponse_credential|null
+    */
+    public function getCredential(): ?MeGetResponse_credential {
+        return $this->credential;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'credential' => fn(ParseNode $n) => $o->setCredential($n->getObjectValue([MeGetResponse_credential::class, 'createFromDiscriminatorValue'])),
             'session' => fn(ParseNode $n) => $o->setSession($n->getObjectValue([MeGetResponse_session::class, 'createFromDiscriminatorValue'])),
             'user' => fn(ParseNode $n) => $o->setUser($n->getObjectValue([MeGetResponse_user::class, 'createFromDiscriminatorValue'])),
         ];
@@ -83,6 +97,7 @@ class MeGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('credential', $this->getCredential());
         $writer->writeObjectValue('session', $this->getSession());
         $writer->writeObjectValue('user', $this->getUser());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -94,6 +109,14 @@ class MeGetResponse implements AdditionalDataHolder, Parsable, \JsonSerializable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the credential property value. The credential property
+     * @param MeGetResponse_credential|null $value Value to set for the credential property.
+    */
+    public function setCredential(?MeGetResponse_credential $value): void {
+        $this->credential = $value;
     }
 
     /**

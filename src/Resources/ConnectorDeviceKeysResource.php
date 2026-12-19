@@ -47,6 +47,19 @@ final class ConnectorDeviceKeysResource extends Resource
     }
 
     /**
+     * Connector keys and connection requests
+     *
+     * Open connection requests and every connector key of this organization, with its connection (`CONNECTED` within three minutes of its last heartbeat, `OFFLINE`, `NEVER`; null once revoked). Requires organization:memberships:write.
+     *
+     * @param RequestOptions|array{timeout?: float, connectTimeout?: float, maxRetries?: int, idempotencyKey?: string, headers?: array<string, string>, organization?: string}|null $request
+     * @return \Tillor\Generated\Orgs\Item\ConnectorDeviceKeys\Overview\OverviewGetResponse|null
+     */
+    public function getOverview(RequestOptions|array|null $request = null): ?\Tillor\Generated\Orgs\Item\ConnectorDeviceKeys\Overview\OverviewGetResponse
+    {
+        return $this->ctx->send(new Operation('connectorDeviceKeys.getOverview', 'GET', true, true, [], 'organizationId', []), [], static fn ($a, array $p) => new \Tillor\Generated\Orgs\Item\ConnectorDeviceKeys\Overview\OverviewRequestBuilder($p, $a), static fn ($b, $c) => $b->get($c), 'Tillor\\Generated\\Orgs\\Item\\ConnectorDeviceKeys\\Overview\\OverviewRequestBuilderGetRequestConfiguration', [], $request);
+    }
+
+    /**
      * Revoke a connector key
      *
      * Revokes an adopted connector key: its sessions stop at the next request and no new session is issued. MQTT credentials already issued stay valid until they expire (at most one hour). A revoked key cannot be adopted again; the connector needs a new key. Requires organization:memberships:write.

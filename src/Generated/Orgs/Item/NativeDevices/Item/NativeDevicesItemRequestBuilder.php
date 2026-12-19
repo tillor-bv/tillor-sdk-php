@@ -82,7 +82,7 @@ class NativeDevicesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param NativeDevicesItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<NativeDevicesGetResponse|null>
      * @throws Exception
@@ -149,7 +149,7 @@ class NativeDevicesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param NativeDevicesItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

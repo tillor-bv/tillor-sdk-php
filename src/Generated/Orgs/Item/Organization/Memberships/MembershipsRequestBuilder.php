@@ -45,7 +45,7 @@ class MembershipsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      * @param MembershipsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<MembershipsGetResponse|null>
      * @throws Exception
@@ -69,7 +69,7 @@ class MembershipsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      * @param MembershipsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -30,6 +30,7 @@ use Tillor\Generated\Orgs\Item\BankTransactions\BankTransactionsRequestBuilder;
 use Tillor\Generated\Orgs\Item\Booking\BookingRequestBuilder;
 use Tillor\Generated\Orgs\Item\Calls\CallsRequestBuilder;
 use Tillor\Generated\Orgs\Item\Comments\CommentsRequestBuilder;
+use Tillor\Generated\Orgs\Item\ConnectorDeviceKeyRequests\ConnectorDeviceKeyRequestsRequestBuilder;
 use Tillor\Generated\Orgs\Item\ConnectorDeviceKeys\ConnectorDeviceKeysRequestBuilder;
 use Tillor\Generated\Orgs\Item\Connector\ConnectorRequestBuilder;
 use Tillor\Generated\Orgs\Item\Connectors\ConnectorsRequestBuilder;
@@ -238,6 +239,13 @@ class WithOrganizationItemRequestBuilder extends BaseRequestBuilder
     */
     public function connector(): ConnectorRequestBuilder {
         return new ConnectorRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The connectorDeviceKeyRequests property
+    */
+    public function connectorDeviceKeyRequests(): ConnectorDeviceKeyRequestsRequestBuilder {
+        return new ConnectorDeviceKeyRequestsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
